@@ -25,6 +25,7 @@ import bugsearch
 import caseflow
 import cases as cs
 import devtalk
+import flow
 import online
 import outlets
 import places
@@ -155,6 +156,9 @@ def names(r: dict) -> set[str]:
     return {n.lower() for n in bugsearch.find_event_ids(said) + bugsearch.find_debug_keys(said)}
 
 
+REPO, HERE = "repo", "here"                      # nur dort oder nur hier hat sich der Stand geändert
+
+
 @dataclass
 class Differs:
     row: dict
@@ -164,6 +168,7 @@ class Differs:
     both: bool = False                           # haben sich seit dem letzten Abgleich beide Seiten geändert?
     how: str = ""                                # SENT, UNSURE
     settled: bool = False                        # schon entschieden
+    side: str = ""                               # REPO, HERE: Nur diese Seite hat sich seit dem gemeinsamen Stand geändert. Leer: beide, oder es gab nie einen
 
     @property
     def proposal(self) -> str:
@@ -173,7 +178,9 @@ class Differs:
 @dataclass
 class Overview:
     new: list[tuple[dict, str]] = field(default_factory=list)          # (Bericht, Hinweis)
-    differs: list[Differs] = field(default_factory=list)
+    newer: list[Differs] = field(default_factory=list)                 # nur im Repo geändert: der Stand von dort gilt
+    differs: list[Differs] = field(default_factory=list)               # beide geändert, oder kein gemeinsamer Stand bekannt: Das entscheidet der Mensch
+    ahead: list[Differs] = field(default_factory=list)                 # nur hier geändert: bei dir weiter
     settled: list[Differs] = field(default_factory=list)               # schon entschieden, seitdem hat sich keine Seite geändert
     only: list[tuple[cs.Case, str]] = field(default_factory=list)      # (Fall, Hinweis)
     soon: int = 0                                                      # schon gemeldet, die Seite zeigt es nur noch nicht
@@ -181,11 +188,11 @@ class Overview:
 
     @property
     def news(self) -> int:
-        return len(self.new) + len(self.differs)
+        return len(self.new) + len(self.newer) + len(self.differs)
 
 
 def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | None = None, before: dict[str, dict] | None = None, gone: "vanished.Memory | None" = None) -> Overview:
-    """gone: gelöschte Berichte, sie stehen in einer eigenen Gruppe. decided: Fall-ID -> {"mine", "theirs"}, bei welchen Ständen der Tester schon entschieden hat. before: dasselbe vom letzten Abgleich."""
+    """gone: gelöschte Berichte, sie stehen in einer eigenen Gruppe. decided: Fall-ID -> {"mine", "theirs"}, bei welchen Ständen der Tester schon entschieden hat. before: Fall-ID -> der letzte gemeinsame Stand (Store.base)."""
     out, decided, met = Overview(), decided or {}, set()
     bugs = [r for r in rows if r.get("kind") == "bug"]
     met |= {c.id for r in rows if r.get("kind") == "suggestion" and (c := pullcase.same(r, known))}      # dort inzwischen ein Vorschlag: fehlt nicht, und sein Status zählt anders
@@ -200,8 +207,9 @@ def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | N
         mine, theirs = c.status, status(r)
         if mine != theirs and _told(decided, f"{c.id} {KIND}", SUGGESTION, BUG) != SENT:      # eben erst dort als Vorschlag gekennzeichnet, die Seite zeigt es noch nicht
             was, how = (before or {}).get(c.id) or {}, _told(decided, c.id, mine, theirs)
-            x = Differs(r, c, mine, theirs, bool(was) and was.get("mine") != mine and was.get("theirs") != theirs, how or "", how is not None and how != UNSURE)
-            (out.settled if x.settled else out.differs).append(x)
+            here, there = bool(was) and was.get("mine") != mine, bool(was) and was.get("theirs") != theirs
+            x = Differs(r, c, mine, theirs, here and there, how or "", how is not None and how != UNSURE, REPO if there and not here else HERE if here and not there else "")
+            (out.settled if x.settled else out.differs if x.how == UNSURE else {REPO: out.newer, HERE: out.ahead}.get(x.side, out.differs)).append(x)
     for c in known:
         if c.id in met:
             continue
@@ -246,13 +254,14 @@ class Store:
         self.pool = {str(k): v for k, v in part("pool").items() if isinstance(v, dict) and isinstance(v.get("at"), (int, float)) and isinstance(v.get("what"), str)}      # eben in den Testpool Gesendetes, siehe pool.known
         self.listed = {n for n in d["listed"] if isinstance(n, int)} if isinstance(d.get("listed"), list) else {v["no"] for v in self.links.values()}      # alles, wofür es eine Seite gibt, auch Testpläne
         self.gone = vanished.Memory(part("gone"))            # im Repo gelöschte Berichte
-        self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich
+        self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich, auch wenn niemand entschieden hat
+        self.base = {str(k): v for k, v in part("base").items() if isinstance(v, dict)} or {k: v for k, v in self.last.items() if v.get("mine") == v.get("theirs")}      # Fall-ID -> letzter gemeinsamer Stand: beide Seiten gleich, oder der Mensch hat entschieden. Nur daran zeigt sich, welche Seite sich geändert hat
 
     def save(self):
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"when": self.when, "published": self.published, "tested": self.tested, "links": self.links, "decided": self.decided, "last": self.last, "gone": self.gone.rows, "pool": self.pool, "me": self.me, "heard": sorted(self.heard), "listed": sorted(self.listed)}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"when": self.when, "published": self.published, "tested": self.tested, "links": self.links, "decided": self.decided, "last": self.last, "base": self.base, "gone": self.gone.rows, "pool": self.pool, "me": self.me, "heard": sorted(self.heard), "listed": sorted(self.listed)}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
         except OSError:                                      # dann gilt es nur bis zum Schließen
             pass
@@ -278,10 +287,12 @@ class Store:
         return next((v for v in self.links.values() if about & set(v.get("names") or ())), None)
 
     def seen(self, rows: list[dict], known: list[cs.Case]):
-        """Beide Stände merken. Beim nächsten Mal zeigt sich, ob sich seitdem eine Seite geändert hat oder beide."""
+        """Beide Stände merken. Als gemeinsamer gilt er nur, wenn beide gleich sind: Laden allein entscheidet nichts."""
         for r in rows:
             if r.get("kind") == "bug" and (c := pullcase.same(r, known)):
-                self.last[c.id] = {"mine": c.status, "theirs": status(r)}
+                self.last[c.id] = now = {"mine": c.status, "theirs": status(r)}
+                if now["mine"] == now["theirs"]:
+                    self.base[c.id] = now
         self.save()
 
     def told(self, case: str, mine: str, theirs: str) -> str | None:
@@ -290,6 +301,8 @@ class Store:
     def decide(self, case: str, mine: str, theirs: str, sent: str = ""):
         sent = sent or (SENT if self.told(case, mine, theirs) == SENT else "")      # was hinausging, bleibt gemerkt
         self.decided[case] = {"mine": mine, "theirs": theirs} | ({"sent": sent} if sent else {})
+        if not case.endswith(f" {KIND}") and sent != UNSURE:
+            self.base[case] = {"mine": mine, "theirs": theirs}
         self.save()
 
     def forget(self, case: str):
@@ -342,8 +355,38 @@ def at_start(app, get=fetch):
             rows, when = get()
         except online.NotThere:
             return
-        app.q.put(("callback", lambda: (app.repo.take(rows, when), vanished.at_start(app, rows), app.cases_page.fill(), app.cases_page.show_news(compare(rows, app.known_cases, app.repo.decided).news + len(answers(rows, app.known_cases, app.repo.heard, app.repo.me, own_ideas(app))) + len(app.repo.gone.open(app.known_cases))))))
+        app.q.put(("callback", lambda: (app.repo.take(rows, when), vanished.at_start(app, rows), app.cases_page.fill(), app.cases_page.show_news(compare(rows, app.known_cases, app.repo.decided, app.repo.base).news + len(answers(rows, app.known_cases, app.repo.heard, app.repo.me, own_ideas(app))) + len(app.repo.gone.open(app.known_cases))))))
     threading.Thread(target=work, daemon=True).start()
+
+
+class Part(ttk.Frame):
+    """Eine Zeile mit Anzahl, die sich aufklappen lässt. Darunter liegt page."""
+
+    def __init__(self, parent, name: str, changed):
+        super().__init__(parent)
+        self.name, self.changed, self.n, self.open = name, changed, 0, False
+        self.part_name = name                                # im Protokoll steht, wo etwas geschah
+        self.row = ttk.Frame(self)
+        self.row.pack(fill="x", pady=1)
+        self.btn = tip(ttk.Button(self.row, command=self.turn), "Klappt die Liste auf oder zu.")
+        self.btn.pack(side="left")
+        self.page = ttk.Frame(self, padding=(12, 6, 0, 8))
+
+    def turn(self, open_: bool | None = None):
+        self.open = not self.open if open_ is None else open_
+        self.page.pack(fill="both", expand=True) if self.open else self.page.pack_forget()
+        self.show(self.n)
+        self.changed()
+
+    def show(self, n: int, always: bool = False) -> bool:
+        """Leeres fehlt ganz. Ergebnis: Ist sie zu sehen?"""
+        self.n = n
+        self.btn.configure(text=("▾ " if self.open else "▸ ") + f"{tr(self.name)}: {n}")
+        self.pack(fill="x") if n or always else self.pack_forget()
+        return bool(n or always)
+
+
+AUTO = "repo_auto"                               # Einstellung: neuere Stände aus dem Repo von selbst übernehmen
 
 
 class Window(tk.Toplevel):
@@ -352,7 +395,8 @@ class Window(tk.Toplevel):
         super().__init__(app)
         self.ask = ask
         self.app, self.get, self.rows, self.busy, self.later = app, get, [], False, set()
-        self.account, self.before = account or signin.Account(), dict(app.repo.last)
+        self.account = account or signin.Account()
+        self.undone: list[tuple] = []                        # (Fall, Stand davor), zum Zurücknehmen
         self.data = Overview()
         self.title("Mit dem Berichte-Repo abgleichen")
         s = app.scale
@@ -360,7 +404,7 @@ class Window(tk.Toplevel):
         self.minsize(int(640 * s), int(400 * s))
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        top = ttk.Frame(f)
+        top = self.top = ttk.Frame(f)
         top.pack(fill="x", pady=(0, 6))
         self.btn_again = ttk.Button(top, text="🔄 Neu laden", command=self.load)
         self.btn_again.pack(side="right", anchor="n")
@@ -371,11 +415,24 @@ class Window(tk.Toplevel):
         ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right")
         self.told = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
         self.told.pack(side="left", fill="x", expand=True)
-        self.nb = ttk.Notebook(f)
-        self.nb.pack(fill="both", expand=True)
-        self.pages = [ttk.Frame(self.nb, padding=(0, 8, 0, 0)) for _ in range(4)]
-        for p, name in zip(self.pages, ("Neu im Repo", "Anderer Status", "Nur bei dir", "Antworten")):
-            self.nb.add(p, text=name)                        # die Anzahl kommt mit fill dazu
+        self.row_undo = ttk.Frame(f)                         # nur, wenn von selbst übernommen wurde
+        self.btn_undo = tip(ttk.Button(self.row_undo, text="↩ Rückgängig", command=self.undo), "Stellt die Stände wieder her, die eben aus dem Repo übernommen wurden.")
+        self.btn_undo.pack(side="right", padx=(8, 0))
+        self.lbl_undo = app._wrapped(ttk.Label(self.row_undo))
+        self.lbl_undo.pack(side="left", fill="x", expand=True)
+        self.roll = flow.Scroll(f, s)
+        self.roll.pack(fill="both", expand=True)
+        self.lbl_even = app._wrapped(ttk.Label(self.roll.body, style="Head.TLabel"))
+        self.blocks: dict[str, ttk.Frame] = {}
+        self.parts: dict[str, Part] = {}
+        for block, text, parts in (("you", "Neu für dich", (("newer", "Stände, die im Repo neuer sind"), ("new", "Neue Berichte im Repo"), ("talk", "Antworten aus dem Team"))),
+                                   ("ask", "Bitte entscheiden", (("ask", "Auf beiden Seiten anders"), ("lost", "Im Repo gelöscht"))),
+                                   ("own", "Nur bei dir", (("ahead", "Stände, die bei dir weiter sind"), ("only", "Fälle, die im Repo fehlen")))):
+            self.blocks[block] = box = ttk.Frame(self.roll.body)
+            ttk.Label(box, text=text, style="Head.TLabel").pack(anchor="w", pady=(6, 2))
+            for key, name in parts:
+                self.parts[key] = Part(box, name, lambda: self.roll.later())
+        self.pages = [self.parts[k].page for k in ("new", "ask", "only", "talk")]
 
         bar = ttk.Frame(self.pages[0])
         bar.pack(side="bottom", fill="x", pady=(8, 0))
@@ -383,8 +440,8 @@ class Window(tk.Toplevel):
         self.btn_take.pack(side="left")
         self.btn_still = tip(ttk.Button(bar, text="Noch aktuell? …", command=lambda: self.still([int(i) for i in self.new.selection()]), state="disabled"), "Haben sich die Stellen, die der Bericht nennt, in deiner Fassung der Mod geändert? Nur ein Vergleich, ohne KI.")
         self.btn_still.pack(side="left", padx=6)
-        self.btn_still_all = tip(ttk.Button(bar, text="Alle offenen gegen meine Fassung prüfen …", command=lambda: self.still(None)), "Dasselbe für alle offenen Berichte im Repo, auch wenn du sie nicht geholt hast.")
-        self.btn_still_all.pack(side="left")
+        self.btn_still_all = tip(ttk.Button(self.top, text="Alle offenen gegen meine Fassung prüfen …", command=lambda: self.still(None)), "Dasselbe für alle offenen Berichte im Repo, auch wenn du sie nicht geholt hast.")
+        self.btn_still_all.pack(side="right", padx=6, anchor="n")
         app._wrapped(ttk.Label(self.pages[0], text="Geholte werden eigene Fälle. Der Text stammt von anderen.", style="Muted.TLabel")).pack(side="bottom", fill="x", pady=(6, 0))
         self.new = app._tree(self.pages[0], (("no", "Repo-Nr.", 75, False), ("title", "Titel", 330, True), ("edition", "Fassung", 130, False), ("version", "Mod-Version", 110, False), ("who", "Von", 110, False), ("day", "Datum", 95, False),
                                              ("status", "Status", 150, False), ("like", "Vielleicht dasselbe wie", 230, True)), name="repo-new", picks=("edition", "version", "who", "status"), count=True)
@@ -402,10 +459,31 @@ class Window(tk.Toplevel):
         self.btn_post.pack(side="right")
         self.var_settled = tk.BooleanVar(self)
         ttk.Checkbutton(bar, text="Schon entschiedene zeigen", variable=self.var_settled, command=self.fill).pack(side="right", padx=8)
-        app._wrapped(ttk.Label(self.pages[1], style="Muted.TLabel", text="Vorschlag ist der weitere Stand. Steht dort nichts, schließen sich die beiden aus. Ohne Klick ändert sich nichts. „Nur hier behalten“ ändert im Repo nichts, das Werkzeug fragt danach erst wieder, "
+        app._wrapped(ttk.Label(self.pages[1], style="Muted.TLabel", text="Hier haben sich beide Seiten geändert, oder das Werkzeug kennt noch keinen gemeinsamen Stand. Vorschlag ist der weitere von beiden. „Nur hier behalten“ ändert im Repo nichts, das Werkzeug fragt danach erst wieder, "
                               "wenn sich eine Seite ändert.")).pack(side="bottom", fill="x", pady=(6, 0))
         self.differs = app._tree(self.pages[1], (("no", "Repo-Nr.", 75, False), ("title", "Titel", 330, True), ("mine", "Bei dir", 170, False), ("since", "zuletzt geändert", 115, False), ("theirs", "Im Repo", 170, False), ("when", "seit", 95, False),
                                                  ("hint", "Vorschlag", 120, False)), name="repo-status", picks=("mine", "theirs", "hint"), count=True)
+
+        columns = (("no", "Repo-Nr.", 75, False), ("title", "Titel", 360, True), ("mine", "Bei dir", 170, False), ("since", "zuletzt geändert", 115, False), ("theirs", "Im Repo", 170, False), ("when", "seit", 95, False))
+        part = self.parts["newer"]
+        self.btn_adopt = tip(ttk.Button(part.row, text="Alle übernehmen", style="Accent.TButton", command=lambda: self.adopt()), "Setzt bei dir den Stand, den das Repo hat. Texte, Notizen und Bilder deiner Fälle bleiben, wie sie sind.")
+        self.btn_adopt.pack(side="left", padx=8)
+        bar = ttk.Frame(part.page)
+        bar.pack(side="bottom", fill="x", pady=(6, 0))
+        self.btn_adopt_some = tip(ttk.Button(bar, text="Markierte übernehmen", command=lambda: self.adopt(self.of(self.newer, self.data.newer))), "Nur die markierten Zeilen.")
+        self.btn_adopt_some.pack(side="left")
+        self.btn_refuse = tip(ttk.Button(bar, text="Meinen behalten", command=lambda: self.decide(MINE, self.of(self.newer, self.data.newer))), "Bei dir bleibt dein Stand. Im Repo ändert sich nichts.")
+        self.btn_refuse.pack(side="left", padx=6)
+        self.newer = app._tree(part.page, columns, name="repo-newer", picks=("mine", "theirs"))
+        self.var_auto = tk.BooleanVar(self, bool(app.cfg.get(AUTO)))
+        box = tip(ttk.Checkbutton(bar, text="Neuere Stände aus dem Repo von selbst übernehmen", variable=self.var_auto, command=lambda: app.set_option(AUTO, self.var_auto.get())), "Beim nächsten Abgleich geht es dann ohne Klick, mit „Rückgängig“. Ins Repo schreibt das Werkzeug nie von selbst.")
+        box.pack(side="right")
+        part = self.parts["ahead"]
+        bar = ttk.Frame(part.page)
+        bar.pack(side="bottom", fill="x", pady=(6, 0))
+        self.btn_give = tip(ttk.Button(bar, text="🌐 Meinen ins Repo geben …", command=lambda: self.push(self.of(self.ahead, self.data.ahead) or self.data.ahead)), "Öffnet die Vorschau für die markierten, ohne Markierung für alle. Gesendet wird erst dort und nach einem Ja.")
+        self.btn_give.pack(side="left")
+        self.ahead = app._tree(part.page, columns, name="repo-ahead", picks=("mine", "theirs"))
 
         bar = ttk.Frame(self.pages[2])
         bar.pack(side="bottom", fill="x", pady=(8, 0))
@@ -438,10 +516,10 @@ class Window(tk.Toplevel):
         self.box.bind("<Destroy>", lambda e: self.box in app.texts and app.texts.remove(self.box))
         self.talk = app._tree(self.pages[3], (("no", "Repo-Nr.", 75, False), ("title", "Titel", 270, True), ("who", "Von", 110, False), ("day", "Datum", 95, False), ("art", "Das ist", 170, False), ("text", "Text", 330, True)), name="repo-talk", picks=("who", "art"), count=True)
         self.talk.configure(height=6)
-        self.lost = vanished.Page(self.nb, app, self.settled_)
-        self.nb.add(self.lost, text="Im Repo gelöscht", state="hidden")      # nur zu sehen, wenn es etwas gibt
+        self.lost = vanished.Page(self.parts["lost"].page, app, self.settled_)
+        self.lost.pack(fill="both", expand=True)
         self.new.table.extra = lambda m, row: (r := next((r for r in self.data.new if str(r["number"]) == row), None)) and (got := names(r)) and m.add_command(label=tr(app.COMPARE), command=lambda: app.compare_at(f"#{r['number']} {online.title(r)}", got))
-        for t in (self.new, self.differs, self.only, self.talk):
+        for t in (self.new, self.newer, self.differs, self.ahead, self.only, self.talk):
             t.log_ids = True                                 # Titel und Namen der Melder bleiben aus dem Protokoll
             t.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.only.bind("<Double-1>", lambda e: self.only.identify_row(e.y) and self.open_case())
@@ -487,9 +565,13 @@ class Window(tk.Toplevel):
         vanished.learn(self.app, self.rows, [(x, None) for x in vanished.suspects(self.rows, self.app.known_cases, self.app.repo.last)])
         self.fill()
         d = self.data
-        self.app.activity.note("Fall", f"Abgleich mit dem Berichte-Repo: {len(self.rows)} Berichte, {len(d.new)} neu, {len(d.differs)} mit anderem Status, {len(d.only)} nur hier")
+        self.app.activity.note("Fall", f"Abgleich mit dem Berichte-Repo: {len(self.rows)} Berichte, {len(d.new)} neu, {len(d.newer) + len(d.differs) + len(d.ahead)} mit anderem Status, {len(d.only)} nur hier")
         self.app.repo.seen(self.rows, self.app.known_cases)
-        self.nb.select(3 if self.told_me else next((i for i, x in enumerate((self.data.new, self.data.differs, self.data.only)) if x), 4 if self.lost.rows else 0))
+        if self.var_auto.get() and self.data.newer and not self.app.locked:
+            self.adopt(quiet=True)
+        if not any(p.open for p in self.parts.values()):     # das Erste, wozu etwas zu tun ist, steht offen da. „Nur bei dir“ bleibt zu
+            if first := next((k for k in ("ask", "newer", "talk", "lost", "new") if self.parts[k].n), ""):
+                self.parts[first].turn(True)
         if self.lost.rows:                                   # fehlt etwas: einzeln nachsehen, ob es wirklich gelöscht ist
             rows, known = self.rows, list(self.app.known_cases)
             self.after_idle(lambda: self._work(lambda: vanished.look(self.app.repo, rows, known, self.ask), lambda found, why: (vanished.learn(self.app, rows, found or []), self.fill())))
@@ -503,14 +585,14 @@ class Window(tk.Toplevel):
 
     def fill(self):
         app = self.app
-        d = self.data = compare(self.rows, app.known_cases, app.repo.decided, self.before, app.repo.gone)
+        d = self.data = compare(self.rows, app.known_cases, app.repo.decided, app.repo.base, app.repo.gone)
         d.differs = [x for x in d.differs if x.case.id not in self.later]
         if self.account.login and self.account.login != app.repo.me:
             app.repo.me = self.account.login
             app.repo.save()
         ideas = own_ideas(app)
         self.told_me = answers(self.rows, app.known_cases, app.repo.heard, app.repo.me, ideas)
-        for t in (self.new, self.differs, self.only, self.talk):
+        for t in (self.new, self.newer, self.differs, self.ahead, self.only, self.talk):
             t.delete(*t.get_children())
         for a in self.told_me:
             self.talk.insert("", "end", iid=a.id, values=(f"#{a.row['number']}", (f"💡 {tr('Vorschlag')}: " if a.idea else "") + a.case.title, a.who, a.day, tr(devtalk.ARTS[a.art][0]), " ".join(a.text.split())[:160]))
@@ -522,13 +604,24 @@ class Window(tk.Toplevel):
         for x in self.shown():
             hint = "schon abgeschickt" if x.how == SENT else "vielleicht schon abgeschickt" if x.how else "nur hier behalten" if x.settled else BOTH if x.both else x.proposal
             self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), tr(x.theirs), since(x.row), tr(hint)))
+        for t, rows in ((self.newer, d.newer), (self.ahead, d.ahead)):
+            for x in rows:
+                t.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), tr(x.theirs), since(x.row)))
         for c, like in d.only:
             self.only.insert("", "end", iid=c.id, values=(c.title, tr(c.status), c.day, like))
-        for i, (name, n) in enumerate((("Neu im Repo", len(d.new)), ("Anderer Status", len(d.differs)), ("Nur bei dir", len(d.only)), ("Antworten", len(self.told_me)))):
-            self.nb.add(self.pages[i], text=f"{name} ({n})")
         self.lbl_rest.configure(text=" ".join(tr(x) for x in (f"Schon gemeldet, auf der Seite in ein paar Minuten zu sehen: {d.soon}." if d.soon else "", f"Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {d.rest}." if d.rest else "") if x))
         lost = self.lost.fill()
-        self.nb.add(self.lost, text=f"Im Repo gelöscht ({lost})", state="normal" if lost else "hidden")
+        for t in (self.new, self.newer, self.differs, self.ahead, self.only):
+            t.configure(height=min(10, max(3, len(t.get_children()))))
+        counts = {"newer": len(d.newer), "new": len(d.new), "talk": len(self.told_me), "ask": len(self.shown()), "lost": lost, "ahead": len(d.ahead), "only": len(d.only)}
+        for block, keys in (("you", ("newer", "new", "talk")), ("ask", ("ask", "lost")), ("own", ("ahead", "only"))):
+            seen = [self.parts[k].show(counts[k], k == "ask" and bool(d.settled)) for k in keys]
+            self.blocks[block].pack(fill="x") if any(seen) else self.blocks[block].pack_forget()
+        if not any(counts[k] for k in ("newer", "new", "talk", "ask", "lost")) and self.rows:
+            self.lbl_even.configure(text=f"✓ Alles auf demselben Stand, nachgesehen um {time.strftime('%H:%M')} Uhr.")
+            self.lbl_even.pack(fill="x", pady=(4, 6), before=next((b for b in self.blocks.values() if b.winfo_manager()), None)) if any(b.winfo_manager() for b in self.blocks.values()) else self.lbl_even.pack(fill="x", pady=(4, 6))
+        else:
+            self.lbl_even.pack_forget()
         app.cases_page.show_news(d.news + len(self.told_me) + lost)
         if n := sum(bool(c.due) for c in app.known_cases):
             self.btn_files.configure(text=f"📎 Dateien nachreichen ({n}) …")
@@ -545,10 +638,14 @@ class Window(tk.Toplevel):
         self.btn_still.configure(state=on(self.new.selection()))
         for b in (self.btn_mine, self.btn_theirs, self.btn_later):
             b.configure(state=on(sel and not busy))
+        self.btn_adopt.configure(state=on(self.data.newer and not busy))
+        for b in (self.btn_adopt_some, self.btn_refuse):
+            b.configure(state=on(self.newer.selection() and not busy))
         want = {x.proposal if not x.both else "" for x in sel}
         may = self.app.repo.rights.get(self.account.login) is not False      # steht fest, dass er dort nichts ändern darf, gibt es den Knopf nicht
         if may != bool(self.btn_push.winfo_manager()):
             self.btn_push.pack(side="left", padx=(6, 0)) if may else self.btn_push.pack_forget()
+        self.btn_give.configure(state=on(may and self.data.ahead and not busy))
         self.btn_push.configure(state=on(any(x.mine in SHOWN for x in sel) and not busy))
         self.btn_theirs.configure(style="Accent.TButton" if want == {THEIRS} else "TButton")
         self.btn_mine.configure(style="Accent.TButton" if want == {MINE} else "TButton")
@@ -646,9 +743,50 @@ class Window(tk.Toplevel):
         self.told.configure(text=("1 Fall angelegt." if made == 1 else f"{made} Fälle angelegt.") + (f" Nicht geladen: {', '.join(failed)}" if failed else ""))
 
     # ---------- Anderer Status ----------
-    def decide(self, which: str):
+    def of(self, tree: ttk.Treeview, rows: list[Differs]) -> list[Differs]:
+        """Die markierten dieser Liste."""
+        marked = set(tree.selection())
+        return [x for x in rows if x.case.id in marked]
+
+    def adopt(self, rows: list[Differs] | None = None, quiet: bool = False):
+        """Neuere Stände aus dem Repo gelten auch hier. Nur der Status, sonst nichts. Lässt sich zurücknehmen."""
+        rows = self.data.newer if rows is None else rows
+        if self.app.locked or not rows:
+            return
+        before = [(x, x.mine) for x in rows]
+        self.decide(THEIRS, rows)
+        now = {c.id: c.status for c in self.app.known_cases}
+        self.undone = [(x, was) for x, was in before if now.get(x.case.id) == x.theirs]
+        if self.undone:
+            n = len(self.undone)
+            self.lbl_undo.configure(text="1 Stand aus dem Repo übernommen." if n == 1 else f"{n} Stände aus dem Repo übernommen.")
+            self.row_undo.pack(fill="x", pady=(0, 6), before=self.roll)
+
+    def undo(self):
+        """Wieder wie vorher. Danach stehen sie erneut unter „im Repo neuer“."""
+        app = self.app
+        if app.locked:
+            return
+        for x, was in self.undone:
+            now = next((c.status for c in app.known_cases if c.id == x.case.id), None)
+            if now != x.theirs:                              # inzwischen von Hand geändert: das gilt
+                continue
+            if x.case.id == app.case_id(create=False):
+                app.report_page.set_status(was)
+            else:
+                cs.write_fields(x.case.file, status=was)
+            app.repo.base[x.case.id] = {"mine": was, "theirs": was}
+            app.repo.forget(x.case.id)
+        app.repo.save()
+        self.undone = []
+        self.row_undo.pack_forget()
+        app.refresh_cases()
+        app.cases_page.fill()
+        self.fill()
+
+    def decide(self, which: str, sel: list[Differs] | None = None):
         app, failed = self.app, 0
-        sel = self.chosen()
+        sel = self.chosen() if sel is None else sel
         for x in sel:
             mine = x.mine
             if which == THEIRS:
@@ -664,15 +802,16 @@ class Window(tk.Toplevel):
         self.fill()
         self.told.configure(text=" ".join(tr(x) for x in (f"{failed} Fälle ließen sich nicht ändern." if failed else "1 entschieden." if len(sel) == 1 else f"{len(sel)} entschieden.", "Im Repo hat sich nichts geändert." if which == MINE else "") if x))
 
-    def push(self):
+    def push(self, rows: list[Differs] | None = None):
         """Den eigenen Status öffentlich machen, auch für mehrere. Anmeldung, Rechte und die Rückfrage stehen im nächsten Fenster."""
         import statuspush
         import whose
-        own = [x for x in self.chosen() if not whose.strange(self.app, x.case.id)]
+        rows = self.chosen() if rows is None else rows
+        own = [x for x in rows if not whose.strange(self.app, x.case.id)]
         sel = [x for x in own if x.mine in SHOWN]
         if self.busy or self.app.locked:
             return None
-        less, alien = len(own) - len(sel), len(self.chosen()) - len(own)
+        less, alien = len(own) - len(sel), len(rows) - len(own)
         self.told.configure(text=" ".join(tr(x) for x in (f"{less} davon haben einen Status, den das Repo nicht kennt." if less else "", f"{alien} davon zeigen auf den Bericht von jemand anderem, dorthin geht kein Status." if alien else "") if x))
         if not sel:
             return None

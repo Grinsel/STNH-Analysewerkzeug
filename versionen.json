@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.291.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Abgleichen: eine Übersicht statt fünf Reitern. „Neu für dich“, „Bitte entscheiden“ und „Nur bei dir“, und Leeres fehlt.",
+   "Hat sich nur im Repo etwas geändert, übernimmst du alle neueren Stände mit einem Klick, mit „Rückgängig“. Gefragt wird nur noch, wenn sich beide Seiten geändert haben."
+  ],
+  "en": [
+   "Comparing with the report repo: one overview instead of five tabs. “New for you”, “Please decide” and “Only on your PC”, and empty parts are left out.",
+   "If only the repo has changed, you take all newer statuses with one click, with “Undo”. You are only asked when both sides have changed."
+  ],
+  "fi": [
+   "Vertailu raporttirepon kanssa: yksi yleiskuva viiden välilehden sijaan. ”Uutta sinulle”, ”Päätä nämä” ja ”Vain sinulla”, ja tyhjät osat jäävät pois.",
+   "Jos vain repo on muuttunut, otat kaikki uudemmat tilat yhdellä napsautuksella, ja sen voi kumota. Sinulta kysytään vain, kun molemmat puolet ovat muuttuneet."
+  ]
+ },
+ {
   "version": "1.290.0",
   "datum": "30.12.2026",
   "de": [

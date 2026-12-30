@@ -159,9 +159,10 @@ class InTheTool(AppCase):
                     self.clean(win, (name, win.title()))
                     win.destroy()
         win = reposync.Window(app, lambda: ([], ""), mock.Mock(login=""))
-        for n in range(4):
-            win.nb.select(n)
-            self.clean(win, ("Abgleichen", n))
+        for key, part in win.parts.items():
+            part.show(1)
+            part.turn(True)
+            self.clean(win, ("Abgleichen", key))
         win.destroy()
         win = suggest.Window(app, app.SUGGESTIONS)
         self.clean(win, "Vorschlag")

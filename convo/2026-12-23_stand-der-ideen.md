@@ -381,6 +381,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G292 | Beliebig viele Fassungen der Mod in den Einstellungen, mit Suche, Namen und Art | 1.288.0 |
 | G293 | Mod-Versionen: zwei beliebige Fassungen A und B vergleichen, auch vom Fall und vom Bericht aus | 1.289.0 |
 | G294 | „Noch aktuell?“: Bericht gegen die eigene Fassung prüfen, einzeln oder alle offenen | 1.290.0 |
+| G295 | Abgleichen: Übersicht in drei Blöcken, neuere Stände mit einem Klick, letzter gemeinsamer Stand | 1.291.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

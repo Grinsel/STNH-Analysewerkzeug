@@ -8327,18 +8327,6 @@
   "en": "Only the public page of the reports repo is read, without signing in. Page as of: {}.",
   "fi": "Vain raporttirepon julkinen sivu luetaan, ilman kirjautumista. Sivun tila: {}."
  },
- "Neu im Repo ({})": {
-  "en": "New in the repo ({})",
-  "fi": "Uutta repossa ({})"
- },
- "Anderer Status ({})": {
-  "en": "Different status ({})",
-  "fi": "Eri tila ({})"
- },
- "Nur bei dir ({})": {
-  "en": "Only yours ({})",
-  "fi": "Vain sinulla ({})"
- },
  "Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {}.": {
   "en": "Drafts, suggestions and archived ones do not count here: {}.",
   "fi": "Luonnoksia, ehdotuksia ja arkistoituja ei lasketa tässä: {}."
@@ -12571,10 +12559,6 @@
   "en": "Show decided ones",
   "fi": "Näytä jo päätetyt"
  },
- "Vorschlag ist der weitere Stand. Steht dort nichts, schließen sich die beiden aus. Ohne Klick ändert sich nichts. „Nur hier behalten“ ändert im Repo nichts, das Werkzeug fragt danach erst wieder, wenn sich eine Seite ändert.": {
-  "en": "The suggestion is the more advanced status. If it is empty, the two exclude each other. Nothing changes without a click. “Keep only here” changes nothing in the repo, and the tool only asks again when one side changes.",
-  "fi": "Ehdotus on pidemmällä oleva tila. Jos se on tyhjä, tilat sulkevat toisensa pois. Mikään ei muutu ilman napsautusta. ”Pidä vain täällä” ei muuta varastossa mitään, ja työkalu kysyy uudelleen vasta, kun jompikumpi muuttuu."
- },
  "Im Repo hat sich nichts geändert.": {
   "en": "Nothing has changed in the repo.",
   "fi": "Varastossa ei muuttunut mitään."
@@ -14367,10 +14351,6 @@
   "en": "deleted in the repo",
   "fi": "poistettu reposta"
  },
- "Im Repo gelöscht ({})": {
-  "en": "Deleted in the repo ({})",
-  "fi": "Poistettu reposta ({})"
- },
  "Neu melden …": {
   "en": "Report again …",
   "fi": "Ilmoita uudelleen …"
@@ -15746,5 +15726,101 @@
  "Steht jetzt im Testplan. Unverändertes zu testen lohnt sich vermutlich noch nicht.": {
   "en": "Now in the test plan. Testing unchanged ones is probably not worth it yet.",
   "fi": "Nyt testisuunnitelmassa. Ennallaan olevien testaaminen ei luultavasti vielä kannata."
+ },
+ "↩ Rückgängig": {
+  "en": "↩ Undo",
+  "fi": "↩ Kumoa"
+ },
+ "Stellt die Stände wieder her, die eben aus dem Repo übernommen wurden.": {
+  "en": "Restores the statuses that were just taken from the repo.",
+  "fi": "Palauttaa tilat, jotka juuri otettiin reposta."
+ },
+ "Neu für dich": {
+  "en": "New for you",
+  "fi": "Uutta sinulle"
+ },
+ "Stände, die im Repo neuer sind": {
+  "en": "Statuses that are newer in the repo",
+  "fi": "Tilat, jotka ovat repossa uudempia"
+ },
+ "Neue Berichte im Repo": {
+  "en": "New reports in the repo",
+  "fi": "Uudet raportit repossa"
+ },
+ "Antworten aus dem Team": {
+  "en": "Answers from the team",
+  "fi": "Vastaukset tiimiltä"
+ },
+ "Bitte entscheiden": {
+  "en": "Please decide",
+  "fi": "Päätä nämä"
+ },
+ "Auf beiden Seiten anders": {
+  "en": "Different on both sides",
+  "fi": "Erilainen molemmilla puolilla"
+ },
+ "Stände, die bei dir weiter sind": {
+  "en": "Statuses that are further on your PC",
+  "fi": "Tilat, jotka ovat sinulla pidemmällä"
+ },
+ "Fälle, die im Repo fehlen": {
+  "en": "Cases missing in the repo",
+  "fi": "Tapaukset, jotka puuttuvat reposta"
+ },
+ "Klappt die Liste auf oder zu.": {
+  "en": "Opens or closes the list.",
+  "fi": "Avaa tai sulkee listan."
+ },
+ "Hier haben sich beide Seiten geändert, oder das Werkzeug kennt noch keinen gemeinsamen Stand. Vorschlag ist der weitere von beiden. „Nur hier behalten“ ändert im Repo nichts, das Werkzeug fragt danach erst wieder, wenn sich eine Seite ändert.": {
+  "en": "Both sides have changed here, or the tool does not know a common status yet. The further one is suggested. “Keep only here” changes nothing in the repo, the tool only asks again when one side changes.",
+  "fi": "Tässä molemmat puolet ovat muuttuneet, tai työkalu ei vielä tunne yhteistä tilaa. Ehdotus on pidemmällä oleva. ”Pidä vain täällä” ei muuta repossa mitään, ja työkalu kysyy uudelleen vasta, kun jompikumpi puoli muuttuu."
+ },
+ "Alle übernehmen": {
+  "en": "Take all",
+  "fi": "Ota kaikki"
+ },
+ "Setzt bei dir den Stand, den das Repo hat. Texte, Notizen und Bilder deiner Fälle bleiben, wie sie sind.": {
+  "en": "Sets the status the repo has on your PC. Texts, notes and pictures of your cases stay as they are.",
+  "fi": "Asettaa sinulle repon tilan. Tapaustesi tekstit, muistiinpanot ja kuvat pysyvät ennallaan."
+ },
+ "Markierte übernehmen": {
+  "en": "Take selected",
+  "fi": "Ota valitut"
+ },
+ "Nur die markierten Zeilen.": {
+  "en": "Only the selected rows.",
+  "fi": "Vain valitut rivit."
+ },
+ "Meinen behalten": {
+  "en": "Keep mine",
+  "fi": "Pidä omani"
+ },
+ "Bei dir bleibt dein Stand. Im Repo ändert sich nichts.": {
+  "en": "Your status stays on your PC. Nothing changes in the repo.",
+  "fi": "Sinulla pysyy oma tilasi. Repossa mikään ei muutu."
+ },
+ "Neuere Stände aus dem Repo von selbst übernehmen": {
+  "en": "Take newer statuses from the repo automatically",
+  "fi": "Ota uudemmat tilat reposta automaattisesti"
+ },
+ "Beim nächsten Abgleich geht es dann ohne Klick, mit „Rückgängig“. Ins Repo schreibt das Werkzeug nie von selbst.": {
+  "en": "Next time you compare, it then happens without a click, with “Undo”. The tool never writes to the repo by itself.",
+  "fi": "Seuraavassa vertailussa se tapahtuu ilman napsautusta, ja sen voi kumota. Työkalu ei koskaan kirjoita repoon itsestään."
+ },
+ "Öffnet die Vorschau für die markierten, ohne Markierung für alle. Gesendet wird erst dort und nach einem Ja.": {
+  "en": "Opens the preview for the selected ones, or for all if none are selected. It is only sent there, after a yes.",
+  "fi": "Avaa esikatselun valituille, tai kaikille jos mitään ei ole valittu. Lähetys tapahtuu vasta siellä, vahvistuksen jälkeen."
+ },
+ "✓ Alles auf demselben Stand, nachgesehen um {} Uhr.": {
+  "en": "✓ Everything is at the same status, checked at {}.",
+  "fi": "✓ Kaikki on samassa tilassa, tarkistettu klo {}."
+ },
+ "1 Stand aus dem Repo übernommen.": {
+  "en": "1 status taken from the repo.",
+  "fi": "1 tila otettu reposta."
+ },
+ "{} Stände aus dem Repo übernommen.": {
+  "en": "{} statuses taken from the repo.",
+  "fi": "{} tilaa otettu reposta."
  }
 }
