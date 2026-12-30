@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.250.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Fehlersuche: Über einem einzelnen Treffer steht jetzt „← Alle Fundstellen“. Damit kommst du zum ganzen Text zurück, an die Stelle, an der du gelesen hast. Esc oder das Aufheben der Auswahl tun dasselbe."
+  ],
+  "en": [
+   "Bug search: above a single hit there is now “← All matches”. It takes you back to the whole text, to where you were reading. Esc or clearing the selection does the same."
+  ],
+  "fi": [
+   "Virheenhaku: yksittäisen osuman yläpuolella on nyt ”← Kaikki löydöt”. Se vie takaisin koko tekstiin, siihen kohtaan, jota luit. Esc tai valinnan poistaminen tekee saman."
+  ]
+ },
+ {
   "version": "1.249.0",
   "datum": "30.12.2026",
   "de": [

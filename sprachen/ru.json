@@ -141,7 +141,6 @@
  "(keine)": "(нет)",
  "Bild lesen fehlgeschlagen: {}\n\nIst das Bildmodell installiert? PowerShell: ollama pull {}": "Не удалось прочитать изображение: {}\n\nМодель для изображений установлена? PowerShell: ollama pull {}",
  "Suche fehlgeschlagen: {}": "Поиск не удался: {}",
- "(Alle Fundstellen: Auswahl in der Trefferliste aufheben oder neu suchen.)": "(Все места: сними выделение в списке совпадений или повтори поиск.)",
  "(leer)": "(пусто)",
  "Spielstände konnten nicht ausgewertet werden: {}": "Не удалось разобрать сохранения: {}",
  "Ollama lief nicht – wird gestartet …": "Ollama не была запущена – запускаю …",

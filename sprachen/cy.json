@@ -141,7 +141,6 @@
  "(keine)": "(dim)",
  "Bild lesen fehlgeschlagen: {}\n\nIst das Bildmodell installiert? PowerShell: ollama pull {}": "Methwyd darllen y ddelwedd: {}\n\nYdy'r model delweddau wedi'i osod? PowerShell: ollama pull {}",
  "Suche fehlgeschlagen: {}": "Methodd y chwiliad: {}",
- "(Alle Fundstellen: Auswahl in der Trefferliste aufheben oder neu suchen.)": "(Pob lle a ganfuwyd: clirio'r dewis yn y rhestr neu chwilio eto.)",
  "(leer)": "(gwag)",
  "Spielstände konnten nicht ausgewertet werden: {}": "Methwyd gwerthuso'r ffeiliau cadw: {}",
  "Ollama lief nicht – wird gestartet …": "Doedd Ollama ddim yn rhedeg – yn ei gychwyn …",

@@ -141,7 +141,6 @@
  "(keine)": "(nenhum)",
  "Bild lesen fehlgeschlagen: {}\n\nIst das Bildmodell installiert? PowerShell: ollama pull {}": "Falha ao ler a imagem: {}\n\nO modelo de imagem está instalado? PowerShell: ollama pull {}",
  "Suche fehlgeschlagen: {}": "Falha na busca: {}",
- "(Alle Fundstellen: Auswahl in der Trefferliste aufheben oder neu suchen.)": "(Todas as ocorrências: limpe a seleção na lista de resultados ou busque de novo.)",
  "(leer)": "(vazio)",
  "Spielstände konnten nicht ausgewertet werden: {}": "Não foi possível avaliar os saves: {}",
  "Ollama lief nicht – wird gestartet …": "O Ollama não estava em execução – iniciando …",

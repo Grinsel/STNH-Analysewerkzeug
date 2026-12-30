@@ -126,7 +126,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.249.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.250.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1534,6 +1534,10 @@ class App(tk.Tk):
         self.txt_bug_ctx = self._textbox(self.bug_nb)
         self.btn_counted = tip(ttk.Button(self.txt_bug_ctx.master, style="Small.TButton", command=self.show_counted), "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig")      # nur zu sehen, wenn es eine gibt
         self._counted_in = ""
+        self.btn_all_hits = tip(ttk.Button(self.txt_bug_ctx.master, text="← Alle Fundstellen", command=self.show_all_hits), "Zurück zum ganzen Text der Fundstellen, dorthin, wo du zuletzt gelesen hast. Esc tut dasselbe.")      # nur bei einem einzelnen Treffer
+        self._read_at = ""                                   # wo der ganze Text stand, solange ein einzelner Treffer zu sehen ist
+        for w in (self.txt_bug_ctx, self.bug_tree):
+            w.bind("<Escape>", lambda e: self.show_all_hits())
         self.txt_bug_ai = self._textbox(self.bug_nb, mono=False)
         self.txt_bug_ai.bind("<Button-3>", self._ai_menu)
         self.glance_box = glance.Box(self, self.txt_bug_ai)
@@ -2918,7 +2922,7 @@ class App(tk.Tk):
         self.deps_page.set_events(events)
         if events:
             self.jlog("Abhängigkeiten", "\n".join(f"- {x}" for x in self.deps_page.save_case_csv(events, self.case_id())))
-        self._set_text(self.txt_bug_ctx, ctx)
+        self._show_ctx()
         self.bug_nb.select(0)
         desc = self.txt_desc.get("1.0", "end").strip()
         self._set_text(self.txt_bug_de, self._bug_report_de(desc))
@@ -2965,9 +2969,27 @@ class App(tk.Tk):
 
     def show_bug_hit(self):
         sel = self.bug_tree.selection()
-        if not sel:
+        if sel:
+            self._show_hit(self.bug_hits[int(sel[0])])
+        else:
+            self.show_all_hits()
+
+    def _show_ctx(self):
+        """Der ganze Text der Fundstellen, von vorn."""
+        self._read_at = ""
+        self.btn_all_hits.pack_forget()
+        self._set_text(self.txt_bug_ctx, self._bug_ctx_text)
+
+    def show_all_hits(self):
+        """Vom einzelnen Treffer zurück zum ganzen Text, an die Stelle, an der man vorher war."""
+        if not (at := self._read_at) or not self._bug_ctx_text:
             return
-        self._show_hit(self.bug_hits[int(sel[0])])
+        held = self.focus_get_safe() is self.btn_all_hits
+        self._show_ctx()
+        self.txt_bug_ctx.yview(at)
+        self.bug_tree.selection_set(())
+        if held:                                             # der Knopf ist weg, die Tastatur soll nicht ins Leere gehen
+            self.txt_bug_ctx.focus_set()
 
     def show_place(self, file: str, line: int, name: str = ""):
         """Eine Stelle im Skript der Mod in der Fehlersuche zeigen, nur zum Lesen. Der offene Fall ändert sich nicht."""
@@ -2990,7 +3012,8 @@ class App(tk.Tk):
         """Zur vollständigen Tabelle in den Fundstellen, siehe lookup.table."""
         t = self.txt_bug_ctx
         if not (at := t.search(lookup.HEAD, "1.0")):         # dort steht gerade ein einzelner Treffer
-            self._set_text(t, self._bug_ctx_text)
+            self.show_all_hits()
+            self._show_ctx()
             at = t.search(lookup.HEAD, "1.0")
         if at:
             t.tag_add("head", at, f"{at} lineend")
@@ -3008,6 +3031,9 @@ class App(tk.Tk):
 
     def _show_hit(self, h):
         t = self.txt_bug_ctx
+        self._read_at = self._read_at or t.index("@0,0")
+        if self._bug_ctx_text and not self.btn_all_hits.winfo_manager():
+            self.btn_all_hits.pack(side="top", anchor="w", before=t.master.pack_slaves()[0], pady=(0, 4))
         t.delete("1.0", "end")
         t.insert("end", f"{h.key}\n", "head")
         t.insert("end", f"{h.file}  (Zeile {h.line})\n\n", "head")
@@ -3034,7 +3060,6 @@ class App(tk.Tk):
                     t.tag_add("hit", f"{start + i}.0", f"{start + i}.end")
                     t.see(f"{start + i}.0")
                     break
-        t.insert("end", "\n" + tr("(Alle Fundstellen: Auswahl in der Trefferliste aufheben oder neu suchen.)") + "\n")
         self.bug_nb.select(0)
 
     def _bug_report_de(self, desc: str, ai: str = "") -> str:
@@ -3888,7 +3913,7 @@ class App(tk.Tk):
                 found = new != self._bug_ctx_text
                 if found:
                     self._bug_ctx_text = new
-                    self._set_text(self.txt_bug_ctx, new)
+                    self._show_ctx()
                     self.save_case()
             self.var_info.set("Kommentar übersetzt. Er steht in den Fundstellen unter dem Original." if found else "Die KI hat keine brauchbare Übersetzung geliefert.")
         self.run_ai(engine, precheck.translation_prompt(self._bug_ctx_text, lang.ANSWER_IN[lang.current]), raw, ttk.Label(self), done, apart=True)
@@ -4516,7 +4541,7 @@ class App(tk.Tk):
         for n, h in enumerate(self.bug_hits):
             self.bug_tree.insert("", "end", iid=str(n), tags=(h.art,),
                                  values=(tr(h.art), h.key, h.text if h.art == "Text" else tr(h.text), f"{h.file} : {h.line}"))
-        self._set_text(self.txt_bug_ctx, self._bug_ctx_text)
+        self._show_ctx()
         self.deps_page.set_events(re.findall(r"^## ABHÄNGIGKEITEN von (\S+)", self._bug_ctx_text, re.M), show=False)
         self._set_text(self.txt_bug_ai, self._ai_text if case and case == self._ai_of else d.get("ai", ""))
         self._side_file = None
@@ -4665,6 +4690,7 @@ class App(tk.Tk):
         self._complex_changed()
         self.clear_images()
         self.bug_hits, self._bug_ctx_text, self._last_bug_analysis, self._verdict, self._result = [], "", "", "", ""
+        self._show_ctx()
         self._glance = {}
         self.glance_box.show({})
         self._save_text, self._save_facts, self._save_states = "", [], None

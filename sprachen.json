@@ -567,10 +567,6 @@
   "en": "Search failed: {}",
   "fi": "Haku epäonnistui: {}"
  },
- "(Alle Fundstellen: Auswahl in der Trefferliste aufheben oder neu suchen.)": {
-  "en": "(All matches: clear the selection in the hit list or search again.)",
-  "fi": "(Kaikki löydöt: poista valinta osumaluettelosta tai hae uudelleen.)"
- },
  "(leer)": {
   "en": "(empty)",
   "fi": "(tyhjä)"
@@ -14362,5 +14358,13 @@
  "{} → {}: {} Dateien, {} neu, {} geändert, {} entfernt. 1 Änderung betrifft deine Fälle, Berichte oder die Testmod (steht oben).": {
   "en": "{} → {}: {} files, {} new, {} changed, {} removed. 1 change concerns your cases, reports or the test mod (listed at the top).",
   "fi": "{} → {}: {} tiedostoa, {} uutta, {} muutettua, {} poistettua. 1 muutos koskee tapauksiasi, raportteja tai testimodia (ylimpänä)."
+ },
+ "← Alle Fundstellen": {
+  "en": "← All matches",
+  "fi": "← Kaikki löydöt"
+ },
+ "Zurück zum ganzen Text der Fundstellen, dorthin, wo du zuletzt gelesen hast. Esc tut dasselbe.": {
+  "en": "Back to the whole text of the matches, to where you were reading last. Esc does the same.",
+  "fi": "Takaisin löytöjen koko tekstiin, siihen kohtaan, jota viimeksi luit. Esc tekee saman."
  }
 }
