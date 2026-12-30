@@ -28,6 +28,41 @@ def repo(folder: Path, url: str = URL) -> Path:
     return folder
 
 
+class AtTheTop(AppCase):
+    def test_who_one_is_stands_at_the_top(self):
+        app = self.app
+        app.show_settings("general")
+        win = app._settings
+        for n, name in enumerate(role.ROLES.values()):
+            win.cmb_role.current(n)
+            win.cmb_role.event_generate("<<ComboboxSelected>>")
+            app.update()
+            self.assertTrue(app.header.line.endswith(f" · {name}"), app.header.line)
+            self.assertNotIn(name, app.lbl_mod.cget("text"))      # mit Kopfzeile steht es nur dort
+        win.close()
+        app.set_language("en")
+        self.assertTrue(app.header.line.endswith(" · Developer"), app.header.line)
+        app.set_language("de")
+        app.set_theme(form="classic")
+        self.assertTrue(app.lbl_mod.cget("text").endswith(" · Entwickler"), app.lbl_mod.cget("text"))
+        app.set_theme(form="round")
+        self.assertNotIn("Entwickler", app.lbl_mod.cget("text"))
+
+    def test_it_is_in_no_report(self):
+        import forai
+        app = self.app
+        app.cfg["role"] = role.TESTER
+        app.set_mode("experte")
+        app.set_theme(form="classic")
+        app.deiconify()
+        app.update()
+        self.assertIn("Beta-Tester", app.lbl_mod.cget("text"))
+        app.report_page.vars["title"].set("Titel")
+        app.report_page.preview()
+        for text in (app.report_page.txt_prev.get("1.0", "end"), "\n".join(forai.plan(app))):
+            self.assertNotIn("Beta-Tester", text)
+
+
 class Words(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

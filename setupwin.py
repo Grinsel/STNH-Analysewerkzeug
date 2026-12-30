@@ -459,6 +459,7 @@ class Cards(ttk.Frame):
 
         def told():
             app.cfg["role"] = self.var_role.get()
+            app.role_changed()
             self.lbl_role.configure(text=role.WHAT[self.var_role.get()])
         for key, name in role.ROLES.items():
             ttk.Radiobutton(who, text=name, value=key, variable=self.var_role, command=told).pack(side="left", padx=8)

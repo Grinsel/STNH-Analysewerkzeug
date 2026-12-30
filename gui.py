@@ -131,7 +131,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.280.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.281.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1036,9 +1036,13 @@ class App(tk.Tk):
         self._on_engines(getattr(self, "_engines", ([], False)), self.engines_known)
 
     def _header_line(self) -> str:
-        """Fassung, Mod- und Spielversion für die Kopfzeile."""
+        """Fassung, Mod- und Spielversion und die eigene Rolle für die Kopfzeile. Nur hier im Fenster, in Berichte kommt die Rolle nicht."""
         mod, game = pages.rp.mod_hash(read_beta_version(Path(self.cfg["mod_root"]))), pages.rp.game_version(Path(self.cfg["game_root"]))
-        return " · ".join(x for x in (f"{tr('Beta') if self.edition == locate.BETA else tr('Öffentliche Fassung')} {mod}" if mod else "", f"Stellaris {game}" if game else "") if x)
+        return " · ".join(x for x in (f"{tr('Beta') if self.edition == locate.BETA else tr('Öffentliche Fassung')} {mod}" if mod else "", f"Stellaris {game}" if game else "", tr(role.ROLES[role.of(self.cfg)])) if x)
+
+    def role_changed(self):
+        self.header.show(self._header_line())
+        self._show_mod()
 
     @classmethod
     def _widgets(cls, w):
@@ -1923,16 +1927,17 @@ class App(tk.Tk):
         r.preview()
 
     def _show_mod(self):
-        path = self.var_mod.get()
+        """Links oben. Ohne Kopfzeile (Form „Klassisch“) steht hier auch die Rolle."""
+        path, me = self.var_mod.get(), "" if self.look.modern else f" · {tr(role.ROLES[role.of(self.cfg)])}"
         ok = settings.folder_ok(path, "localisation")
         self.after_idle(self.ask_what_it_is)
         if ok and locate.edition(path) == locate.PUBLIC:     # für Beta-Tester bleibt die Zeile, wie sie war
             hint = self.misfit()
-            self.lbl_mod.configure(text="\n".join(["Öffentliche Fassung"] + ([hint] if hint else [])),
+            self.lbl_mod.configure(text="\n".join([tr("Öffentliche Fassung") + me] + ([tr(hint)] if hint else [])),
                                    foreground=self.pal["warn" if hint else "muted"])
             return
         self.tip_mod.text = path
-        self.lbl_mod.configure(text=f"Mod: {Path(path).name}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
+        self.lbl_mod.configure(text=f"Mod: {Path(path).name}{me}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
                                foreground=self.pal["muted" if ok else "warn"])
 
     def _pick(self, var: tk.StringVar):

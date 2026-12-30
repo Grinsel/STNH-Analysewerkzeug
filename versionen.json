@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.281.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Oben unter A.R.G.U.S. steht jetzt auch, als wer du eingetragen bist: Spieler, Beta-Tester oder Entwickler. Das siehst nur du, in Berichte kommt es nicht."
+  ],
+  "en": [
+   "At the top below A.R.G.U.S. it now also says who you are registered as: player, beta tester or developer. Only you see it, it does not go into reports."
+  ],
+  "fi": [
+   "Ylhäällä A.R.G.U.S.-nimen alla näkyy nyt myös, minkä roolin olet valinnut: pelaaja, betatestaaja tai kehittäjä. Vain sinä näet sen, raportteihin se ei mene."
+  ]
+ },
+ {
   "version": "1.280.0",
   "datum": "30.12.2026",
   "de": [
