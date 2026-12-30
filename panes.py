@@ -83,10 +83,10 @@ def settle(at: list[int], least: list[int], room: int, thick: int, moved: int | 
 
 class Panes:
     """least: Mindestgröße je Teil (Teil -> Zahl oder Funktion). want: gewünschte Anfänge der Griffe für eine Größe, sonst bleibt es bei der Verteilung von ttk.
-    moved: danach, wenn von Hand gezogen wurde. usual: vor der üblichen Aufteilung, z. B. um Gemerktes zu vergessen."""
+    moved: danach, wenn von Hand gezogen wurde. usual: vor der üblichen Aufteilung, z. B. um Gemerktes zu vergessen. wide: Mindestbreite bei Teilen nebeneinander."""
 
-    def __init__(self, pan: ttk.PanedWindow, scale: float = 1.0, least: dict | None = None, want=None, moved=None, usual=None):
-        self.pan, self.scale, self.least, self.want, self.moved, self.usual = pan, scale, least or {}, want, moved, usual
+    def __init__(self, pan: ttk.PanedWindow, scale: float = 1.0, least: dict | None = None, want=None, moved=None, usual=None, wide: int = WIDE):
+        self.pan, self.scale, self.least, self.want, self.moved, self.usual, self.wide = pan, scale, least or {}, want, moved, usual, wide
         self.flat = str(pan.cget("orient")) == "horizontal"
         self._from: list[int] | None = None                  # Grenzen beim Anfassen
         self._which, self._off, self._job, self._mins = None, 0, None, []
@@ -122,7 +122,7 @@ class Panes:
     def _least(self, p: tk.Misc, step: tuple[int, int]) -> int:
         x = self.least.get(p)
         if x is None:
-            return round(WIDE * self.scale) if self.flat else max(round(HIGH * self.scale), need(p, *step))
+            return round(self.wide * self.scale) if self.flat else max(round(HIGH * self.scale), need(p, *step))
         return int(x() if callable(x) else x)
 
     def at(self) -> list[int]:
