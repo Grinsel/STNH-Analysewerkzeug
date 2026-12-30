@@ -1,8 +1,10 @@
 """Ziehbare Grenzen: Mindestgrößen, Mitgeschobenes kommt zurück. Start: python -m unittest discover tests"""
 import sys
 import time
+import tkinter as tk
 import unittest
 from pathlib import Path
+from tkinter import font as tkfont
 from tkinter import ttk
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
@@ -32,6 +34,27 @@ class Reckoning(unittest.TestCase):
         self.assertEqual(panes.fair([100, 200, 100], 200), [50, 100, 50])
         x, y = panes.settle([500, 900], [100, 200, 100], 212, 6)
         self.assertEqual((x, y), (50, 156))
+
+
+class Needs(AppCase):
+    def test_counted_from_what_is_in_it(self):
+        app = self.app
+        box = ttk.Frame(app, padding=7)
+        ttk.Label(box, text="Überschrift").pack(pady=(3, 4))
+        row = ttk.Frame(box)
+        row.pack(fill="x")
+        ttk.Button(row, text="A").pack(side="left")
+        ttk.Button(row, text="B").pack(side="right")
+        t = tk.Text(box, height=12)
+        t.pack(fill="both", expand=True)
+        tree = ttk.Treeview(box, height=9)
+        tree.pack()
+        app.update_idletasks()
+        line = tkfont.Font(font=t.cget("font")).metrics("linespace")
+        high = int(float(str(ttk.Style(app).lookup("Treeview", "rowheight"))))
+        for rows, lines in panes.STEPS:
+            self.assertEqual(panes.need(box, rows, lines), box.winfo_reqheight() - (12 - lines) * line - (9 - rows) * high)
+        self.assertEqual(panes.need(ttk.Frame(app, height=33)), 33)
 
 
 class InTheTool(AppCase):

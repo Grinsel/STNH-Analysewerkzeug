@@ -358,6 +358,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G261 | Zweiter Rundgang als Testnutzer, Kleines behoben | 1.266.0 |
 | G270 | Absturz im Anfänger-Modus ohne Discord (Issue #323) | 1.266.1 |
 | G271 | Fenster nie größer als der Monitor, maximiert bleibt maximiert | 1.267.0 |
+| G272 | Benchmarks: nichts rutscht aus dem Fenster, „Neu bewerten“ fällt auf; Mindesthöhe überall aus dem Inhalt | 1.268.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

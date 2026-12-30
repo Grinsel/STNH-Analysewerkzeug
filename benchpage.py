@@ -49,7 +49,6 @@ class Window(tk.Toplevel):
     RUNS = (("model", "Modell", 200, True), ("size", "Größe", 70, False), ("found", "Fehler gefunden", 125, False), ("alarms", "Falsche Alarme", 120, False), ("others", "Anderer Grund", 110, False), ("unclear", "Nicht entscheidbar", 130, False), ("quotes", "Zitat falsch", 95, False),
             ("right", "Analysen richtig", 160, False), ("secs", "Minuten", 75, False), ("tps", "Token/s", 70, False), ("gpu", "Im Grafikspeicher", 130, False), ("card", "Grafikkarte", 220, True),
             ("mod", "Mod-Version", 95, False), ("state", "Stand", 80, False), ("asked", "Frage", 100, False), ("when", "Datum", 130, False), ("from", "Herkunft", 95, False))
-    LEAST = 3                                                # Zeilen der Läufe, die auch im kleinsten Fenster zu sehen sind
     BOTH = (("case", "Fall", 270, True), ("kind", "Art", 90, False), ("yes", "Gelöst von", 330, True), ("no", "Nicht gelöst von", 330, True))
     TASKS = (("case", "Fall", 270, True), ("round", "Durchgang", 85, False), ("kind", "Art", 90, False), ("want", "Lösung", 130, False), ("got", "Ergebnis", 250, True), ("secs", "Dauer", 70, False))
 
@@ -88,24 +87,25 @@ class Window(tk.Toplevel):
         self.models.master.pack_configure(expand=False, fill="x")
         self.models.bind("<ButtonRelease-1>", self._toggle)
         self.models.bind("<space>", self._toggle)
-        app._wrapped(ttk.Label(f, textvariable=self.var_state)).pack(fill="x", pady=(6, 0))
+        self.lbl_state = app._wrapped(ttk.Label(f, textvariable=self.var_state))      # beide kommen und gehen
         self.bar = ttk.Progressbar(f, maximum=1)
-        self.bar.pack(fill="x", pady=(4, 6))
+        self.var_state.trace_add("write", lambda *_: self.show_state())
         foot = ttk.Frame(f)
         foot.pack(side="bottom", fill="x", pady=(8, 0))
         ttk.Button(foot, text="Schließen", command=self.close).pack(side="right")
         pan = self.pan = ttk.PanedWindow(f, orient="vertical")
         panes.Panes(pan, s)
-        pan.pack(fill="both", expand=True)
+        pan.pack(fill="both", expand=True, pady=(8, 0))
         top, low = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(top, weight=2)
         pan.add(low, weight=3)
         self.old = ttk.Frame(top)                            # steht da, sobald es eigene Läufe gibt, der Knopf nur bei alten Bewertungen
         self.lbl_old = ttk.Label(self.old, foreground=app.pal["warn"])
         self.lbl_old.pack(side="left")
-        self.btn_again = tip(ttk.Button(self.old, text="↻ Neu bewerten", style="Small.TButton", command=self.judge_again),
+        self.btn_again = tip(ttk.Button(self.old, text="↻ Neu bewerten", style="Accent.TButton", command=self.judge_again),
                              "Bewertet gespeicherte Antworten nach den heutigen Regeln, ohne KI. Urteile von Hand bleiben.")
         self.btn_again.pack(side="left", padx=8)
+        self.lbl_free = ttk.Label(self.old, text="Dabei wird keine KI gefragt, und es kostet kein Kontingent.")
         self.stuck: set[str] = set()                         # ging hier schon einmal nicht
         find = self.find = ttk.Frame(top)
         find.pack(fill="x", pady=(0, 4))
@@ -153,7 +153,6 @@ class Window(tk.Toplevel):
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         flow.stack(low, int(60 * s))
         low.rowconfigure(texts.grid_info()["row"], minsize=int(95 * s))      # Überschrift und wenigstens zwei Zeilen Text
-        self.pan.bind("<Configure>", lambda e: self.after_idle(self.room))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: not self.engine and self.close())      # läuft etwas, bricht ein versehentliches Esc es nicht ab
         app.apply_theme()
@@ -179,19 +178,19 @@ class Window(tk.Toplevel):
         self.halt()
         self.destroy()
 
-    def room(self):
-        """Die Läufe bleiben immer zu sehen. Wird es eng, geben Aufgaben und Textfelder darunter nach."""
-        if not self.winfo_exists() or self.pan.winfo_height() < 2:
-            return
-        row = int(ttk.Style(self).lookup("Treeview", "rowheight") or 20)
-        least = self.tree.master.winfo_y() + self.tree.master.winfo_reqheight() - (int(self.tree.cget("height")) - self.LEAST) * row
-        if self.pan.sashpos(0) < least:
-            self.pan.sashpos(0, min(least, self.pan.winfo_height() - row))
+    def show_state(self):
+        """Meldung und Balken stehen nur da, wenn es etwas zu zeigen gibt. Leer nähmen sie den Läufen darunter den Platz weg."""
+        spot = self.models.master
+        for w, on, pad in ((self.lbl_state, bool(self.var_state.get()), (6, 0)), (self.bar, self.engine is not None, (4, 0))):
+            if on != bool(w.winfo_manager()):
+                w.pack(fill="x", pady=pad, after=spot) if on else w.pack_forget()
+            spot = w if on else spot
 
     def _look(self):
         if not self.winfo_exists():
             return
         busy, e = self.app._busy, self.engine
+        self.show_state()
         self.btn_start.configure(state="disabled" if busy or not self.chosen_models() else "normal")
         self.btn_go.configure(state="normal" if not busy and any(self.own(r) and not r.d["done"] for r in self.selected()) else "disabled")
         self.btn_stop.configure(state="normal" if e and not e.halt else "disabled")
@@ -232,6 +231,7 @@ class Window(tk.Toplevel):
         far = [(p, m) for p in cloud.PROVIDERS.values() if cloud.ready(p.id) for m in p.models]
         for p, m in far:                                     # nie von selbst angekreuzt
             self.models.insert("", "end", iid=f"{p.name}: {m.id}", values=("☐", f"{p.name}: {m.id}", "", "", tr("im Internet, mit deinem Schlüssel") + (f", {tr(m.note)}" if m.note else "")))
+        self.models.configure(height=max(1, min(3, len(self.models.get_children()))))
         if not got and not far:
             self.var_state.set("Es ist kein lokales Modell da. Läuft Ollama?")
         self.estimate()
@@ -477,14 +477,17 @@ class Window(tk.Toplevel):
             self.lbl_old.configure(text="Ein Lauf hat eine alte Bewertung." if n == 1 else f"{n} Läufe haben eine alte Bewertung.")
             self.lbl_old.configure(foreground=self.app.pal["warn"])
             self.btn_again.pack(side="left", padx=8)
+            self.lbl_free.pack(side="left")
         else:
             self.lbl_old.configure(text="Alle Läufe sind auf dem neuesten Stand.", foreground=self.app.pal["muted"])
             self.btn_again.pack_forget()
+            self.lbl_free.pack_forget()
+        self.btn_start.configure(style="TButton" if n else "Accent.TButton")      # nur ein Hauptknopf zur selben Zeit
         if any(self.own(r) for r in self.runs.values()):
             self.old.pack(fill="x", pady=(0, 4), before=self.find)
         else:
             self.old.pack_forget()
-        self.after_idle(self.room)
+        self.pan.panes_kept.soon()
 
     @staticmethod
     def named(r: bench.Run) -> str:
@@ -519,7 +522,8 @@ class Window(tk.Toplevel):
             text.append(SKEWED)
         if d.get("error"):
             text.append(f"Abgebrochen: {d['error']}")
-        self.var_sum.set("\n".join(tr(x) for x in text))
+        self.var_sum.set(" ".join(tr(x) for x in text))      # hintereinander: Jede eigene Zeile fehlte den Aufgaben darunter
+        self.pan.panes_kept.soon()
         for tid, n, c, got, task in r.verdicts():
             case, v = self.cases.get(c), bench.verdict(got)
             want = "" if case is None else "nicht entscheidbar" if case.data.get("offen") else case.data.get("richtig", "Ursache finden") if c[0] == "a" else "Fehler" if got["fault"] else "in Ordnung"

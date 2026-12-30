@@ -14946,5 +14946,9 @@
  "🔍 Gefundene Ordner der Mod …": {
   "en": "🔍 Mod folders found …",
   "fi": "🔍 Löydetyt modikansiot …"
+ },
+ "Dabei wird keine KI gefragt, und es kostet kein Kontingent.": {
+  "en": "This asks no AI and uses none of your quota.",
+  "fi": "Tekoälyltä ei kysytä mitään, eikä kiintiötä kulu."
  }
 }
