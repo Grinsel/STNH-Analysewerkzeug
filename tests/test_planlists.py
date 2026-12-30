@@ -272,6 +272,7 @@ class Overview(AppCase):
         borg, undine = self.both()
         self.win.plan.inside(borg)[0]["note"] = "weg"
         self.win.fill()
+        self.app.update()
         with mock.patch.object(tp.simpledialog, "askstring", return_value="  Undine "):
             self.win.rename_list(borg)
         self.assertEqual(borg["name"], "Undine (2)")
@@ -372,7 +373,7 @@ class Overview(AppCase):
                     self.drag(held, by)
                     part = (lambda w: w.winfo_width()) if across else (lambda w: w.winfo_height())
                     self.assertGreaterEqual(part(self.panel) + 2, win._least_panel(across, 1), (size, by))
-                    self.assertGreaterEqual(win.tree.master.winfo_height(), 2 * win._row(), (size, by))
+                    self.assertGreaterEqual(win.tree.master.winfo_height(), 1.5 * win._row(), (size, by))      # Überschrift und eine Zeile
                     self.assertGreaterEqual(win.scroll.winfo_height(), int(60 * s), (size, by))
                     for w in (*win.buttons.values(), *self.panel.bar.winfo_children()):
                         self.assertTrue(w.winfo_viewable(), (size, by))
@@ -392,9 +393,9 @@ class Large(AppCase):
             app.tk.call("tk", "scaling", 2.472 * 96 / 72)
             app.natural, app.zoom = 2.472, 100
             return 2.472
-        self.addCleanup(lambda: self.app.tk.call("tk", "scaling", gui.zoom._natural[0] if gui.zoom._natural else 1.333))
         with mock.patch.object(gui.zoom, "start", start):
             super().setUp()
+        self.addCleanup(lambda: self.app.tk.call("tk", "scaling", gui.zoom._natural[0] if gui.zoom._natural else 1.333))      # erst jetzt: läuft vor dem Schließen des Werkzeugs
         Overview.fill_folder(self)
         self.assertEqual(self.app.scale, 2.472)
 
