@@ -577,6 +577,7 @@ class Window(tk.Toplevel):
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         self.raw = tk.Text(self)                             # was die KI gerade schreibt, bleibt unsichtbar
         self.protocol("WM_DELETE_WINDOW", self.close)
+        self.bind("<Escape>", lambda e: not self.app._busy and self.close())      # läuft etwas, bricht ein versehentliches Esc es nicht ab
         app.apply_theme()
         self.load()
         self._look()

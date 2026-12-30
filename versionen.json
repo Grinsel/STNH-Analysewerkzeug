@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.253.0",
+  "datum": "30.12.2026",
+  "de": [
+   "In allen Fenstern gibt es unten rechts „Schließen“, wo es bisher fehlte: Protokoll, Debug-Verlauf, Versionsgeschichte, Antworten der KIs, Text im eigenen Fenster, Problem melden, Editor der Testmod und Benchmarks.",
+   "Esc schließt jetzt auch Testplan, Benchmarks und Großprüfung. Läuft dort gerade etwas, bricht Esc es nicht ab. Beim Ändern eines Testpunkts fragt das Werkzeug, bevor Eingetipptes verloren geht."
+  ],
+  "en": [
+   "Every window now has “Close” at the bottom right where it was missing: log, debug history, version history, answers of the AIs, text in its own window, report a problem, editor of the test mod and benchmarks.",
+   "Esc now also closes test plan, benchmarks and the big check. If something is running there, Esc does not stop it. When you change a test point, the tool asks before typed text is lost."
+  ],
+  "fi": [
+   "Kaikissa ikkunoissa on nyt oikealla alhaalla ”Sulje” niissäkin, joista se puuttui: loki, vianetsintähistoria, versiohistoria, tekoälyjen vastaukset, teksti omassa ikkunassa, ongelmasta ilmoittaminen, testimodin editori ja suorituskykytestit.",
+   "Esc sulkee nyt myös testisuunnitelman, suorituskykytestit ja suurtarkastuksen. Jos siellä on jotain käynnissä, Esc ei keskeytä sitä. Testikohtaa muutettaessa työkalu kysyy ennen kuin kirjoitettu teksti katoaa."
+  ]
+ },
+ {
   "version": "1.252.0",
   "datum": "30.12.2026",
   "de": [

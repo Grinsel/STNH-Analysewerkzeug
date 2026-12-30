@@ -71,8 +71,11 @@ class Window(tk.Toplevel):
         self.btn_ai.configure(menu=self.menu_ai)
         self.lbl_at = ttk.Label(top, style="Muted.TLabel")
         self.lbl_at.pack(side="right")
-        self.lbl = app._wrapped(ttk.Label(f))
-        self.lbl.pack(side="bottom", fill="x", pady=(6, 0))
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(6, 0))
+        ttk.Button(low, text="Schließen", command=self.close).pack(side="right", anchor="s", padx=(12, 0))
+        self.lbl = app._wrapped(ttk.Label(low))
+        self.lbl.pack(side="left", fill="x", expand=True)
         self.find = ttk.Frame(f)                             # kommt und geht
         self._build_find()
 

@@ -342,6 +342,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G259 | Fehlersuche: „← Alle Fundstellen“ führt vom einzelnen Treffer zurück | 1.250.0 |
 | G263 | Testplan: Mindesthöhen beim Ziehen, breite Aufteilung, Griffe. Gilt für alle Fenster mit ziehbaren Grenzen (`panes.py`) | 1.251.0 |
 | G269 | Ordner der Mod: alle mit Vorschlag zeigen, Entwicklungsstand nie von selbst als Beta (`whichmod.py`, `foldersfound.py`) | 1.252.0 |
+| G254 | „Schließen“ und Esc in allen Fenstern, Test dazu (`tests/test_wayout.py`) | 1.253.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

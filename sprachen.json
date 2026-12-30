@@ -14466,5 +14466,9 @@
  "Weder Git-Verlauf noch Version verraten, was es ist.": {
   "en": "Neither the Git history nor the version tells what it is.",
   "fi": "Git-historia tai versio ei kerro, mikä se on."
+ },
+ "Deine Änderungen an diesem Punkt verwerfen?": {
+  "en": "Discard your changes to this point?",
+  "fi": "Hylätäänkö tähän kohtaan tekemäsi muutokset?"
  }
 }

@@ -392,6 +392,7 @@ class Window(tk.Toplevel):
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         self.bind("<Configure>", lambda e: e.widget is self and self._moved())
         self.protocol("WM_DELETE_WINDOW", self.close)
+        self.bind("<Escape>", lambda e: self.close())        # die Notiz ist dann schon gespeichert
         self.set_top()
         app.apply_theme()
         self.fill()
@@ -1076,6 +1077,7 @@ class Empire(tk.Toplevel):
         row.pack(fill="x", pady=(14, 0))
         ttk.Button(row, text="Eintragen", style="Touch.TButton", command=self.save).pack(side="right")
         ttk.Button(row, text="So lassen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        self.bind("<Escape>", lambda e: self.destroy())
         app.apply_theme()
 
     def save(self):
@@ -1104,7 +1106,8 @@ class Edit(tk.Toplevel):
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
-        ttk.Button(row, text="Abbrechen", style="TouchStop.TButton", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(row, text="Abbrechen", style="TouchStop.TButton", command=self.leave).pack(side="right", padx=8)
+        self.protocol("WM_DELETE_WINDOW", self.leave)
         now = win.plan.get(win.now)
         have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": "", "wrong": ""}
         self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}
@@ -1125,10 +1128,20 @@ class Edit(tk.Toplevel):
             t.master.pack(fill="both", expand=True)
             t.insert("1.0", have[k])
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
+        self.had = self.typed()
+        self.bind("<Escape>", lambda e: self.leave())
         app.apply_theme()
 
+    def typed(self) -> dict[str, str]:
+        return {k: v.get().strip() for k, v in self.vars.items()} | {k: t.get("1.0", "end").strip() for k, t in self.txt.items()}
+
+    def leave(self):
+        """Esc drückt man leicht aus Versehen: Eingetipptes geht nicht ohne Frage verloren."""
+        if self.typed() == self.had or messagebox.askyesno("Testplan", "Deine Änderungen an diesem Punkt verwerfen?", parent=self, default="no"):
+            self.destroy()
+
     def save(self):
-        got = {k: v.get().strip() for k, v in self.vars.items()} | {k: t.get("1.0", "end").strip() for k, t in self.txt.items()}
+        got = self.typed()
         if not got["title"]:
             self.win.var_info.set("Bitte eintragen, was zu prüfen ist.")
             return

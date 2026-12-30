@@ -67,7 +67,7 @@ class Settings(tk.Toplevel):
         f.pack(fill="both", expand=True)
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(12, 0))
-        ttk.Button(low, text="Schließen", style="Accent.TButton", command=self.close).pack(side="right")
+        ttk.Button(low, text="Schließen", command=self.close).pack(side="right")
         self.keys = [k for k in PAGES if k != "ai" or app.expert]      # KI gibt es nur in „Experte“
         self.nav = tk.Listbox(f, width=17, height=len(self.keys), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
         self.nav.pack(side="left", fill="y", padx=(0, 16))

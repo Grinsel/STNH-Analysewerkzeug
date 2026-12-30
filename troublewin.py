@@ -81,6 +81,8 @@ class Window(signwin.Signing, tk.Toplevel):
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Bei einem falschen Ergebnis der KI bitte die Anfrage mitgeben: Ohne sie lässt sich der Fehler kaum nachvollziehen. Sie enthält deinen Fall und Ausschnitte der Mod.")).pack(fill="x", pady=(2, 6))
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
+        self.btn_shut = ttk.Button(low, text="Schließen", command=self.close)
+        self.btn_shut.pack(side="right", padx=(12, 0))
         self.btn_send = ttk.Button(low, text="🌐 Auf GitHub melden …", style="Accent.TButton", command=self.github)
         self.btn_send.pack(side="right")
         ttk.Button(low, text="📋 Kopieren", command=self.copy).pack(side="right", padx=6)
@@ -269,10 +271,12 @@ class Window(signwin.Signing, tk.Toplevel):
         typed = self.typed() | {"title": self.own_title}
         self.lbl.configure(text="Melde …")
         self.sending = True
+        self.btn_shut.configure(state="disabled")            # sonst ginge die Nummer verloren
         self._work(lambda: self.account.report(head, text, signin.TOOL_API), lambda no, exc: self._sent(no, exc, typed))
 
     def _sent(self, no, exc, typed: dict):
         self.sending = False
+        self.btn_shut.configure(state="normal")
         if isinstance(exc, signin.Closed):
             self.lbl.configure(text=str(exc))
             self.browser()

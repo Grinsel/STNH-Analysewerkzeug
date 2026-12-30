@@ -129,7 +129,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.252.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.253.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -948,6 +948,9 @@ class App(tk.Tk):
         places.remember(self, win, "versions", (int(760 * self.scale), int(620 * self.scale)))
         win.transient(self)
         win.bind("<Escape>", lambda e: win.destroy())
+        low = ttk.Frame(win, padding=8)
+        low.pack(side="bottom", fill="x")
+        ttk.Button(low, text="Schließen", command=win.destroy).pack(side="right")
         t = tk.Text(win, wrap="word", font=("Segoe UI", 10), relief="flat", padx=16, pady=12, borderwidth=0,
                     bg=p["field"], fg=p["fg"], highlightthickness=0)
         bars.upright(t)
