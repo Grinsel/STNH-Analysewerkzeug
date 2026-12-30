@@ -9,12 +9,12 @@
   ],
   "en": [
    "When you open a post in Discord, the tool now says what it did and offers the browser right away. A right-click on the button lets you choose each time.",
-   "Settings, “Reports”: “Open posts in” Discord app or browser.",
+   "Settings, “Messages”: “Open posts in” Discord app or browser.",
    "The log says whether the app or the browser was opened and which error number Windows gives. The link is not in it."
   ],
   "fi": [
    "Kun avaat viestin Discordissa, työkalu kertoo nyt, mitä se teki, ja tarjoaa heti selainta. Painikkeen napsautus hiiren oikealla antaa valita joka kerta.",
-   "Asetukset, ”Ilmoitukset”: ”Avaa viestit kohteessa” Discord-sovellus tai selain.",
+   "Asetukset, ”Viestit”: ”Avaa viestit kohteessa” Discord-sovellus tai selain.",
    "Lokissa lukee, avattiinko sovellus vai selain ja minkä virhenumeron Windows ilmoittaa. Linkkiä siinä ei ole."
   ]
  },
