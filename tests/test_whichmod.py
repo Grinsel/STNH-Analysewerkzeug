@@ -294,6 +294,10 @@ class InTheTool(Clean, AppCase):
         app.update()
         self.assertIn("Vorschlag: Entwicklungsstand", p.lbl.cget("text"))
         self.assertEqual(str(p.btn_use.cget("state")), "disabled")
+        p.set_kind(wm.BETA)
+        p.tree.selection_set(locate.key(self.dev))
+        app.update()
+        self.assertIn("sieht nach dem Entwicklungsstand aus", p.lbl.cget("text"))              # falsch eingetragen: ein Hinweis, keine Sperre
         p.tree.selection_set(locate.key(self.dev), locate.key(self.beta))
         app.update()
         p.set_kind(wm.DEV)                                                                    # mehrere zugleich
