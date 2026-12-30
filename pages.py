@@ -414,9 +414,11 @@ class ReportPage(stepkeys.StepKeys):
         st.pack(fill="x", pady=(4, 0))
         out = ttk.Frame(frame)
         out.pack(fill="x", pady=(4, 0))
-        tip(ttk.Button(out, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
-            "Der Ordner enthält den Text und alle Anhänge").pack(side="left", fill="x", expand=True)
-        tip(ttk.Button(out, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben").pack(side="left", fill="x", expand=True, padx=(6, 0))
+        self.btn_pack = tip(ttk.Button(out, text="📦  Paket-Ordner erstellen und öffnen", style="Accent.TButton", command=self.package),
+            "Der Ordner enthält den Text und alle Anhänge")
+        self.btn_pack.pack(side="left", fill="x", expand=True)
+        self.btn_out = tip(ttk.Button(out, text="🌐  Ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)), "Öffentlich auf GitHub, zuerst mit einer Vorschau. Der Weg nach Discord bleibt daneben")
+        self.btn_out.pack(side="left", fill="x", expand=True, padx=(6, 0))
         how = app._wrapped(ttk.Label(right, style="Muted.TLabel",
                   text="Ablauf im Forum: Suchwörter in „Search and Create Post“ einfügen (Duplikate prüfen) → "
                        "Titel einfügen → Nachricht 1 einfügen → Anhänge einfügen (Strg + V) → "
@@ -1337,6 +1339,8 @@ class ReportPage(stepkeys.StepKeys):
             statuspush.rights(app, signin.Account(), self._allowed)
         there = there if self._may else None
         self.row_whose.look()
+        for b, first in ((self.btn_pack, outlets.discord()), (self.btn_out, not outlets.discord())):      # ohne Discord ist das Melden der Hauptknopf
+            b.configure(style="Accent.TButton" if first else "TButton")
         if (now := (on, forum, no, lost, there and there.theirs)) == self._repo_shown:
             return
         self._repo_shown = now

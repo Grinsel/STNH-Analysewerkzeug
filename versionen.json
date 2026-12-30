@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.266.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Bugreport ohne Discord: „Ins Berichte-Repo melden …“ ist jetzt der hervorgehobene Knopf"
+  ],
+  "en": [
+   "Bug report without Discord: “Report to the report repo …” is now the highlighted button"
+  ],
+  "fi": [
+   "Virheraportti ilman Discordia: ”Ilmoita raporttirepoon …” on nyt korostettu painike"
+  ]
+ },
+ {
   "version": "1.265.0",
   "datum": "30.12.2026",
   "de": [
