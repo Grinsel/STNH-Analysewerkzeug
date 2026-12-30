@@ -15098,5 +15098,41 @@
  "↗ Bericht #{} auf GitHub öffnen": {
   "en": "↗ Open report #{} on GitHub",
   "fi": "↗ Avaa raportti #{} GitHubissa"
+ },
+ "↗ Plan ansehen": {
+  "en": "↗ View plan",
+  "fi": "↗ Näytä suunnitelma"
+ },
+ "Meinen Fall öffnen": {
+  "en": "Open my case",
+  "fi": "Avaa oma tapaukseni"
+ },
+ "Bitte zuerst genau einen Punkt auswählen.": {
+  "en": "Please select exactly one point first.",
+  "fi": "Valitse ensin tarkalleen yksi kohta."
+ },
+ "Dieser Punkt stammt aus keinem Bericht.": {
+  "en": "This point does not come from a report.",
+  "fi": "Tämä kohta ei ole peräisin raportista."
+ },
+ "Du hast keinen Fall zu diesem Bericht.": {
+  "en": "You have no case for this report.",
+  "fi": "Sinulla ei ole tapausta tästä raportista."
+ },
+ "Noch nicht gesendet. Klicke auf „🌐 Öffentlich senden“, dann sehen es die anderen.": {
+  "en": "Not sent yet. Click “🌐 Send publicly”, then the others will see it.",
+  "fi": "Ei vielä lähetetty. Napsauta ”🌐 Lähetä julkisesti”, niin muut näkevät sen."
+ },
+ "Noch nicht gesendet. Melde dich zuerst bei GitHub an, danach klicke auf „🌐 Öffentlich senden“.": {
+  "en": "Not sent yet. Sign in to GitHub first, then click “🌐 Send publicly”.",
+  "fi": "Ei vielä lähetetty. Kirjaudu ensin GitHubiin ja napsauta sitten ”🌐 Lähetä julkisesti”."
+ },
+ "Gesendet, die anderen sehen es in ein paar Minuten.": {
+  "en": "Sent, the others will see it in a few minutes.",
+  "fi": "Lähetetty, muut näkevät sen muutaman minuutin kuluttua."
+ },
+ "Der Punkt steht jetzt in deinem Testplan. Teste ihn im Spiel, hake ihn dort ab und sende das Ergebnis mit „Ergebnisse aus meinem Testplan“.": {
+  "en": "The point is now in your test plan. Test it in the game, tick it off there and send the result with “Results from my test plan”.",
+  "fi": "Kohta on nyt testisuunnitelmassasi. Testaa se pelissä, merkitse se siellä ja lähetä tulos painikkeella ”Tulokset testisuunnitelmastani”."
  }
 }

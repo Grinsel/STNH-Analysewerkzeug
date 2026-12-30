@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.279.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testpool: Unter der Tabelle stehen Knöpfe zum markierten Punkt: Bericht ansehen, Plan ansehen und den eigenen Fall öffnen. Geht etwas nicht, steht daneben warum.",
+   "Testpool: Unten steht jetzt immer, was als Nächstes zu tun ist, vor dem Senden und danach."
+  ],
+  "en": [
+   "Test pool: below the table there are buttons for the selected point: view the report, view the plan and open your own case. If something is not possible, it says why.",
+   "Test pool: at the bottom it now always says what to do next, before and after sending."
+  ],
+  "fi": [
+   "Testipooli: taulukon alla on painikkeet valitulle kohdalle: näytä raportti, näytä suunnitelma ja avaa oma tapaus. Jos jokin ei onnistu, vieressä kerrotaan syy.",
+   "Testipooli: alhaalla lukee nyt aina, mitä tehdään seuraavaksi, ennen lähettämistä ja sen jälkeen."
+  ]
+ },
+ {
   "version": "1.278.0",
   "datum": "30.12.2026",
   "de": [

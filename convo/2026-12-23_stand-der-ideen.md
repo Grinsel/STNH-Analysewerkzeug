@@ -370,6 +370,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G281 | Testpool: sagt, warum er leer ist, und führt zum Bericht | 1.276.0 |
 | G282 | Benchmarks: verdeckter Reiter hält die Grenze nicht mehr fest | 1.277.1 |
 | G283 | Berichte öffnen auf der Webseite, GitHub per Rechtsklick | 1.278.0 |
+| G284 | Testpool: Knöpfe zu Bericht, Plan und eigenem Fall, sagt den nächsten Schritt | 1.279.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

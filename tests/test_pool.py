@@ -204,6 +204,57 @@ class InTheTool(AppCase):
             m.invoke(0)
         self.assertTrue(opened.call_args[0][0].endswith("/stnh-reports/issues/10"))
 
+    def test_buttons_for_the_chosen_point(self):
+        app, p = self.app, row()["points"][0]
+        w = self.open([row(points=[p | {"steps": "Do it\nSee #35"}, p | {"no": "2"}])])
+        state = lambda: [str(b.cget("state")) for b in w.ways.values()]
+        self.assertEqual((state(), "genau einen" in w.lbl_way.cget("text")), (["disabled"] * 3, True))
+        w.tree.selection_set("10 2")
+        app.update()
+        self.assertEqual((state(), w.ways["report"]._tip.text), (["disabled", "normal", "disabled"], "Dieser Punkt stammt aus keinem Bericht."))
+        w.tree.selection_set("10 1.1")
+        app.update()
+        self.assertEqual((state(), w.ways["case"]._tip.text), (["normal", "normal", "disabled"], "Du hast keinen Fall zu diesem Bericht."))
+        f = app.CASES / "2026-12-01_100001.json"
+        f.write_text(json.dumps({"title": "Meiner", "desc": "x", "status": "gemeldet", "report": "https://github.com/Spock55000/stnh-reports/issues/35", "sent": True}), encoding="utf-8")
+        app.refresh_cases()
+        w.look()
+        self.assertEqual(state(), ["normal"] * 3)
+        app.repo.listed = {10, 35}
+        with mock.patch("postlink.webbrowser.open") as opened:
+            w.ways["report"].invoke()
+            w.ways["plan"].invoke()
+        self.assertEqual([c.args[0].rpartition("/")[2] for c in opened.call_args_list], ["35.html", "10.html"])
+        w.ways["case"].invoke()
+        self.assertEqual(app.case_id(create=False), f.stem)
+
+    def test_says_what_comes_next(self):
+        w = self.open()
+        self.assertEqual(w.lbl.cget("text"), "")
+        w.tree.selection_set("10 1.1")
+        self.app.update()
+        w.btns[pool.TAKE].invoke()
+        self.assertIn("Noch nicht gesendet", w.lbl.cget("text"))
+        w.btn_none.invoke()
+        self.assertEqual(w.lbl.cget("text"), "")
+        w.btns[pool.TAKE].invoke()
+        with mock.patch.object(pool.messagebox, "askyesno", return_value=True):
+            w.btn.invoke()
+            self.wait(w)
+        self.assertIn("in deinem Testplan", w.lbl.cget("text"))
+        w.tree.selection_set("10 1.2")
+        self.app.update()
+        self.assertIn("in deinem Testplan", w.lbl.cget("text"))      # bleibt stehen, bis etwas Neues ansteht
+        w.btns[pool.TAKE].invoke()
+        self.assertIn("Noch nicht gesendet", w.lbl.cget("text"))
+        self.account.comment.side_effect = signin.Unsure("Vielleicht angekommen")
+        with mock.patch.object(pool.messagebox, "askyesno", return_value=True):
+            w.btn.invoke()
+            self.wait(w)
+        self.assertIn("Vielleicht angekommen", w.lbl.cget("text"))
+        w.btn_none.invoke()
+        w.close()
+
     def test_results_from_my_plan_go_out_once(self):
         app, plan = self.app, self.win.plan
         f = app.CASES / "2026-12-01_100001.json"
