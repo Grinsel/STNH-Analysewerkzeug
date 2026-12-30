@@ -141,12 +141,12 @@ class Crash(unittest.TestCase):
         self.assertEqual(len(seen), 1)
         self.assertIn("reagiert wieder", notes[-1])
 
-    def hung(self, states, last=.95):
+    def hung(self, states, last=.95, ask=None):
         """Ein Hänger, bei dem Windows der Reihe nach diese Zustände nennt. Ergebnis: (haenger.log, Protokoll, gemeldet)"""
         seen, notes, left = [], [], list(states)
         with mock.patch.object(crash, "AGAIN", (.4, .7)), mock.patch.object(crash.winstate, "look", lambda thread: left.pop(0) if len(left) > 1 else left[0]):
             run = crash.Run(self.debug, "1", seen.append, hang=.2)
-            run.note = lambda kind, text: notes.append(text)
+            run.note, run.asking = lambda kind, text: notes.append(text), lambda: ask
             run.start()
             self.addCleanup(run.stop)
             run.beat()
@@ -169,6 +169,18 @@ class Crash(unittest.TestCase):
         text, notes, seen = self.hung([winstate.State(menu=True)])
         self.assertEqual((text, seen), ("", []))
         self.assertIn("ein Menü ist offen. Kein Fehler", notes[0])
+
+    def test_an_open_file_dialog_is_no_failure(self):
+        for state in (winstate.State(windows=2), None):                     # None: Windows sagt nichts, dann zählt, was das Werkzeug weiß
+            text, notes, seen = self.hung([state], ask=("Dateiauswahl", 1))
+            self.assertEqual((text, seen), ("", []))
+            self.assertIn("Dateiauswahl ist offen. Kein Fehler", notes[0])
+
+    def test_a_file_dialog_that_does_not_appear_is_named(self):
+        text, notes, seen = self.hung([winstate.State(windows=1)], ask=("Dateiauswahl", 1))
+        self.assertIn("Dateiauswahl ist nach", text)
+        self.assertIn("noch nicht zu sehen", text)
+        self.assertEqual(len(seen), 1)
 
     def test_a_menu_first_and_then_really_stuck(self):
         text, notes, seen = self.hung([winstate.State(moving=True), winstate.State()])

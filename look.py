@@ -61,12 +61,16 @@ THEMES = {
 # Bei Farbschwäche: gut und schlecht in Blau und Orange statt in Grün und Rot (Reihenfolge ok, bad, warn). tests/test_colours.py rechnet nach, ob man sie unterscheidet
 SAFE = {"light": ("#0a55b0", "#a83c00", "#6a5800"), "lightgray": ("#083f86", "#7c2c00", "#4c4000"), "gray": ("#9fd0ff", "#ffb27a", "#ffe98a"), "black": ("#6db3ff", "#ff944d", "#ffe16b"),
         "blue": ("#74b6ff", "#ff9a57", "#ffe16b"), "starday": ("#0a55b0", "#a23a00", "#665400"), "starnight": ("#74b6ff", "#ff9a57", "#ffe16b"), "contrast": ("#8cc8ff", "#ff9d5c", "#fff3a0")}
+STOPS = ("Stop.TButton", "SmallStop.TButton", "TouchStop.TButton")
 CLASSIC, SQUARE, ROUND = "classic", "square", "round"
 FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
 FIRST = ("starnight", ROUND)                      # Farbe und Form beim ersten Start und nach „Auf Standard zurücksetzen“
 RADIUS = {SQUARE: 0, ROUND: 8}                   # bei Vergrößerung 1, alles hier wird mit app.scale malgenommen
 PAD = 4                                          # Abstand zwischen Rahmen und Inhalt bei Textfeldern und Tabellen
 CALL, CALL_LIT, CALL_INK = "#ffb24a", "#ffc879", "#1b1f24"      # Orange für den wichtigsten Knopf je Seite und den nächsten Schritt
+
+STOP, STOP_LIT, STOP_INK = "#8c1c3a", "#a02446", "#ffffff"      # Weinrot für Abbrechen, Anhalten, Verwerfen und Löschen. „Schließen“ bleibt neutral
+SAFE_STOP = "#4a1238", "#5f1c4a"                 # dasselbe bei Farbschwäche, wie beim Schild „abgelehnt“
 
 NEW, SEEN, BUSY, DONE, NO, DRAFT = ("#b34700", "#ffffff"), ("#f2c200", "#1b1f24"), ("#7cc8f5", "#1b1f24"), ("#1a7f37", "#ffffff"), ("#8c1c3a", "#ffffff"), ("#5d6675", "#ffffff")
 NEAR = ("#a6e3a1", "#1b1f24")                     # hellgrün: fast fertig. Unterscheidet sich auch bei Farbschwäche von allen anderen
@@ -79,6 +83,11 @@ SKY = ("#0a1030", "#24407f")                     # Verlauf der Kopfzeile, in all
 
 def palette(theme: str) -> dict:
     return THEMES[theme] | (dict(zip(("ok", "bad", "warn"), SAFE[theme])) if glance.safe else {})
+
+
+def stop() -> tuple[str, str]:
+    """(Fläche, Fläche unter der Maus) der weinroten Knöpfe"""
+    return SAFE_STOP if glance.safe else (STOP, STOP_LIT)
 
 
 def pill(word: str) -> tuple[str, str] | None:
@@ -181,7 +190,7 @@ class Look:
         line, border = max(1, round(s)), max(2, round(max(RADIUS.values()) * s))
         soft = "#%02x%02x%02x" % mix(rgb(p["field"]), rgb(p["bg"]), .5)
         looks = {"button": (p["button"], p["border"]), "button_lit": (p["active"], p["border"]), "button_off": (p["bg"], p["border"]), "button_focus": (p["button"], p["accent"]),
-                 "call": (CALL, CALL), "call_lit": (CALL_LIT, CALL_LIT), "call_focus": (CALL, p["fg"]), "on": (p["sel"], p["accent"]), "on_focus": (p["sel"], p["fg"]), "field": (p["field"], p["border"]), "field_focus": (p["field"], p["accent"]),
+                 "call": (CALL, CALL), "call_lit": (CALL_LIT, CALL_LIT), "call_focus": (CALL, p["fg"]), "stop": (stop()[0], stop()[0]), "stop_lit": (stop()[1], stop()[1]), "stop_focus": (stop()[0], p["fg"]), "on": (p["sel"], p["accent"]), "on_focus": (p["sel"], p["fg"]), "field": (p["field"], p["border"]), "field_focus": (p["field"], p["accent"]),
                  "field_off": (soft, p["border"]), "tab": (p["bg"], p["bg"]), "tab_lit": (p["head"], p["head"]), "tab_on": (p["sel"], p["sel"])}
         wide = 2 * border + self.MIDDLE
         for name, (fill, edge) in looks.items():
@@ -206,6 +215,7 @@ class Look:
         inner = opts | {"padding": (line, 2 * line, max(line, border // 2), 2 * line)}                               # der Pfeil der Auswahlliste bleibt innerhalb der Rundung
         st.element_create("Look.button", "image", i["button"], ("disabled", i["button_off"]), ("active", i["button_lit"]), ("focus", i["button_focus"]), **opts)
         st.element_create("Look.call", "image", i["call"], ("disabled", i["button_off"]), ("active", i["call_lit"]), ("focus", i["call_focus"]), **opts)
+        st.element_create("Look.stop", "image", i["stop"], ("disabled", i["button_off"]), ("active", i["stop_lit"]), ("focus", i["stop_focus"]), **opts)
         st.element_create("Look.on", "image", i["on"], **opts)
         st.element_create("Look.pick", "image", i["on"], ("focus", i["on_focus"]), **opts)
         st.element_create("Look.field", "image", i["field"], ("disabled", i["field_off"]), ("focus", i["field_focus"]), **inner)
@@ -238,6 +248,8 @@ class Look:
         inside = lambda element, pad, child: [(element, {"sticky": "nswe", "children": [(pad, {"sticky": "nswe", "children": [(child, {"sticky": "nswe"})]})]})]
         st.layout("TButton", inside("Look.button", "Button.padding", "Button.label"))
         st.layout("Accent.TButton", inside("Look.call", "Button.padding", "Button.label"))
+        for name in STOPS:
+            st.layout(name, inside("Look.stop", "Button.padding", "Button.label"))
         st.layout("TouchOn.TButton", inside("Look.on", "Button.padding", "Button.label"))
         st.layout("Pick.TButton", inside("Look.pick", "Button.padding", "Button.label"))
         st.layout("TMenubutton", [("Look.button", {"sticky": "nswe", "children": [("Menubutton.indicator", {"side": "right", "sticky": ""}),
@@ -294,6 +306,12 @@ class Look:
         s.configure("SmallBad.TButton", font=("Segoe UI", 8, "bold"), padding=(int(8 * app.scale), int(1 * app.scale)), foreground=p["bad"])
         s.configure("SmallNew.TButton", font=("Segoe UI", 8, "bold"), padding=(int(8 * app.scale), int(1 * app.scale)), foreground=p["accent"])
         s.configure("Accent.TButton", font=f_bold)
+        red, lit = stop()
+        for name in STOPS:
+            s.configure(name, background=red, foreground=STOP_INK, bordercolor=red, lightcolor=red, darkcolor=red, focuscolor=STOP_INK)
+            s.map(name, background=[("disabled", p["bg"]), ("active", lit)], foreground=[("disabled", p["muted"])])
+        s.configure("SmallStop.TButton", font=("Segoe UI", 8), padding=(int(8 * app.scale), int(1 * app.scale)))
+        s.configure("TouchStop.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)))
         s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)))      # auch mit dem Finger zu treffen
         s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * app.scale), int(16 * app.scale)), background=p["sel"], foreground=p["selfg"])
         s.map("TouchOn.TButton", background=[("active", p["sel"])])
@@ -362,6 +380,10 @@ class Look:
         s.configure("SmallBad.TButton", padding=px(7, 1))
         s.configure("SmallNew.TButton", padding=px(7, 1))
         s.configure("Accent.TButton", foreground=CALL_INK)
+        for name in STOPS:
+            s.configure(name, background=p["bg"], foreground=STOP_INK)
+            s.map(name, background=[], foreground=[("disabled", p["muted"])])
+        s.configure("SmallStop.TButton", padding=px(7, 1))
         s.map("Accent.TButton", foreground=[("disabled", p["muted"])])
         s.map("TouchOn.TButton", background=[])
         s.configure("TMenubutton", padding=px(8, 3), background=p["bg"])

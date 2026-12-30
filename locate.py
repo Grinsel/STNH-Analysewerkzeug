@@ -94,8 +94,26 @@ BETA, PUBLIC = "beta", "public"
 WORKSHOP = Path("steamapps", "workshop", "content", "281990", "688086068")      # Stellaris, STNH: bei allen gleich
 
 
-def edition(path) -> str:
+chosen: dict[str, str] = {}                      # Ordner -> Fassung, vom Tester festgelegt (Einstellung „edition_of“, gui.App.declare)
+
+
+def key(path) -> str:
+    return Path(path).as_posix().rstrip("/").lower()
+
+
+def by_place(path) -> str:
+    """Vorschlag: Im Workshop liegt die öffentliche Fassung, alles andere ist wahrscheinlich die Beta."""
     return PUBLIC if "/workshop/content/" in Path(path).as_posix().lower() + "/" else BETA
+
+
+def edition(path) -> str:
+    return chosen.get(key(path)) or by_place(path)
+
+
+def choose(rows) -> None:
+    """Aus den Einstellungen. Kaputtes fällt weg."""
+    chosen.clear()
+    chosen.update({str(k): v for k, v in rows.items() if v in (BETA, PUBLIC)} if isinstance(rows, dict) else {})
 
 
 def editions(stellaris_docs: list[Path]) -> dict[str, Path]:
@@ -129,7 +147,7 @@ def mod(stellaris_docs: list[Path]) -> Path | None:
 
 def mods_dir(mod_root: Path) -> Path:
     """Ordner für eigene Mods. Neben der Workshop-Fassung hat nichts etwas zu suchen, dort räumt Steam auf."""
-    if edition(mod_root) == BETA:
+    if by_place(mod_root) == BETA:                          # es zählt, wo der Ordner liegt, nicht, was darin ist
         return Path(mod_root).parent
     docs = documents()
     return (docs[0] if docs else Path.home() / "Documents" / "Paradox Interactive" / "Stellaris") / "mod"

@@ -117,11 +117,21 @@ class Rules(unittest.TestCase):
         self.assertEqual((rows, when[:10]), ([], "26.12.2026"))
 
 
+class NoAnswers(unittest.TestCase):
+    def test_an_empty_list_explains_itself(self):
+        said = lambda by, team=True: {"by": by, "team": team, "text": "ok", "date": "2026-12-20"}
+        self.assertIn("noch niemand aus dem Team", rs.why_none([row(1) | {"notes": [said("Jemand", False)]}], [], set()))
+        text = rs.why_none([row(1) | {"kind": "bug", "notes": [said("Ich"), said("Chef")]}, row(2) | {"kind": "suggestion", "notes": [said("Chef")]}], [], set(), "ich")
+        for part in ("Nachgesehen: 3 Kommentare", "Von dir selbst: 1.", "ohne eigenen Fall hier: 2."):
+            self.assertIn(part, text)
+        self.assertNotIn("Schon im Verlauf", text)
+
+
 class InTheTool(AppCase):
     def make(self, i, status, link):
         f = self.app.CASES / f"2026-12-01_10000{i}.json"
         self.app.CASES.mkdir(exist_ok=True)
-        f.write_text(json.dumps({"title": f"Fall {i}", "desc": "x", "status": status, "link": link}), encoding="utf-8")
+        f.write_text(json.dumps({"title": f"Fall {i}", "desc": "x", "status": status, "link": link, "bugreport": {"vars": {"title": f"Fall {i}", "title_en": f"Bericht {i}"}, "txt": {}}}), encoding="utf-8")
         return f
 
     def wait(self, ready):
@@ -410,7 +420,6 @@ class InTheTool(AppCase):
     def test_quiet_at_the_start(self):
         def nothing():
             raise online.NotThere("weg")
-        self.assertFalse(self.app.cfg.get("repo_at_start"))  # zuerst aus
         rs.at_start(self.app, nothing)
         rs.at_start(self.app, lambda: ([row(1), row(2)], ""))
         self.wait(lambda: "(2)" in self.app.cases_page.btn_sync.cget("text"))

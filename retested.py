@@ -18,7 +18,9 @@ import devtalk
 import flow
 import followup
 import report as rp
+import refuse
 import reposync
+import whose
 from lang import tr
 from tips import tip
 
@@ -191,7 +193,7 @@ class Window(followup.Out):
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.btn_drop.configure(state="normal" if self.tree.selection() else "disabled"))
         row = ttk.Frame(b)
         row.pack(fill="x", pady=(2, 0))
-        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="Small.TButton", command=self.drop, state="disabled")
+        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="SmallStop.TButton", command=self.drop, state="disabled")
         self.btn_drop.pack(side="right")
         self.lbl_left = app._wrapped(ttk.Label(row, style="Muted.TLabel"))
         self.lbl_left.pack(side="left", fill="x", expand=True)
@@ -271,7 +273,7 @@ class Window(followup.Out):
 
     def order(self) -> str:
         """Nur wer im Repo Rechte hat, darf dort einen Status setzen. Er kommt allein aus der Auswahl hier, nie aus einem Text."""
-        return f"Status: {reposync.SHOWN[self.goes()]}" if self.may and self.goes() in (cs.TESTED, cs.PARTLY, SEEN) else ""
+        return f"Status: {reposync.SHOWN[self.goes()]}" if self.may and self.goes() in (cs.TESTED, cs.PARTLY, SEEN) and not whose.strange(self.app, self.case) else ""
 
     def look(self):
         super().look()
@@ -396,7 +398,7 @@ class Window(followup.Out):
 def show(app, case: str, **start) -> Window | None:
     """Ein Fenster je Fall, nur für gemeldete."""
     if not followup.reported(app, case):
-        app.var_info.set("Nachtesten gibt es erst für gemeldete Fälle.")
+        refuse.why(app, "Nachtesten gibt es erst für gemeldete Fälle.")
         return None
     for w in [w for w in app.winfo_children() if isinstance(w, Window) and w.case == case]:
         if not start:

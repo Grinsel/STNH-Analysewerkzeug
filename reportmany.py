@@ -25,6 +25,7 @@ import reposync
 import signin
 import signwin
 import tellrepo
+import whose
 from lang import tr
 from online import NotThere
 
@@ -103,7 +104,7 @@ class Window(signwin.Signing, tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, style="Accent.TButton", command=self.start)
         self.btn.pack(side="right", anchor="n")
-        self.btn_halt = ttk.Button(low, text="Anhalten", command=self.stop_it, state="disabled")
+        self.btn_halt = ttk.Button(low, text="Anhalten", style="Stop.TButton", command=self.stop_it, state="disabled")
         self.btn_halt.pack(side="right", padx=8, anchor="n")
         self.btn_files = ttk.Button(low, text="📎 Dateien nachreichen …", command=lambda: attach.Window(app, self, self.account))      # kommt, wenn es etwas nachzureichen gibt
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right", anchor="n")
@@ -233,7 +234,10 @@ class Window(signwin.Signing, tk.Toplevel):
         status = f"Status: {x.order}" if self.may and x.order and self.var_status.get() else ""
 
         def job():
-            no, new = tellrepo.post(self.account, x.head, x.text, x.link)
+            try:
+                no, new = tellrepo.post(self.account, x.head, x.text, x.link)
+            except tellrepo.Taken as exc:                    # darüber entscheidet der Mensch, einzeln im Fall
+                return exc
             late = False
             if new and status:
                 try:
@@ -261,6 +265,10 @@ class Window(signwin.Signing, tk.Toplevel):
         if exc:
             self.end("Angehalten. Bei diesem Bericht ist unklar, ob er angekommen ist. Beim nächsten Start sieht das Werkzeug zuerst nach und legt keinen zweiten an." if isinstance(exc, signin.Unsure) else followup.join("Angehalten.", str(exc)))
             return
+        if isinstance(got, tellrepo.Taken):
+            self.settle(x, f"nicht gemeldet: Der Link gehört zu Nr. {got.no}, bitte einzeln melden")
+            self.after(1, self.go_on)
+            return
         no, new, late = got
         if not self.keep(x, no, new):
             self.end(f"Angehalten. Der Bericht Nr. {no} steht im Repo, aber der Fall ließ sich nicht speichern.")
@@ -279,12 +287,12 @@ class Window(signwin.Signing, tk.Toplevel):
         app.activity.note("Fall", f"ins Berichte-Repo gemeldet: Nr. {no}")
         if app.case_id(create=False) == x.case.id:           # offen: sonst überschriebe das nächste Speichern die Adresse
             with caseflow.at(app, x.case.id):
-                app._report, app._sent, app._due = url, True, due
+                app._report, app._sent, app._belongs, app._due = url, True, whose.OWN, due
             app.save_case()
             ok = True
         else:
             c = self.now(x)
-            ok = c is not None and cs.write_fields(c.file, report=url, sent=True, due=due)
+            ok = c is not None and cs.write_fields(c.file, report=url, sent=True, belongs=whose.OWN, due=due)
         app.refresh_cases()
         app.cases_page.fill()
         return ok

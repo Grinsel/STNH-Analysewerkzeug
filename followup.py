@@ -27,10 +27,13 @@ import flow
 import guard
 import places
 import aibutton
+import ais
 import pullcase
 import report as rp
+import refuse
 import signin
 import signwin
+import whose
 import winhelp
 from lang import tr
 from tips import tip
@@ -202,7 +205,7 @@ class Out(signwin.Signing, tk.Toplevel):
         top.loose = True                                     # „Vorschau neu“ kommt und geht
         top.pack(fill="x", pady=(8, 2))
         ttk.Label(top, text="So geht es hinaus, auf Englisch", style="Head.TLabel").pack(side="left")
-        self.btn_tr = tip(aibutton.Button(top, app, "ollama", text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
+        self.btn_tr = tip(aibutton.Button(top, app, "ollama", other="Ins Englische", text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
         if app.expert:                                       # sonst übersetzt man selbst, der Hinweis darunter sagt es
             self.btn_tr.pack(side="right")
         self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.show), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben")
@@ -232,6 +235,9 @@ class Out(signwin.Signing, tk.Toplevel):
     @property
     def no(self) -> int:
         return issue(self.app, self.link, self.app._report if self.there() else c.report if (c := self._case()) else "")
+
+    def _belongs(self) -> str:
+        return self.app._belongs if self.there() else c.belongs if (c := self._case()) else ""
 
     def write(self, change) -> bool:
         ok = write(self.app, self.case, change)
@@ -284,7 +290,7 @@ class Out(signwin.Signing, tk.Toplevel):
         self.btn_tr.configure(state="normal" if raw and model and not self.busy else "disabled")
         said = ("Der Text oben hat sich seitdem geändert." if old else
                 "" if not text or not raw and not german else
-                join("Noch nicht übersetzt." if raw else "⚠ Ein Teil ist noch deutsch.", "„🌐 Ins Englische“ macht das mit der lokalen KI." if raw and model else "Forum und Repo sind englisch, bitte hier selbst übersetzen."))
+                join("Noch nicht übersetzt." if raw else "⚠ Ein Teil ist noch deutsch.", "„🌐 Ins Englische“ macht das." if raw and model else "Forum und Repo sind englisch, bitte hier selbst übersetzen."))
         self.lbl_hint.configure(text=said, foreground=app.pal["warn"] if german or old else app.pal["muted"])
         parts = rp.split_message(self.outgoing()) if text else []
         if len(parts) != len(self.btns):
@@ -347,9 +353,9 @@ class Out(signwin.Signing, tk.Toplevel):
         if not english.worth(masked):
             self.lbl.configure(text="Nichts zu übersetzen.")
             return
-        cfg, able = dict(app.cfg), app._abilities.get(name, ())
+        cfg, able, engine = dict(app.cfg), app._abilities.get(name, ()), ais.pick(app, ais.LOCAL)
         self.busy = True
-        self.lbl.configure(text=f"Übersetze mit {name} …")
+        self.lbl.configure(text=f"Übersetze mit {name if ais.local(engine) else aibutton.named(engine)} …")
         self.look()
 
         def done(got: str, why: str):
@@ -363,7 +369,7 @@ class Out(signwin.Signing, tk.Toplevel):
                     self.keep()
                 self.lbl.configure(text="Übersetzt. Bitte lesen, bevor du es weitergibst.")
             else:
-                self.lbl.configure(text=f"Übersetzen fehlgeschlagen: {why}" if why else "Inzwischen hat sich der Text geändert. Bitte noch einmal übersetzen." if got else "Die lokale KI hat keine brauchbare Übersetzung geliefert.")
+                self.lbl.configure(text=f"Übersetzen fehlgeschlagen: {why}" if why else "Inzwischen hat sich der Text geändert. Bitte noch einmal übersetzen." if got else "Die KI hat keine brauchbare Übersetzung geliefert.")
                 self.look()
 
         def work():
@@ -372,7 +378,12 @@ class Out(signwin.Signing, tk.Toplevel):
             except Exception as exc:  # noqa: BLE001
                 got, why = "", str(exc)
             app.q.put(("callback", lambda: done(got, why)))
-        threading.Thread(target=work, daemon=True).start()
+        if ais.local(engine):
+            threading.Thread(target=work, daemon=True).start()
+        elif not english.far(app, engine, {"text": masked}, lambda out: done(english.unmask(out.get("text"), english.marks(masked), store), ""), lambda: done("", "")):
+            self.busy = False
+            self.lbl.configure(text="")
+            self.look()
 
     # ---------- Hinaus ----------
     def copy(self, n: int):
@@ -414,7 +425,9 @@ class Out(signwin.Signing, tk.Toplevel):
         if self.busy or not no or not self.text() or not self.keep():
             return
         body = "\n\n".join(x for x in (tellrepo.calm(self.outgoing()), self.order()) if x)
-        ask = ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
+        other = whose.strange(self.app, self.case)
+        ask = [f"⚠ {tr('Das ist der Bericht von jemand anderem:')} {other['title']}"] if other and self._belongs() != whose.OTHER else []
+        ask += ["⚠ Vielleicht steht das schon dort."] * (self.var_repo.get() or self.unsure) + ["⚠ Dein Benutzername kommt im Text vor."] * tellrepo.named(body) + ["⚠ Ein Teil ist noch deutsch."] * bool(rp.german_left(body))
         if not messagebox.askyesno("Ins Berichte-Repo", "\n\n".join([f"Diesen Text öffentlich unter Bericht Nr. {no} schreiben, unter deinem GitHub-Namen?", *ask, body[:700] + (" …" if len(body) > 700 else "")]),
                                    icon="warning" if ask else "question", default="no" if ask else "yes", parent=self):
             return
@@ -521,7 +534,7 @@ class Window(Out):
         row = ttk.Frame(f)
         row.pack(fill="x", pady=(6, 0))
         ttk.Label(row, text="Was ist neu?", style="Head.TLabel").pack(side="left")
-        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="Small.TButton", command=self.drop)
+        self.btn_drop = ttk.Button(row, text="🗑 Löschen", style="SmallStop.TButton", command=self.drop)
         self.btn_drop.pack(side="right")
         self.btn_new = ttk.Button(row, text="＋ Noch eine", style="Small.TButton", command=self.new)
         self.btn_new.pack(side="right", padx=6)
@@ -648,7 +661,7 @@ def settle(app, case: str) -> bool:
 def show(app, case: str, last: bool = False) -> Window | None:
     """Ein Fenster je Fall. Nur für gemeldete: In einen Entwurf gehört Neues direkt hinein."""
     if not reported(app, case):
-        app.var_info.set("Nachmeldungen gibt es erst für gemeldete Fälle. In einen Entwurf schreibst du Neues direkt hinein.")
+        refuse.why(app, "Nachmeldungen gibt es erst für gemeldete Fälle. In einen Entwurf schreibst du Neues direkt hinein.")
         return None
     for w in [w for w in app.winfo_children() if isinstance(w, Window) and w.case == case]:
         w.lift()

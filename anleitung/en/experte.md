@@ -25,7 +25,7 @@ At this level you can write in your own language, and the report is translated a
 
 ## 1. Setting up Expert
 
-When you first switch to “Expert”, the “Set up Expert” window opens by itself. Later you find it under **⚙ Settings** → **AI** → **🧭 Set up Expert …**. A click on **○ Ollama off** or **○ Claude Code missing** at the bottom opens the matching step straight away. There are five steps: Ollama, local model, image model, Claude Code and Gemini.
+When you first switch to “Expert”, the “Set up Expert” window opens by itself. Later you find it under **⚙ Settings** → **AI** → **🧭 Set up Expert …**. At the bottom of the main window you see every AI you use, with its state. A click on its name opens the matching step straight away. There are six steps: Ollama, local model, image model, Claude Code, ChatGPT and Gemini.
 
 - Each step shows “✓ already there”, “– missing” or “skipped”. **Skip** is always possible, and **Check again** looks what is there by now. “Expert” also works entirely without AI.
 - You install programs yourself from the official page, and the button opens it. The tool installs nothing and doesn't sign you in anywhere. It only downloads models when you click.

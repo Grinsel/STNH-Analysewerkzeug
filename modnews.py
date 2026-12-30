@@ -56,6 +56,20 @@ class Repo(vs.MiniGit):
             sha = c["parents"][0]
         return out
 
+    def history(self, sha: str, n: int) -> list[tuple[str, str, float]]:
+        """[(sha, Betreff, Zeit)] ab diesem Commit, immer dem ersten Vorgänger nach."""
+        out = []
+        for _ in range(n):
+            try:
+                c = self.commit(sha)
+            except KeyError:                                 # flach geholt, davor gibt es hier nichts
+                break
+            out.append((sha, c["subject"], c["time"]))
+            if not c["parents"]:
+                break
+            sha = c["parents"][0]
+        return out
+
     def tree(self, sha: str) -> dict[str, tuple[bool, str]]:
         """name -> (ist_ordner, sha)"""
         _, data = self._read(bytes.fromhex(sha))
@@ -150,9 +164,16 @@ def _norm(block: str) -> str:
 
 
 def compare(repo: Repo, a: str, b: str, progress=None, start=lambda: set()) -> tuple[list[Change], list[str]]:
-    """Änderungen von Version a (alt) nach b (neu); dazu die Liste aller geänderten Dateien. start() -> Events, die nur beim Spielstart laufen."""
+    """Zwei Versionen aus demselben Git-Verlauf."""
+    import sides                                             # erst hier: sides braucht dieses Modul
+    return between(sides.Commit(repo, a), sides.Commit(repo, b), progress, start)
+
+
+def between(a, b, progress=None, start=lambda: set()) -> tuple[list[Change], list[str]]:
+    """Änderungen von a (alt) nach b (neu), beide aus sides.py; dazu die Liste aller geänderten Dateien. start() -> Events, die nur beim Spielstart laufen."""
     out: list[Change] = []
-    files = repo.changed_files(a, b)
+    import sides
+    files = sides.differing(a, b, progress or (lambda m: None))
     for n, (path, sa, sb) in enumerate(files, 1):
         if progress:
             progress(f"Vergleiche Versionen … {n}/{len(files)}")
@@ -160,7 +181,7 @@ def compare(repo: Repo, a: str, b: str, progress=None, start=lambda: set()) -> t
         if not path.lower().endswith(TEXT_EXT):
             out.append(Change("Datei", path.rsplit("/", 1)[-1], path, state))
             continue
-        ta, tb = repo.text(sa), repo.text(sb)
+        ta, tb = a.text(path, sa) if sa else "", b.text(path, sb) if sb else ""
         if path.startswith("map/setup_scenarios/"):          # ein einziger Block mit über tausend Systemen
             short, text = newgame.scenario(ta, tb)
             out.append(Change("Karte" if short else "Datei", path.rsplit("/", 1)[-1], path, state if short or state != "geändert" else "nur Kommentare/Leerzeichen", text=f"{short}\n\n{text}" if short else ""))

@@ -13,9 +13,9 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
-PAID = {"claude": "Claude", "gemini": "Gemini"}
+PAID = {"claude": "Claude", "chatgpt": "ChatGPT", "gemini": "Gemini"}
 OPTION = "ask_costs"
-OPTIONS = {"claude": OPTION, "gemini": "ask_costs_gemini"}      # je KI eine eigene: „Nicht mehr fragen“ gilt nie für eine andere
+OPTIONS = {"claude": OPTION, "chatgpt": "ask_costs_chatgpt", "gemini": "ask_costs_gemini"}      # je KI eine eigene: „Nicht mehr fragen“ gilt nie für eine andere
 
 
 class UsedUp(RuntimeError):
@@ -88,7 +88,7 @@ def waiting(n: int, message: str) -> str:
 
 def text(n: int, parts: str = "", who: str = "claude") -> str:
     name = PAID[who]
-    price = "Das kostet Kontingent." if who == "claude" else "Das zählt auf deine Grenze bei Google und kann Geld kosten. Ausschnitte der Mod gehen dabei an Google."
+    price = "Das kostet Kontingent." if who == "claude" else "Das zählt auf das Kontingent deines ChatGPT-Kontos. Ausschnitte der Mod gehen dabei an OpenAI." if who == "chatgpt" else "Das zählt auf deine Grenze bei Google und kann Geld kosten. Ausschnitte der Mod gehen dabei an Google."
     return (f"Diese Anfrage geht an {name}. {price}" if n == 1 else f"Dabei gehen höchstens {n} Anfragen an {name}. {price}") + (f"\n\n{parts}" if parts else "")
 
 

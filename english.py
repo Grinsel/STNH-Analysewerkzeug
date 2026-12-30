@@ -3,14 +3,18 @@ Eigene Texte mit der lokalen KI ins Englische bringen: für den Bugreport (pages
 
   mask, unmask   Code, `Schlüssel` und Spieltexte in „…“ bekommen eine Marke und bleiben so unverändert
   prompt         der Auftrag an die KI. Hinein geht nur, was übersetzt werden soll
+  far            dasselbe mit Claude oder einer anderen KI im Internet
   ask            fragt Ollama. Läuft im Hintergrund, darum ohne Zugriff auf Felder des Fensters
 """
 from __future__ import annotations
 
 import json
 import re
+import tkinter as tk
 import urllib.request
+from tkinter import ttk
 
+import ais
 import lang
 
 # Die Längen sind begrenzt: Ein Text aus lauter öffnenden Zeichen hielte das Werkzeug sonst minutenlang an
@@ -55,8 +59,39 @@ def prompt(fields: dict[str, str]) -> str:
 
 
 def model(app) -> str:
-    """Das eingestellte lokale Modell, leer ohne Ollama und außerhalb von „Experte“."""
+    """Wer übersetzt: das eingestellte lokale Modell oder der Name der gewählten KI. Leer, wenn sie nicht da ist, und außerhalb von „Experte“."""
+    engine = ais.pick(app, ais.LOCAL)
+    if engine and not ais.local(engine):
+        return ais.get(engine).name if app.engine_ready(engine) else ""
     return app.model() if app.expert and getattr(app, "_engines", ([], False))[0] else ""
+
+
+def read(answer: str) -> dict:
+    """Das JSON aus einer Antwort, auch wenn eine KI etwas darum herum schreibt."""
+    m = re.search(r"\{.*\}", answer or "", re.S)
+    try:
+        out = json.loads(m[0]) if m else {}
+    except ValueError:
+        return {}
+    return out if isinstance(out, dict) else {}
+
+
+def far(app, engine: str, fields: dict[str, str], done, failed) -> bool:
+    """Mit einer KI, die nicht auf diesem PC läuft, nach der üblichen Rückfrage. done(Felder) im Fenster, failed() wenn nichts kam. Ergebnis: Ist die Anfrage unterwegs?"""
+    if not app.may_ask(engine):
+        return False
+    raw = tk.Text(app)                                       # was die KI gerade schreibt, bleibt unsichtbar
+    app._ai_case, app._extra_dirs, got = "", [], []
+
+    def job(complete) -> str:
+        try:
+            got.append(complete(engine, prompt(fields)))
+            return got[0]
+        finally:
+            if not got:
+                app.q.put(("callback", failed))
+    app.run_ai(engine, "", raw, ttk.Label(app), lambda answer: done(read(answer)), job=job, apart=True)
+    return True
 
 
 def ask(cfg: dict, name: str, abilities, fields: dict[str, str]) -> dict:

@@ -92,6 +92,26 @@ def gaps(code: str) -> int:
     return 0 if code == "de" else sum(not t.get(code) for t in _table.values()) if code in MUST else len(_table.keys() - more(code).keys())
 
 
+def outline(text: str, depth: int = 0) -> str:
+    """Eine Meldung ohne das, was eingesetzt wurde: „Fall geladen: …“. Zahlen bleiben. Leer, wenn es dazu keine feste Vorlage gibt."""
+    core = text.strip()
+    if not core or core in _table or re.fullmatch(r"[\d.,:%/ +\-]{1,12}", core):
+        return core
+    if core[:-1] in _table and core.endswith(":"):
+        return core
+    if depth < 4:
+        for start, rx, de in _templates:
+            if core.startswith(start) and (m := rx.fullmatch(core)) and re.search(r"[^\W\d_]{3}", de.replace("{}", "")):
+                values = iter([outline(g, depth + 1) or ("…" if g.strip() else "") for g in m.groups()])
+                return re.sub(r"\{\}", lambda _: next(values), de)
+        for sep in (" · ", " / ", "\n", ", "):
+            if sep in core:
+                parts = [outline(p, depth + 1) for p in core.split(sep)]
+                if any(re.search(r"[^\W\d_]{3}", p) for p in parts):
+                    return sep.join(p or "…" for p in parts)
+    return ""
+
+
 def note(code: str) -> str:
     """Hinweis zur gewählten Sprache. Welche Antworten die lokale KI gibt, ist nur in Deutsch, Englisch und Finnisch ausprobiert."""
     if code in ("de", "en"):

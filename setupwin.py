@@ -25,13 +25,16 @@ from dataclasses import dataclass
 from pathlib import Path
 from tkinter import ttk
 
+import autosync
 import bench
 import checkup
 import cloud
+import codexcli
 import followup
 import hardware
 import level
 import places
+import role
 from lang import num, tr
 
 GB = 1000 ** 3                                   # Ollama rechnet Downloads so
@@ -52,6 +55,7 @@ PICTURE = Model("qwen3-vl:8b-instruct", 6.2, 8, "Liest Event-ID und Text aus Bil
 
 # Seiten der Anbieter. Nachgesehen am 28.12.2026
 OLLAMA, CLAUDE = "https://ollama.com/download/windows", "https://code.claude.com/docs/en/setup"
+CODEX = "https://learn.chatgpt.com/docs/codex/cli"      # nachgesehen am 30.12.2026
 
 STEPS = {
     "ollama": ("Ollama", "Ollama ist ein kostenloses Programm. Es lässt eine KI auf deinem PC laufen, ohne Konto. Deine Texte bleiben dabei hier.\n\nDu brauchst Windows 10 (22H2) oder neuer, etwa 4 GB Platz und für ein brauchbares Tempo eine Grafikkarte mit viel Speicher. "
@@ -60,11 +64,14 @@ STEPS = {
     "picture": ("Bildmodell", "Nicht nötig. Es liest den Text aus deinen Bildern vor und schreibt ihn in die Beschreibung. Ohne es tippst du das Wichtigste selbst ab."),
     "claude": ("Claude Code", "Claude findet schwierige Ursachen am besten und prüft, was die lokale KI sagt. Claude Code ist ein Programm von Anthropic. Es braucht ein bezahltes Konto (zum Beispiel Pro oder Max), und jede Anfrage kostet Kontingent. "
                               "Das Werkzeug fragt vorher.\n\nAuf der Seite steht, wie man es installiert. Danach einmal das Programm „claude“ starten und im Browser anmelden. Das Werkzeug meldet dich nirgends an."),
+    "chatgpt": ("ChatGPT", "Nicht nötig. Das Werkzeug fragt ChatGPT über Codex, das Programm von OpenAI. Es braucht ein bezahltes ChatGPT-Konto, das kostenlose reicht dafür nicht. Jede Anfrage zählt auf dein Kontingent, das Werkzeug fragt vorher.\n\n"
+                           "Auf der Seite steht, wie man Codex installiert. Danach in der Eingabeaufforderung „codex login“ eingeben und im Browser anmelden. Das Werkzeug fasst deine Anmeldung nicht an.\n\n"
+                           "Es benutzt Codex nur, wenn Windows es sicher eingrenzen kann. Das probiert es vorher selbst aus, ohne eine Anfrage. Nötig ist Windows 11 mit Version 24H2 oder neuer."),
     "gemini": ("Gemini", "Nicht nötig. Gemini ist die KI von Google und braucht einen eigenen Schlüssel. Ausschnitte der Mod und deine Beschreibung gehen dabei an Google. Je nach Konto darf Google sie weiterverwenden, die Bedingungen stehen unter ⚙ Einstellungen, „KI“. Dort trägst du auch den Schlüssel ein."),
 }
 KEYS = tuple(STEPS)
-LATER = "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf „Ollama aus“ oder „Claude Code fehlt“ klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“."
-ROWS = {"ollama": "Ollama", "model": "Gewähltes Modell", "picture": "Bildmodell", "claude": "Claude Code"}      # so heißen die Zeilen in checkup.py
+LATER = "Übersprungen. Später geht es hier weiter: unten im Hauptfenster auf den Namen einer KI klicken, oder ⚙ Einstellungen, „KI“, „🧭 Experte einrichten …“."
+ROWS = {"ollama": "Ollama", "model": "Gewähltes Modell", "picture": "Bildmodell", "claude": "Claude Code", "chatgpt": "ChatGPT"}      # so heißen die Zeilen in checkup.py
 FINE, MISSING, SKIPPED, LOOKING = "✓ schon da", "– fehlt", "übersprungen", "wird geprüft …"
 
 
@@ -211,7 +218,7 @@ class Window(tk.Toplevel):
         app = self.app
         self.run += 1
         self.looking, self.state_, run = True, {}, self.run
-        s = checkup.Setup(dict(app.cfg), app.model(), app.app_dir, app.CASES, "", app.engine_ready("claude"))
+        s = checkup.Setup(dict(app.cfg), app.model(), app.app_dir, app.CASES, "", app.engine_ready("claude"), codex=codexcli.state)
         self.show()
 
         def work():
@@ -281,6 +288,9 @@ class Window(tk.Toplevel):
     def _page_claude(self, box):
         self._open(box, CLAUDE, "↗ Anleitung von Anthropic öffnen")
 
+    def _page_chatgpt(self, box):
+        self._open(box, CODEX, "↗ Anleitung von OpenAI öffnen")
+
     def _page_gemini(self, box):
         ttk.Button(box, text="⚙ Einstellungen, „KI“ öffnen", style="Accent.TButton", command=lambda: self.app.show_settings("ai")).pack(anchor="w")
 
@@ -318,7 +328,7 @@ class Window(tk.Toplevel):
         row.pack(fill="x", pady=(10, 0))
         self.btn_load = ttk.Button(row, text="⬇ Herunterladen", style="Accent.TButton", command=lambda: self.load(next(m for m in models if m.name == self.pick.get()), option))
         self.btn_load.pack(side="left")
-        self.btn_stop = ttk.Button(row, text="Abbrechen", command=self.halt, state="disabled")
+        self.btn_stop = ttk.Button(row, text="Abbrechen", style="Stop.TButton", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left", padx=8)
         self.bar = ttk.Progressbar(row, maximum=100)
         self.bar.pack(side="left", fill="x", expand=True)
@@ -409,8 +419,8 @@ def need(app, engine: str) -> bool:
         return False
     if not app.expert:
         return level.asked(app) and need(app, engine)
-    show(app, {"claude": "claude", "ollama": "ollama"}.get(engine, "gemini"),
-         "Dafür fehlt Claude Code." if engine == "claude" else "Dafür fehlt die lokale KI: Entweder läuft Ollama nicht, oder es ist noch kein Modell da." if engine == "ollama" else "Dafür fehlt der Schlüssel für Gemini.")
+    show(app, {"claude": "claude", "ollama": "ollama", "chatgpt": "chatgpt"}.get(engine, "gemini"),
+         "Dafür fehlt Codex, oder es ist noch nicht angemeldet." if engine == "chatgpt" else "Dafür fehlt Claude Code." if engine == "claude" else "Dafür fehlt die lokale KI: Entweder läuft Ollama nicht, oder es ist noch kein Modell da." if engine == "ollama" else "Dafür fehlt der Schlüssel für Gemini.")
     return False
 
 
@@ -441,7 +451,21 @@ class Cards(ttk.Frame):
             ttk.Label(card, text=needs, style="Muted.TLabel", wraplength=int(230 * s), justify="left").pack(anchor="w", pady=(0, 16))
             self.btns[mode] = b = ttk.Button(card, text="Hier anfangen" if not n else "Auswählen", style="Accent.TButton" if not n else "TButton", command=lambda mode=mode: chosen(mode))
             b.pack(side="bottom", fill="x")
+        who = ttk.Frame(self)
+        who.pack(pady=(24, 0))
+        ttk.Label(who, text="Ich bin:").pack(side="left", padx=(0, 8))
+        self.var_role = tk.StringVar(self, role.of(app.cfg))
+        self.lbl_role = ttk.Label(self, style="Muted.TLabel")
+
+        def told():
+            app.cfg["role"] = self.var_role.get()
+            self.lbl_role.configure(text=role.WHAT[self.var_role.get()])
+        for key, name in role.ROLES.items():
+            ttk.Radiobutton(who, text=name, value=key, variable=self.var_role, command=told).pack(side="left", padx=8)
+        self.lbl_role.configure(text=role.WHAT[self.var_role.get()])
+        self.lbl_role.pack(pady=(6, 0))
         ttk.Button(self, text="❓ Anleitung für Anfänger", command=app.show_guide).pack(pady=(24, 0))
         app._wrapped(ttk.Label(self, text="Zu jeder Stufe gibt es eine eigene. Später öffnet sie der Knopf „❓ Anleitung“.", style="Muted.TLabel", anchor="center")).pack(fill="x", pady=(6, 0))
+        app._wrapped(ttk.Label(self, text=autosync.TOLD, style="Muted.TLabel", anchor="center")).pack(fill="x", pady=(18, 0))
         self.btns["anfaenger"].bind("<Return>", lambda e: chosen("anfaenger"))
         self.btns["anfaenger"].focus_set()

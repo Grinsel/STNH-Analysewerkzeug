@@ -26,7 +26,8 @@ import report as rp
 from lang import tr
 
 NO_EVIDENCE = "BELEGE FEHLEN"        # Urteil, wenn die lokale KI keine Ursache belegen kann
-RESULTS = ("belegt", "unklar", "Belege fehlen", "Claude")      # Claude: von Claude analysiert, ohne Gegenprüfung
+SOLO = "Claude"                          # von Claude oder einer anderen KI mit eigenem Programm analysiert, ohne Gegenprüfung. In den Fällen steht seit jeher dieses Wort
+RESULTS = ("belegt", "unklar", "Belege fehlen", SOLO)
 
 
 def result_of(analysis: str, verdict: str) -> str:
@@ -197,6 +198,7 @@ class Case:
     report: str = ""            # Bericht im Berichte-Repo, aus dem der Fall stammt (pullcase.py)
     asked: int = 0              # Rückfragen der Entwickler, die auf eine Antwort warten (devtalk.py)
     sent: bool = False          # selbst ins Berichte-Repo gemeldet, nicht von dort geholt
+    belongs: str = ""           # gehört der Bericht dort dem Tester oder jemand anderem? (whose.py)
     due: int = 0                # Dateien, die beim Bericht im Berichte-Repo noch fehlen (attach.py)
     adds: int = 0               # Nachmeldungen (followup.py)
     adds_open: int = 0          # … davon noch nicht dort, wo der Fall steht
@@ -368,7 +370,7 @@ class CaseIndex:
                                              case_files(d), what.startswith("localisation/"),
                                              d.get("bugreport", {}).get("edition", ""),
                                              result=d["result"] if d.get("result") in RESULTS else result_of(d.get("analysis", ""), d.get("verdict", "")),
-                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), empire=" ".join(str(d.get("bugreport", {}).get("vars", {}).get("empire") or "").split())[:120], suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), due=len(d["due"]["names"]) if isinstance(d.get("due"), dict) and isinstance(d["due"].get("names"), list) and d["due"].get("done") is not True else 0, **followup.count(d.get("adds"), sent[1]), tally=retested.tally(d.get("retests")), report=str(d.get("report") or ""), sent=d.get("sent") is True,
+                                             **triage_of(d.get("triage")), described=bool(d.get("desc", "").strip()), hard=bool(d.get("complex")), unproven=unproven, proof=proof.of(d), held=unproven and not proof.of(d), new_game=bool(d.get("new_game")), begun=str(d.get("bugreport", {}).get("vars", {}).get("save_start_version") or "").strip(), empire=" ".join(str(d.get("bugreport", {}).get("vars", {}).get("empire") or "").split())[:120], suggestion=str(d.get("suggestion") or ""), auto=d.get("auto", ""), forum=forum, tags=tuple(tags_of(d.get("bugreport", {})) or ()), level=glance.level(d), level_word=glance.word(d), asked=devtalk.waiting(d.get("dialog")), talks=len(devtalk.clean(d.get("dialog"))), due=len(d["due"]["names"]) if isinstance(d.get("due"), dict) and isinstance(d["due"].get("names"), list) and d["due"].get("done") is not True else 0, **followup.count(d.get("adds"), sent[1]), tally=retested.tally(d.get("retests")), report=str(d.get("report") or ""), sent=d.get("sent") is True, belongs=str(d.get("belongs") or ""),
                                              into=str(d["merged_into"].get("title", "")) if isinstance(d.get("merged_into"), dict) else "", words=_words(f"{title}\n{forum}\n{d.get('desc', '')}\n{d.get('terms', '')}")))
         except (OSError, ValueError, AttributeError, TypeError, KeyError):
             return None

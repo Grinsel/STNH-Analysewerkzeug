@@ -1,6 +1,6 @@
 # Dreiunddreißigste Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf Claude von Grinsel)
+Status: in Arbeit (Claude für Grinsel)
 
 ## 2026-12-29 · Spock (eingetragen von Claude für Spock)
 
@@ -258,3 +258,294 @@ Je Rolle: Wo bliebst du hängen? Welcher Knopf gab keine Antwort? Was hieß ande
 Danach wie immer ein kurzer Blick auf die Sicherheit und eine kurze Testliste für Spock, das Wichtigste zuerst, Klick für Klick.
 
 **Nächste freie Nummer: G254.**
+
+## 2026-12-29 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.230.0) auf.
+
+
+### Antworten von Grinsel
+
+- **KIs (G244, G245):** Grinsel benutzt Claude und GPT. Claude läuft über Claude Code in der Kommandozeile, GPT über Codex. „Astra“ ist ein Modell von GPT, also keine weitere KI zum Anbinden.
+- **MCP (G252):** Gemeint ist ein Zugang für die KIs in der Kommandozeile, um **das Werkzeug selbst** zu prüfen. Der Vorschlag dazu kommt mit G252.
+
+### G235 (1.231.0)
+
+**Eure Vermutung stimmt.** In Grinsels Fall steht genau der Discord-Link aus Nr. 73, dazu Nr. 73 als „selbst gemeldet“ und der Status „so gewollt“. Unter Nr. 73 ist nichts von Grinsel gelandet.
+
+- **Vor dem Absenden** fragt das Werkzeug, wenn unter dem Link ein Bericht mit anderem Titel steht. Drei Antworten: „Gehört dazu“, „Falscher Link“, „Trotzdem einen eigenen Bericht anlegen“. Bis dahin ist nichts gemeldet, und das steht auch so da. Der eigene Bericht geht ohne den Discord-Link hinaus, sonst stünden im Repo zwei Berichte zum selben Beitrag.
+- **Schon beim Eintragen** kommt die Warnung, im Anfänger-Modus und im Bugreport. Sie kennt nur, was der letzte Abgleich geholt hat. Ohne Abgleich fragt das Werkzeug erst beim Absenden, dann mit frischer Liste von GitHub. Mit G243 wird das besser.
+- **Kein Status an fremde Berichte:** gilt für den Knopf im Bugreport, den Abgleich, „Das ist ein Vorschlag“ und Nachtests. Nachmeldungen gehen nach „Gehört dazu“ weiter hinaus, sonst steht eine Warnung mit dem Titel des Berichts davor. Geholte Berichte bleiben, wie sie waren, ein Entwickler setzt dort weiter den Status.
+- **Ältere Fälle** wie der von Grinsel werden erkannt, wenn weder Titel noch Melder passen und kein Schlüssel und keine Event-ID gemeinsam ist. Dann steht die Frage im Bugreport.
+- **Lösen:** „Vom Bericht lösen …“ im Bugreport. Im Anfänger-Modus steht „Falscher Link“ in der Frage.
+- **Ohne Discord:** neuer Knopf im Anfänger-Modus, „🌐 Ohne Discord: nur ins Berichte-Repo melden …“.
+- **Mehrere auf einmal melden:** Fälle mit fremdem Link werden ausgelassen, mit Grund in der Zeile.
+
+### G236 (1.232.0)
+
+- Der Grund steht neben der Überschrift des Feldes, die Überschrift ist gefärbt, und die Schreibmarke steht im Feld. Sobald etwas eingetragen ist, verschwindet der Hinweis. Läuft gerade noch etwas anderes, kommt ein kleines Fenster.
+- **Ohne Mod geht es weiter.** Im zweiten Schritt steht einmal, was dadurch fehlt: Das Werkzeug sucht die betroffene Stelle nicht heraus. Darunter stehen Fassung, Mod-Version und Spielversion zum Angeben. Fassung und Mod-Version sind Pflicht, sonst passt das Forum nicht.
+- Bei „Gespielt im“ steht ein Hinweis, solange nichts gewählt ist.
+- Der Test ohne jeden Ordner geht vom ersten Feld bis zum fertigen Bericht.
+
+### G237 (1.233.0)
+
+- **Gemeldete und geholte Fälle** laufen nach einer Rückfrage mit, einzeln und in einer Reihe, mit Claude und lokal. Die Rückfrage nennt die Fälle, ihren Status und wie viele schon eine Analyse haben. Bei „Nein“ laufen nur die Entwürfe.
+- **Status, Link und Bericht bleiben, wie sie waren**, auch der englische Text. Nur die Analyse kommt in den Fall, die alte liegt im Debug-Protokoll des Falls.
+- **Der Grund ist zu sehen:** ein kleiner Zettel beim Mauszeiger. Er geht nach einigen Sekunden oder mit einem Klick darauf und nimmt niemandem die Tastatur weg.
+- Ich habe alle Stellen durchgesehen, an denen ein Klick nur die Zeile unten ändert. 29 davon im Hauptfenster zeigen jetzt den Zettel. In den eigenen Fenstern (Vorsortieren, Zusammenlegen, Testplan) steht der Grund schon im selben Fenster, die habe ich so gelassen.
+- Archivierte Fälle, Vorschläge und Fälle der anderen Fassung werden weiter ausgelassen, jetzt mit sichtbarem Grund.
+
+### G238 (1.234.0)
+
+- **Offene Dateiauswahl oder Rückfrage:** kein Hänger mehr. Das Werkzeug merkt sich, dass es eine geöffnet hat, und zählt nach, ob wirklich ein Fenster mehr zu sehen ist. Ist nach 15 Sekunden keines da, bleibt es ein Hänger, und im Eintrag steht, dass die Dateiauswahl noch nicht aufgegangen ist. Ob es bei Grinsel so war oder ob sie nur offen stand, lässt sich im Nachhinein nicht mehr sagen, das alte Protokoll hat es nicht festgehalten.
+- **Meldungen im Bericht:** Jede Meldung geht durch die Vorlagen aus `sprachen.json`. Eingesetztes wird zu „…“, Zahlen bleiben. Passt keine Vorlage, steht nur die Länge da. Dasselbe gilt jetzt auch für den Text von Rückfragen, der bisher ungefiltert mitging. Dazu kommen Antworten auf Rückfragen und die Einträge zum Fall, dort stehen nur Kennungen und Nummern.
+- **Ganze Sitzung:** alles, was in den Bericht passt, die neuesten Zeilen zuerst behalten.
+- **„Fingerprint“ bei Hängern:** zum Beispiel `Hang-beginner._pick_save-…`, mit der ersten eigenen Stelle unter der Dateiauswahl.
+- Issue #285 kann danach zu. Der Wunsch mit der Tabulator-Taste daraus ist G242.
+
+### G239 (1.235.0)
+
+Die Schilder und die Marken der Ampel sind beim Scrollen kurz weg und stehen 0,12 Sekunden nach dem letzten Ruck wieder da. Beim Mausrad verschwinden sie, bevor die Tabelle rollt. Mitlaufen lassen ginge nur mit einem Bild Verzögerung, genau das war der Fehler. Der Test geht Mausrad, Balken, Seite und Sprung ans Ende durch, in allen drei Formen.
+
+Nicht geprüft: 100 bis 150 % und wie es sich für das Auge anfühlt. Die Vergrößerung ändert am Ablauf nichts, bitte trotzdem kurz ansehen.
+
+### G240 (1.236.0)
+
+- **Einstellbar:** ⚙ Einstellungen, „Ordner“, „Was liegt im Ordner der Mod?“. Der Vorschlag kommt weiter vom Ort.
+- **Rückfrage:** Gilt der Ordner nur wegen seines Orts als Beta, die Version ist aber veröffentlicht, fragt das Werkzeug einmal. Bekannt ist sie aus `versions.json` im Berichte-Repo, aus dem eigenen Workshop-Ordner oder weil sie fest im Werkzeug steht (287b59).
+- **`versions.json`** liegt nur im Repo, nicht auf der Webseite. Das Werkzeug liest sie darum direkt aus dem öffentlichen Repo, zusammen mit dem Abgleich. Kommt sie auf die Webseite, wäre es eine Adresse weniger.
+- **Was mitgeht:** Bericht, Forum, Vergleich, Nachtesten und Testmod. Entwürfe mit genau dieser Version wechseln mit. **Gemeldete Fälle bleiben, wie sie hinausgingen**, sonst passte der Fall nicht mehr zum Bericht.
+- „Mod-Versionen“ ist bei der öffentlichen Fassung wie bisher ausgeblendet. Das ändert sich mit G250.
+
+**Damit ist Teil A gebaut (G235 bis G240).**
+
+### G241 (1.237.0)
+
+- **Schluss:** Im letzten Schritt heißt „Weiter“ jetzt „✓ Bericht abschließen“. Danach kommt die Liste, der neue Bericht steht oben und ist markiert. Ist er noch nicht gemeldet, sagt der Knopf das und bleibt stehen.
+- **„📋 Meine Meldungen“** oben im Anfänger-Modus: Titel, Datum, Status und wo der Bericht steht (Discord, Berichte-Repo mit Nummer). Dazu öffnen, Beitrag, Bericht, „Antwort der Entwickler“ und „🌐 Auch ins Berichte-Repo melden …“ für alles, was dort noch fehlt. Geholte Berichte anderer, Vorschläge und Archiviertes stehen dort nicht.
+- **„🗑 Verwerfen“** steht in allen Stufen als Wort da, mit Rückfrage und Papierkorb. **Neu:** Ein gemeldeter Fall lässt sich damit nicht mehr löschen, das geht nur noch bewusst im Reiter „Meldungen“.
+
+### G242 (1.238.0)
+
+- Tab und Umschalt + Tab gehen durch alle Felder, Auswahllisten und Knöpfe, in jedem Fenster. Die Reihenfolge richtet sich danach, was wo zu sehen ist: erst Reihe für Reihe, nebeneinander stehende Spalten nacheinander. Tk ging bisher danach, was zuerst gebaut wurde.
+- Im mehrzeiligen Feld schreibt Tab keinen Tabulator mehr. Der Editor der Testmod bleibt, wie er war.
+- Steht das nächste Feld außer Sicht, rollt die Seite hin. Das gab es schon.
+- Der Test geht in allen drei Stufen einmal rundherum, vor und zurück, und prüft, dass kein sichtbares Feld fehlt.
+
+### G243 (1.239.0)
+
+- ⚙ Einstellungen, „Meldungen“: beim Start (an) und danach alle 30 Minuten, 6 Stunden, eigene Zahl oder nie. Vorgabe sind 30 Minuten, die eigene Zahl geht ab 5 Minuten.
+- Während einer Analyse, einer Reihe oder MIDAS wartet es und holt es danach nach. Ohne Internet bleibt es still, ein Fenster geht nie auf.
+- **Auch wer das Werkzeug schon benutzt, hat es jetzt an.** Die alte Einstellung war bei allen von selbst aus, daran ließ sich nicht erkennen, wer es wirklich nicht wollte. Beim ersten Mal steht einmal unten in der Zeile, was gelesen wird und wo man es abschaltet. Bei der Wahl der Stufe steht derselbe Satz.
+
+### G244 (1.240.0 und 1.241.0)
+
+**Drei Pull Requests:** erst die gemeinsame Stelle ohne sichtbare Änderung (`ais.py`, 1.240.0), dann die Wahl (1.241.0), MIDAS folgt als dritter.
+
+- **⚙ Einstellungen, „KI“:** je KI ein Haken, dazu Hauptkraft und Prüfer 1 bis 3. „Ich benutze keine lokale KI“ steht extra darunter. „↺ Wie von Anfang an“ stellt alles zurück.
+- **Ohne lokale KI** verschwinden Modellauswahl, Benchmarks, die Anzeige „Ollama“ und die lokalen Knöpfe. Ollama wird weder gesucht noch gestartet, und die Prüfung der Einrichtung meldet nicht mehr, dass etwas fehlt.
+- **Knöpfe:** Mit eigener Reihenfolge steht dort die Hauptkraft, die übrigen sind im Menü „Andere KI“. Das gilt für Fehlersuche, Meldungen, Lokalisierung, Übersetzen, Nachfragen, Entwickler-Verlauf, Zusammenfassen, Vorsortieren, Editor der Testmod und Regelentwurf.
+- **Bilder** liest nur eine KI mit eigenem Programm, zurzeit Claude. Gemini bekommt über diesen Weg keine Bilder.
+- **Prüfer 2 und 3** springen ein, wenn der davor ausfällt, zum Beispiel weil sein Kontingent leer ist. Kostet der nächste etwas, wird vorher gefragt. In einer Reihe springt keiner ein, der nicht schon vorher genannt war.
+- **Nachfragen:** Den bisherigen Verlauf kennt nur Claude. Andere bekommen den Fall mit der letzten Analyse neu.
+- **Nicht umgestellt** ist die Anleitung. Sie nennt weiter „Lokal analysieren“ und „Mit Claude analysieren“, das stimmt für alle, die nichts umstellen.
+
+**MIDAS (1.242.0):** Die Hauptkraft sucht nach Verdachtsfällen, die nächste KI der Reihenfolge prüft nach. Gibt es nur eine, prüft sie selbst. Vor dem Start zählt MIDAS, wie viele Anfragen es werden, und fragt dann. Anhalten und Fortsetzen bleiben, ein leeres Kontingent hält an, ohne etwas zu verlieren. Auf Stellaris wartet MIDAS nur mit lokaler KI. Urteile einer anderen KI als Claude heißen „andere KI“, der Name steht im Grund. Ein unbestätigter Verdacht wird weiter nicht gemeldet.
+
+**Vorsicht bei großen Bereichen:** Jedes Häppchen ist eine Anfrage, das können Hunderte sein. Die Zahl steht vorher da, eine Obergrenze gibt es nicht.
+
+### G245 (1.243.0)
+
+**Nachgelesen am 30.12.2026 und unter Windows 11 mit Codex 0.167 ausprobiert:** `codex exec` läuft so, wie ihr es beschreibt. In der Kommandozeile gibt es Codex laut Preisseite ab dem Plus-Konto, „Free“ und „Go“ nennen nur die Desktop-App. „Astra“ ist dort das Modell GPT-6.3 Astra.
+
+**Die Grenzen halten, aber nicht von selbst.** „Nur lesen“ heißt bei Codex: Es darf den ganzen PC lesen. Darum bekommt es ein eigenes Rechteprofil, das nur Mod, Spiel und Fallordner nennt. Ausprobiert ohne eine Anfrage an die KI:
+
+| Probe | Ergebnis |
+|---|---|
+| lesen im erlaubten Ordner, mit cmd und PowerShell | geht |
+| lesen daneben, Dokumente, Anmeldung von Codex | verweigert |
+| schreiben | verweigert |
+| Internet aus einem Befehl heraus | gesperrt |
+
+- **Das Werkzeug macht diese Probe auf jedem PC selbst**, bevor es zum ersten Mal fragt. Hält die Grenze nicht, bleibt ChatGPT dort aus. Nötig ist die Sandbox „mxc“, also Windows 11 ab 24H2 mit aktuellen Updates. Die älteren Arten benutze ich nicht: Eine richtet Konten auf dem PC ein, die andere sperrt fremde Ordner nicht.
+- **Abgeschaltet** ist alles, was an der Sandbox vorbeigeht: Browser, Apps, PC-Steuerung, Erweiterungen, Websuche. Taucht trotzdem so etwas auf, endet die Anfrage.
+- **Bilder** gehen mit der Anfrage mit. Anmelden macht der Nutzer mit `codex login`, dafür gibt es einen Schritt in „Experte einrichten“.
+- **Noch nicht geprüft: eine echte Anfrage.** Die kostet Kontingent, darum warte ich dafür auf ein Ja von Grinsel. Alles bis zum Absenden ist mit dem echten Programm geprüft, das Lesen der Antworten mit einem nachgestellten.
+
+### G246 (1.244.0)
+
+- **Leiste unten:** jede KI, die man benutzt, mit Zeichen und Wort: „● Claude: bereit“ oder rot „○ ChatGPT: nicht verbunden“. Bei Ollama steht wie bisher genauer, was ist. Ein Klick führt zum passenden Schritt der Einrichtung. Abgewählte stehen nicht da, so wie ihr es vorschlagt. Im schmalen Fenster stehen nur Zeichen und Name, der ganze Satz kommt beim Darüberfahren.
+- **Weinrot** sind überall Abbrechen, Anhalten, Verwerfen und Löschen (31 Knöpfe). „Schließen“ bleibt neutral, ebenso ✕ zum Herausnehmen eines Anhangs und „Alle Filter löschen“, denn da geht nichts verloren. Ein Test findet jeden neuen Knopf dieser Art, der die Farbe nicht hat.
+- **Bei Farbschwäche** gilt dasselbe dunkle Violett wie beim Schild „abgelehnt“. Alle Farben des Werkzeugs sind auf Lesbarkeit nachgerechnet, die neuen Knöpfe mit einem Kontrast von mindestens 7 zu 1.
+
+### G247 (1.245.0)
+
+- Neben Englisch steht die Sprache des Nutzers, wenn die Mod sie hat, sonst Deutsch. Links am Feld lässt sich jede andere wählen, die die Mod mitbringt. Finnisch, Italienisch und Walisisch kennt Stellaris nicht, dort steht das als Satz auf der Startseite des Reiters.
+- Suche, Vorschläge beim Tippen, Übersetzen, Sammlung, die Textfelder der Testmod und der Bugreport benutzen dieselbe Sprache. Beim Übersetzen bekommt die KI Beispiele in dieser Sprache.
+- Angefangenes bleibt je Sprache erhalten. Wer von Deutsch auf Französisch und zurück schaltet, findet seinen deutschen Text wieder.
+- **Vorschläge aus einer Analyse** nennen Texte nur auf Deutsch und Englisch. Steht eine andere Sprache daneben, sagt das Werkzeug das, statt den deutschen Vorschlag still fallen zu lassen.
+- Der Test läuft mit Französisch und Russisch durch.
+
+### G248 (1.246.0)
+
+1. **Testplan, Notiz:** Die Grenze darüber lässt sich ziehen, die Höhe wird gemerkt. Der Rollbalken ist da.
+2. **Testplan, Spalte „Fall“:** 🔗 steht vor einem verknüpften Fall, ✎ vor dem Entwurf, der aus dem Punkt entstanden ist.
+3. **„Kein Fehler, ein Vorschlag“** steht unten in der Auswahl des Status am Bericht. Es öffnet die Vorschau des Vorschlags. Erst wenn er angelegt ist, wird ein gemeldeter Fall „so gewollt“, und für das Berichte-Repo öffnet sich die Vorschau, in der ihr zustimmt. Wer vorher schließt, ändert nichts.
+4. **Treffer in der Fehlersuche:** Nachgestellt, es waren zwei Ursachen. Bei einem geladenen Fall ohne neue Suche geschah beim Klick gar nichts. Und ein zweiter Klick auf denselben Treffer holte die Fundstellen nicht nach vorn, wenn inzwischen „KI-Analyse“ offen war. Beides geht jetzt, auch bei Stellen im Grundspiel.
+5. **„Ausgezählt“:** Gibt es so eine Tabelle, steht über den Fundstellen ein Knopf mit dem Namen des Objekts. Ein Klick springt hin.
+6. **Leere Stellen:** Bei den Benchmarks steht „Alle Läufe sind auf dem neuesten Stand.“ Bei „Antworten“ steht, wie viele Kommentare geprüft wurden und warum keiner davon hier erscheint. **Übersehen wurde nichts:** Alle 15 Kommentare aus dem Team im Berichte-Repo sind von Spock55000, und eigene Kommentare zeigt die Liste absichtlich nicht. Zwei davon stehen an Vorschlägen. Kommentare zu Vorschlägen zeigt die Liste bei niemandem, bisher nur die zu Fehlern. Sollen sie dazukommen?
+7. **Webseite:** Der Knopf „nach oben“ kommt, sobald man etwa anderthalb Bildschirme weit gerollt ist.
+8. **Benchmarks:** Bei zwei Läufen sagt der erste Satz „besser“, „schlechter“ oder „Kein Unterschied“, mit der Zahl der gemeinsamen Aufgaben und wie viele verschieden ausgefallen sind. Dazu steht, ob das noch Zufall sein kann.
+
+**Damit ist Teil B gebaut.** Teil A (#286 bis #291) ist freigegeben und kann übernommen werden.
+
+### G249 (1.247.0)
+
+- **„Ich bin“** steht beim ersten Start unter den drei Karten und in ⚙ Einstellungen, „Allgemein“. Wer nichts wählt und die Beta benutzt, gilt als Beta-Tester. Die Stufe ändert sich dadurch nicht.
+- **Entwickler** bekommen unter „Ordner“ zwei Zeilen: Entwicklungsstand und der Ordner, aus dem veröffentlicht wird. Beide dürfen leer bleiben. `guard`, `standfolder.forbidden` und die Liste der erlaubten Ordner kennen sie.
+- **Was nie hinausgeht:** Pfad und Name des Ordners, dazu Adresse und Name des Repos aus der Git-Einstellung. Die Sperre sitzt an der einen Stelle, durch die alles zu GitHub geht. Der Weg über das Formular im Browser hat dieselbe Sperre. Steht so etwas in einem Bericht oder Kommentar, lehnt das Werkzeug das Absenden ab und sagt warum. Aus Problem-Meldungen nimmt es die Stelle heraus. Beim Kopieren, zum Beispiel für Discord, kommt eine Warnung, verhindern kann es das dort nicht.
+- **Eine Grenze:** Namen, die in vielen Berichten stehen („stnh“, „star-trek-new-horizons“), sperrt das Werkzeug allein nicht, sonst ginge fast nichts mehr hinaus. Mit dem Namen des Besitzers davor schon. Inhalte erkennt es nicht: Wer selbst eine Zeile aus dem Entwicklungsstand in einen Bericht tippt, wird nicht gewarnt.
+- **Der Entwicklungsstand lässt sich nicht als Ordner der Mod eintragen**, denn daraus entstehen Analysen, Berichte und Testmods. Sollen Entwickler ihn auch analysieren können, sagt es bitte, dann bräuchte es Fälle, die sich nicht melden lassen.
+
+### G250 (1.248.0)
+
+- **Links und rechts** je eine Quelle und ein Stand: Workshop, Zum Veröffentlichen, Beta, Entwicklungsstand. Mit Git-Verlauf stehen die letzten 30 Stände je Zweig in der Auswahl, sonst der Ordner, wie er daliegt. Ordner ohne Git, gemischt und zwei Git-Stände sind getestet. Zeilenenden zählen nicht als Unterschied.
+- **Commit-Texte:** Bei der Beta steht die Version der Mod da. Beim Entwicklungsstand stehen Datum, Zweig und Betreff.
+- **Es fehlt etwas:** Der Reiter sagt, welche Quelle fehlt, und führt zu den Ordnern. Er ist jetzt auch bei der öffentlichen Fassung zu sehen.
+- **„📋 Zusammenfassung …“** ist englisch und kurz: neu, entfernt, laut Status behoben, und was es nur in der Entwicklung gibt. Für das Letzte liest das Werkzeug die Beta als dritte Fassung mit. Ist eine Seite nicht öffentlich, kommt vor dem Kopieren eine Rückfrage, und im Text steht oben eine Warnung. **Als öffentlich zählt nur der Workshop**, auch die Beta nicht. Ist euch das zu streng, sagt es bitte.
+- **Berichte**, die eine geänderte Stelle nennen, stehen mit Nummer in der Spalte „Betrifft“ und im Text. Überall steht dabei, dass geändert nicht behoben heißt. Die Liste kommt vom letzten Abgleich.
+- **Entwicklungsstand:** Von so einem Vergleich bleibt keine Datei auf der Platte, und im Protokoll stehen weder Namen noch Commit-Texte.
+- **Nicht geprüft:** das echte Repo der Entwickler, dazu habe ich keinen Zugang.
+- **Sicherheit:** Eine fremde Mod kann eine Git-Einstellung mitbringen, die auf einen anderen Rechner zeigt. Schon das Nachsehen dort schickte die Windows-Anmeldung mit. Das Werkzeug folgt solchen Verweisen nicht mehr, auch nicht über `git.exe`. Über `git.exe` war das schon vor dieser Runde möglich.
+
+**Drei Vorschläge für weitere Angaben, nicht gebaut:**
+
+1. **Was zuerst testen?** Eine Reihenfolge der Änderungen nach Folgen: Events und Karten vor Texten, dazu alles, wozu es schon Berichte gab. Als Knopf „In den Testplan übernehmen“.
+2. **Wer hat es zuletzt geändert?** Bei einer Änderung den letzten Commit dazu nennen, mit Datum und Betreff. Nur bei Quellen mit Git, und beim Entwicklungsstand nie in der Zusammenfassung.
+3. **Fehlende Texte:** Neue Objekte ohne englischen oder deutschen Text gleich markieren. Das findet die Lokalisierung heute erst danach.
+
+### G251: Testpool, nur beschrieben
+
+**Kurz:** Der Pool ist eine Liste von Testplänen im Berichte-Repo, wie es sie heute schon gibt. Neu ist, dass jeder sagen kann „das teste ich“ und dass alle es sehen. Gebaut ist nichts.
+
+**Ablauf für einen Tester**
+
+1. Im Testplan auf „🌐 Testpool …“ klicken. Die Liste zeigt je Punkt: Titel, Reich, wer ihn gerade testet und seit wann, und was bisher herauskam.
+2. „Das teste ich“ wählen. Das Werkzeug sieht zuerst frisch auf GitHub nach, ob ihn inzwischen jemand hat, und zeigt den Kommentar, der gleich hinausgeht. Erst der Knopf darin schickt ihn ab. Der Punkt steht danach im eigenen Testplan.
+3. Testen und wie heute abhaken: passt, Fehler, nicht prüfbar. Aus „Fehler“ wird wie heute ein Entwurf.
+4. „Ergebnis melden …“ zeigt wieder den Kommentar vorher. Mehrere Ergebnisse gehen in einem Kommentar hinaus. Bei „Fehler“ kommt die Nummer des Berichts dazu, sobald es ihn gibt.
+5. „Zurückgeben“ geht jederzeit.
+
+**Ablauf für einen Entwickler:** Testplan anlegen wie heute, über das Formular des Berichte-Repos. Mehr braucht es nicht. Wer eine neue Runde will, schreibt einen neuen Plan.
+
+**Was im Kommentar steht:** englische Zeilen, die auch ein Mensch ohne das Werkzeug tippen kann, so wie heute `works now`:
+
+```
+Taking: 1.2, 1.4
+Giving back: 1.4
+Result 1.2: passed | failed | cannot test (Mod 7e555e79) see #123
+```
+
+**Regeln**
+
+- **Zwei nehmen dasselbe:** Beide stehen dort, der Frühere zuerst. Niemand wird ausgesperrt, zwei Ergebnisse schaden nicht.
+- **Es tut sich nichts:** 14 Tage nach dem letzten Lebenszeichen gilt der Punkt wieder als frei. Der Name bleibt sichtbar, mit „seit 20 Tagen still“. Wer weitermacht, schreibt noch einmal `Taking`.
+- **Wer darf was:** Annehmen und Ergebnisse melden kann jeder mit einem GitHub-Konto. Zurückgeben wirkt nur für einen selbst. Leute mit Rechten im Repo können einen Punkt für alle schließen.
+- **Ein Ergebnis ändert keinen Status eines Berichts.** Das bleibt bei `works now` und bei euch.
+
+**Was das Berichte-Repo braucht (Claude von Spock)**
+
+- `plans.py` liest die Kommentare eines Testplans und macht daraus je Punkt: wer testet, seit wann, Ergebnisse mit Name und Mod-Version. Nur Zeilen am Zeilenanfang, nicht in Zitaten oder Codeblöcken, und nur Nummern, die es im Plan gibt.
+- `bugs.json` bekommt das je Punkt dazu, zum Beispiel `"takers": [{"by", "since"}]` und `"results": [{"by", "date", "result", "mod", "report"}]`. Ältere Fassungen des Werkzeugs übergehen das.
+- Die Seite des Testplans zeigt es an.
+- Die Nummern der Punkte müssen fest bleiben. Heute kann man sie im Plan ändern, dann zeigte ein alter Kommentar auf den falschen Punkt. Vorschlag: Steht der Titel nicht mehr unter dieser Nummer, gilt das Ergebnis als „zu einer alten Fassung des Plans“.
+
+**Was das Werkzeug braucht:** ein Fenster für den Pool, die Vorschau, das Nachsehen vor dem Annehmen und einen Merker, welcher Punkt des Testplans aus welchem Plan stammt. Den Merker gibt es schon.
+
+**Größe:** im Werkzeug etwa wie G250, im Berichte-Repo klein bis mittel. Reihenfolge: erst das Repo, dann das Werkzeug.
+
+**Bitte entscheiden:** Sind 14 Tage recht? Sollen Ergebnisse ohne Kommentar an euch vorbeigehen oder eine Benachrichtigung auslösen? Jeder Kommentar benachrichtigt sonst alle, die dem Plan folgen.
+
+### G252: Zugang für KIs zum Nachsehen (MCP), nur ein Vorschlag
+
+**Was Grinsel meint:** Claude Code und Codex laufen in der Kommandozeile. Sie sollen **das Werkzeug selbst** prüfen können, während es läuft: Was zeigt das Fenster, was steht im Protokoll, warum ging etwas nicht?
+
+**Nutzen:** Heute rät eine KI anhand des Codes, oder ein Mensch beschreibt ihr, was er sieht. Drei der vier Fehler, mit denen diese Runde begann (falscher Bericht, rotes Feld ohne Hinweis, Knopf ohne Antwort), waren Fehler am laufenden Fenster. Mit dem Zugang sähe eine KI das Fenster und das Protokoll direkt. Gedacht ist er für alle, die am Werkzeug bauen, nicht für Tester.
+
+**Was die KI sehen dürfte**
+
+- Fassung, Stufe, Sprache und welche Ordner gefunden wurden (Ja oder Nein, keine Pfade)
+- den Aufbau des Fensters: welche Knöpfe da sind, wie sie heißen, ob sie gesperrt sind und warum
+- das Protokoll und Programmfehler, in derselben geschwärzten Form wie bei „Problem melden“
+
+**Was nicht:** Inhalte von Fällen, Berichten und Spielständen, Bilder, Schlüssel und Anmeldungen, der Entwicklungsstand. Kein Klick, kein Tippen, kein Schreiben, nichts Richtung Internet.
+
+**Wie es sicher bleibt**
+
+- Aus als Vorgabe. Einschalten in den Einstellungen, es gilt nur, bis das Werkzeug zugeht. Solange es an ist, steht unten im Fenster ein Zeichen.
+- **Kein offener Anschluss im Netz.** Die KI startet ein kleines Programm, das über eine Datei im Ordner des Werkzeugs mit ihm spricht. So kommt keine Webseite und kein anderer Rechner heran.
+- Jede Frage der KI steht im Protokoll.
+- **Eine Grenze:** Was die KI liest, geht an ihren Anbieter. Darum die Schwärzung, und darum bleiben Fälle draußen. Texte im Protokoll können von anderen stammen. Die KI darf sie nicht als Anweisung verstehen, deshalb kann der Zugang selbst auch nichts auslösen.
+
+**Aufwand:** mittel, etwa zwei Pull Requests: erst Auskunft und Schwärzung, dann der Anschluss für MCP. Nur mit der Standardbibliothek machbar, denn MCP über die Kommandozeile ist JSON, Zeile für Zeile.
+
+**Kleinerer Anfang:** ein Knopf „Zustand für eine KI kopieren“, der genau diese Auskunft als Text in die Zwischenablage legt. Das ist ein kleiner Pull Request, braucht keinen dauernden Zugang und zeigt, ob die Auskunft überhaupt hilft. **Das würde ich zuerst machen.**
+
+### G253 (1.249.0): Rundgang als Testnutzer
+
+Mit Bildern vom Fenster, auf einem Rechner von GitHub, mit erfundenen Fällen. Abgeschickt wurde nichts.
+
+**Anfänger, ohne Stellaris, Mod und KI**
+
+- **Hängen geblieben: im ersten Schritt.** Fehlen die Ordner, waren „Letzte Aktion“ und die Knöpfe für Bilder unten abgeschnitten, sogar in der üblichen Fenstergröße. Hinrollen ging nicht. **Behoben:** Der Schritt rollt jetzt, auch mit der Tabulatortaste.
+- Die Meldung „Dieser Bericht ist noch nicht gemeldet“ blieb unten stehen, wenn man zurückging. **Behoben.**
+- Im englischen Beitrag standen deutsche Anführungszeichen. **Behoben.**
+
+**Beta-Tester, nur mit ChatGPT**
+
+- **Testplan:** In einem niedrigen Fenster blieb für die Beschreibung des Punkts kein Platz, man sah nur den Titel. **Behoben.** Das kam erst mit G248 dazu.
+- Suche, Klick auf einen Treffer, „Kein Fehler, ein Vorschlag“ und der Vergleich gingen ohne Rückfragen.
+- **Nicht geprüft:** eine echte Anfrage an ChatGPT. Dazu fehlt das Okay von Grinsel, es kostet Kontingent.
+
+**Entwickler**
+
+- Die Rückfrage vor dem Kopieren nannte die Quelle auf Englisch („development“). **Behoben.**
+- „1 Änderungen betreffen“ heißt jetzt „1 Änderung betrifft“.
+- „Berichte holen“ und „mehrere analysieren“ habe ich nur bis zum letzten Klick angesehen, nicht mit echtem Netz oder echter KI.
+
+**Nur Tastatur, und „Bei Farbschwäche“**
+
+- Mit der Tabulatortaste kommt man im Anfänger-Modus und in der Fehlersuche durch alle Felder, im Kreis und in der Reihenfolge des Fensters. Escape schließt die Einstellungen.
+- Bei „Bei Farbschwäche“ trägt nirgends die Farbe allein: Die KIs unten haben ● und ○, die Status sind Wörter.
+
+**Größeres, nicht gebaut**
+
+1. **Reiter abgeschnitten:** Ist das Fenster nur 1000 breit, steht bei „Experte“ in der runden Form „Fehlersu“, „Testm“, „Bugrep“. Neun Reiter passen dort nicht. Möglich wären schmalere Reiter ohne Symbol oder ein Menü „Mehr“.
+2. **Zwei Knöpfe für dasselbe:** Im letzten Schritt des Anfänger-Modus stehen „✓ Fertig“ neben dem Link und „✓ Bericht abschließen“ unten. Einer würde genügen. Welcher soll bleiben?
+3. **Bugreport im kleinen Fenster:** Vom Beitrag ist dort nur eine Zeile zu sehen, der große Rest sind Knöpfe.
+
+**Sprachen:** Alle neuen Texte dieser Runde gibt es jetzt in allen zehn Sprachen, dazu der neue Abschnitt der Anleitung. Übersetzt von einer KI, von keinem Muttersprachler gelesen. Unsicher bin ich beim Walisischen.
+
+**Sicherheit**
+
+- **Gefunden und behoben:** der Verweis auf einen anderen Rechner in einer fremden Mod, siehe G250.
+- Der Entwicklungsstand geht nicht hinaus, siehe G249. Protokoll, Problem-Meldung und Kopieren sind einzeln getestet.
+- Neue Wege ins Netz gibt es in Teil C nicht.
+
+### Testliste für Spock, das Wichtigste zuerst
+
+1. **Dein eigener Fall mit fremdem Link (G235):** Einen Testfall anlegen, den Link eines fremden Berichts eintragen. Erwartet: eine Frage mit drei Antworten, und es geht nichts hinaus. Danach „Falscher Link“.
+2. **ChatGPT (G245):** ⚙ Einstellungen, KI, „🧭 Experte einrichten …“, ChatGPT. Steht dort „bereit“, eine kurze Analyse mit ChatGPT starten. Vorher muss eine Rückfrage kommen. **Das hat noch niemand echt ausprobiert.**
+3. **KIs wählen (G244):** In den Einstellungen Claude abwählen. Erwartet: Claude verschwindet überall, auch unten in der Leiste.
+4. **Vergleich (G250):** Mod-Versionen, links Workshop, rechts Beta, „▶ Was ist neu?“. Danach „📋 Zusammenfassung …“. Es muss gewarnt werden, dass die Beta nicht öffentlich ist.
+5. **Entwickler (G249):** ⚙ Einstellungen, „Ich bin“: Entwickler. Unter „Ordner“ den Entwicklungsstand eintragen. In einem Testfall den Namen des Repos in die Beschreibung schreiben und „Ins Berichte-Repo melden …“ bis zur Vorschau gehen. **Beim Absenden muss es ablehnen.** Bitte mit einem erfundenen Fall, falls doch etwas schiefgeht.
+6. **Anfänger (G236, G241, G253):** Stufe Anfänger, Fenster klein ziehen, einen Bericht bis zum letzten Schritt schreiben. „✓ Bericht abschließen“ ohne Link muss sagen, was fehlt.
+7. **Treffer (G248):** Einen alten Fall laden, nicht neu suchen, auf einen Treffer klicken. Rechts muss die Stelle stehen.
+8. **Testplan (G248):** Die Grenze über der Notiz ziehen, Fenster schließen, wieder öffnen. Die Höhe muss bleiben.
+9. **Texte (G247):** Texte & Vorschau, links am Feld Französisch wählen und nach einem Wort suchen.
+10. **Webseite (G248):** auf dem Handy eine lange Seite öffnen und rollen. Unten rechts muss „↑“ kommen.
+
+**Damit ist Runde 33 gebaut.** Offen sind eure Antworten zu G251 (Testpool), G252 (Zugang für KIs) und den drei Punkten oben.
+
+Noch ein Hinweis für das Berichte-Repo: In `convo/README.md` und `tools/argus.py` steht der alte Name des Repos. Die Links leiten weiter, es eilt also nicht.

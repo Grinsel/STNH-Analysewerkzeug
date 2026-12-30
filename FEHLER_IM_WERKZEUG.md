@@ -13,12 +13,12 @@ Die Überschriften sind immer dieselben (`trouble.HEADS`), leere Teile fehlen:
 | Version | erste Zeile: Version von A.R.G.U.S. Danach System, Python, Tk und Stand der Mod |
 | Kind of problem | crash, error, wrong, hang, unclear oder wish |
 | What I wanted to do, What happened, What I expected | vom Tester geschrieben |
-| Fingerprint | Fehlerart, Datei, Funktion und eine Prüfsumme daraus. Gleiche Fehler haben dieselbe, auch über Versionen hinweg |
+| Fingerprint | Fehlerart, Datei, Funktion und eine Prüfsumme daraus. Gleiche Fehler haben dieselbe, auch über Versionen hinweg. Bei einem Hänger beginnt sie mit „Hang“ und nennt die Stelle, an der das Fenster stand |
 | Error report | vermutliche Ursache, harte Abstürze, Hänger, Programmfehler mit Datei und Zeile, neueste unten. Bei einem Hänger steht unter „Zustand“, was Windows über das Fenster wusste. Steht das Fenster nur in `mainloop`, lief kein eigener Code |
 | Setup check | Ordner, Git, KI, Wörterbücher, Platz und Fälle |
 | Settings | nur Einstellungen, die das Verhalten ändern |
 | AI | welche KI auf welchem Weg, mit Modell |
-| Last steps | die letzten Knöpfe, Tasten und Reiter, ohne getippten Text |
+| Last steps | Knöpfe, Tasten, Reiter und Meldungen dieser Sitzung, soweit Platz ist. Meldungen stehen nur als Vorlage da: „…“ ist ein Titel, Name oder Pfad, „(16 Zeichen)“ eine Meldung ohne feste Vorlage |
 | Open case, Last AI request | nur, wenn der Tester sie mitgegeben hat |
 
 `<path>`, `<name>`, `<address>`, `<mail>` und `<secret>` stehen für Angaben, die das Werkzeug herausgenommen hat. Frage nicht danach, sie werden nicht gebraucht.

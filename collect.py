@@ -197,7 +197,7 @@ class Window(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, text="Anlegen", style="Accent.TButton", command=self.go)
         self.btn.pack(side="right")
-        ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.lbl = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
         self.lbl.pack(side="left", fill="x", expand=True)
         if waiting := [g for g in found if not g.ready]:

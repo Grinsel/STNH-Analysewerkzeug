@@ -40,7 +40,7 @@ Dans **⚙ Réglages**, à **Version du mod**, tu choisis la Bêta ou la version
 |---|---|
 | Forum | `stnh_bugs_forum`, le bouton **↗ Forum** l’ouvre |
 | Rapport | identique, avec la ligne « Mod Edition: Public (Steam Workshop) » |
-| « Versions du mod », « À retester ? » | masqués, il n’y a pas d’historique des changements |
+| « À retester ? » | masqués, il n’y a pas d’historique des changements |
 | « Partie commencée avec » | reste vide, à saisir à la main si tu le sais |
 
 Partout où les guides disent « Bêta », c’est sinon la version choisie qui est visée.
@@ -303,8 +303,12 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
 
 ## 11. Versions du mod
 
-Onglet **🔄 Versions du mod**, Bêta seulement. **▶ Quoi de neuf ?** compare deux versions Bêta à partir de l’historique Git (lecture seule, Fork n’a pas besoin d’être ouvert). Par défaut, c’est ta dernière version installée contre l’actuelle.
+L’onglet **🔄 Versions du mod** montre ce qui diffère entre deux éditions du mod. À gauche et à droite, tu choisis une source et un état : Workshop, bêta et, pour les développeurs, le dossier de publication et l’état de développement. **▶ Quoi de neuf ?** les compare, en lecture seule, Fork n’a pas besoin d’être ouvert. Par défaut, pour la bêta, c’est ta dernière version installée contre l’actuelle, sinon le Workshop contre la plus récente sur ton PC.
 
+- Si une source a un historique Git, ses derniers états sont dans la liste, y compris ceux d’autres branches. Sans Git, il n’y a que le dossier tel qu’il est maintenant, et l’outil compare fichier par fichier.
+- S’il manque un dossier, c’est indiqué en haut. **⚙ Indiquer les dossiers …** t’y mène.
+- **📋 Résumé …** copie une version courte en anglais, par exemple pour Discord : ce qui est nouveau, ce qui est corrigé selon le statut et ce qui n’existe encore qu’en développement. Si un des côtés n’est pas public, l’outil demande avant.
+- Les rapports du dépôt de rapports qui citent un endroit modifié sont affichés avec leur numéro. Modifié ne veut pas dire corrigé, seul le statut le dit.
 - La comparaison porte sur les événements, les objets de script et les clés de texte, pas sur les lignes. Un clic montre l’ancien et le nouveau.
 - **Concerne** montre en haut ce qui touche tes cas (archivés compris) : peut-être qu’un bug est corrigé.
 - Nouvelle partie ? Certains changements n’agissent pas dans une partie en cours. Pour les cartes, « Nouvelle partie nécessaire » ; pour les empires prédéfinis, les systèmes de départ, les origines et les événements qui ne tournent qu’au début de la partie, « Nouvelle partie probablement nécessaire ». La seconde est une supposition. S’il n’y a rien, l’outil ne le sait pas. Sur le cas, il y a pour cela la case **Nécessite une nouvelle partie** (rapport de bug et « 💬 Développeur … »). Dans « Rapports », 🆕 précède alors le statut.

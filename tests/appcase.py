@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import attach  # noqa: E402
 import cloud  # noqa: E402
+import codexcli  # noqa: E402
 import gui  # noqa: E402
 import hardware  # noqa: E402
 import locate  # noqa: E402
@@ -107,7 +108,7 @@ class AppCase(unittest.TestCase):
         cfg |= {"mod_root": self.mods[locate.BETA], "mod_beta": self.mods[locate.BETA], "mod_public": self.mods[locate.PUBLIC],
                 "mode": "experte", "choose_level": False, "setup_seen": True, "ask_costs": False, "last_mod_version": "aaaa1111", "last_mod_version_public": "bbbb2222"}
         for target, name, value in ((attach.Cli, "find", staticmethod(lambda: "")), (cloud, "_vaults", {k: NoKey("Test") for k in cloud.PROVIDERS}), (gui, "APP_DIR", base), (gui, "CONFIG_FILE", base / "e.json"), (gui.App, "CASES", base / "faelle"),
-                                    (gui.App, "SUGGESTIONS", base / "vorschlaege"), (gui.App, "refresh_engines", lambda s: None),
+                                    (gui.App, "SUGGESTIONS", base / "vorschlaege"), (gui.App, "refresh_engines", lambda s: None), (codexcli, "state", lambda exe=None: codexcli.MISSING),
                                     (hardware, "cards", lambda: ["Karte A, 12 GB, driver 1"]), (hardware, "memory", lambda: "64 GB"),
                                     (gui.App, "state", lambda s, *a: "normal"), (gui.locate, "settings", lambda c: {}),
                                     (gui.locate, "editions", lambda d: {}), (gui.brand, "relink", lambda which: False)):

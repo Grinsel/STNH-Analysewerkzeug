@@ -111,6 +111,18 @@ def answers(rows: list[dict], known: list[cs.Case], done, me: str = "") -> list[
     return sorted(out.values(), key=lambda a: (a.day[6:], a.day[3:5], a.day[:2], a.row["number"]), reverse=True)
 
 
+def why_none(rows: list[dict], known: list[cs.Case], done, me: str = "") -> str:
+    """Warum „Antworten“ leer ist, mit Zahlen: So ist zu sehen, dass nichts übersehen wurde."""
+    team = [(r, n) for r in rows if isinstance(r.get("notes"), list) for n in r["notes"] if isinstance(n, dict) and n.get("team") is True]
+    if not team:
+        return "Im Berichte-Repo hat noch niemand aus dem Team etwas geschrieben."
+    mine = [(r, n) for r, n in team if me and " ".join(online.text(n.get("by"), 40).split()).lower() == me.lower()]
+    rest = [(r, n) for r, n in team if (r, n) not in mine]
+    strange = sum(r.get("kind") != "bug" or pullcase.same(r, known) is None for r, n in rest)
+    return " ".join(tr(x) for x in (f"Keine neue Antwort. Nachgesehen: {len(team)} Kommentare aus dem Team.", f"Von dir selbst: {len(mine)}." if mine else "",
+                                    f"Zu Berichten ohne eigenen Fall hier: {strange}." if strange else "", f"Schon im Verlauf, abgelehnt oder nur ein Befehl: {len(rest) - strange}." if len(rest) > strange else "") if x)
+
+
 def _talked(c: cs.Case) -> set[str]:
     try:
         return {" ".join(x["q"].split()) for x in devtalk.clean(json.loads(c.file.read_text(encoding="utf-8")).get("dialog"))}
@@ -206,6 +218,7 @@ class Store:
         self.links = {str(k): v for k, v in part("links").items() if isinstance(v, dict) and isinstance(v.get("no"), int)}      # Link -> {no, who, title, names}
         self.decided = {str(k): v for k, v in part("decided").items() if isinstance(v, dict)}
         self.when = str(d.get("when") or "")
+        self.published = [v for v in d.get("published") or [] if isinstance(v, str)] if isinstance(d.get("published"), list) else []      # Versionen der öffentlichen Fassung
         self.me = str(d.get("me") or "")                     # Name bei GitHub von der letzten Anmeldung, damit eigene Kommentare auch ohne sie erkannt werden
         self.heard = {str(x) for x in d["heard"]} if isinstance(d.get("heard"), list) else set()      # Kommentare, die erledigt sind
         self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich
@@ -214,7 +227,7 @@ class Store:
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"when": self.when, "links": self.links, "decided": self.decided, "last": self.last, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"when": self.when, "published": self.published, "links": self.links, "decided": self.decided, "last": self.last, "me": self.me, "heard": sorted(self.heard)}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
         except OSError:                                      # dann gilt es nur bis zum Schließen
             pass
@@ -230,7 +243,7 @@ class Store:
 
     def of(self, c: cs.Case) -> dict | None:
         """Was das Repo zu diesem Fall kennt."""
-        return next((self.links[k] for x in (c.link, c.report) if x and (k := flat(x)) in self.links), None)
+        return next((self.links[k] for x in (c.report, c.link) if x and (k := flat(x)) in self.links), None)
 
     def like(self, about: set[str], link: str = "") -> dict | None:
         """Bericht mit demselben Event oder Schlüssel, aber einem anderen Beitrag."""
@@ -267,6 +280,23 @@ def fetch() -> tuple[list[dict], str]:
     except (TypeError, ValueError):
         when = ""
     return rows, when
+
+
+def editions_known(app, get=online.published) -> None:
+    """Welche Versionen sind veröffentlicht? Still, neben dem Abgleich. Klappt es nicht, gilt die Liste vom letzten Mal."""
+    def work():
+        try:
+            got = get()
+        except online.NotThere:
+            return
+
+        def keep():
+            if got and got != app.repo.published:
+                app.repo.published = got
+                app.repo.save()
+            app.ask_what_it_is()
+        app.q.put(("callback", keep))
+    threading.Thread(target=work, daemon=True).start()
 
 
 def at_start(app, get=fetch):
@@ -402,6 +432,8 @@ class Window(tk.Toplevel):
             return
         self.rows, when = got
         self.app.repo.take(self.rows, when)
+        if self.get is fetch:                                # Tests reichen eigene Zeilen herein und gehen nie ins Netz
+            editions_known(self.app)
         self.lbl.configure(text="Gelesen wird nur die öffentliche Seite des Berichte-Repos, ohne Anmeldung." + (f" Stand der Seite: {when}." if when else ""))
         self.app.refresh_cases()
         self.app.cases_page.fill()
@@ -424,6 +456,8 @@ class Window(tk.Toplevel):
         for a in self.told_me:
             self.talk.insert("", "end", iid=a.id, values=(f"#{a.row['number']}", a.case.title, a.who, a.day, tr(devtalk.ARTS[a.art][0]), " ".join(a.text.split())[:160]))
         self.lbl_me.configure(text=" ".join(tr(x) for x in ("Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen.", "" if app.repo.me else "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.") if x))
+        if not self.told_me:
+            self.lbl_me.configure(text=why_none(self.rows, app.known_cases, app.repo.heard, app.repo.me))
         for r, like in d.new:
             self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), tr(status(r)), like))
         for x in self.shown():
@@ -561,11 +595,15 @@ class Window(tk.Toplevel):
     def push(self):
         """Den eigenen Status öffentlich machen, auch für mehrere. Anmeldung, Rechte und die Rückfrage stehen im nächsten Fenster."""
         import statuspush
-        sel = [x for x in self.chosen() if x.mine in SHOWN]
-        if not sel or self.busy or self.app.locked:
+        import whose
+        own = [x for x in self.chosen() if not whose.strange(self.app, x.case.id)]
+        sel = [x for x in own if x.mine in SHOWN]
+        if self.busy or self.app.locked:
             return None
-        less = len(self.chosen()) - len(sel)
-        self.told.configure(text=f"{less} davon haben einen Status, den das Repo nicht kennt." if less else "")
+        less, alien = len(own) - len(sel), len(self.chosen()) - len(own)
+        self.told.configure(text=" ".join(tr(x) for x in (f"{less} davon haben einen Status, den das Repo nicht kennt." if less else "", f"{alien} davon zeigen auf den Bericht von jemand anderem, dorthin geht kein Status." if alien else "") if x))
+        if not sel:
+            return None
         return statuspush.Window(self.app, self, [statuspush.Item(x.case.id, x.row["number"], x.case.title, x.theirs, x.mine) for x in sel], self.account, lambda: self.winfo_exists() and self.fill())
 
     def put_off(self):

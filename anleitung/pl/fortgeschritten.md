@@ -40,7 +40,7 @@ W **⚙ Ustawienia**, w polu **Wersja moda**, wybierasz betę albo publiczną we
 |---|---|
 | Forum | `stnh_bugs_forum`, otwiera je przycisk **↗ Forum** |
 | Zgłoszenie | takie samo, z wierszem „Mod Edition: Public (Steam Workshop)” |
-| „Wersje moda”, „Przetestować ponownie?” | ukryte, nie ma historii zmian |
+| „Przetestować ponownie?” | ukryte, nie ma historii zmian |
 | „Zapis rozpoczęty na” | zostaje puste, wpisz ręcznie, jeśli to wiesz |
 
 Jeśli w instrukcjach jest „beta”, poza tym chodzi o wybraną wersję.
@@ -303,8 +303,12 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
 
 ## 11. Wersje moda
 
-Karta **🔄 Wersje moda**, tylko beta. **▶ Co nowego?** porównuje dwie wersje beta z historii Git (tylko odczyt, Fork nie musi być otwarty). Domyślnie jest to twoja ostatnio zainstalowana wersja wobec aktualnej.
+Karta **🔄 Wersje moda** pokazuje, czym różnią się dwa wydania moda. Po lewej i po prawej wybierasz źródło i stan: Workshop, beta oraz, dla twórców, folder do publikacji i stan rozwojowy. **▶ Co nowego?** porównuje je, tylko odczyt, Fork nie musi być otwarty. Domyślnie w becie jest to twoja ostatnio zainstalowana wersja wobec aktualnej, a poza tym Workshop wobec najnowszej na twoim PC.
 
+- Jeśli źródło ma historię Git, jego ostatnie stany są na liście, także te z innych gałęzi. Bez Gita jest tam tylko folder taki, jaki jest teraz, a narzędzie porównuje plik po pliku.
+- Jeśli brakuje folderu, u góry jest napisane którego. **⚙ Podaj foldery …** prowadzi tam.
+- **📋 Podsumowanie …** kopiuje krótką wersję po angielsku, na przykład na Discorda: co jest nowe, co według statusu jest naprawione i co na razie istnieje tylko w wersji rozwojowej. Jeśli jedna strona nie jest publiczna, narzędzie najpierw pyta.
+- Zgłoszenia z repozytorium zgłoszeń, które wymieniają zmienione miejsce, są pokazane z numerem. Zmienione nie znaczy naprawione, mówi o tym tylko status.
 - Porównywane są wydarzenia, obiekty skryptów i klucze tekstów, a nie wiersze. Kliknięcie pokazuje stare i nowe.
 - **Dotyczy** pokazuje na górze to, co należy do twoich spraw (także zarchiwizowanych): być może jakiś błąd jest naprawiony.
 - Nowa gra? Niektóre zmiany nie działają na trwającym zapisie. Przy mapach widać „Potrzebna nowa gra”, przy gotowych imperiach, układach startowych, pochodzeniach i wydarzeniach działających tylko na początku gry „Pewnie potrzebna nowa gra”. To drugie to przypuszczenie. Jeśli nic tam nie ma, narzędzie tego nie wie. Przy sprawie służy do tego pole **Wymaga nowej gry** (zgłoszenie błędu i „💬 Deweloper …”). W „Zgłoszenia” przed statusem stoi wtedy 🆕.

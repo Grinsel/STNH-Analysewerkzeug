@@ -228,29 +228,52 @@ class Box(tk.Frame):
 
 
 class Dots:
-    """Kleine farbige Marken links in einer Spalte. Eine Tabelle von Tk kann nur ganze Zeilen färben, darum liegen sie darüber."""
+    """Kleine farbige Marken links in einer Spalte. Eine Tabelle von Tk kann nur ganze Zeilen färben, darum liegen sie darüber.
+    Beim Scrollen sind sie weg, bis die Tabelle steht: Sie kämen sonst immer einen Augenblick zu spät und lägen auf der falschen Zeile."""
+    REST = 120                                           # Millisekunden Ruhe, dann sind sie wieder da
 
     def __init__(self, tree: ttk.Treeview, column: str, size: int, colour):
         """colour(Zeile) -> Farbe oder leer"""
         self.tree, self.column, self.size, self.colour, self._job = tree, column, size, colour, None
         self.marks: list[tk.Frame] = []
+        self.at: dict[str, tuple] = {}                       # Stand der Rollbalken
         tree.dots = [*getattr(tree, "dots", ()), self]       # die Tabelle sagt Bescheid, wenn sich ihre Spalten verschieben
         for name in ("yscrollcommand", "xscrollcommand"):
             old = tree.cget(name)
 
-            def moved(*a, old=old):
+            def moved(*a, old=old, name=name):
                 if old:
                     tree.tk.call(*tree.tk.splitlist(old), *a)
-                self.later()
+                if self.at.get(name) not in (None, a):       # wirklich gescrollt, nicht nur neu gemeldet
+                    self.hide()
+                else:
+                    self.later()
+                self.at[name] = a
             tree.configure(**{name: moved})
         tag = f"Dots{id(self)}"
         tree.bindtags((*tree.bindtags(), tag))
         for seq in ("<Configure>", "<ButtonRelease-1>", "<Map>"):
             tree.bind_class(tag, seq, lambda e: self.later())
+        first = f"DotsFirst{id(self)}"                       # vor der Tabelle selbst: Wenn sie rollt, sind die Marken schon weg
+        tree.bindtags((first, *tree.bindtags()))
+        tree.bind_class(first, "<MouseWheel>", self._wheel)
 
     def later(self):
         if self._job is None:
             self._job = self.tree.after(30, self.place)
+
+    def hide(self):
+        """Sofort weg, und erst wieder da, wenn die Tabelle eine Weile steht."""
+        for m in self.marks:
+            m.place_forget()
+        if self._job is not None:
+            self.tree.after_cancel(self._job)
+        self._job = self.tree.after(self.REST, self.place)
+
+    def _wheel(self, e):
+        top, bottom = self.tree.yview()
+        if not e.state & 1 and (e.delta > 0 and top > 0 or e.delta < 0 and bottom < 1):      # am Ende der Liste rollt nichts
+            self.hide()
 
     def place(self):
         self._job = None

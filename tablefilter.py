@@ -113,7 +113,7 @@ class Name(tk.Toplevel):
         self.lbl.pack(anchor="w", pady=(4, 8))
         self.btn = ttk.Button(f, text="Speichern", style="Accent.TButton", command=self.save)
         self.btn.pack(side="right")
-        ttk.Button(f, text="Abbrechen", command=self.destroy).pack(side="right", padx=6)
+        ttk.Button(f, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=6)
         self.var.trace_add("write", lambda *_: self.look())
         self.bind("<Return>", lambda e: self.save())
         self.bind("<Escape>", lambda e: self.destroy())

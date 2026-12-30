@@ -74,6 +74,8 @@ table{border-collapse:collapse;min-width:60%}
 th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 10px;border-bottom:1px solid var(--line)}
 thead th{background:var(--soft)}
 thead:has(th:empty:first-child:last-child){display:none}
+.up{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;text-decoration:none;background:var(--card);color:inherit;border:1px solid var(--line);box-shadow:0 2px 8px #0005}
+.up[hidden]{display:none}
 .foot{max-width:1240px;margin:auto;padding:0 16px 32px;display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mut);font-size:.92rem}
 
 @media(max-width:900px){
@@ -86,4 +88,4 @@ main{padding:4px 16px 24px}
 h1{font-size:1.5rem}
 }
 @media(max-width:600px){#lang div{right:auto;left:0}.top .home{flex-basis:calc(100% - 60px)}}
-@media print{.top nav,#lang,#theme,aside,.here,.foot{display:none}.both{display:block}main{border:0;box-shadow:none}}
+@media print{.top nav,#lang,#theme,aside,.here,.foot,.up{display:none}.both{display:block}main{border:0;box-shadow:none}}

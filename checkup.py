@@ -23,6 +23,7 @@ from tkinter import ttk
 
 import cases as cs
 import cloud
+import codexcli
 import lang
 import locate
 import places
@@ -57,6 +58,7 @@ class Setup:
     cloud: list[tuple[str, bool]] = field(default_factory=list)      # KI im Internet, Schlüssel hinterlegt?
     spell: bool = True                           # eingeschaltet?
     books: list[str] = field(default_factory=list)
+    codex: object = None                         # codexcli.state, None = nicht nachsehen. Es startet Codex für eine kurze Probe, fragt aber nichts
     ai: bool = True                              # Stufe „Experte“? Sonst fragt hier niemand nach Ollama oder Claude
 
 
@@ -109,7 +111,8 @@ def mod(s: Setup):
 
 
 def models(s: Setup):
-    if not s.ai:
+    use = s.cfg.get("ai_use")
+    if not s.ai or isinstance(use, dict) and use.get("ollama") is False:      # der Tester will keine lokale KI
         return
     url = str(s.cfg.get("ollama_url") or "")
     found, ms = tags(url)
@@ -137,8 +140,16 @@ def assistants(s: Setup):
     # KI außerhalb dieses PCs. Gefragt wird keine
     if not s.ai:
         return
-    yield Row(GOOD, "Claude Code", "gefunden, nicht gefragt") if s.claude else Row(NONE, "Claude Code", "nicht eingerichtet")
+    use = s.cfg.get("ai_use") if isinstance(s.cfg.get("ai_use"), dict) else {}
+    if use.get("claude") is not False:
+        yield Row(GOOD, "Claude Code", "gefunden, nicht gefragt") if s.claude else Row(NONE, "Claude Code", "nicht eingerichtet")
+    if s.codex and use.get("chatgpt") is not False:
+        said = s.codex()
+        yield Row(GOOD, "ChatGPT", "Codex gefunden, angemeldet und sicher eingegrenzt, nicht gefragt") if not said else Row(NONE, "ChatGPT", {
+            "signed_out": "Codex ist nicht angemeldet, dafür „codex login“ eingeben", "unsafe": "Windows kann Codex auf diesem PC nicht sicher eingrenzen, darum bleibt es aus"}.get(said, "nicht eingerichtet"))
     for name, has_key in s.cloud:
+        if use.get(name.lower()) is False:
+            continue
         yield Row(GOOD, name, "Schlüssel hinterlegt, nicht gefragt") if has_key else Row(NONE, name, "nicht eingerichtet")
 
 
@@ -216,7 +227,7 @@ class Window(tk.Toplevel):
             b.configure(state="disabled")
         self.show()
         words = app.spell.words
-        s, run = Setup(dict(app.cfg), app.model(), app.app_dir, app.CASES, app.version_now(), self.claude, [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else [], ai=app.expert), self.run
+        s, run = Setup(dict(app.cfg), app.model(), app.app_dir, app.CASES, app.version_now(), self.claude, [(p.name, cloud.ready(p.id)) for p in cloud.PROVIDERS.values()], app.spell.on, sorted(words.books) if words else [], codex=codexcli.state, ai=app.expert), self.run
 
         def work():
             for r in rows(s):

@@ -185,7 +185,12 @@ class MiniGit:
         ref = (self.d / "HEAD").read_text(encoding="utf-8").strip()
         if not ref.startswith("ref:"):
             return ref
-        name = ref[4:].strip()
+        return self.ref(ref[4:].strip())
+
+    def ref(self, name: str) -> str:
+        """Commit zu refs/heads/… oder refs/remotes/…. Der Name kann aus einer fremden Mod stammen: Er führt nie aus dem Repo heraus, schon gar nicht auf einen anderen Rechner."""
+        if not re.fullmatch(r"refs/[^\\:]+", name) or ".." in name:
+            raise KeyError(name)
         p = self.d / name
         if p.is_file():
             return p.read_text(encoding="utf-8").strip()
@@ -194,14 +199,45 @@ class MiniGit:
                 return line.split()[0]
         raise KeyError(name)
 
+    def branches(self) -> dict[str, str]:
+        """Zweige mit ihrem Commit, zuletzt geänderte zuerst. Steht derselbe Commit auch beim Server, genügt der eigene Name."""
+        got: dict[str, str] = {}
+        try:
+            for line in (self.d / "packed-refs").read_text(encoding="utf-8").splitlines():
+                if m := re.fullmatch(r"([0-9a-f]{40}) refs/((?:heads|remotes)/.+)", line):
+                    got[m[2]] = m[1]
+        except OSError:
+            pass
+        for kind in ("heads", "remotes"):
+            for f in (self.d / "refs" / kind).rglob("*"):
+                if f.is_file() and re.fullmatch(r"[0-9a-f]{40}", text := f.read_text(encoding="utf-8", errors="replace").strip()):
+                    got[f.relative_to(self.d / "refs").as_posix()] = text
+        out: dict[str, str] = {}
+        for name, sha in sorted(got.items()):                # heads kommt vor remotes
+            if not name.endswith("/HEAD") and sha not in out.values():
+                out[name.split("/", 1)[1]] = sha
+        when = {}
+        for name, sha in out.items():
+            try:
+                when[name] = self.commit(sha)["time"]
+            except (OSError, KeyError, ValueError, zlib.error, IndexError):
+                when[name] = 0.0
+        return {n: out[n] for n in sorted(out, key=lambda n: -when[n])[:20]}
+
 
 def _mini(mod_root: Path) -> MiniGit | None:
     d = Path(mod_root) / ".git"
     return MiniGit(d) if d.is_dir() else None
 
 
+def own(git: Path) -> bool:
+    """Ein gewöhnlicher Verlauf in seinem eigenen Ordner. Verweise nach draußen könnten in einer fremden Mod auf einen anderen Rechner zeigen, dorthin geht git.exe nie.
+    Solche Repos liest MiniGit, das ihnen nicht folgt."""
+    return git.is_dir() and not any((git / x).exists() for x in ("commondir", "objects/info/alternates", "objects/info/http-alternates"))
+
+
 def _git(mod_root: Path, *args) -> str:
-    exe = find_git() if (Path(mod_root) / ".git").exists() else ""      # ohne Verlauf (Steam-Fassung) gar nicht erst ein Programm starten
+    exe = find_git() if own(Path(mod_root) / ".git") else ""      # ohne Verlauf (Steam-Fassung) gar nicht erst ein Programm starten
     if not exe:
         return ""
     flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
@@ -249,7 +285,7 @@ def reflog(mod_root: Path) -> list[tuple[float, str]]:
                 res.append((float(head[-2]), head[1]))
     except (OSError, ValueError):
         pass
-    return sorted(res)
+    return sorted(res, key=lambda x: x[0])               # in derselben Sekunde gilt die Reihenfolge der Datei
 
 
 def subject_of(mod_root: Path, sha: str) -> str:

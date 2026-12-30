@@ -3,7 +3,10 @@ Was nicht eingerichtet ist, ist ausgegraut, und ein Klick darauf sagt, was fehlt
 
   lacks    was fehlt für diese KI? Name des Schritts in „Experte einrichten“, leer = nichts
   Button   Knopf, der eine KI braucht. Er sperrt sich selbst, solange sie fehlt, und wird von allein wieder benutzbar
+  Pair     zwei Knöpfe für dieselbe Aufgabe, lokal und Claude. Hat der Tester eine Reihenfolge festgelegt, steht dort seine Hauptkraft und daneben ein Menü mit den übrigen
   answer   kleines Fenster: Das fehlt, und hier geht es zum passenden Schritt
+
+Welche KI hinter einem Knopf steckt, sagt ais.pick. Benutzt der Tester diese KI nicht, ist der Knopf nicht grau, sondern weg (gate, siehe level.Shelf).
 
 Solange noch gesucht wird, ist nichts grau. Gefragt wird hier keine KI, es zählt nur, was die Suche beim Start, nach ↻ oder in „Experte einrichten“ gefunden hat.
 """
@@ -12,7 +15,9 @@ from __future__ import annotations
 import tkinter as tk
 from tkinter import ttk
 
+import ais
 import cloud
+from lang import tr
 from tips import Tip
 
 PICTURE = "picture"                              # Bild lesen: das Bildmodell oder Claude
@@ -21,38 +26,61 @@ SAYS = {
     "model": ("Es ist kein lokales Modell da.", "Ollama läuft, aber es hat noch kein Modell. Das Modell ist die eigentliche KI."),
     "picture": ("Das Bildmodell fehlt.", "Es liest den Text aus deinen Bildern vor. Mit Claude Code ginge es auch, das fehlt ebenfalls."),
     "claude": ("Claude Code ist nicht eingerichtet.", "Claude Code ist ein Programm von Anthropic und braucht ein bezahltes Konto."),
+    "chatgpt_missing": ("Codex ist nicht eingerichtet.", "Codex ist das Programm von OpenAI, mit dem das Werkzeug ChatGPT fragt. Es braucht ein bezahltes ChatGPT-Konto. Ohne geht weiter „Prompt kopieren“ und „KI-Antwort einfügen“."),
+    "chatgpt_signed_out": ("Codex ist nicht angemeldet.", "Öffne die Eingabeaufforderung, gib „codex login“ ein und melde dich im Browser an. Danach hier auf ↻ klicken. Das Werkzeug sieht dein Passwort nie."),
+    "chatgpt_unsafe": ("Codex lässt sich auf diesem PC nicht sicher eingrenzen.", "Das Werkzeug fragt ChatGPT nur, wenn Windows dafür sorgt, dass es nur Mod, Spiel und Fallordner lesen kann. Dafür braucht es Windows 11 mit Version 24H2 oder neuer und ein aktuelles Codex. „Prompt kopieren“ und „KI-Antwort einfügen“ gehen weiter."),
     "gemini": ("Für Gemini fehlt der Schlüssel.", "Den Schlüssel trägst du unter ⚙ Einstellungen, „KI“ ein."),
 }
 
 
 def lacks(app, engine: str) -> str:
     """Schritt aus setupwin.STEPS, leer = bereit oder noch nicht nachgesehen."""
-    if engine in cloud.PROVIDERS:
+    if ais.online(engine):
         return "" if cloud.ready(engine) else engine
     if not app.engines_known:
         return ""
+    if engine == ais.CHATGPT:
+        return f"chatgpt_{app.codex_state}" if app.codex_state else ""
     models, claude = app._engines
     local = "" if models else "model" if app.ollama_runs else "ollama"
     if engine == PICTURE:
-        return "" if claude or app.has_vision() else "ollama" if local == "ollama" else PICTURE
-    return ("" if claude else "claude") if engine == "claude" else local
+        return "" if claude and ais.used(app, ais.CLAUDE) or app.has_vision() else "ollama" if local == "ollama" else PICTURE
+    return ("" if claude else engine) if engine == ais.CLAUDE else local
 
 
 class Button(ttk.Button):
-    """needs: „ollama“, „claude“, „picture“ oder der Name eines Anbieters. why(): sonstiger Grund, warum er gerade gesperrt ist, leer = keiner"""
+    """needs: „ollama“, „claude“, „picture“ oder der Name eines Anbieters. why(): sonstiger Grund, warum er gerade gesperrt ist, leer = keiner
+    other: Text für eine andere KI, ihr Name kommt in Klammern dahinter. Ohne ihn wird „Claude“ im Text durch ihren Namen ersetzt. fixed: bleibt bei dieser KI, was auch immer der Tester wählt."""
 
-    def __init__(self, parent, app, needs: str, **kw):
-        self.app, self.needs, self.want = app, needs, str(kw.pop("state", "normal"))
+    def __init__(self, parent, app, needs: str, other: str = "", fixed: bool = False, **kw):
+        self.app, self.usual, self.other, self.fixed, self.want = app, needs, other, fixed or needs == PICTURE, str(kw.pop("state", "normal"))
+        self.needs, self.own_text = needs, str(kw.get("text", ""))
         self.why = lambda: ""
         super().__init__(parent, **kw)
         self._tip = Tip(self, "")
         app.ai_parts.append(self)
         self.bind("<Destroy>", lambda e: e.widget is self and self in app.ai_parts and app.ai_parts.remove(self), add="+")
         self.bind("<Button-1>", self._clicked, add="+")
+        self.follow()
         self.show()
+
+    def gate(self) -> bool:
+        return bool(self.needs) and (self.needs == PICTURE and (ais.used(self.app, ais.LOCAL) or bool(ais.boss(self.app))) or ais.used(self.app, self.needs))
+
+    def follow(self) -> None:
+        """Nach einem Wechsel in den Einstellungen: andere KI, anderer Text."""
+        if self.fixed:
+            return
+        self.needs = ais.pick(self.app, self.usual)
+        if self.needs and self.own_text:
+            super().configure(text=self.own_text if self.needs == self.usual else f"{'🖥' if ais.local(self.needs) else '☁'}  {tr(self.other)} ({named(self.needs)})" if self.other else ais.say(self.own_text, self.needs))
 
     def configure(self, cnf=None, **kw):
         """state ist nur der Wunsch: Fehlt die KI, bleibt der Knopf gesperrt."""
+        if "text" in kw:
+            self.own_text = str(kw["text"])
+            if self.needs not in ("", self.usual):           # der Text nennt noch die KI von immer
+                kw["text"] = ais.say(self.own_text, self.needs)
         if "state" in kw:
             self.want = str(kw["state"])
             kw["state"] = self._state()
@@ -65,7 +93,7 @@ class Button(ttk.Button):
 
     @property
     def lacking(self) -> str:
-        return lacks(self.app, self.needs)
+        return lacks(self.app, self.needs) if self.needs else ""
 
     def show(self) -> None:
         super().configure(state=self._state())
@@ -82,6 +110,59 @@ class Button(ttk.Button):
         elif not self.app._busy and (why := self.why()):
             self.after_idle(lambda: self.app.notice("Dieser Knopf geht gerade nicht", why))
         return None
+
+
+def named(engine: str) -> str:
+    """So steht sie auf einem Knopf."""
+    return tr("lokal") if ais.local(engine) else a.name if (a := ais.get(engine)) else engine
+
+
+class Pair:
+    """first: Knopf für die lokale KI oder die Hauptkraft. second: Claude, solange es keine eigene Reihenfolge gibt. more: alle übrigen, nur mit eigener Reihenfolge."""
+
+    def __init__(self, parent, app, local: str, claude: str, go, menu: bool = True):
+        """local, claude: die beiden Texte. go(KI)"""
+        self.app, self.texts, self.go = app, (local, claude), go
+        self.first = Button(parent, app, ais.LOCAL, fixed=True, text=local, command=lambda: go(self.first.needs))
+        self.second = Button(parent, app, ais.CLAUDE, fixed=True, text=claude, command=lambda: go(self.second.needs))
+        self.more = ttk.Menubutton(parent, text="Andere KI")
+        self.more.menu = tk.Menu(self.more, tearoff=False)
+        self.more.menu.configure(postcommand=self._fill)
+        self.more.configure(menu=self.more.menu)
+        self.parts = (self.first, self.second, *((self.more,) if menu else ()))
+        self.first.gate = lambda: bool(self.first.needs) and ais.used(app, self.first.needs)
+        self.second.gate = lambda: not ais.ranked(app) and ais.used(app, ais.CLAUDE)
+        self.more.gate = lambda: bool(self.rest())
+        self.first.follow = self.follow
+        self.follow()
+
+    def rest(self) -> list[str]:
+        return ais.order(self.app)[1:] if ais.ranked(self.app) else []
+
+    def text(self, engine: str) -> str:
+        return self.texts[0] if ais.local(engine) else ais.say(self.texts[1], engine)
+
+    def follow(self) -> None:
+        rows = ais.order(self.app)
+        self.first.needs = (rows[0] if rows else "") if ais.ranked(self.app) else ais.LOCAL
+        if self.first.needs:
+            ttk.Button.configure(self.first, text=self.text(self.first.needs))
+
+    def _fill(self):
+        m, p = self.more.menu, self.app.pal
+        m.delete(0, "end")
+        m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
+        for e in self.rest():
+            gone = lacks(self.app, e)
+            m.add_command(label=tr(self.text(e)), command=(lambda gone=gone: answer(self.app, gone, self.more.winfo_toplevel())) if gone else lambda e=e: self.go(e),
+                          state="disabled" if str(self.first.want) == "disabled" and not gone else "normal")
+
+    def place(self, shelf, **how) -> None:
+        """Nebeneinander packen und gleich zeigen, was gebraucht wird."""
+        for w in self.parts:
+            w.pack(side="left", **how)
+        shelf.add(*self.parts)
+        shelf.show(shelf.on)
 
 
 class Answer(tk.Toplevel):
@@ -112,7 +193,7 @@ class Answer(tk.Toplevel):
     def go(self):
         import setupwin
         self.destroy()
-        setupwin.show(self.app, self.key)
+        setupwin.show(self.app, "chatgpt" if self.key.startswith("chatgpt") else self.key)
 
 
 def answer(app, key: str, over: tk.Misc | None = None) -> Answer | None:

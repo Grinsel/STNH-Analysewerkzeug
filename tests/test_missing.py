@@ -39,7 +39,7 @@ class Missing(AppCase):
         self.app.ollama_runs = runs
         self.app._on_engines((models, claude))
         self.app.cloud_changed()
-        return {"ollama": local, "claude": by_claude, aibutton.PICTURE: picture, "gemini": gemini}
+        return {"ollama": local, "claude": by_claude, aibutton.PICTURE: picture, "gemini": gemini, "chatgpt": "chatgpt_missing"}
 
     def parts(self) -> list:
         return [b for b in self.app.ai_parts if b.want == "normal"]
@@ -51,7 +51,7 @@ class Missing(AppCase):
 
     def test_exactly_the_right_ones_are_grey_and_every_click_answers(self):
         app = self.app
-        self.assertEqual({b.needs for b in app.ai_parts}, {"ollama", "claude", aibutton.PICTURE, "gemini"})
+        self.assertEqual({b.needs for b in app.ai_parts}, {"ollama", "claude", aibutton.PICTURE, "chatgpt", "gemini"})
         for name in STATES:
             lacking = self.put(name)
             for b in self.parts():
@@ -77,14 +77,14 @@ class Missing(AppCase):
                     win = aibutton.answer(app, aibutton.lacks(app, engine))
                     win.btn.invoke()
                     step = next(w for w in app.winfo_children() if isinstance(w, setupwin.Window))
-                    self.assertEqual((win.winfo_exists(), step.key), (0, key))
+                    self.assertEqual((win.winfo_exists(), step.key), (0, "chatgpt" if engine == "chatgpt" else key))      # dort steht hinter dem Namen, was genau fehlt
                     step.close()
 
     def test_nothing_is_grey_before_anyone_has_looked(self):
         app = self.app
         self.assertFalse(app.engines_known)
         self.assertFalse([b for b in self.parts() if b.needs != "gemini" and b.instate(["disabled"])])      # der Knopf für Gemini ist ohne Schlüssel gar nicht zu sehen
-        self.assertIn("wird geprüft", app.lbl_ollama.cget("text"))
+        self.assertIn("wird geprüft", app.badge_said["ollama"])
 
     def test_a_state_set_elsewhere_does_not_wake_it(self):
         b = self.app.btn_bug_local

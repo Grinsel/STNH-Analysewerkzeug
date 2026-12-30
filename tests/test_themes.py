@@ -1,4 +1,6 @@
 """Tests für die Farbdesigns: Ist alles lesbar? Start: python -m unittest discover tests"""
+import ast
+import re
 import json
 import sys
 import tempfile
@@ -33,6 +35,24 @@ class Themes(unittest.TestCase):
             pairs += [(k, p[k], [p["bg"], p["field"]]) for k in ("muted", "accent", "ok", "bad", "warn")]
             bad += [(name, k, b, round(contrast(c, b), 1)) for k, c, backs in pairs for b in backs if contrast(c, b) < need]
         self.assertEqual(bad, [])
+
+    def test_the_coloured_buttons_are_readable(self):
+        for safe in (False, True):
+            with mock.patch.object(look.glance, "safe", safe):
+                for back in look.stop():
+                    self.assertGreaterEqual(contrast(look.STOP_INK, back), 7, (safe, back))
+        for back in (look.CALL, look.CALL_LIT):
+            self.assertGreaterEqual(contrast(look.CALL_INK, back), 7)
+
+    def test_every_button_that_ends_or_deletes_is_wine_red(self):
+        """Auch ein neuer: „Abbrechen“, „Anhalten“, „Verwerfen“, „Löschen“. „Schließen“ bleibt neutral."""
+        word, wrong = re.compile(r"(?:⏹|🗑)?\s*(?:Abbrechen|Anhalten|Verwerfen|Löschen|Nach dies\w+ \w+ anhalten)\b|🗑$"), []
+        for f in sorted(Path(look.__file__).parent.glob("*.py")):
+            for call in (n for n in ast.walk(ast.parse(f.read_text(encoding="utf-8"))) if isinstance(n, ast.Call) and getattr(n.func, "attr", "") == "Button"):
+                got = {k.arg: k.value.value for k in call.keywords if isinstance(k.value, ast.Constant)}
+                if isinstance(text := got.get("text"), str) and (word.match(text) is not None or text == "Schließen") and (text != "Schließen") != (got.get("style") in look.STOPS):
+                    wrong.append((f.name, call.lineno, text))
+        self.assertEqual(wrong, [])
 
     def test_themes_are_complete(self):
         self.assertEqual(set(look.THEMES), set(look.THEME_NAMES))

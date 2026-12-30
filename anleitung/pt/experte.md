@@ -25,7 +25,7 @@ Neste nível você pode escrever no seu idioma, o relatório é traduzido no fin
 
 ## 1. Configurar Especialista
 
-Na primeira vez que você muda para “Especialista”, a janela “Configurar Especialista” abre sozinha. Depois, você a encontra em **⚙ Configurações** → **IA** → **🧭 Configurar Especialista …**. Um clique embaixo em **○ Ollama desligado** ou **○ Claude Code ausente** abre direto o passo certo. Ela tem cinco passos: Ollama, modelo local, modelo de imagem, Claude Code e Gemini.
+Na primeira vez que você muda para “Especialista”, a janela “Configurar Especialista” abre sozinha. Depois, você a encontra em **⚙ Configurações** → **IA** → **🧭 Configurar Especialista …**. Embaixo, na janela principal, aparece cada IA que você usa, com o seu estado. Um clique no nome abre direto o passo certo. Ela tem seis passos: Ollama, modelo local, modelo de imagem, Claude Code, ChatGPT e Gemini.
 
 - Cada passo mostra “✓ já existe”, “– falta” ou “pulado”. **Pular** sempre funciona, e **Verificar de novo** olha o que já está presente. O “Especialista” também funciona totalmente sem IA.
 - Você mesmo instala os programas pela página oficial, o botão a abre. A ferramenta não instala nada e não faz login por você em lugar nenhum. Modelos, ela só baixa com um clique.

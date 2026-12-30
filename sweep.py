@@ -41,6 +41,7 @@ import nature
 import origins
 import places
 import aibutton
+import ais
 import proof
 import report as rp
 import textrefs
@@ -63,7 +64,7 @@ MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Prot
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil zu einem Verdacht
 STAGES = (cards.FOUND, *cards.LOCAL.values(), *SAYS)         # Filter „Stand“: wo eine Karte gerade ist
-PROVEN = {verdicts.CLAUDE: "AI", verdicts.HAND: "the tester", verdicts.TEST: "a test in the game", verdicts.DEV: "the developers"}
+PROVEN = {verdicts.CLAUDE: "AI", verdicts.OTHER: "AI", verdicts.HAND: "the tester", verdicts.TEST: "a test in the game", verdicts.DEV: "the developers"}
 QUOTE, EXCUSED = "Zitat falsch", "nachweislich falsch"        # warum eine Behauptung der KI nicht zählt
 CHECK = 5                                        # Zeilen je Anfrage an Claude: Es sieht zu jeder selbst in den Dateien nach
 SIZE, MOST = 10, 13                              # Einträge je Häppchen; mehr nur, um Stufen nicht zu trennen
@@ -316,11 +317,12 @@ class State:
                                "name": area.said(world, "german", t.base) or area.said(world, "english", t.base)}
         self.save()
 
-    def judged(self, got: list[tuple]) -> None:
-        """Urteile von Claude dort festhalten, wo der Verdacht steht. Wird der Eintrag neu geprüft, fallen sie mit ihm weg."""
+    def judged(self, got: list[tuple], engine: str = ais.CLAUDE) -> None:
+        """Urteile von Claude oder einer anderen KI dort festhalten, wo der Verdacht steht. Wird der Eintrag neu geprüft, fallen sie mit ihm weg."""
+        other = {} if engine == ais.CLAUDE else {"by": verdicts.OTHER}
         for g, said, why in got:
             for r in g.rows:
-                r["claude"] = r["found"]["claude"] = {"says": said, "why": why}
+                r["claude"] = r["found"]["claude"] = {"says": said, "why": f"{ais.get(engine).name}: {why}" if other else why} | other
         self.save()
 
 
@@ -440,11 +442,12 @@ def draft(area, g: Group, version: str, edition: str) -> dict:
     """Beschreibung deutsch, Bericht englisch. Ein Verdacht bleibt als solcher zu erkennen."""
     sure, first, many = g.level == SURE and not g.same_text, g.rows[0], len(g.rows) > 1
     shown = g.rows[:15]
+    far = first.get("model") in {a.name for a in ais.table().values() if not ais.local(a.id)}      # hat eine KI im Internet den Verdacht gemeldet?
     desc = [f"{g.kind}: {g.title}", "", "Von der Großprüfung ohne KI gefunden, steht so in den Dateien." if sure else
-            ("Verdacht aus der Großprüfung, ohne KI gefunden" if g.own else "Verdacht der lokalen KI aus der Großprüfung") + (f", {'von Claude gegengeprüft' if g.by == verdicts.CLAUDE else 'Urteil: ' + g.by}: {g.says}. {g.said.get('why', '')}" if g.says else ", noch nicht bestätigt."), ""]
+            ("Verdacht aus der Großprüfung, ohne KI gefunden" if g.own else f"Verdacht von {first['model']} aus der Großprüfung" if far else "Verdacht der lokalen KI aus der Großprüfung") + (f", {'von Claude gegengeprüft' if g.by == verdicts.CLAUDE else 'Urteil: ' + g.by}: {g.says}. {g.said.get('why', '')}" if g.says else ", noch nicht bestätigt."), ""]
     desc += [f"- {r['key']} ({r['place']}): {r['note']}" + (f" Zitat: {r['quote']}" if r.get("quote") else "") + (f"\n  Die lokale KI meldet dasselbe: {r['also']}" if r.get("also") else "") for r in shown]
     desc += [f"- dazu {len(g.rows) - len(shown)} weitere"] if len(g.rows) > len(shown) else []
-    source = "found by a script check" if sure else "suspicion raised by " + ("a script check" if g.own else "a small local AI") + (f", confirmed by {('an ' if g.own else 'a second ') * (g.by == verdicts.CLAUDE)}{PROVEN[g.by]}" if g.says == SAYS[0] else ", not confirmed yet")
+    source = "found by a script check" if sure else "suspicion raised by " + ("a script check" if g.own else f"an AI ({first['model']})" if far else "a small local AI") + (f", confirmed by {('an ' if g.own else 'a second ') * (g.by == verdicts.CLAUDE)}{PROVEN[g.by]}" if g.says == SAYS[0] else ", not confirmed yet")
     problem = [f"{area.ENGLISH}{'s' if many else ''}: {source}."]
     problem += [f"- `{r['key']}` ({r['place']}): {r['english']}" for r in shown] + ([f"- and {len(g.rows) - len(shown)} more"] if len(g.rows) > len(shown) else [])
     file, _, line = first["place"].rpartition(":")
@@ -479,7 +482,7 @@ class Window(tk.Toplevel):
     def __init__(self, app):
         super().__init__(app)
         self.app, self.found, self.world = app, [], None
-        self.stop = False
+        self.stop, self.empty = False, ""
         self.title("MIDAS – Großprüfung")
         brand.dress(self, "midas")
         s = app.scale
@@ -498,9 +501,11 @@ class Window(tk.Toplevel):
         self.cmb_area.pack(side="left", padx=(4, 10))
         self.btn_sure = ttk.Button(row, text="▶ Prüfen, ohne KI", style="Accent.TButton", command=self.run)
         self.btn_sure.pack(side="left")
-        self.btn_ai = aibutton.Button(row, app, "ollama", text="🖥 Mit der lokalen KI prüfen", command=self.run_ai)
+        self.btn_ai = aibutton.Button(row, app, "ollama", other="Verdachtsfälle suchen", text="🖥 Mit der lokalen KI prüfen", command=self.run_ai)
         self.btn_ai.pack(side="left", padx=6)
-        self.btn_stop = ttk.Button(row, text="⏹ Nach diesem Häppchen anhalten", command=self.halt, state="disabled")
+        app.shelf.add(self.btn_ai)
+        self.counting = False                                # zählt gerade, wie viele Anfragen es würden
+        self.btn_stop = ttk.Button(row, text="⏹ Nach diesem Häppchen anhalten", style="Stop.TButton", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left")
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="right")
@@ -550,6 +555,14 @@ class Window(tk.Toplevel):
         self.btn_one.pack(side="left", padx=(6, 0))
         self.btn_claude = aibutton.Button(low, app, "claude", text="☁ Von Claude gegenprüfen", command=self.run_claude, state="disabled")
         self.btn_claude.pack(side="left", padx=6)
+
+        def follow():
+            self.btn_claude.needs = self.checker()
+            self.btn_claude.configure(text=self.btn_claude.own_text)
+        self.btn_claude.follow = follow
+        follow()
+        app.shelf.add(self.btn_claude)
+        app.shelf.show(app.shelf.on)
         self.btn_judge = tip(ttk.Button(low, text="✎ Urteil eintragen …", command=lambda: Judge(self), state="disabled"), "Für Funde, die außerhalb von MIDAS geprüft wurden, und für sichere, die kein Fehler sind")
         self.btn_judge.pack(side="left", padx=(0, 6))
         self.var_count = tk.StringVar(self)
@@ -619,18 +632,18 @@ class Window(tk.Toplevel):
     def tell_state(self, extra: str = ""):
         st, version, self.extra = self.state_, rp.mod_hash(self.app.version), extra
         done = sum(1 for i in st.items.values())
-        text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit der lokalen KI." if self.area.CHECKS else f"{st.total} Einträge geprüft ohne KI. Mehr braucht es in diesem Bereich nicht."] if st.version else ["Noch nichts geprüft."]
+        text = [f"{st.total} Einträge geprüft ohne KI, {done} davon auch mit einer KI." if self.area.CHECKS else f"{st.total} Einträge geprüft ohne KI. Mehr braucht es in diesem Bereich nicht."] if st.version else ["Noch nichts geprüft."]
         if st.version and not st.sure:
             text.append("Ohne KI wurde hier nichts gefunden.")
-        if self.world is not None and not self.running and not extra and (n := len(packs(st.todo(self.area, self.world))) + len(st.open_cards(self.app.model()))):      # rechnet über alle Einträge, darum nicht mitten im Lauf
+        if self.world is not None and not self.running and not extra and (n := len(packs(st.todo(self.area, self.world))) + len(st.open_cards(self.asker))):      # rechnet über alle Einträge, darum nicht mitten im Lauf
             pace = self.app.cfg.get("sweep_pace")
-            secs = pace.get(self.app.model(), 0) if isinstance(pace, dict) else 0
-            text.append(f"Mit der lokalen KI wären es noch {n} Häppchen, etwa {max(1, round(n * secs / 60))} Minuten." if secs else f"Mit der lokalen KI wären es noch {n} Häppchen. Wie lange das etwa dauert, steht nach dem ersten da.")
+            secs = pace.get(self.asker, 0) if isinstance(pace, dict) else 0
+            text.append(f"Mit {self.asker} wären es noch {n} Anfragen." if self.engine and not ais.local(self.engine) else "" if not self.engine else f"Mit der lokalen KI wären es noch {n} Häppchen, etwa {max(1, round(n * secs / 60))} Minuten." if secs else f"Mit der lokalen KI wären es noch {n} Häppchen. Wie lange das etwa dauert, steht nach dem ersten da.")
         if st.version and st.skipped:
             text.append(tr(getattr(self.area, "SKIPPED", "Abgeschaltet und deshalb nicht geprüft: {}.")).replace("{}", str(st.skipped)))
         if st.version and version and st.version != version:
             text.append(f"Der Stand ist von Mod-Version {st.version}, jetzt gibt es {version}. Neu geprüft wird nur, was sich geändert hat.")
-        self.var_state.set("\n".join(text + ([extra] if extra else [])))
+        self.var_state.set("\n".join([x for x in text if x] + ([extra] if extra else [])))
         self.bar.configure(maximum=max(1, st.asked or st.total), value=done)
 
     def _look(self):
@@ -700,10 +713,23 @@ class Window(tk.Toplevel):
         app = self.app
         if not self._ready():
             return
-        if not app.engine_ready("ollama"):
-            self.tell_state("Es ist kein lokales Modell da. Läuft Ollama?")
+        engine = self.engine
+        here = ais.local(engine)
+        if not app.engine_ready(engine):
+            self.tell_state(ais.missing(engine))
             return
-        self.stop, area, model = False, self.area, app.model()
+        area, model, self.empty = self.area, self.asker, ""
+        if not here:                                         # erst zählen, dann fragen: Jedes Häppchen ist eine Anfrage
+            if self.world is None:
+                self._count()
+                return
+            n = len(packs(self.state_.todo(area, self.world))) + len(self.state_.open_cards(model))
+            if not n:
+                self.tell_state("Für die KI ist hier nichts mehr zu tun.")
+                return
+            if not messagebox.askyesno("Mit KI prüfen", "\n\n".join(tr(x) for x in (costs.text(n, "", engine), "Es können etwas mehr werden, wenn eine Antwort nicht zu brauchen ist.", "Nach jeder Anfrage wird gespeichert. Du kannst jederzeit anhalten und später dort weitermachen.")), default="no", parent=self):
+                return
+        self.stop = False
         playing = lambda: winhelp.running("stellaris.exe")
 
         def say(text: str, short: str):
@@ -717,7 +743,7 @@ class Window(tk.Toplevel):
             count, left, spent, failed, silent = len(queue), len(queue), 0.0, 0, 0
             self.idle = not queue
             while queue and not self.stop and not app._cancel:
-                while playing() and not self.stop and not app._cancel:
+                while here and playing() and not self.stop and not app._cancel:
                     say("Wartet, solange Stellaris läuft. Danach geht es von selbst weiter.", "MIDAS wartet auf das Ende von Stellaris")
                     for _ in range(self.WAIT * 5):
                         if self.stop or app._cancel:
@@ -730,8 +756,11 @@ class Window(tk.Toplevel):
                 say(f"Häppchen {min(count, count - left + 1)} von {count}{rest}. Gespeichert wird nach jedem.", f"MIDAS: {min(count, count - left + 1)} von {count}")
                 t0, card = time.time(), cards.load(pack["card"]) if isinstance(pack, dict) else None
                 try:
-                    answer = complete("ollama", cards.prompt(MARK, area.NAME, area.CONTEXT, card, lang.ANSWER_IN[lang.current]) if card else prompt(area, world, pack))
+                    answer = complete(engine, cards.prompt(MARK, area.NAME, area.CONTEXT, card, lang.ANSWER_IN[lang.current]) if card else prompt(area, world, pack))
                     failed = 0
+                except costs.UsedUp as exc:                  # was fertig ist, steht schon im Zwischenstand
+                    self.empty, self.stop = str(exc), True
+                    break
                 except Exception:  # noqa: BLE001
                     failed += 1
                     if app._cancel or failed >= 2:           # beim zweiten Mal in Folge liegt es nicht am Häppchen
@@ -754,10 +783,52 @@ class Window(tk.Toplevel):
                     app.q.put(("callback", lambda secs=round(spent / (count - left), 1): self._pace(model, secs)))
                 app.q.put(("callback", self._more))
             return f"{silent}"
-        app._ai_case, app._extra_dirs = "", []
-        app.run_ai("ollama", "", self.raw, self.badge, self._ai_done, job=job, apart=True, beside=("MIDAS benutzt gerade die lokale KI. Danach geht es wieder.", "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
+        app._ai_case, app._extra_dirs, app._paid = "", [], set() if here else {engine}      # gefragt wurde gerade
+        app.run_ai(engine, "", self.raw, self.badge, self._ai_done, job=job, apart=True, beside=("MIDAS benutzt gerade die lokale KI. Danach geht es wieder." if here else ais.say("MIDAS fragt gerade Claude. Danach geht es wieder.", engine), "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
 
-    # ---------- Schritt 3: Claude, nur auf Knopfdruck ----------
+    @property
+    def engine(self) -> str:
+        """Wer nach Verdachtsfällen sucht: die lokale KI oder die Hauptkraft des Testers."""
+        return ais.pick(self.app, ais.LOCAL)
+
+    @property
+    def asker(self) -> str:
+        """Unter diesem Namen stehen ihre Funde und die Trefferquote."""
+        return self.app.model() if ais.local(self.engine) or not self.engine else ais.get(self.engine).name
+
+    def checker(self) -> str:
+        """Wer die Verdachtsfälle nachprüft: eine zweite KI, die nicht auf diesem PC läuft. Gibt es nur eine, prüft sie selbst nach."""
+        app = self.app
+        if not ais.ranked(app) and ais.used(app, ais.CLAUDE):
+            return ais.CLAUDE
+        far = [e for e in ais.order(app) if not ais.local(e)]
+        two = [e for e in far if e != self.engine]
+        return next((e for e in two if ais.there(app, e)), "") or next((e for e in far if ais.there(app, e)), "") or (far[0] if far else "")
+
+    def _count(self):
+        """Mod einlesen, damit die Zahl der Anfragen vor der Rückfrage feststeht."""
+        if self.counting:
+            return
+        self.counting = True
+        self.tell_state("Zähle zuerst, wie viele Anfragen es werden …")
+
+        def work():
+            try:
+                self._build()
+                why = ""
+            except Exception as exc:  # noqa: BLE001
+                why = str(exc)
+            self.app.q.put(("callback", lambda: counted(why)))
+
+        def counted(why: str):
+            self.counting = False
+            if self.winfo_exists():
+                self.tell_state(why)
+                if not why and not self.app._busy:
+                    self.run_ai()
+        threading.Thread(target=work, daemon=True).start()
+
+    # ---------- Schritt 3: Claude oder eine andere KI, nur auf Knopfdruck ----------
     def doubtful(self) -> list[Group]:
         """Markierte Zeilen mit Verdacht, zu denen es noch kein Urteil gibt. Dazu je Regel ein paar, zu denen die lokale KI „nein“ sagt."""
         mine = [g for g in self.chosen() if g.level == MAYBE and not g.says]
@@ -771,12 +842,13 @@ class Window(tk.Toplevel):
         app, area, rows = self.app, self.area, self.doubtful()
         if not rows or not self._ready():
             return
-        if not app.engine_ready("claude"):
-            self.tell_state("Claude Code wurde nicht gefunden.")
+        engine = self.checker()
+        if not app.engine_ready(engine):
+            self.tell_state(ais.missing(engine))
             return
         n, extra = self.requests(len(rows)), len(rows) - sum(g.level == MAYBE and not g.says for g in self.chosen())
-        if not messagebox.askyesno("Von Claude gegenprüfen", f"Markierte Zeilen mit Verdacht: {len(rows) - extra}\n" + (f"Dazu Stichproben, zu denen die lokale KI „nein“ sagt: {extra}\n" if extra else "") + f"Anfragen an Claude: {n}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. "
-                                   "Nach jeder Anfrage wird gespeichert.", default="no", parent=self):
+        if not messagebox.askyesno(ais.say("Von Claude gegenprüfen", engine), ais.say(f"Markierte Zeilen mit Verdacht: {len(rows) - extra}\n" + (f"Dazu Stichproben, zu denen die lokale KI „nein“ sagt: {extra}\n" if extra else "") + f"Anfragen an Claude: {n}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. "
+                                   "Nach jeder Anfrage wird gespeichert.", engine), default="no", parent=self):
             return
         self.stop, wanted = False, [self._id(g) for g in rows]
         self.empty = ""
@@ -788,21 +860,21 @@ class Window(tk.Toplevel):
             for k, pack in enumerate(parts, 1):
                 if self.stop or app._cancel:
                     break
-                text = f"Claude prüft: Anfrage {k} von {len(parts)}."
+                text = ais.say(f"Claude prüft: Anfrage {k} von {len(parts)}.", engine)
                 app.q.put(("callback", lambda text=text, k=k: (app.side_tell(f"MIDAS: {k} von {len(parts)}"), self.winfo_exists() and self.tell_state(text))))
                 try:
-                    answer = complete("claude", second_prompt(area, world, pack))
+                    answer = complete(engine, second_prompt(area, world, pack), **({"look": lambda answer: True} if ais.online(engine) else {}))
                 except costs.UsedUp as exc:                  # was fertig ist, steht schon im Zwischenstand
                     self.empty = str(exc)
                     break
-                self.state_.judged(second(pack, answer))
+                self.state_.judged(second(pack, answer), engine)
                 app.q.put(("callback", self._more))
             return ""
-        app._ai_case, app._extra_dirs, app._paid = "", [], {"claude"}      # gefragt wurde gerade
-        app.run_ai("claude", "", self.raw, self.badge, lambda _: self._claude_done(wanted), job=job, apart=True, reads=True,
-                   beside=("MIDAS fragt gerade Claude. Danach geht es wieder.", "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
+        app._ai_case, app._extra_dirs, app._paid = "", [], {engine}      # gefragt wurde gerade
+        app.run_ai(engine, "", self.raw, self.badge, lambda _: self._claude_done(wanted, engine), job=job, apart=True, reads=True,
+                   beside=(ais.say("MIDAS fragt gerade Claude. Danach geht es wieder.", engine), "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
 
-    def _claude_done(self, wanted: list[str]):
+    def _claude_done(self, wanted: list[str], engine: str = ais.CLAUDE):
         if not self.winfo_exists():
             return
         self.badge.configure(text="")
@@ -813,7 +885,7 @@ class Window(tk.Toplevel):
         text = f"Claude: {done.count(SAYS[0])} bestätigt, {done.count(SAYS[1])} widerlegt, {done.count(SAYS[2])} unklar."
         if left:
             text += f" Übrig sind {len(left)}, sie sind markiert. Ein Klick auf „☁ Von Claude gegenprüfen“ macht dort weiter."
-        self.tell_state("\n".join(x for x in (tr(self.empty), tr(text)) if x))
+        self.tell_state("\n".join(x for x in (tr(self.empty), ais.say(tr(text), engine)) if x))
         self.show()
 
     def _pace(self, model: str, secs: float):
@@ -831,16 +903,17 @@ class Window(tk.Toplevel):
     def _ai_done(self, silent: str):
         if not self.winfo_exists():
             return
-        left = self.world and len(self.state_.todo(self.area, self.world)) + len(self.state_.open_cards(self.app.model()))
+        left = self.world and len(self.state_.todo(self.area, self.world)) + len(self.state_.open_cards(self.asker))
         self.badge.configure(text="")
         self.regroup()
         n = sum(g.level != SURE and not g.says for g in self.found)
         if self.idle and not left:                           # sonst sähe es aus, als wäre nichts passiert
-            self.tell_state("Die lokale KI ist fertig. Für den einen Verdachtsfall: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“." if n == 1 else
+            said = lambda text: ais.say(text, self.checker()) if ais.local(self.engine) else ais.say(tr(text), self.checker()).replace(tr("Die lokale KI"), ais.get(self.engine).name)
+            self.tell_state(said("Die lokale KI ist fertig. Für den einen Verdachtsfall: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“." if n == 1 else
                             f"Die lokale KI ist fertig. Für die {n} Verdachtsfälle: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“." if n else
-                            "Die lokale KI ist fertig, und kein Verdachtsfall wartet auf ein Urteil.")
+                            "Die lokale KI ist fertig, und kein Verdachtsfall wartet auf ein Urteil."))
             return
-        self.tell_state((f"Angehalten. Übrig sind {left} Einträge, ein Klick macht dort weiter." if self.stop else
+        self.tell_state("\n".join(tr(x) for x in (self.empty,) if x) + ("\n" if self.empty else "") + tr(f"Angehalten. Übrig sind {left} Einträge, ein Klick macht dort weiter." if self.stop else
                          f"Fertig, aber zu {left} Einträgen kam keine brauchbare Antwort. Ein Klick fragt nur nach diesen." if left else "Fertig. Alle Einträge sind geprüft."))
 
     # ---------- Tabelle ----------
@@ -1052,7 +1125,7 @@ class Judge(tk.Toplevel):
         low.pack(fill="x", pady=(12, 0))
         self.btn = ttk.Button(low, text="Speichern", style="Accent.TButton", command=self.save)
         self.btn.pack(side="right")
-        ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.bind("<Escape>", lambda e: self.destroy())
         self.bind("<Return>", lambda e: self.save())
         app.apply_theme()

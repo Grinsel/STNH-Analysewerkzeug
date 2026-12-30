@@ -19,6 +19,7 @@ class State:
     front: bool = False                          # ein eigenes Fenster ist im Vordergrund
     small: bool = False                          # alle eigenen Fenster sind minimiert
     idle: float = -1                             # Sekunden seit der letzten Eingabe am PC, -1 = unbekannt
+    windows: int = 0                             # so viele eigene Fenster sind zu sehen, auch die von Windows (Dateiauswahl, Rückfrage)
     owner: int = 0                               # Fenster, zu dem das Menü gehört
 
     @property
@@ -67,7 +68,7 @@ def look(thread: int) -> State | None:
                 shown.append(bool(u.IsIconic(hwnd)))
             return True
         u.EnumThreadWindows(thread, each(one), 0)
-        got.small = bool(shown) and all(shown)
+        got.small, got.windows = bool(shown) and all(shown), len(shown)
         last = Input(size=ctypes.sizeof(Input))
         if u.GetLastInputInfo(ctypes.byref(last)):
             got.idle = ((k.GetTickCount() - last.time) & 0xFFFFFFFF) / 1000      # der Zähler fängt nach 49 Tagen neu an

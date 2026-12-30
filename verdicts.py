@@ -12,8 +12,10 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+import ais
+
 YES, NO, OPEN = "bestätigt", "widerlegt", "unklar"
-DEV, TEST, HAND, CLAUDE = SOURCES = ("Entwickler", "Test im Spiel", "Tester", "Claude")      # bei Widerspruch gilt, was weiter vorn steht
+DEV, TEST, HAND, CLAUDE, OTHER = SOURCES = ("Entwickler", "Test im Spiel", "Tester", "Claude", "andere KI")      # bei Widerspruch gilt, was weiter vorn steht
 RIGHT = ("bestätigt", "angenommen", "in Entwicklung behoben", "teilweise behoben", "Tester sagt: behoben", "behoben")
 WRONG = ("abgelehnt", "so gewollt")
 OWN = "ohne KI"                                  # statt eines Modells
@@ -102,7 +104,7 @@ class Rate:
         return f"{100 * self.yes / self.judged:.0f} %" if self.judged >= ENOUGH else ""
 
     def text(self, model: str) -> str:
-        who = "Ohne KI gefundene Verdachtsfälle" if model == OWN else f"Lokale KI, {model or '?'}"
+        who = "Ohne KI gefundene Verdachtsfälle" if model == OWN else model if model in {a.name for a in ais.table().values()} else f"Lokale KI, {model or '?'}"
         return (f"{who}: {self.yes} von {self.judged} geprüften Funden bestätigt" + (f" ({self.percent})" if self.percent else "") + f", {self.no} widerlegt"
                 + (f", {self.unclear} unklar" if self.unclear else "") + ".")
 

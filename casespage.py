@@ -21,9 +21,11 @@ import modnews
 import newgame
 import proof
 import aibutton
+import ais
 import report as rp
 import merge
 import pullcase
+import refuse
 import reposync
 import retest
 import retested
@@ -89,20 +91,27 @@ class CasesPage:
         many.add(self.btn_add)
         self.btn_again = tip(ttk.Button(many, text=retested.BUTTON, command=self.tested, state="disabled"), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit")
         many.add(self.btn_again)
-        self.btn_many_local = aibutton.Button(many, app, "ollama", text="🖥  Lokal analysieren", command=lambda: self.analyse("ollama"))
+        self.many_ai = aibutton.Pair(many, app, "🖥  Lokal analysieren", "☁  Mit Claude analysieren", self.analyse)
+        self.btn_many_local, self.btn_many_claude = self.many_ai.first, tip(self.many_ai.second, "Ohne Prüfer")
         self.model = ""                                     # leer = wie oben eingestellt
         self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
         self.cmb_model.log_name = "Modell"
         self.cmb_model.bind("<<ComboboxSelected>>", lambda e: self._model_chosen())
         self.cmb_review = ttk.Combobox(many, state="readonly", width=11)
         self.cmb_review.log_name = "Prüfer"
-        many.add(self.btn_many_local, ttk.Label(many, text="Modell:"), self.cmb_model, ttk.Label(many, text="Prüfer:"), self.cmb_review)
-        self.btn_many_claude = tip(aibutton.Button(many, app, "claude", text="☁  Mit Claude analysieren", command=lambda: self.analyse("claude")), "Ohne Prüfer")
+        with_model, with_review = (ttk.Label(many, text="Modell:"), self.cmb_model), (ttk.Label(many, text="Prüfer:"), self.cmb_review)
+        for w in with_model:
+            w.gate = lambda: ais.used(app, ais.LOCAL)
+        for w in with_review:
+            w.gate = lambda: bool(ais.order(app))
+        for g in ((self.btn_many_local,), with_model, with_review):
+            many.add(*g)
         self.btn_triage = ttk.Button(many, text="⚖ Vorsortieren …", command=self.presort)
         self.btn_merge = ttk.Button(many, text="⧉ Zusammenlegen …", command=self.join)
-        for b in (self.btn_many_claude, self.btn_triage, self.btn_merge):
+        self.btn_triage.gate = lambda: bool(ais.order(app))
+        for b in (self.btn_many_claude, self.many_ai.more, self.btn_triage, self.btn_merge):
             many.add(b)
-        app.shelf.add(self.btn_many_local, self.btn_many_claude, self.btn_triage)
+        app.shelf.add(*self.many_ai.parts, *with_model, *with_review, self.btn_triage)
         many.hint = ttk.Label(many, style="Muted.TLabel", justify="left", text=self.MARK_AI)
         many.show(False)
         # Bitte nachtesten: gemeldete Fälle, deren Dateien sich seit der Meldung geändert haben
@@ -161,11 +170,17 @@ class CasesPage:
         self.cmb_set.set("")
         i = self.cmb_review.current()
         self.cmb_review.configure(values=[tr(x) for x in self.REVIEWS])
-        self.cmb_review.current(i if i >= 0 else 1)
+        self.cmb_review.current(i if 0 <= i < len(self.REVIEWS) else int(self.REVIEWS[1] == "lokal" and not ais.ranked(self.app)))
         self.show_models()
 
     # ---------- Modell und Prüfer für die Reihe ----------
-    REVIEWS = ("ohne", "lokal", "automatisch", "Claude")
+    @property
+    def REVIEWS(self) -> tuple[str, ...]:                    # noqa: N802
+        return ("ohne", *self.app.REVIEWERS)
+
+    def ais_changed(self):
+        self.cmb_review.configure(values=[tr(x) for x in self.REVIEWS])
+        self.cmb_review.current(0)
 
     def show_models(self):
         """Vorbelegt ist das oben rechts eingestellte Modell. Eine eigene Wahl hier gilt nur für die markierten Entwürfe."""
@@ -241,7 +256,7 @@ class CasesPage:
 
     def _who(self, c: cs.Case) -> str:
         """Von wem ist die Meldung? Der Name aus dem Repo steht nur hier in der Liste, nie im Fall."""
-        return ((self.app.repo.of(c) or {}).get("who") or "–") if c.report and not c.sent else "" if c.kind else ME
+        return ((self.app.repo.of(c) or {}).get("who") or "–") if c.report and not c.sent and not c.belongs else "" if c.kind else ME
 
     def show_news(self, n: int):
         self.btn_sync.configure(text=f"🔄 Abgleichen ({n})" if n else "🔄 Abgleichen")
@@ -308,7 +323,7 @@ class CasesPage:
         app, sel = self.app, [c for c in self._chosen() if not c.kind]
         if not sel:
             if self.tree.selection():
-                app.var_info.set("Vorschläge haben im Forum eigene Tags, hier geht es nur um Fehler.")
+                refuse.why(app, "Vorschläge haben im Forum eigene Tags, hier geht es nur um Fehler.")
             return None
         ids = [c.id for c in sel]
         now = {c.id: list(c.tags) for c in sel}
@@ -458,7 +473,7 @@ class CasesPage:
     def _chosen(self) -> list[cs.Case]:
         out = [self.shown[i] for i in self.tree.selection() if i in self.shown]
         if not out:
-            self.app.var_info.set("Bitte zuerst einen Fall auswählen.")
+            refuse.why(self.app, "Bitte zuerst einen Fall auswählen.")
         return out
 
     # ---------- Automatisch gefundene (similar.py) ----------
@@ -491,7 +506,7 @@ class CasesPage:
             return None
         todo, skipped = batch.split(sel, "claude", app.edition)
         if not todo:
-            app.var_info.set("Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
+            refuse.why(app, "Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
             return None
         self._presort = triage.Window(app, self, todo)
         return self._presort
@@ -501,7 +516,7 @@ class CasesPage:
         """Markierte Entwürfe mit derselben Ursache zu einem machen, erst mit Vorschau (merge.py)."""
         app = self.app
         if app.locked or app.batch:
-            app.var_info.set("Das geht erst, wenn die laufende Arbeit fertig ist.")
+            refuse.why(app, "Das geht erst, wenn die laufende Arbeit fertig ist.")
             return None
         app.report_page.link_entered()
         app.keep_case()                                     # sonst fehlte dem offenen Entwurf das zuletzt Getippte
@@ -509,7 +524,7 @@ class CasesPage:
         now = {c.id: c for c in app.known_cases}
         group, why = merge.fitting([now.get(i, self.shown[i]) for i in self.tree.selection() if i in self.shown])
         if why:
-            app.var_info.set(why)
+            refuse.why(app, why)
             return None
         return merge.Window(app, group)
 
@@ -523,27 +538,33 @@ class CasesPage:
         now = {c.id: c for c in app.known_cases}
         sel = [now.get(c.id, c) for c in self._chosen()]
         if not sel:
-            app.var_info.set("Bitte zuerst Entwürfe markieren.")
+            refuse.why(app, "Bitte zuerst Entwürfe markieren.")
             return
         if app.hindered():
             return
-        todo, skipped = batch.split(sel, engine, app.edition)
+        known = [c for c in sel if batch.reported(c) and not any(c is x for x, why in batch.split([c], engine, app.edition, True)[1])]
+        again = bool(known) and batch.again_question(app, known)
+        todo, skipped = batch.split(sel, engine, app.edition, again)
+        if known and not again and not todo:                 # gerade selbst Nein gesagt
+            return
         if not todo:
-            app.var_info.set("Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
+            refuse.why(app, "Keiner der markierten Fälle lässt sich so analysieren: " + ", ".join(dict.fromkeys(tr(w) for _, w in skipped)) + ".")
             return
         if not setupwin.need(app, engine):
             return
-        review = self.REVIEWS[self.cmb_review.current()] if engine == "ollama" else "ohne"
-        paid = review in ("automatisch", "Claude")
-        if paid and not setupwin.need(app, "claude"):
+        review = self.REVIEWS[self.cmb_review.current()] if ais.local(engine) or ais.ranked(app) else "ohne"
+        checker = "" if review in ("ohne", "lokal") else ais.boss(app) if review == "automatisch" else ais.named(review)      # wer außerhalb dieses PCs prüft
+        paid = bool(checker)
+        if paid and not setupwin.need(app, checker):
             return
         # „automatisch“ gibt je Fall höchstens einmal weiter
-        each = max(1, int(app.cfg.get("review_rounds_claude", 1))) if review == "Claude" else 1
-        if (engine == "claude" or paid) and not messagebox.askyesno("Mit Claude analysieren" if engine == "claude" else "Claude als Prüfer",
-                                                                    batch.question(todo, skipped, each if paid else 0, app.same_title), default="no"):
+        each = max(1, int(app.cfg.get("review_rounds_claude", 1))) if paid and review != "automatisch" else 1
+        far = not ais.local(engine)
+        if (far or paid) and not messagebox.askyesno(ais.say("Mit Claude analysieren", engine) if far else ais.say("Claude als Prüfer", checker),
+                                                     batch.question(todo, skipped, each if paid else 0, app.same_title, engine, checker), default="no"):
             return
-        go = lambda steps: batch.Batch(app, todo, skipped, engine, self._analysed, "" if review == "ohne" else review, self.cmb_model.get() if engine == "ollama" else "", steps=steps)
-        if engine == "ollama" and (text := batch.steps_text(todo)):
+        go = lambda steps: batch.Batch(app, todo, skipped, engine, self._analysed, "" if review == "ohne" else review, self.cmb_model.get() if ais.local(engine) else "", steps=steps)
+        if ais.local(engine) and (text := batch.steps_text(todo)):
             batch.Ask(app, todo, text, go)
         else:
             go(True)

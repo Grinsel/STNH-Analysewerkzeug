@@ -110,7 +110,7 @@ class InTheTool(AppCase):
         app = self.app
         app.cmb_model.set("m")
         w = self.window(None)
-        self.assertEqual([w.told(k) for k in su.KEYS], [su.MISSING] * 5)
+        self.assertEqual([w.told(k) for k in su.KEYS], [su.MISSING] * 6)
         for k in su.KEYS:                                                       # jeder Schritt lässt sich überspringen
             self.assertEqual(w.key, k)
             w.btn_skip.invoke()
@@ -119,9 +119,9 @@ class InTheTool(AppCase):
         w = self.window(None)
         self.assertEqual((w.told("ollama"), w.key), (su.SKIPPED, "ollama"))     # danach beginnt es wieder vorn
         w.close()
-        with mock.patch.object(su.cloud, "ready", lambda e: True):
+        with mock.patch.object(su.cloud, "ready", lambda e: True), mock.patch.object(su.codexcli, "state", lambda exe=None: ""):
             w = self.window(["m", "qwen3-vl:8b-instruct"], ["claude"])
-            self.assertEqual([w.told(k) for k in su.KEYS], [su.FINE] * 5)
+            self.assertEqual([w.told(k) for k in su.KEYS], [su.FINE] * 6)
             self.assertEqual(str(w.btn_skip.cget("state")), "disabled")
             w.close()
 

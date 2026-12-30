@@ -21,6 +21,7 @@ import flow
 import newgame
 import places
 import aibutton
+import ais
 import report as rp
 import tags
 from lang import tr
@@ -340,7 +341,7 @@ class Window(tk.Toplevel):
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_ask = aibutton.Button(low, app, "claude", text="☁ Mit Claude prüfen", command=self.ask)
-        if app.expert:
+        if app.expert and self.btn_ask.needs:
             self.btn_ask.pack(side="left")
         self.btn_copy = ttk.Button(low, text="📋 Antwort kopieren", style="Accent.TButton", command=self.copy)
         self.btn_copy.pack(side="left", padx=6)
@@ -376,7 +377,7 @@ class Window(tk.Toplevel):
                 self.btn_side = tip(ttk.Button(top, text="＋ Nebenbefund als neuer Fall", style="Small.TButton", command=self.side_finding), "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI")
                 self.btn_side.pack(side="right")
             if key == "q":
-                self.btn_drop = tip(ttk.Button(top, text="🗑 Löschen", style="Small.TButton", command=self.drop), "Diese eine Nachricht mit Erklärung und Antwort löschen. Der Status des Falls bleibt.")
+                self.btn_drop = tip(ttk.Button(top, text="🗑 Löschen", style="SmallStop.TButton", command=self.drop), "Diese eine Nachricht mit Erklärung und Antwort löschen. Der Status des Falls bleibt.")
                 self.btn_drop.pack(side="right")
             t = self.boxes[key] = app._textbox(r, height=high, mono=False)
             t.master.pack(fill="both", expand=True)
@@ -829,7 +830,7 @@ class Window(tk.Toplevel):
                 win.after_idle(lambda: win.winfo_exists() and win.reload())
             return analysis
         if app.follow_up(q, WHO, RULES + kind, after, before(self.items, self.at), talk=True):
-            self.lbl.configure(text="Claude prüft … Du kannst andere Fälle öffnen und weiterarbeiten.")
+            self.lbl.configure(text=ais.say("Claude prüft … Du kannst andere Fälle öffnen und weiterarbeiten.", self.btn_ask.needs))
 
     # ---------- Nebenbefund ----------
     def side_finding(self):

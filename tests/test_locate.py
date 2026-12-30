@@ -8,6 +8,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import locate  # noqa: E402
+import online  # noqa: E402
 import testmod  # noqa: E402
 
 
@@ -26,6 +27,26 @@ class Locate(unittest.TestCase):
         for i in range(events):
             (path / "events" / f"STH_{i}.txt").touch()
         return path
+
+    def test_what_the_tester_says_counts_more_than_the_place(self):
+        self.addCleanup(locate.choose, {})
+        d = self.stnh(self.dir / "docs" / "mod" / "newhorizons")
+        (d / "descriptor.mod").write_text('version="1"\nname="My Own Name"\n', encoding="utf-8")
+        self.assertEqual((locate.edition(d), testmod.TestMod(d).base_mod_name), (locate.BETA, "New Horizons Beta Testing"))
+        locate.choose({locate.key(d): locate.PUBLIC, "x": "unsinn"})
+        self.assertEqual((locate.edition(d), locate.edition(str(d).upper()), locate.chosen.get("x")), (locate.PUBLIC, locate.PUBLIC, None))
+        t = testmod.TestMod(d)
+        self.assertEqual((t.base_mod_name, t.folder, t.mods_dir), ("My Own Name", "stnh_testfixes_public", d.parent))
+        self.assertEqual(locate.editions([self.dir / "docs"]), {locate.PUBLIC: d})
+        locate.choose("kaputt")
+        self.assertEqual(locate.edition(d), locate.BETA)
+
+    def test_published_versions(self):
+        for raw, want in ((b'{"beta": ["aaaa1111"], "release": ["287b59", 5, "../x", "bbbb2222"]}', ["287b59", "bbbb2222"]), (b"[]", []), (b'{"release": 3}', [])):
+            with mock.patch.object(online, "read", lambda *a, raw=raw: raw):
+                self.assertEqual(online.published(), want)
+        with mock.patch.object(online, "read", lambda *a: b"<html>"), self.assertRaises(online.NotThere):
+            online.published()
 
     def test_libraries(self):
         (self.dir / "steamapps").mkdir()

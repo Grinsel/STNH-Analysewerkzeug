@@ -262,7 +262,7 @@ class Window(tk.Toplevel):
         ttk.Label(row, text="Von:").pack(side="left")
         self.cmb_old = ttk.Combobox(row, state="readonly", width=26)
         self.cmb_old.pack(side="left", padx=(4, 4))
-        self.btn_drop = ttk.Button(row, text="🗑", width=3, command=self.drop)
+        self.btn_drop = ttk.Button(row, text="🗑", style="Stop.TButton", width=3, command=self.drop)
         self.btn_drop.pack(side="left", padx=(0, 10))
         ttk.Label(row, text="bis:").pack(side="left")
         self.cmb_new = ttk.Combobox(row, state="readonly", width=26)

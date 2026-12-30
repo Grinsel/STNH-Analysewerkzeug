@@ -21,6 +21,7 @@ import places
 import reposync
 import signin
 import signwin
+import whose
 from lang import tr
 
 PAUSE = 3000                                     # Millisekunden zwischen zwei Kommentaren, wie beim Melden mehrerer Fälle
@@ -55,6 +56,8 @@ def join(*parts: str) -> str:
 
 def pending(app, case: str, status: str, no: int) -> Item | None:
     """None: gleich, schon abgeschickt, oder das Repo kennt diesen Status nicht. Gilt für den Stand vom letzten Abgleich."""
+    if whose.strange(app, case):                             # der Bericht von jemand anderem: Der eigene Status gehört dort nicht hin
+        return None
     got = _row(app, no)
     theirs = str(got.get("status") or "")
     if not theirs or got.get("kind") == "suggestion" or app.repo.told(case + " " + KIND, SUGGESTION, BUG) or theirs == status or status not in reposync.SHOWN or app.repo.told(case, status, theirs) == reposync.SENT:
@@ -68,7 +71,7 @@ def _row(app, no: int) -> dict:
 
 def idea(app, case: str, title: str, no: int) -> Item | None:
     """None: Dort gibt es keinen Bericht, er ist schon ein Vorschlag, oder der Kommentar ging schon hinaus."""
-    if not no or _row(app, no).get("kind") == "suggestion" or app.repo.told(case + " " + KIND, SUGGESTION, BUG) == reposync.SENT:
+    if not no or whose.strange(app, case) or _row(app, no).get("kind") == "suggestion" or app.repo.told(case + " " + KIND, SUGGESTION, BUG) == reposync.SENT:
         return None
     return Item(case, no, title, BUG, SUGGESTION, text=KIND)
 
@@ -114,7 +117,7 @@ class Window(signwin.Signing, tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, style="Accent.TButton", command=self.start)
         self.btn.pack(side="right", anchor="n")
-        self.btn_halt = ttk.Button(low, text="Anhalten", command=self.stop_it, state="disabled")
+        self.btn_halt = ttk.Button(low, text="Anhalten", style="Stop.TButton", command=self.stop_it, state="disabled")
         self.btn_halt.pack(side="right", padx=8, anchor="n")
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right", anchor="n")
         self.lbl = app._wrapped(ttk.Label(low))

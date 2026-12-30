@@ -178,5 +178,17 @@
   "pl": "Tylko w „{}”",
   "ru": "Только в «{}»",
   "cy": "Dim ond yn “{}”"
+ },
+ "up": {
+  "de": "Nach oben",
+  "en": "Back to top",
+  "fr": "Haut de page",
+  "fi": "Takaisin ylös",
+  "es": "Volver arriba",
+  "it": "Torna su",
+  "pt": "Voltar ao topo",
+  "pl": "Do góry",
+  "ru": "Наверх",
+  "cy": "Yn ôl i'r brig"
  }
 }

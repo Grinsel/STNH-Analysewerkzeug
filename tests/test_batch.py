@@ -12,6 +12,7 @@ import batch  # noqa: E402
 import cases  # noqa: E402
 import costs  # noqa: E402
 import gui  # noqa: E402
+import refuse  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 CAUSE = "### Ursache\nZeile 1 in common/a.txt\n### Lösung\nx\n### Discord (English)\nx"
@@ -204,12 +205,65 @@ class Several(AppCase):
         self.assertIn("wird 1 markierter Fall", batch.question([c], [(c, "x")]))
         self.assertIn("1 weiterer Fall", cases.delete_question([c] * 11))
 
+    def report(self, *which):
+        """Diese Fälle sind schon gemeldet, wie aus dem Berichte-Repo geholt."""
+        for i in which:
+            f = self.app.CASES / f"{self.ids[i]}.json"
+            d = json.loads(f.read_text(encoding="utf-8"))
+            d["bugreport"]["vars"]["title"] = f"Bericht {i}"
+            d["bugreport"]["txt"]["cause"] = "Steht so im Bericht"
+            cases.write_fields(f, status="bestätigt", link=f"https://github.com/Spock55000/stnh-reports/issues/{i + 5}", report=f"https://github.com/Spock55000/stnh-reports/issues/{i + 5}",
+                               bugreport=d["bugreport"], report_en="Old text", analysis="Alte Analyse", result="unklar")
+        self.app.refresh_cases()
+
+    def test_reported_cases_only_after_a_yes_and_unchanged(self):
+        self.report(0, 1)
+        same = ("status", "link", "report", "bugreport", "report_en")
+        before = [{k: self.saved(i)[k] for k in same} for i in range(2)]
+        self.run_all("claude")
+        self.assertEqual(self.asked, [0, 1, 2])
+        self.assertIn("2 markierte Fälle sind schon gemeldet", self.questions[0])
+        self.assertIn("Bei 2 davon ersetzt sie", self.questions[0])
+        self.assertEqual(len(self.questions), 2)                                # danach wie immer die Frage nach dem Kontingent
+        self.assertEqual([{k: self.saved(i)[k] for k in same} for i in range(2)], before)
+        self.assertEqual([self.saved(i)["result"] for i in range(3)], ["Claude"] * 3)
+        self.assertIn("Zeile 1 in common/a.txt", self.saved(0)["analysis"])
+        self.assertTrue(any("Alte Analyse" in p.read_text(encoding="utf-8") for p in self.app.CASES.parent.rglob("*analyse_vorher.md")))
+
+    def test_no_means_only_the_drafts(self):
+        self.report(0)
+        self.agree = False
+        page = self.app.cases_page
+        page.fill()
+        page.tree.selection_set(self.ids[0])
+        with mock.patch.object(batch, "Batch") as run:
+            page.analyse("claude")
+            run.assert_not_called()
+        self.assertEqual(len(self.questions), 1)
+        with mock.patch.object(batch, "again_question", lambda *a: False):
+            self.run_all("ollama")
+        self.assertEqual(self.asked, [1, 2])
+
+    def test_the_reason_is_there_to_see(self):
+        app, page = self.app, self.app.cases_page
+        cases.write_fields(app.CASES / f"{self.ids[0]}.json", desc="")
+        app.refresh_cases()
+        page.fill()
+        page.tree.selection_set(self.ids[0])
+        with mock.patch.object(app, "winfo_viewable", lambda: 1), mock.patch.object(refuse, "Note", wraps=refuse.Note) as note:
+            page.analyse("claude")
+        self.assertIn("keine Beschreibung", note.call_args[0][1])
+        self.assertIn("keine Beschreibung", app._refused.lbl.cget("text"))
+        refuse.why(app, "noch etwas")                                           # der alte Zettel geht mit dem nächsten
+        self.assertIsNone(app._refused)
+
     def test_who_is_skipped(self):
         c = lambda i, **k: cases.Case(str(i), f"T{i}", **k)
         todo, skipped = batch.split([c(3), c(2, status="Entwurf"), c(4, status="gemeldet"), c(5, hard=True), c(6, described=False), c(7, edition="public"),
                                      c(8, kind="suggestion"), c(9, file=Path("_archiv/9.json"))], "ollama", "beta")
         self.assertEqual(([x.id for x in todo], [x.id for x, _ in skipped]), (["2", "3"], ["4", "5", "6", "7", "8", "9"]))
         self.assertEqual(len(batch.split([c(5, hard=True)], "claude", "beta")[0]), 1)
+        self.assertEqual([x.id for x in batch.split([c(4, status="gemeldet"), c(9, status="gemeldet", file=Path("_archiv/9.json"))], "claude", "beta", True)[0]], ["4"])
 
     def test_result_of_older_cases(self):
         for a, v, want in (("x", "BESTÄTIGT", "belegt"), ("x", "TEILWEISE", "unklar"), ("x", "KORRIGIERT", "Claude"), ("", cases.NO_EVIDENCE, "Belege fehlen"),

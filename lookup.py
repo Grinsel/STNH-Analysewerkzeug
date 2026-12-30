@@ -92,6 +92,9 @@ def _groups(body: list) -> list[tuple[str, list[tuple[str, list, int]]]]:
     return [g for g in out if g[1]] + [(k, rows) for k, rows in same.items() if len(rows) > 1]
 
 
+HEAD = "### Ausgezählt:"
+
+
 def table(s, objects: list[str], said: str) -> str:
     """s: bugsearch.ModSearch. Situationen immer, andere Objekte nur, wenn der Tester nach allen fragt."""
     out, room = [], ROOM
@@ -109,7 +112,7 @@ def table(s, objects: list[str], said: str) -> str:
             named = KINDS.get(kind, kind)
             text = [_row(name, part, first + no - 1, first - 1) for name, part, no in rows]
             empty = sum(r.split(" | ")[2] == "keine" for r in text)
-            head = f"### Ausgezählt: {key}, {named} ({rel})\n{len(rows)} insgesamt" + (f", davon {empty} ohne jede Auswirkung im Skript" if empty else "") + \
+            head = f"{HEAD} {key}, {named} ({rel})\n{len(rows)} insgesamt" + (f", davon {empty} ohne jede Auswirkung im Skript" if empty else "") + \
                    ". Die Tabelle ist vollständig und ohne KI erstellt. Bewerte jede Zeile, statt selbst zu zählen.\n| Teil | Grenzen | Auswirkungen | Bedingungen |\n|---|---|---|---|"
             show = text[:ROWS]
             while show and len(head) + sum(map(len, show)) > room:

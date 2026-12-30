@@ -378,7 +378,7 @@ class InTheTool(AppCase):
         app.show_settings("ai")
         win = app._settings
         w = win.clouds["gemini"]
-        self.assertEqual({k: v.cget("text") for k, v in win.ways.items() if k != "claude"}, {"local": "Ollama antwortet nicht", "gemini": "kein Schlüssel", "paste": "geht immer", "paste2": "geht immer"})
+        self.assertEqual({k: v.cget("text") for k, v in win.ways.items() if k != "claude"}, {"local": "Ollama antwortet nicht", "chatgpt": "nicht gefunden", "gemini": "kein Schlüssel", "paste": "geht immer", "paste2": "geht immer"})
         app._engines = (["a", "b"], False)
         win._ways()
         self.assertEqual(win.ways["local"].cget("text"), "bereit, 2 Modelle")

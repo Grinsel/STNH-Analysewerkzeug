@@ -25,7 +25,7 @@ A questo livello puoi scrivere nella tua lingua, alla fine la segnalazione viene
 
 ## 1. Configurare Esperto
 
-La prima volta che passi a «Esperto», la finestra «Configurare Esperto» si apre da sola. Più tardi la trovi in **⚙ Impostazioni** → **IA** → **🧭 Configurare Esperto …**. Un clic in basso su **○ Ollama spento** o **○ Claude Code manca** apre subito il passo giusto. I passi sono cinque: Ollama, modello locale, modello per le immagini, Claude Code e Gemini.
+La prima volta che passi a «Esperto», la finestra «Configurare Esperto» si apre da sola. Più tardi la trovi in **⚙ Impostazioni** → **IA** → **🧭 Configurare Esperto …**. In basso nella finestra principale c’è ogni IA che usi, con il suo stato. Un clic sul nome apre subito il passo giusto. I passi sono sei: Ollama, modello locale, modello per le immagini, Claude Code, ChatGPT e Gemini.
 
 - Ogni passo mostra «✓ c’è già», «– manca» o «saltato». **Saltare** si può sempre, **Controllare di nuovo** guarda cosa c’è ora. «Esperto» funziona anche del tutto senza IA.
 - I programmi li installi tu dalla pagina ufficiale, il pulsante la apre. Lo strumento non installa nulla e non fa accessi a tuo nome. I modelli li scarica solo su clic.

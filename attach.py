@@ -405,7 +405,7 @@ class Pictures(tk.Toplevel):
         self.lbl.pack(fill="x", pady=8)
         self.btn = ttk.Button(f, text=f"🌐 Öffentlich an Bericht Nr. {x['no']} anhängen", style="Accent.TButton", command=self.send)
         self.btn.pack(side="right")
-        ttk.Button(f, text="Abbrechen", command=self.close).pack(side="right", padx=8)
+        ttk.Button(f, text="Abbrechen", style="Stop.TButton", command=self.close).pack(side="right", padx=8)
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         win.app.apply_theme()

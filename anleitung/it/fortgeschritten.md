@@ -40,7 +40,7 @@ In **⚙ Impostazioni**, alla voce **Edizione della mod**, scegli la beta o la v
 |---|---|
 | Forum | `stnh_bugs_forum`, lo apre il pulsante **↗ Forum** |
 | Segnalazione | uguale, con la riga «Mod Edition: Public (Steam Workshop)» |
-| «Versioni mod», «Ritestare?» | nascosti, non c’è una cronologia delle modifiche |
+| «Ritestare?» | nascosti, non c’è una cronologia delle modifiche |
 | «Partita iniziata con» | resta vuoto, compilalo a mano se lo sai |
 
 Dove le guide dicono «Beta», altrimenti si intende l’edizione scelta.
@@ -303,8 +303,12 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 
 ## 11. Versioni mod
 
-Scheda **🔄 Versioni mod**, solo beta. **▶ Cosa c’è di nuovo?** confronta due versioni beta dalla cronologia Git (sola lettura, Fork non deve essere aperto). Di base è la tua ultima versione installata contro quella attuale.
+La scheda **🔄 Versioni mod** mostra che cosa cambia tra due edizioni del mod. A sinistra e a destra scegli una fonte e uno stato: Workshop, beta e, per gli sviluppatori, la cartella di pubblicazione e lo stato di sviluppo. **▶ Cosa c’è di nuovo?** li confronta, in sola lettura, Fork non deve essere aperto. Di base, per la beta è la tua ultima versione installata contro quella attuale, altrimenti il Workshop contro la più recente sul tuo PC.
 
+- Se una fonte ha una cronologia Git, i suoi ultimi stati sono nell’elenco, anche quelli di altri rami. Senza Git c’è solo la cartella com’è adesso, e lo strumento confronta file per file.
+- Se manca una cartella, in alto c’è scritto quale. **⚙ Indica cartelle …** ti porta lì.
+- **📋 Riassunto …** copia una versione breve in inglese, per esempio per Discord: che cosa è nuovo, che cosa è risolto secondo lo stato e che cosa esiste per ora solo in sviluppo. Se un lato non è pubblico, lo strumento chiede prima.
+- Le segnalazioni del repository che nominano un punto cambiato compaiono con il loro numero. Cambiato non vuol dire risolto, lo dice solo lo stato.
 - Il confronto è per eventi, oggetti di script e chiavi di testo, non per righe. Un clic mostra vecchio e nuovo.
 - **Riguarda** mostra in alto ciò che tocca i tuoi casi (anche archiviati): forse un bug è risolto.
 - Nuova partita? Alcune modifiche non hanno effetto in un salvataggio in corso. Per le mappe c’è «Serve una nuova partita», per imperi predefiniti, sistemi di partenza, origini ed eventi che partono solo all’inizio del gioco «Probabilmente serve una nuova partita». La seconda è una supposizione. Se non c’è scritto nulla, lo strumento non lo sa. Nel caso c’è per questo la casella **Richiede una nuova partita** (segnalazione bug e «💬 Sviluppatore …»). In «Segnalazioni» davanti allo stato compare allora 🆕.

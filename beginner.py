@@ -2,6 +2,7 @@
 Anfänger-Modus: ein Fenster, vier Schritte, ohne KI.
 
   1 Was ist passiert?   2 Gefunden   3 Bericht prüfen   4 Nach Discord
+  Danach „✓ Bericht abschließen“ und die Liste der eigenen Meldungen (myreports.py)
 
 Der Ablauf benutzt dieselben Felder wie die Reiter Fehlersuche und Bugreport. Beim Wechsel der Stufe bleibt der Fall erhalten.
 """
@@ -15,23 +16,28 @@ from tkinter import filedialog, ttk
 import bugsearch
 import cases as cs
 import devtalk
+import flow
 import followup
 import locate
+import myreports
 import nature
 import newversion
+import refuse
 import report as rp
 import settings
 import tellrepo
+import whose
 from lang import tr
 from tips import tip
 
 EXAMPLE = "https://discord.com/channels/265897918752489472/1234567890123456789"      # so eine Nummer hat dort kein Beitrag
+UNSENT = "Dieser Bericht ist noch nicht gemeldet. Trag den Link zu deinem Beitrag ein, oder melde ohne Discord nur ins Berichte-Repo."
 STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Discord")
 
 class BeginnerPage(ttk.Frame):
     def __init__(self, app):
         super().__init__(app, padding=(24, 14))
-        self.app, self.step = app, 0
+        self.app, self.step, self._clock = app, 0, None
         self._events: list[tuple[str, str]] = []
         self._searched = ""                             # Eingaben der letzten Suche
         self._shown = ("", "")                          # was der offene Fall schon enthält (Beschreibung, Text aus dem Spiel)
@@ -43,11 +49,14 @@ class BeginnerPage(ttk.Frame):
         ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
         app.gear(head).pack(side="right", padx=(0, 6))
         app.help_button(head).pack(side="right", padx=(0, 6))
+        self.btn_list = ttk.Button(head, text="📋 Meine Meldungen", command=self.show_list)
+        self.btn_list.pack(side="right", padx=(0, 6))
         self.btn_newer = ttk.Button(head, style="SmallNew.TButton", command=lambda: newversion.show(app))      # nur mit einer neuen Version
         self.var_steps = tk.StringVar()
-        ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel").pack(anchor="w", pady=(8, 10))
+        self.lbl_steps = ttk.Label(self, textvariable=self.var_steps, style="Head.TLabel")
+        self.lbl_steps.pack(anchor="w", pady=(8, 10))
 
-        nav = ttk.Frame(self)
+        nav = self.nav = ttk.Frame(self)
         nav.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_back = ttk.Button(nav, text="◀ Zurück", command=lambda: self.go(self.step - 1))
         self.btn_back.pack(side="left")
@@ -55,11 +64,17 @@ class BeginnerPage(ttk.Frame):
         self.btn_next.pack(side="right")
         ttk.Button(nav, text="＋ Neuer Bericht", command=self.new).pack(side="right", padx=8)
         ttk.Button(nav, text="💡 Neuer Vorschlag", command=app.new_suggestion).pack(side="right")
+        self.btn_discard = ttk.Button(nav, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard)
+        self.btn_discard.pack(side="left", padx=(8, 0))
         ttk.Label(nav, textvariable=app.var_info, style="Muted.TLabel").pack(side="left", padx=14)
+        self.needs: dict[str, tuple] = {}                    # Name -> (Überschrift, Feld): Dort steht, warum es nicht weitergeht
+        self._needed = self._said = ""
 
-        body = ttk.Frame(self)
-        body.pack(fill="both", expand=True)
+        self.scroll = flow.Scroll(self, s)                   # im kleinen Fenster ist der erste Schritt höher als der Platz
+        self.scroll.pack(fill="both", expand=True)
+        body = self.body = self.scroll.body
         self.pages = [ttk.Frame(body) for _ in STEPS]
+        self.list_page = myreports.Page(body, app, self.new, self.enter)
         wrap = int(1000 * s)
 
         # --- 0 Einrichtung, nur wenn etwas fehlt
@@ -68,7 +83,9 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(self.row_edition, text="Welche Fassung der Mod spielst du?", style="Head.TLabel").pack(side="left", padx=(0, 10))
         for ed, text in settings.EDITIONS.items():
             ttk.Button(self.row_edition, text=text, command=lambda e=ed: self._edition(e)).pack(side="left", padx=4)
+        self.needs["edition"] = self.row_edition.winfo_children()[0], self.row_edition.winfo_children()[1]
         self.lbl_missing = ttk.Label(self.box_setup, style="Head.TLabel", text="Einrichtung: Diese Ordner wurden nicht gefunden")
+        self.lbl_anyway = ttk.Label(self.box_setup, style="Muted.TLabel", wraplength=wrap, justify="left", text="Ist die Mod nicht auf diesem Rechner? Dann schreib einfach weiter, melden geht auch so.")
         self._setup_rows = []
         for var, text in ((app.var_mod, "STNH (Ordner mit common, events, localisation)"), (app.var_game, "Stellaris")):
             row = ttk.Frame(self.box_setup)
@@ -81,16 +98,22 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(p, style="Muted.TLabel", wraplength=wrap, justify="left",
                   text="Bitte auf Englisch schreiben, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen in deiner "
                        "Sprache bleiben.").pack(anchor="w", pady=(0, 8))
-        self._field(p, "Kurzer Titel", r.vars["title"], "z. B. Event window shows no empire name")
-        ttk.Label(p, text="Was ist passiert, und was hättest du erwartet?", style="Head.TLabel").pack(anchor="w", pady=(8, 2))
-        self.txt = app._textbox(p, height=7, mono=False)
+        self.needs["title"] = self._field(p, "Kurzer Titel", r.vars["title"], "z. B. Event window shows no empire name")
+        head = ttk.Label(p, text="Was ist passiert, und was hättest du erwartet?", style="Head.TLabel")
+        head.pack(anchor="w", pady=(8, 2))
+        self.txt = app._textbox(p, height=5, mono=False)     # wächst mit dem Fenster
         self.txt.master.pack(fill="both", expand=True)
+        self.needs["text"] = head, self.txt
+        self.txt.bind("<KeyRelease>", lambda e: self._needed == "text" and self._fine(), add="+")
+        r.vars["title"].trace_add("write", lambda *_: self._needed == "title" and self._fine())
         row = ttk.Frame(p)
         row.pack(fill="x", pady=(8, 0))
         ttk.Label(row, text="Gespielt im", style="Head.TLabel").pack(side="left", padx=(0, 8))
         r.mode_box(row).pack(side="left")
         ttk.Label(row, text="Art des Fehlers", style="Head.TLabel").pack(side="left", padx=(24, 8))
         r.kind_box(row).pack(side="left")
+        self.lbl_mode = ttk.Label(p, style="Muted.TLabel", text="„Gespielt im“ ließ sich nicht erraten, bitte auswählen.")      # nur, solange nichts gewählt ist
+        self.row_mode = row
         r.vars["game_mode"].trace_add("write", lambda *_: self._show_console())
         self.var_game_text = tk.StringVar()
         self._field(p, "Event-ID oder Text aus dem Spiel", self.var_game_text, "z. B. STH_borg.1007 oder die Überschrift des Fensters")
@@ -117,6 +140,20 @@ class BeginnerPage(ttk.Frame):
         self.lst.pack(fill="x")
         self.lst.bind("<<ListboxSelect>>", lambda e: self._choose())
         app.texts_extra.append(self.lst)
+        self.row_own = ttk.Frame(p)                          # nur ohne die Mod auf diesem Rechner: Fassung und Versionen von Hand
+        ttk.Label(self.row_own, text="Welche Fassung der Mod spielst du?", style="Head.TLabel").grid(row=0, column=0, sticky="w", pady=3)
+        self.cmb_own = ttk.Combobox(self.row_own, state="readonly", width=40)
+        self.cmb_own.bind("<<ComboboxSelected>>", lambda e: self._own_edition())
+        self.needs["own"] = self.row_own.winfo_children()[0], self.cmb_own
+        for n, (key, text, hint) in enumerate((("mod_version", "Mod-Version:", "Sie steht im Hauptmenü des Spiels."), ("game_version", "Spielversion:", "z. B. v4.6.2, sie steht im Startprogramm und im Hauptmenü.")), 1):
+            name = ttk.Label(self.row_own, text=text, style="Head.TLabel")
+            name.grid(row=n, column=0, sticky="w", pady=3)
+            ent = ttk.Entry(self.row_own, textvariable=r.vars[key], width=20)
+            ent.grid(row=n, column=1, sticky="w", padx=10)
+            ttk.Label(self.row_own, text=hint, style="Muted.TLabel").grid(row=n, column=2, sticky="w")
+            self.needs[key] = name, ent
+        self.cmb_own.grid(row=0, column=1, columnspan=2, sticky="w", padx=10)
+        r.vars["mod_version"].trace_add("write", lambda *_: self._needed == "mod_version" and self._fine())
         ttk.Button(p, text="Anderen Spielstand wählen …", command=self._pick_save).pack(anchor="w", pady=(14, 0))
 
         # --- 3 Bericht prüfen
@@ -160,7 +197,7 @@ class BeginnerPage(ttk.Frame):
         self.lbl_check.pack(anchor="w")
         self.row_nature = nature.Row(self.lbl_check.master, app, lambda what: self._show_report())      # kommt und geht
         ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
-        self.txt_prev = app._textbox(p, height=14)
+        self.txt_prev = app._textbox(p, height=8)
         self.txt_prev.master.pack(fill="both", expand=True)
         for key in ("empire", "year", "map", "mod_version", "system", "store", "gpu", "ram"):
             r.vars[key].trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self._show_report())
@@ -188,14 +225,17 @@ class BeginnerPage(ttk.Frame):
         self.btn_finish.pack(side="right", padx=(8, 0))
         ent = ttk.Entry(row, textvariable=r.var_link)
         ent.pack(side="left", fill="x", expand=True)
+        self.ent_link = ent
         ent.bind("<Return>", lambda e: self.finish())
         ent.bind("<FocusOut>", lambda e: (r.link_entered(), self._show_link()))
         self.lbl_link = ttk.Label(p, justify="left", wraplength=wrap)      # direkt am Feld: Was fehlt, und wie sieht ein richtiger aus?
         self.lbl_link.pack(anchor="w", pady=(2, 0))
+        self.row_whose = whose.Row(p, app, self.lbl_link, wrap=wrap, corrected=ent.focus_set)
         r.var_link.trace_add("write", lambda *_: self.lbl_link.configure(text=""))
         self.chk_repo = ttk.Checkbutton(p, text=tellrepo.TOO, variable=app.var_repo_too, command=lambda: app.set_repo_too(app.var_repo_too.get()))
         self.chk_repo.pack(anchor="w", pady=(10, 0))
         ttk.Label(p, text=tellrepo.ABOUT, style="Muted.TLabel", wraplength=wrap, justify="left").pack(anchor="w", padx=(24, 0))
+        ttk.Button(p, text="🌐 Ohne Discord: nur ins Berichte-Repo melden …", command=lambda: tellrepo.show(app)).pack(anchor="w", pady=(8, 0))
         self.lbl_done = ttk.Label(p, style="Head.TLabel")
         self.lbl_done.pack(anchor="w", pady=8)
         self.row_talk = ttk.Frame(p)                         # kommt erst, wenn der Fall gemeldet ist
@@ -219,10 +259,28 @@ class BeginnerPage(ttk.Frame):
     # ---------- Bausteine ----------
     @staticmethod
     def _field(p, label: str, var: tk.StringVar, hint: str):
-        ttk.Label(p, text=label, style="Head.TLabel").pack(anchor="w", pady=(8, 2))
+        head = ttk.Label(p, text=label, style="Head.TLabel")
+        head.pack(anchor="w", pady=(8, 2))
         e = ttk.Entry(p, textvariable=var)
         e.pack(fill="x")
         ttk.Label(p, text=hint, style="Muted.TLabel").pack(anchor="w")
+        return head, e
+
+    # ---------- Warum geht es nicht weiter? ----------
+    def _need(self, name: str, text: str):
+        """Der Grund steht neben der Überschrift des Feldes, sie ist gefärbt, und die Schreibmarke steht im Feld."""
+        self._fine()
+        head, field = self.needs[name]
+        self._needed, self._said = name, str(head.cget("text"))
+        self.app.activity.note("Meldung", text)
+        head.configure(text=f"⚠ {tr(self._said)}   {tr(text)}", foreground=self.app.pal["warn"])
+        field.focus_set()
+
+    def _fine(self):
+        """Das Feld ist ausgefüllt, der Hinweis ist weg."""
+        if self._needed:
+            self.needs[self._needed][0].configure(text=self._said, foreground="")
+        self._needed = ""
 
     def _pick(self, var: tk.StringVar):
         self.app._pick(var)
@@ -260,6 +318,7 @@ class BeginnerPage(ttk.Frame):
 
     def _show_console(self):
         """Wie man an die Event-ID kommt. Im Mehrspieler ist die Konsole immer aus."""
+        self.lbl_mode.pack_forget() if self.app.report_page.vars["game_mode"].get() else self.lbl_mode.pack(anchor="w", after=self.row_mode)
         self.lbl_console.configure(text="Im Mehrspieler gibt es keine Konsole und darum keine Event-ID. Ein Text aus dem Fenster genügt, "
                                         "das error.log hängt das Werkzeug von selbst an." if self.app.report_page.multiplayer else
                                    "Event-ID anzeigen: im Spiel die Konsole öffnen (Taste über Tab), debugtooltip eingeben, mit der Maus über das "
@@ -273,9 +332,20 @@ class BeginnerPage(ttk.Frame):
                 r.guess_mode(rp.read_save(f))
         self._show_console()
 
+    @property
+    def has_mod(self) -> bool:
+        return settings.folder_ok(self.app.var_mod.get(), "localisation")
+
+    def _own_edition(self):
+        r = self.app.report_page
+        r.edition = list(settings.EDITIONS)[self.cmb_own.current()]
+        if self._needed == "own":
+            self._fine()
+        r.preview()
+
     # ---------- Ablauf ----------
     def missing(self) -> list:
-        """Zeilen der Einrichtung, deren Ordner nicht stimmt. Ohne Stellaris geht es auch, ohne die Mod nicht."""
+        """Zeilen der Einrichtung, deren Ordner nicht stimmt. Melden geht auch ohne sie, dann fehlt nur, was das Werkzeug dort nachschlägt."""
         out = []
         for var, row in self._setup_rows:
             sub = "localisation" if var is self.app.var_mod else "common"
@@ -298,14 +368,22 @@ class BeginnerPage(ttk.Frame):
         self._tick()
 
     def go(self, step: int):
+        self._fine()
+        self.list_page.pack_forget()
+        if not self.nav.winfo_manager():
+            self.nav.pack(side="bottom", fill="x", pady=(10, 0), before=self.scroll)
+        self.btn_list.configure(text="📋 Meine Meldungen", command=self.show_list)
+        if step != self.step and self.app.var_info.get() in (UNSENT, tr(UNSENT)):      # gilt nur für den letzten Schritt
+            self.app.var_info.set("")
         self.step = max(0, min(step, len(STEPS) - 1))
+        self.scroll.canvas.yview_moveto(0)
         for p in self.pages:
             p.pack_forget()
         self.box_setup.pack_forget()
         missing = self.missing()
         ask = self.app.cfg.get("ask_edition")
         if (missing or ask) and self.step == 0:
-            for row in (self.row_edition, self.lbl_missing, *(row for _, row in self._setup_rows)):
+            for row in (self.row_edition, self.lbl_missing, self.lbl_anyway, *(row for _, row in self._setup_rows)):
                 row.pack_forget()
             if ask:
                 self.row_edition.pack(anchor="w", pady=2)
@@ -313,6 +391,8 @@ class BeginnerPage(ttk.Frame):
                 self.lbl_missing.pack(anchor="w")
             for row in missing:
                 row.pack(anchor="w", pady=2)
+            if not self.has_mod:
+                self.lbl_anyway.pack(anchor="w", pady=(2, 0))
             self.box_setup.pack(fill="x", pady=(0, 14))
         self.pages[self.step].pack(fill="both", expand=True)
         if self.step == 2:
@@ -342,24 +422,75 @@ class BeginnerPage(ttk.Frame):
         self.btn_forum.configure(text="↗ stnh_bugs_forum in Discord öffnen" if public else "↗ stnh-beta-forum in Discord öffnen")
 
     def _label(self):
+        if self.listed:
+            self.var_steps.set(tr("Meine Meldungen"))
+            return
         self.var_steps.set("   ".join(("● " if i == self.step else "○ ") + f"{i + 1}. {tr(s)}" for i, s in enumerate(STEPS)))
         self.btn_back.configure(state="normal" if self.step else "disabled")
-        self.btn_next.configure(state="disabled" if self.step == 3 or self.app._busy else "normal")
+        self.btn_next.configure(state="disabled" if self.app._busy else "normal", text="✓ Bericht abschließen" if self.step == 3 else "Weiter ▶")
+
+    # ---------- Die eigene Liste ----------
+    @property
+    def listed(self) -> bool:
+        return bool(self.list_page.winfo_manager())
+
+    def show_list(self, done: str = ""):
+        """Statt der vier Schritte. Der offene Bericht bleibt, der Knopf oben führt zu ihm zurück."""
+        self.keep_typed()
+        self.app.report_page.link_entered()
+        self.app.keep_case()
+        for p in (*self.pages, self.box_setup, self.nav):
+            p.pack_forget()
+        self.list_page.pack(fill="both", expand=True)
+        self.list_page.fill(done)
+        self.btn_list.configure(text="◀ Zurück zum Bericht", command=lambda: self.go(self.step))
+        self._label()
+
+    def complete(self):
+        """Der Bericht ist draußen: zur Liste, und die Felder sind leer für den nächsten."""
+        app = self.app
+        app.report_page.link_entered()
+        self.row_whose.look()
+        if not app.reported or self.row_whose.shown and app._belongs != whose.OTHER:
+            self._show_link(done=True)
+            refuse.why(app, UNSENT)
+            return
+        case = app.case_id()
+        app.save_case()
+        self._blank()
+        self.step = 0
+        self.show_list(case)
+
+    def discard(self):
+        """Den angefangenen Bericht auf null zurück. Ein gemeldeter bleibt."""
+        self.keep_typed()
+        if not any(self._typed()) and not self.app.has_content():
+            refuse.why(self.app, "Es ist kein Fall offen, den man verwerfen könnte.")
+            return
+        self.app.discard_case()
+        if not self.app.has_content():
+            self._empty()
+            self.go(0)
 
     def _tick(self):
         """Zustand nachführen, solange der Anfänger-Modus sichtbar ist (Suche fertig, Schritt-Knopf, Sperrzeit)."""
+        if self._clock:                                      # ein zweites Betreten startet keine zweite Uhr
+            self.after_cancel(self._clock)
+            self._clock = None
         if self.app.mode != "anfaenger":
             return
         r = self.app.report_page
         self._label()
         self.btn_step.configure(text=r.btn_step.cget("text"), state=str(r.btn_step.cget("state")))
         no = followup.issue(self.app, r._saved_link, self.app._report) if r._saved_link else 0
-        self.lbl_done.configure(text=f"✓ Gemeldet, danke! Er steht auch im Berichte-Repo, Nr. {no}." if no else "✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")
+        self.row_whose.look()
+        alien = bool(self.row_whose.shown)
+        self.lbl_done.configure(text="" if alien and self.app._belongs != whose.OTHER else f"✓ Dein Fall gehört zu Bericht Nr. {no}." if alien else f"✓ Gemeldet, danke! Er steht auch im Berichte-Repo, Nr. {no}." if no else "✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")
         if self.app.reported != bool(self.row_talk.winfo_manager()):
             self.row_talk.pack(anchor="w") if self.app.reported else self.row_talk.pack_forget()
         self.btn_talk.configure(text=devtalk.button(len(self.app._dialog)))
         self.lbl_talk.configure(text=devtalk.standing(self.app._dialog, r.status, self.app.reported))
-        self.after(300, self._tick)
+        self._clock = self.after(300, self._tick)
 
     def finish(self):
         """Nach Discord: Link sichern und, wenn gewünscht, die Vorschau fürs Berichte-Repo zeigen."""
@@ -383,23 +514,40 @@ class BeginnerPage(ttk.Frame):
         app = self.app
         if app.hindered():
             return
+        self._fine()
         if self.step == 0:
+            app.ask_what_it_is()
             text, title = self.txt.get("1.0", "end").strip(), app.report_page.vars["title"].get().strip()
-            if not (title and text):
-                app.var_info.set("Bitte Titel und Beschreibung ausfüllen.")
-                return
-            if self.missing() and not (Path(app.var_mod.get() or "?") / "localisation").is_dir():
-                app.var_info.set("Bitte zuerst den Ordner der Mod wählen.")
-                return
             if app.cfg.get("ask_edition"):
-                app.var_info.set("Bitte oben wählen, welche Fassung der Mod du spielst.")
+                self._need("edition", "Bitte hier auswählen.")
+                return
+            if not title:
+                self._need("title", "Bitte hier einen Titel eintragen.")
+                return
+            if not text:
+                self._need("text", "Bitte hier beschreiben, was passiert ist.")
                 return
             self._to_app(text)
             self.go(1)
+            if not self.has_mod:                         # nichts zum Durchsuchen da
+                self._facts()
+                self._show_found()
+                return
             if self._searched != self._inputs():
                 self._search()
             return
+        if self.step == 3:
+            self.complete()
+            return
         if self.step == 1:
+            r = app.report_page
+            if not self.has_mod:
+                if not r.edition:
+                    self._need("own", "Bitte hier auswählen.")
+                    return
+                if not r.vars["mod_version"].get().strip():
+                    self._need("mod_version", "Bitte hier eintragen.")
+                    return
             app.save_case()
         self.go(self.step + 1)
 
@@ -416,7 +564,7 @@ class BeginnerPage(ttk.Frame):
             return "", ""
         if bugsearch.find_event_ids(game):
             return f"\n{game}", ""                      # Event-IDs haben im Bericht ihr eigenes Feld
-        said = f"\nText in game: „{game.strip('„“”\" ')}“"
+        said = f"\nText in game: “{game.strip('„“”\" ')}”"
         return said, said
 
     def _to_app(self, text: str, leaving: bool = False):
@@ -444,12 +592,17 @@ class BeginnerPage(ttk.Frame):
         self.box_events.pack_forget()
         self.lbl_found.configure(text="Suche läuft … Beim ersten Mal dauert das etwas länger.")
         r.vars["what_where"].set("")
+        self._facts()
+        app.var_terms.set("")                           # Suchbegriffe neu aus der Beschreibung ziehen
+        app.start_bug_search()
+
+    def _facts(self):
+        """Was der Rechner ohne Suche weiß: Versionen, Log, letzter Spielstand."""
+        app, r = self.app, self.app.report_page
         r.fill_auto()
         r.refresh_logs()
         if not r.saves and rp.newest_saves(app.save_root, 1):
             r.add_newest_save()
-        app.var_terms.set("")                           # Suchbegriffe neu aus der Beschreibung ziehen
-        app.start_bug_search()
 
     def found(self, hits: list):
         """Vom Werkzeug aufgerufen, wenn die Suche fertig ist."""
@@ -496,8 +649,14 @@ class BeginnerPage(ttk.Frame):
                  yes + tr(f"Spielversion: {r.vars['game_version'].get()}") if r.vars["game_version"].get() else no + tr("Spielversion unbekannt"),
                  yes + tr("error.log kommt in den Anhang") if log else no + tr("Kein error.log gefunden"),
                  yes + tr("Screenshot kommt in den Anhang") if r.shots else no + tr("Kein Screenshot")]
-        if app.edition == locate.PUBLIC and app.misfit():
+        if self.has_mod and app.edition == locate.PUBLIC and app.misfit():
             lines.append(tr(app.misfit()))
+        self.row_own.pack_forget()
+        if not self.has_mod:
+            lines = [tr("Die Mod ist nicht auf diesem Rechner. Dein Bericht geht trotzdem, nur sucht das Werkzeug die betroffene Stelle nicht heraus. Gib bitte an, womit du gespielt hast."), ""] + lines[:2] + lines[4:]
+            self.cmb_own.configure(values=[tr(x) for x in settings.EDITIONS.values()])
+            self.cmb_own.set(tr(settings.EDITIONS.get(r.edition, "")))
+            self.row_own.pack(anchor="w", pady=(12, 0), after=self.lbl_found)
         if early := cs.earlier_text(r._earlier()):
             lines += ["", "⚠ " + tr(early)]
         self.lbl_found.configure(text="\n".join(lines))
@@ -537,7 +696,9 @@ class BeginnerPage(ttk.Frame):
     def relabel(self):
         """Nach einem Sprachwechsel zusammengesetzte Texte neu bauen."""
         self._label()
-        if self.step == 1 and not self.app._busy:
+        if self.listed:
+            self.list_page.fill()
+        elif self.step == 1 and not self.app._busy:
             self._show_found()
         elif self.step == 2:
             self._show_report()
@@ -548,12 +709,19 @@ class BeginnerPage(ttk.Frame):
             self._to_app(self._typed()[0], leaving=True)
 
     def new(self):
+        self._blank()
+        self.go(0)
+
+    def _blank(self):
         self.keep_typed()
         self.app.new_case()
+        self._empty()
+
+    def _empty(self):
+        """Die Felder dieser Seiten. Der Fall dahinter ist schon ein neuer."""
         self.app._set_text(self.txt, "")
         self.var_game_text.set("")
         self._shown = ("", "")
         self._searched = ""
         self.app.report_page.reset_steps()
         self._guess_mode()
-        self.go(0)

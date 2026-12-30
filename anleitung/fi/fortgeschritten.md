@@ -40,7 +40,7 @@ Kohdassa **⚙ Asetukset** valitset asetuksesta **Modin versio** joko betan tai 
 |---|---|
 | Foorumi | `stnh_bugs_forum`, painike **↗ Foorumi** avaa sen |
 | Raportti | sama, lisänä rivi ”Mod Edition: Public (Steam Workshop)” |
-| ”Modin versiot”, ”Testaa uudelleen?” | piilotettu, muutoshistoriaa ei ole |
+| ”Testaa uudelleen?” | piilotettu, muutoshistoriaa ei ole |
 | ”Tallennus aloitettu versiolla” | jää tyhjäksi, täytä itse, jos tiedät |
 
 Kun ohjeissa lukee ”beta”, muuten tarkoitetaan valittua versiota.
@@ -303,8 +303,12 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
 
 ## 11. Modin versiot
 
-Välilehti **🔄 Modin versiot**, vain beta. **▶ Mitä uutta?** vertaa kahta beta-versiota Git-historiasta (vain lukee, Forkin ei tarvitse olla auki). Oletuksena verrataan viimeksi asentamaasi versiota nykyiseen.
+Välilehti **🔄 Modin versiot** näyttää, mitä eroa kahdella modin versiolla on. Vasemmalta ja oikealta valitset lähteen ja tilan: Workshop, beta ja kehittäjille julkaisukansio ja kehitysversio. **▶ Mitä uutta?** vertaa niitä, vain lukee, Forkin ei tarvitse olla auki. Oletuksena betassa verrataan viimeksi asentamaasi versiota nykyiseen, muuten Workshopia tietokoneesi uusimpaan.
 
+- Jos lähteellä on Git-historia, sen viimeisimmät tilat ovat luettelossa, myös muiden haarojen. Ilman Gitiä siellä on vain kansio sellaisena kuin se on nyt, ja työkalu vertaa tiedosto kerrallaan.
+- Jos kansio puuttuu, ylhäällä lukee mikä. **⚙ Anna kansiot …** vie sinne.
+- **📋 Yhteenveto …** kopioi lyhyen englanninkielisen version, esimerkiksi Discordiin: mikä on uutta, mikä on tilan mukaan korjattu ja mikä on toistaiseksi vain kehityksessä. Jos toinen puoli ei ole julkinen, työkalu kysyy ensin.
+- Raporttirepon raportit, joissa mainitaan muutettu kohta, näkyvät numeroineen. Muutettu ei tarkoita korjattua, sen kertoo vain tila.
 - Vertailu tehdään tapahtumittain, skriptikohteittain ja tekstiavaimittain, ei riveittäin. Napsautus näyttää vanhan ja uuden.
 - **Koskee** näyttää ylhäällä, mikä liittyy tapauksiisi (myös arkistoituihin): ehkä jokin vika on korjattu.
 - Uusi peli? Osa muutoksista ei vaikuta käynnissä olevaan tallennukseen. Karttojen kohdalla lukee ”Uusi peli tarvitaan”, valmiiden imperiumien, aloitusjärjestelmien, alkuperien ja vain pelin alussa ajettavien tapahtumien kohdalla ”Uusi peli luultavasti tarvitaan”. Jälkimmäinen on arvaus. Jos mitään ei lue, työkalu ei tiedä. Tapauksessa tätä varten on valintaruutu **Vaatii uuden pelin** (vikaraportissa ja ”💬 Kehittäjä …” -ikkunassa). Ilmoitukset-välilehdellä tilan edessä näkyy silloin 🆕.

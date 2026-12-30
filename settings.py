@@ -10,6 +10,8 @@ import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+import ais
+import autosync
 import backups
 import brand
 import cloud
@@ -23,6 +25,7 @@ import look
 import newversion
 import pinwin
 import places
+import role
 import sample
 import standfolder
 import tags
@@ -164,6 +167,8 @@ class Settings(tk.Toplevel):
         self.at_lang = ttk.Frame(page)                       # hält den Platz: Die Zeile steht nur da, wenn es etwas zu sagen gibt
         self.at_lang.pack(fill="x")
         self._lang_note()
+        place = self.item(page, "Ich bin", "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Entwickler bekommen unter „Ordner“ zwei Zeilen mehr.")
+        self.cmb_role = self._box(place, 34, self._choose_role)
         place = self.item(page, "Fassung der Mod", "Welche du gerade spielst und prüfst")
         self.cmb_edition = self._box(place, 34, lambda i: self._choose_edition())
         self.lbl_misfit = ttk.Label(page, wraplength=int(680 * app.scale), justify="left")
@@ -259,12 +264,27 @@ class Settings(tk.Toplevel):
         self.lbl_link = ttk.Label(low, style="Muted.TLabel", wraplength=int(520 * app.scale), justify="left")
         self.lbl_link.pack(side="left", anchor="w")
 
+    def _choose_role(self, n: int):
+        self.app.cfg["role"] = list(role.ROLES)[n]
+        self.app.save_cfg()
+        self._show_dev()
+        self._fit()
+
+    def _show_dev(self):
+        """Die Ordner der Entwickler. Ist dort etwas eingetragen, bleiben sie auch nach einem Wechsel zu sehen, sonst wüsste man nicht mehr davon."""
+        if role.of(self.app.cfg) == role.DEV or role.folders(self.app.cfg):
+            self.dev.pack(fill="x")
+        else:
+            self.dev.pack_forget()
+
     def _page_folders(self, page):
         app = self.app
         self.rows: dict[str, tuple[tk.StringVar, ttk.Label, str]] = {}
-        for text, key, sub in FOLDERS:
+        self.at_dev = ttk.Frame(page)                        # hält den Platz
+        self.dev = ttk.Frame(self.at_dev)
+        for text, key, sub in (*FOLDERS, *role.FOLDERS):
             var = {"mod_root": app.var_mod, "game_root": app.var_game}.get(key) or tk.StringVar(self, app.cfg[key])
-            place = self.item(page, text, under=True)
+            place = self.item(self.dev if key in role.KEYS else page, text, under=True)
             mark = ttk.Label(place, width=3)
             mark.pack(side="left")
             tip(ttk.Button(place, text="…", width=3, command=lambda k=key: self.pick(k)), "Ordner wählen").pack(side="right", padx=(6, 0))
@@ -274,6 +294,12 @@ class Settings(tk.Toplevel):
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
             self.rows[key] = (var, mark, sub)
+        app._wrapped(ttk.Label(self.dev, style="Muted.TLabel", text="Beide sind nicht öffentlich. Ihr Inhalt kommt in keinen Bericht, und Texte mit Namen oder Adresse des Entwicklungsstands schickt das Werkzeug nicht ab.")).pack(fill="x", pady=(0, 8))
+        ttk.Frame(self.at_dev, height=1).pack()              # sonst behielte der leere Platz seine alte Höhe
+        self.at_dev.pack(fill="x")
+        self._show_dev()
+        place = self.item(page, "Was liegt im Ordner der Mod?", "Danach richten sich Bericht, Forum und Vergleich. Das Werkzeug schlägt es nach dem Ort vor.")
+        self.cmb_what = self._box(place, 34, lambda n: (app.declare(list(EDITIONS)[n]), self.relabel()))
         self.stands = standfolder.Place(self.item(page, "Gesicherte Stellaris-Stände", under=True), app, self._stands_moved)
         self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
@@ -284,6 +310,7 @@ class Settings(tk.Toplevel):
         self.roll = flow.Scroll(page, self.app.scale, (0, 0, int(20 * self.app.scale), 0))        # der Bereich ist höher als die anderen, das Fenster soll nicht mitwachsen
         self.roll.pack(fill="both", expand=True)
         page = self.roll.body
+        self._choice(page)
         ttk.Label(page, text="Welche KI geht auf welchem Weg?", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
         table = ttk.Frame(page)
         table.pack(fill="x")
@@ -291,6 +318,7 @@ class Settings(tk.Toplevel):
         far = next(iter(cloud.PROVIDERS.values()))
         rows = (("KI", "Von", "Weg im Werkzeug", "Kosten", "Zustand"), ("Lokale KI", "eigener PC", "Knopf „Lokal analysieren“, über Ollama", "keine", "local"),
                 ("Claude", "Anthropic", "Knopf „Mit Claude analysieren“, über Claude Code", "Kontingent", "claude"), (far.name, far.company, f"Knopf „Mit {far.name} analysieren“, mit eigenem Schlüssel", "je nach Konto", far.id),
+                ("ChatGPT", "OpenAI", "Knopf „Mit ChatGPT analysieren“, über Codex", "Kontingent", "chatgpt"),
                 ("ChatGPT", "OpenAI", "„Prompt kopieren → für den Browser“, Antwort einfügen", "je nach Konto", "paste"), ("Andere", "–", "wie ChatGPT", "je nach Konto", "paste2"))
         for y, row in enumerate(rows):
             for x, text in enumerate(row):
@@ -307,11 +335,94 @@ class Settings(tk.Toplevel):
         self.var_look = self._switch(page, "Lokale KI darf selbst nachsehen", "In Mod, Stellaris und Fallordner. Sie liest nur.", "local_tools")
         self.var_more = self._switch(page, "Mehr für die KI nachschlagen und nachprüfen", "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.", "look_more")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
+        self.var_costs_gpt = self._switch(page, "Vor jeder Anfrage an ChatGPT fragen", "Gilt für den Weg über Codex. Jede Anfrage zählt auf das Kontingent deines ChatGPT-Kontos.", costs.OPTIONS[ais.CHATGPT])
         ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
         self.clouds: dict[str, dict] = {}
         for p in cloud.PROVIDERS.values():
             self._cloud(page, p)
         self.roll.canvas.configure(height=int(300 * self.app.scale))
+
+    ROLES = ("Hauptkraft", "Prüfer 1", "Prüfer 2", "Prüfer 3")
+
+    def _choice(self, page):
+        """Welche KI benutzt der Tester, und in welcher Reihenfolge? Davon hängt ab, was überall auf den Knöpfen steht."""
+        app = self.app
+        ttk.Label(page, text="Welche KI benutzt du?", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
+        app._wrapped(ttk.Label(page, style="Muted.TLabel", text="Abgewählte verschwinden aus dem ganzen Werkzeug. Gefragt wird vor jeder Anfrage, die Kontingent oder Geld kostet, auch weiterhin.")).pack(fill="x")
+        row = ttk.Frame(page)
+        row.pack(fill="x", pady=(4, 0))
+        self.uses: dict[str, tk.BooleanVar] = {}
+        for a in ais.table().values():
+            var = self.uses[a.id] = tk.BooleanVar(self, ais.used(app, a.id))
+            ttk.Checkbutton(row, text="Lokale KI" if ais.local(a.id) else a.name, variable=var, command=self._used).pack(side="left", padx=(0, 16))
+        self.var_none = tk.BooleanVar(self, not ais.used(app, ais.LOCAL))
+        box = ttk.Checkbutton(page, text="Ich benutze keine lokale KI (Ollama wird dann weder gesucht noch gestartet)", variable=self.var_none, command=lambda: (self.uses[ais.LOCAL].set(not self.var_none.get()), self._used()))
+        box.log_name = "Ich benutze keine lokale KI"
+        box.pack(anchor="w", pady=(4, 6))
+        row = ttk.Frame(page)
+        row.pack(fill="x")
+        self.roles: list[ttk.Combobox] = []
+        for n, name in enumerate(self.ROLES):
+            ttk.Label(row, text=name + ":").grid(row=0, column=2 * n, sticky="w", padx=(0 if not n else 12, 4))
+            box = ttk.Combobox(row, state="readonly", width=11)
+            box.log_name = name
+            box.grid(row=0, column=2 * n + 1)
+            box.bind("<<ComboboxSelected>>", lambda e, n=n: self._role(n))
+            self.roles.append(box)
+        self.btn_usual = ttk.Button(page, text="↺ Wie von Anfang an", style="Small.TButton", command=self._usual)
+        self.lbl_roles = app._wrapped(ttk.Label(page, style="Muted.TLabel"))
+        self.lbl_roles.pack(fill="x", pady=(4, 0))
+        self.at_usual = ttk.Frame(page)
+        self.at_usual.pack(fill="x")
+        ttk.Separator(page).pack(fill="x", pady=(8, 8))
+        self._show_choice()
+
+    def _names(self) -> dict[str, str]:
+        return {a.id: tr("Lokale KI") if ais.local(a.id) else a.name for a in ais.table().values() if ais.used(self.app, a.id)}
+
+    def _show_choice(self):
+        if not hasattr(self, "roles"):
+            return
+        app, names, own = self.app, self._names(), ais.ranked(self.app)
+        rows, chain = ais.order(app), ais.chain(app)
+        for e, var in self.uses.items():
+            var.set(ais.used(app, e))
+        self.var_none.set(not ais.used(app, ais.LOCAL))
+        self.offers = []
+        for n, box in enumerate(self.roles):
+            can = [e for e in rows if e not in chain[:n]] if n <= len(chain) else []
+            can = can + [""] if n and can else can           # „–“: ab hier prüft niemand mehr
+            self.offers.append(can)
+            box.configure(values=[names.get(e, "–") for e in can], state="readonly" if can else "disabled")
+            box.set(names.get(chain[n], "–") if n < len(chain) else "–")
+        self.lbl_roles.configure(text="Du benutzt keine KI. Alles, was eine braucht, ist ausgeblendet." if not rows else
+                                 "Auf den Knöpfen steht deine Hauptkraft, die übrigen sind im Menü „Andere KI“. Fällt ein Prüfer aus, kommt der nächste dran." if own else
+                                 "Noch wie von Anfang an: Lokale KI und Claude haben je einen eigenen Knopf. Sobald du hier etwas wählst, gilt deine Reihenfolge.")
+        self.btn_usual.pack(in_=self.at_usual, anchor="w", pady=(4, 0)) if own or len(rows) < len(self.uses) else self.btn_usual.pack_forget()
+
+    def _used(self):
+        app, off = self.app, {e: False for e, var in self.uses.items() if not var.get()}
+        app.cfg[ais.USE] = off
+        if isinstance(own := app.cfg.get(ais.ORDER), list):
+            app.cfg[ais.ORDER] = [e for e in own if e not in off]
+        self._ais_done()
+
+    def _role(self, n: int):
+        """Wer hier gewählt wird, rückt an diese Stelle, die anderen rutschen nach."""
+        app, new = self.app, self.offers[n][self.roles[n].current()]
+        rows = ais.chain(app)
+        app.cfg[ais.ORDER] = ([e for e in rows[:n] if e != new] + [new] + [e for e in rows[n:] if e != new])[:4] if new else rows[:n]
+        self._ais_done()
+
+    def _usual(self):
+        for key in (ais.USE, ais.ORDER):
+            self.app.cfg.pop(key, None)
+        self._ais_done()
+
+    def _ais_done(self):
+        self.app.ais_changed()
+        self._show_choice()
+        self._cloud_show()
 
     def _expert(self):
         import setupwin
@@ -323,10 +434,10 @@ class Settings(tk.Toplevel):
             return
         app = self.app
         n = len(getattr(app, "_engines", ([], False))[0])
-        said = {"local": (f"bereit, {n} Modelle" if n != 1 else "bereit, 1 Modell") if n else "Ollama antwortet nicht", "claude": "gefunden" if app.engine_ready("claude") else "nicht gefunden", "paste": "geht immer", "paste2": "geht immer"}
+        said = {"local": (f"bereit, {n} Modelle" if n != 1 else "bereit, 1 Modell") if n else "Ollama antwortet nicht", "chatgpt": {"": "bereit", "signed_out": "nicht angemeldet", "unsafe": "hier nicht sicher"}.get(app.codex_state, "nicht gefunden"), "claude": "gefunden" if app.engine_ready("claude") else "nicht gefunden", "paste": "geht immer", "paste2": "geht immer"}
         said |= {p: "Schlüssel hinterlegt" if cloud.ready(p) else "kein Schlüssel" for p in cloud.PROVIDERS}
         for key, lbl in self.ways.items():
-            lbl.configure(text=said[key], foreground=app.pal["muted" if said[key] in ("Ollama antwortet nicht", "nicht gefunden", "kein Schlüssel") else "ok"])
+            lbl.configure(text=said[key], foreground=app.pal["muted" if said[key] in ("Ollama antwortet nicht", "nicht gefunden", "kein Schlüssel", "nicht angemeldet", "hier nicht sicher") else "ok"])
 
     def _cloud(self, page, p: cloud.Provider):
         """Eine KI im Internet: Schlüssel, Modell, Verbindung prüfen. Das Feld zeigt den gespeicherten Schlüssel nie."""
@@ -340,7 +451,7 @@ class Settings(tk.Toplevel):
         ent.pack(side="left", fill="x", expand=True, padx=6)
         ent.bind("<Return>", lambda e: self._cloud_key(p))
         ttk.Button(row, text="Speichern", command=lambda: self._cloud_key(p)).pack(side="left")
-        drop = ttk.Button(row, text="Schlüssel löschen", command=lambda: self._cloud_drop(p))
+        drop = ttk.Button(row, text="Schlüssel löschen", style="Stop.TButton", command=lambda: self._cloud_drop(p))
         drop.pack(side="left", padx=(6, 0))
         tip(ttk.Button(row, text="↗ Schlüssel holen", command=lambda: webbrowser.open(p.key_page)), "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren").pack(side="left", padx=(6, 0))
         row = ttk.Frame(place)
@@ -432,7 +543,9 @@ class Settings(tk.Toplevel):
     def _page_cases(self, page):
         app = self.app
         self.cmb_archive = self._box(self.item(page, "Archivierte Fälle in „Meldungen“", "Ausgeblendet nennt ein Knopf über der Tabelle ihre Zahl und zeigt sie."), 18, lambda i: self._archive())
-        self.var_repo = self._switch(page, "Beim Start nach neuen Meldungen sehen", "Liest einmal still die öffentliche Seite des Berichte-Repos. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.", "repo_at_start", default=False)
+        self.var_repo = self._switch(page, "Beim Start nach neuen Meldungen sehen", "Liest still die öffentliche Seite des Berichte-Repos und schickt nichts. Am Knopf „🔄 Abgleichen“ steht dann eine Zahl.", autosync.START)
+        self.every = autosync.Choice(self.item(page, "Danach wieder nachsehen, alle", "Während einer Analyse wartet das Werkzeug damit. In deine Fälle kommt erst etwas, wenn du auf „🔄 Abgleichen“ klickst."), app)
+        self.every.pack()
         place = self.item(page, "Tags im Bug-Forum", "Mit Komma getrennt. Schon vergebene Tags in deinen Fällen bleiben.", under=True)
         self.var_tags = tk.StringVar(self, ", ".join(tags.names(app.cfg)))
         ttk.Button(place, text="Standard", command=lambda: (self.var_tags.set(", ".join(tags.DEFAULT)), self._tags())).pack(side="right", padx=(6, 0))
@@ -568,6 +681,7 @@ class Settings(tk.Toplevel):
             b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
         self._zoomed()
         self._show_editor()
+        self._show_choice()
         self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
@@ -576,10 +690,17 @@ class Settings(tk.Toplevel):
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))
+        self.cmb_what.configure(values=[tr(x) for x in EDITIONS.values()])
+        self.cmb_what.current(list(EDITIONS).index(self.app.edition))
+        self.cmb_role.configure(values=[tr(x) for x in role.ROLES.values()])
+        self.cmb_role.set(tr(role.ROLES[role.of(cfg)]))
         self.lbl_misfit.configure(text=self.app.misfit(), foreground=self.app.pal["warn"])
         fine = True
-        for var, mark, sub in self.rows.values():
+        for key, (var, mark, sub) in self.rows.items():
             ok = folder_ok(var.get(), sub)
+            if key in role.KEYS and not var.get().strip():   # die braucht nicht jeder
+                mark.configure(text="–", foreground="")
+                continue
             fine = fine and ok
             mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "bad"])
         at = self.keys.index(self.now)

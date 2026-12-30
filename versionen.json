@@ -1,5 +1,294 @@
 [
  {
+  "version": "1.249.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Im Anfänger-Modus lässt sich der erste Schritt jetzt rollen, wenn das Fenster zu klein ist. Vorher waren das letzte Feld und die Knöpfe für Bilder abgeschnitten.",
+   "Im Testplan ist die Beschreibung eines Punkts auch in einem niedrigen Fenster zu sehen.",
+   "Alle neuen Texte gibt es in allen zehn Sprachen."
+  ],
+  "en": [
+   "In Beginner mode the first step can now be scrolled if the window is too small. Before, the last field and the buttons for pictures were cut off.",
+   "In the test plan the description of a point can be seen in a low window too.",
+   "All new texts exist in all ten languages."
+  ],
+  "fi": [
+   "Aloittelijan tilassa ensimmäistä vaihetta voi nyt vierittää, jos ikkuna on liian pieni. Aiemmin viimeinen kenttä ja kuvapainikkeet jäivät piiloon.",
+   "Testisuunnitelmassa kohdan kuvaus näkyy myös matalassa ikkunassa.",
+   "Kaikki uudet tekstit ovat kaikilla kymmenellä kielellä."
+  ]
+ },
+ {
+  "version": "1.248.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Mod-Versionen“ vergleicht jetzt beliebige Fassungen: Workshop, Beta, Veröffentlichungsordner und Entwicklungsstand, auch ohne Git-Verlauf. Dazu stehen Berichte, die eine geänderte Stelle nennen, und eine kurze Zusammenfassung auf Englisch zum Kopieren. Fehlt ein Ordner, sagt das Werkzeug welcher."
+  ],
+  "en": [
+   "“Mod versions” now compares any editions: Workshop, beta, publishing folder and development state, even without a Git history. It also shows reports that name a changed place, and a short summary in English to copy. If a folder is missing, the tool says which one."
+  ],
+  "fi": [
+   "”Modin versiot” vertaa nyt mitä tahansa versioita: Workshop, beta, julkaisukansio ja kehitysversio, myös ilman Git-historiaa. Lisäksi näkyvät raportit, joissa mainitaan muutettu kohta, ja lyhyt englanninkielinen yhteenveto kopioitavaksi. Jos kansio puuttuu, työkalu kertoo mikä."
+  ]
+ },
+ {
+  "version": "1.247.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Du kannst jetzt sagen, wer du bist: Spieler, Beta-Tester oder Entwickler, beim ersten Start und in den Einstellungen. Entwickler tragen dort auch ihren Entwicklungsstand und den Ordner zum Veröffentlichen ein. Das Werkzeug liest dort nur, und Name oder Adresse des Entwicklungsstands gehen in keinen Bericht."
+  ],
+  "en": [
+   "You can now say who you are: player, beta tester or developer, at the first start and in the settings. Developers also enter their development state and the folder they publish from there. The tool only reads there, and the name or address of the development state goes into no report."
+  ],
+  "fi": [
+   "Voit nyt kertoa, kuka olet: pelaaja, betatestaaja tai kehittäjä, ensimmäisellä käynnistyksellä ja asetuksissa. Kehittäjät antavat siellä myös kehitysversion ja julkaisukansion. Työkalu vain lukee niitä, eikä kehitysversion nimi tai osoite päädy mihinkään raporttiin."
+  ]
+ },
+ {
+  "version": "1.246.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Kleines aus Spocks Testliste: Ein Klick auf einen Treffer zeigt die Stelle auch bei einem geladenen Fall. Im Testplan lässt sich die Notiz größer ziehen, und eine Spalte nennt den Fall. „Kein Fehler, ein Vorschlag“ steht jetzt auch in der Auswahl des Status. Der Vergleich der Benchmarks sagt in einem Satz, ob ein Lauf besser ist. Leere Stellen erklären sich, und die Webseite hat einen Knopf nach oben."
+  ],
+  "en": [
+   "Small things from Spock's test list: a click on a hit shows the place for a loaded case too. In the test plan you can drag the note larger, and a column names the case. “Not a bug, a suggestion” is now in the status list as well. The benchmark comparison says in one sentence whether a run is better. Empty places explain themselves, and the website has a button to go back to the top."
+  ],
+  "fi": [
+   "Pieniä asioita Spockin testilistalta: osuman napsautus näyttää kohdan myös ladatussa tapauksessa. Testisuunnitelmassa muistiinpanoa voi venyttää, ja sarake kertoo tapauksen. ”Ei virhe, vaan ehdotus” on nyt myös tilaluettelossa. Vertailu kertoo yhdellä lauseella, onko ajo parempi. Tyhjät kohdat selittävät itsensä, ja verkkosivulla on painike takaisin ylös."
+  ]
+ },
+ {
+  "version": "1.245.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Texte & Vorschau“ zeigt neben Englisch deine eigene Sprache, wenn die Mod sie hat. Eine andere wählst du am Feld. Suche, Übersetzen, Sammlung, Testmod und Bugreport benutzen sie mit. Angefangene Korrekturen bleiben beim Umschalten erhalten."
+  ],
+  "en": [
+   "“Texts & preview” shows your own language next to English if the mod has it. You choose another one at the field. Search, translation, collection, test mod and bug report use it too. Corrections you have started stay when you switch."
+  ],
+  "fi": [
+   "”Tekstit ja esikatselu” näyttää englannin vieressä oman kielesi, jos modissa on se. Toisen valitset kentän vierestä. Haku, kääntäminen, kokoelma, testimodi ja vikaraportti käyttävät samaa kieltä. Aloitetut korjaukset säilyvät vaihdettaessa."
+  ]
+ },
+ {
+  "version": "1.244.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Unten in der Leiste steht jede KI, die du benutzt, mit ihrem Zustand: bereit oder nicht verbunden. Ein Klick führt zur Einrichtung.",
+   "Abbrechen, Anhalten, Verwerfen und Löschen sind überall weinrot. „Schließen“ bleibt neutral."
+  ],
+  "en": [
+   "The bar at the bottom shows every AI you use with its state: ready or not connected. A click leads to the setup.",
+   "Cancel, stop, discard and delete are wine red everywhere. “Close” stays neutral."
+  ],
+  "fi": [
+   "Alapalkissa näkyy jokainen käyttämäsi tekoäly ja sen tila: valmis tai ei yhteyttä. Napsautus vie määritykseen.",
+   "Peruuta, pysäytä, hylkää ja poista ovat kaikkialla viininpunaisia. ”Sulje” pysyy neutraalina."
+  ]
+ },
+ {
+  "version": "1.243.0",
+  "datum": "30.12.2026",
+  "de": [
+   "ChatGPT lässt sich direkt fragen, über Codex, das Programm von OpenAI. Nötig sind ein bezahltes ChatGPT-Konto und Windows 11 ab Version 24H2. Das Werkzeug prüft vorher selbst, dass Codex nur Mod, Spiel und Fallordner lesen kann. „KI-Antwort einfügen“ bleibt für alle anderen."
+  ],
+  "en": [
+   "ChatGPT can be asked directly, through Codex, OpenAI's program. You need a paid ChatGPT account and Windows 11 version 24H2 or newer. The tool first checks itself that Codex can only read the mod, the game and the case folder. “Paste AI answer” stays for everyone else."
+  ],
+  "fi": [
+   "ChatGPT:ltä voi kysyä suoraan Codexin, OpenAI:n ohjelman, kautta. Tarvitset maksullisen ChatGPT-tilin ja Windows 11:n version 24H2 tai uudemman. Työkalu tarkistaa ensin itse, että Codex voi lukea vain modia, peliä ja tapauskansiota. ”Liitä tekoälyn vastaus” jää kaikille muille."
+  ]
+ },
+ {
+  "version": "1.242.0",
+  "datum": "29.12.2026",
+  "de": [
+   "MIDAS geht jetzt auch ganz ohne lokale KI: Deine Hauptkraft sucht nach Verdachtsfällen, eine zweite KI prüft sie nach. Vorher steht da, wie viele Anfragen das werden."
+  ],
+  "en": [
+   "MIDAS now works without any local AI: your main AI looks for suspicions, a second AI checks them. Before it starts you see how many requests it will be."
+  ],
+  "fi": [
+   "MIDAS toimii nyt myös ilman paikallista tekoälyä: pääasiallinen tekoälysi etsii epäilyjä ja toinen tarkistaa ne. Ennen aloitusta näet, montako pyyntöä tulee."
+  ]
+ },
+ {
+  "version": "1.241.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Du wählst selbst, welche KI du benutzt: ⚙ Einstellungen, „KI“. Eine ist die Hauptkraft, bis zu drei prüfen. Danach richten sich die Knöpfe im ganzen Werkzeug, die übrigen stehen im Menü „Andere KI“.",
+   "„Ich benutze keine lokale KI“ blendet alles dazu aus, und Ollama wird nicht mehr gestartet.",
+   "Übersetzen, Nachfragen, Zusammenfassen und Vorsortieren gehen jetzt mit jeder KI. Wer nichts umstellt, bei dem bleibt alles wie bisher."
+  ],
+  "en": [
+   "You choose which AI you use: ⚙ Settings, “AI”. One is the main AI, up to three check. The buttons in the whole tool follow this, the others are in the menu “Other AI”.",
+   "“I do not use a local AI” hides everything about it, and Ollama is no longer started.",
+   "Translating, asking back, summarising and presorting now work with every AI. If you change nothing, everything stays as it was."
+  ],
+  "fi": [
+   "Valitset itse, mitä tekoälyä käytät: ⚙ Asetukset, ”Tekoäly”. Yksi on pääasiallinen, enintään kolme tarkistaa. Painikkeet koko työkalussa seuraavat tätä, muut ovat valikossa ”Muu tekoäly”.",
+   "”En käytä paikallista tekoälyä” piilottaa kaiken siihen liittyvän, eikä Ollamaa enää käynnistetä.",
+   "Kääntäminen, lisäkysymykset, tiivistäminen ja esilajittelu toimivat nyt jokaisella tekoälyllä. Jos et muuta mitään, kaikki pysyy ennallaan."
+  ]
+ },
+ {
+  "version": "1.240.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Alle KIs stehen jetzt an einer Stelle im Code. Zu sehen ist davon nichts, es ist die Vorarbeit für die freie Wahl der KI."
+  ],
+  "en": [
+   "All AIs are now defined in one place in the code. Nothing visible changes, this prepares the free choice of AI."
+  ],
+  "fi": [
+   "Kaikki tekoälyt on nyt määritelty yhdessä paikassa koodissa. Mitään näkyvää ei muutu, tämä valmistelee tekoälyn vapaata valintaa."
+  ]
+ },
+ {
+  "version": "1.239.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Das Werkzeug sieht beim Start und danach alle 30 Minuten von selbst im Berichte-Repo nach. Es liest nur, schickt nichts und öffnet kein Fenster. Einstellen und abschalten unter ⚙ Einstellungen, „Meldungen“."
+  ],
+  "en": [
+   "The tool looks into the report repo by itself at the start and then every 30 minutes. It only reads, sends nothing and opens no window. Change it or turn it off under ⚙ Settings, “Messages”."
+  ],
+  "fi": [
+   "Työkalu katsoo raporttirepon itse käynnistyksessä ja sen jälkeen 30 minuutin välein. Se vain lukee, ei lähetä mitään eikä avaa ikkunoita. Muuta tai poista käytöstä kohdassa ⚙ Asetukset, ”Viestit”."
+  ]
+ },
+ {
+  "version": "1.238.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Tab springt ins nächste Feld, Umschalt + Tab ins vorige, überall in der Reihenfolge, in der man liest."
+  ],
+  "en": [
+   "Tab moves to the next field, Shift + Tab to the previous one, everywhere in reading order."
+  ],
+  "fi": [
+   "Sarkain siirtyy seuraavaan kenttään, Vaihto + sarkain edelliseen, kaikkialla lukujärjestyksessä."
+  ]
+ },
+ {
+  "version": "1.237.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Anfänger-Modus: „✓ Bericht abschließen“ beendet einen gemeldeten Bericht. Danach siehst du deine Meldungen und kannst den nächsten schreiben.",
+   "„📋 Meine Meldungen“ gibt es jetzt auch für Anfänger: Titel, Datum, Status, Antwort der Entwickler.",
+   "„🗑 Verwerfen“ setzt einen angefangenen Bericht zurück, in jeder Stufe. Gemeldete Fälle verwirft der Knopf nicht mehr."
+  ],
+  "en": [
+   "Beginner mode: “✓ Finish report” completes a sent report. Then you see your reports and can write the next one.",
+   "“📋 My reports” is now there for beginners too: title, date, status, answer of the developers.",
+   "“🗑 Discard” resets a report you have started, at every level. The button no longer discards reported cases."
+  ],
+  "fi": [
+   "Aloittelijatila: ”✓ Viimeistele raportti” päättää ilmoitetun raportin. Sen jälkeen näet ilmoituksesi ja voit kirjoittaa seuraavan.",
+   "”📋 Ilmoitukseni” on nyt myös aloittelijoille: otsikko, päivä, tila, kehittäjien vastaus.",
+   "”🗑 Hylkää” nollaa aloitetun raportin joka tasolla. Painike ei enää hylkää ilmoitettuja tapauksia."
+  ]
+ },
+ {
+  "version": "1.236.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Die Fassung der Mod ist einstellbar: Auch ein Ordner außerhalb des Workshops kann die öffentliche Fassung sein (⚙ Einstellungen, „Ordner“).",
+   "Ist die Version als veröffentlicht bekannt, fragt das Werkzeug einmal nach, statt „Beta“ in den Bericht zu schreiben."
+  ],
+  "en": [
+   "You can set the edition of the mod: a folder outside the workshop can be the public edition too (⚙ Settings, “Folders”).",
+   "If the version is known to be published, the tool asks once instead of writing “beta” into the report."
+  ],
+  "fi": [
+   "Modin julkaisun voi asettaa: myös Workshopin ulkopuolinen kansio voi olla julkinen julkaisu (⚙ Asetukset, ”Kansiot”).",
+   "Jos versio tunnetaan julkaistuksi, työkalu kysyy kerran eikä kirjoita raporttiin ”beta”."
+  ]
+ },
+ {
+  "version": "1.235.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Tabellen: Beim Scrollen sind die farbigen Schilder und Marken kurz weg, statt auf der falschen Zeile zu stehen."
+  ],
+  "en": [
+   "Tables: while scrolling, the coloured labels and marks are briefly hidden instead of sitting on the wrong row."
+  ],
+  "fi": [
+   "Taulukot: vieritettäessä värilliset kyltit ja merkit ovat hetken piilossa eivätkä väärällä rivillä."
+  ]
+ },
+ {
+  "version": "1.234.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Eine offene Dateiauswahl oder Rückfrage gilt nicht mehr als Hänger. Geht die Dateiauswahl selbst nicht auf, steht das im Bericht.",
+   "„Problem melden“: Der Bericht enthält jetzt die Meldungen des Werkzeugs, ohne Titel, Namen und Pfade, und die ganze Sitzung, soweit Platz ist."
+  ],
+  "en": [
+   "An open file dialog or question no longer counts as a hang. If the file dialog itself does not appear, the report says so.",
+   "“Report a problem”: the report now contains the tool's messages, without titles, names and paths, and the whole session as far as there is room."
+  ],
+  "fi": [
+   "Avointa tiedostonvalintaa tai kysymystä ei enää lasketa jumiutumiseksi. Jos tiedostonvalinta itse ei aukea, raportti kertoo sen.",
+   "”Ilmoita ongelmasta”: raportissa ovat nyt työkalun viestit ilman otsikoita, nimiä ja polkuja sekä koko istunto, kunhan tila riittää."
+  ]
+ },
+ {
+  "version": "1.233.0",
+  "datum": "29.12.2026",
+  "de": [
+   "„Meldungen“: Schon gemeldete und geholte Fälle lassen sich nach einer Rückfrage analysieren. Status und Bericht bleiben unverändert.",
+   "Kann das Werkzeug einen Klick nicht ausführen, steht der Grund jetzt in einem kleinen Zettel beim Mauszeiger, nicht nur unten in der Zeile."
+  ],
+  "en": [
+   "“Messages”: cases that are already reported or were fetched can be analysed after a question. Status and report stay unchanged.",
+   "If the tool cannot carry out a click, the reason now appears in a small note at the mouse pointer, not just in the line at the bottom."
+  ],
+  "fi": [
+   "”Viestit”: jo ilmoitetut ja haetut tapaukset voi analysoida kysymyksen jälkeen. Tila ja raportti pysyvät ennallaan.",
+   "Jos työkalu ei voi toteuttaa napsautusta, syy näkyy nyt pienessä lapussa osoittimen vieressä eikä vain alarivillä."
+  ]
+ },
+ {
+  "version": "1.232.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Anfänger-Modus: Geht „Weiter“ nicht, steht der Grund jetzt direkt am Feld.",
+   "Melden geht auch ohne Stellaris und ohne die Mod auf dem Rechner. Fassung und Version gibst du dann selbst an."
+  ],
+  "en": [
+   "Beginner mode: if “Next” does not work, the reason is now right at the field.",
+   "You can report without Stellaris and without the mod on the computer. You then enter edition and version yourself."
+  ],
+  "fi": [
+   "Aloittelijatila: jos ”Seuraava” ei toimi, syy näkyy nyt suoraan kentän vieressä.",
+   "Voit ilmoittaa myös ilman Stellarista ja ilman modia koneella. Annat silloin julkaisun ja version itse."
+  ]
+ },
+ {
+  "version": "1.231.0",
+  "datum": "29.12.2026",
+  "de": [
+   "Gehört der Link in deinem Fall zum Bericht von jemand anderem, fragt das Werkzeug vor dem Melden: gehört dazu, falscher Link oder trotzdem ein eigener Bericht. Bisher bekam der Fall still die fremde Nummer.",
+   "Ein Status geht nie mehr an den Bericht von jemand anderem.",
+   "„Vom Bericht lösen …“ nimmt eine falsche Zuordnung zurück.",
+   "Anfänger-Modus: Melden geht auch ohne Discord, nur ins Berichte-Repo."
+  ],
+  "en": [
+   "If the link in your case belongs to someone else's report, the tool asks before reporting: belongs to it, wrong link, or a report of your own anyway. Until now the case silently got the other number.",
+   "A status is never sent to someone else's report again.",
+   "“Detach from the report …” takes back a wrong link.",
+   "Beginner mode: you can report without Discord, to the report repo only."
+  ],
+  "fi": [
+   "Jos tapauksesi linkki kuuluu jonkun toisen raporttiin, työkalu kysyy ennen ilmoittamista: kuuluu siihen, väärä linkki vai silti oma raportti. Tähän asti tapaus sai vaivihkaa vieraan numeron.",
+   "Tilaa ei enää koskaan lähetetä jonkun toisen raporttiin.",
+   "”Irrota raportista …” peruu väärän liitoksen.",
+   "Aloittelijatila: voit ilmoittaa myös ilman Discordia, vain raporttirepoon."
+  ]
+ },
+ {
   "version": "1.230.0",
   "datum": "29.12.2026",
   "de": [

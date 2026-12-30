@@ -18,6 +18,7 @@ import devtalk
 import places
 import proposals
 import aibutton
+import ais
 import scriptfile as sf
 from lang import tr
 from tips import tip
@@ -543,7 +544,7 @@ class Window(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(4, 6))
         self.btn_take = ttk.Button(low, text="✓ Einbauen", style="Accent.TButton", command=self.take)
         self.btn_take.pack(side="left")
-        ttk.Button(low, text="Verwerfen", command=self.drop).pack(side="left", padx=6)
+        ttk.Button(low, text="Verwerfen", style="Stop.TButton", command=self.drop).pack(side="left", padx=6)
         self.lbl_odd = self.app._wrapped(ttk.Label(f, foreground=self.app.pal["warn"]))
         self.lbl_odd.pack(side="bottom", fill="x", pady=(4, 0))
         self.box = self.app._textbox(f, height=12)
@@ -555,9 +556,9 @@ class Window(tk.Toplevel):
         app, m, p = self.app, self.menu_ai, self.app.pal
         m.delete(0, "end")
         m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
-        for engine, name in (("ollama", tr("Lokale KI")), ("claude", "Claude"), *((x.id, x.name) for x in cloud.PROVIDERS.values())):
-            if engine in ("ollama", "claude") or cloud.ready(engine):
-                m.add_command(label=name, command=lambda e=engine: self.suggest(e))
+        for a in ais.table().values():
+            if ais.used(app, a.id) and (not ais.online(a.id) or cloud.ready(a.id)):
+                m.add_command(label=tr("Lokale KI") if ais.local(a.id) else a.name, command=lambda e=a.id: self.suggest(e))
 
     def suggest(self, engine: str) -> bool:
         """Eine Anfrage, nach der üblichen Rückfrage. Gefragt wird nur nach der Stelle, die der Fall nennt oder die markiert ist."""

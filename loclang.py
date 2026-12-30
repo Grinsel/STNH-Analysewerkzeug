@@ -34,6 +34,15 @@ def code(lang: str) -> str:
     return _entry(lang)[2]
 
 
+# Sprache des Werkzeugs -> Sprachordner der Mod. Für Finnisch, Italienisch und Walisisch hat Stellaris keinen
+OWN = {"de": "german", "ru": "russian", "es": "spanish", "fr": "french", "pl": "polish", "pt": "braz_por"}
+
+
+def pick(cfg: dict, there: list[str], own: str) -> str:
+    """Welche Sprache steht neben Englisch? Die gewählte, sonst die des Nutzers, sonst Deutsch, und nur eine, zu der die Mod Texte hat."""
+    return next((x for x in (cfg.get("texts_lang"), OWN.get(own), "german") if x in there), there[0] if there else "german")
+
+
 def adapt(text: str, lang: str) -> str:
     """Kurze Beschriftung wie „Fehlt EN + DE“ oder „German entry missing“ für eine andere Sprache."""
     return text if lang == "german" else text.replace("DE", code(lang)).replace("German", english(lang))

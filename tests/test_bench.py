@@ -250,6 +250,22 @@ class InTheTool(AppCase):
     def stored(self):
         return bench.load_all(self.app.app_dir / "benchmarks" / "ergebnisse")
 
+    def test_the_comparison_says_better_or_worse_in_one_sentence(self):
+        class R:
+            def __init__(self, when, right):
+                self.d, self.right = {"when": when, "tasks": {"t": 1}}, right
+        cases = {f"k{n:02}" for n in range(1, 21)}
+        some = lambda n: {f"k{x:02}" for x in range(1, n + 1)}
+        with mock.patch.object(benchpage.br, "solved", lambda r, c: (int(c in r.right), 1)), mock.patch.object(self.win, "name_of", lambda r, runs: r.d["when"]):
+            say = lambda *right: self.win.verdict([R(f"L{n}", x) for n, x in enumerate(right)], cases)
+            self.assertIn("Kein Unterschied: Beide haben 9 von 20 gemeinsamen Aufgaben richtig. Es sind dieselben.", say(some(9), some(9)))
+            self.assertIn("nicht dieselben, 2 fallen verschieden aus", say(some(9), some(8) | {"k15"}))
+            for right, words in (((some(9), some(11)), ("L1 ist besser als L0: 11 statt 9 von 20", "ausgefallen sind 2.", "noch Zufall sein")), ((some(16), some(6)), ("L1 ist schlechter als L0: 6 statt 16", "kaum noch Zufall")),
+                                 ((some(3), some(9), some(5)), ("Am besten: L1 mit 9 von 20", "genau zwei Läufe"))):
+                for w in words:
+                    self.assertIn(w, say(*right))
+        self.assertEqual([round(benchpage.br.chance(*x), 3) for x in ((0, 0), (1, 1), (5, 0), (6, 0))], [1, 1, .062, .031])
+
     def test_small_for_two_models(self):
         win = self.win
         self.assertEqual(win.chosen_models(), ["a:1", "b:2"])                                  # ein Modell ohne Texte ist nicht angekreuzt
@@ -292,7 +308,7 @@ class InTheTool(AppCase):
         win.judge_again()
         self.app.update()
         win._look()
-        self.assertEqual((win.tree.set(a.d["id"], "state"), win.old.winfo_manager(), len(win.both.get_children())), ("fertig", "", 20))
+        self.assertEqual((win.tree.set(a.d["id"], "state"), win.btn_again.winfo_manager(), win.lbl_old.cget("text"), len(win.both.get_children())), ("fertig", "", "Alle Läufe sind auf dem neuesten Stand.", 20))
         self.assertIn("1 von 1", win.var_state.get())
 
     def test_halt_close_and_go_on_where_it_stopped(self):

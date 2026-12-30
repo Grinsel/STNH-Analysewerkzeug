@@ -332,26 +332,30 @@ class Window(tk.Toplevel):
         low.columnconfigure((0, 1), weight=1, uniform="x")
         self.var_info = tk.StringVar()
         ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel").pack(side="bottom", anchor="w", pady=(6, 0))
-        self.note = app._textbox(f, height=3, mono=False)
-        self.note.master.pack(side="bottom", fill="x")
-        line = ttk.Frame(f)
-        line.pack(side="bottom", fill="x", pady=(8, 2))
+        pan = self.pan = ttk.PanedWindow(f, orient="vertical")
+        pan.pack(fill="both", expand=True)
+        upper, lower, below = ttk.Frame(pan), ttk.Frame(pan), ttk.Frame(pan)
+        line = ttk.Frame(below)
+        line.pack(fill="x", pady=(8, 2))
+        self.note = app._textbox(below, height=3, mono=False)
+        self.note.master.pack(fill="both", expand=True)
         ttk.Label(line, text="Notiz", style="Head.TLabel").pack(side="left")
         self.lbl_saved = ttk.Label(line, style="Muted.TLabel")
         self.lbl_saved.pack(side="right")
         self.note.bind("<<Modified>>", self._typed)
 
-        pan = ttk.PanedWindow(f, orient="vertical")
-        pan.pack(fill="both", expand=True)
-        upper, lower = ttk.Frame(pan), ttk.Frame(pan)
         pan.add(upper, weight=1)
         pan.add(lower, weight=1)
-        self.tree = app._tree(upper, (("title", "Punkt", 430, True), ("state", "Stand", 150, False)), sort=False, wide=False)      # schmal am Bildschirmrand soll „Stand“ zu sehen bleiben
+        pan.add(below, weight=0)                             # die Notiz behält ihre Höhe, wenn das Fenster größer wird
+        pan.bind("<ButtonRelease-1>", lambda e: self._note_moved())
+        pan.bind("<Map>", lambda e: self.after_idle(self._note_height), add="+")
+        self.below = below
+        self.tree = app._tree(upper, (("title", "Punkt", 340, True), ("case", "Fall", 150, True), ("state", "Stand", 130, False)), sort=False, wide=False)      # schmal am Bildschirmrand soll „Stand“ zu sehen bleiben
         self.tree.configure(selectmode="browse", style="Touch.Treeview")
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._chosen())
         head = ttk.Frame(lower)
         head.pack(fill="x", pady=(8, 4))
-        tip(ttk.Button(head, text="🗑", width=3, command=self.remove), "Diesen Punkt löschen").pack(side="right")
+        tip(ttk.Button(head, text="🗑", style="Stop.TButton", width=3, command=self.remove), "Diesen Punkt löschen").pack(side="right")
         self.btn_case = ttk.Button(head, text="↗ Entwurf öffnen", command=self.open_case)
         self.btn_edit = ttk.Button(head, text="✎ Ändern", command=lambda: self.now and Edit(self, self.plan.get(self.now)))
         self.btn_edit.pack(side="right", padx=6)
@@ -413,7 +417,31 @@ class Window(tk.Toplevel):
         self.app.save_cfg()
         self.destroy()
 
+    def _note_height(self):
+        """Gemerkte Höhe der Notiz wiederherstellen, höchstens die Hälfte: Liste und Schritte bleiben zu sehen."""
+        want, all_ = self.app.cfg.get("testplan_note"), self.pan.winfo_height() if self.winfo_exists() else 0
+        if all_ <= 1:
+            return
+        if not isinstance(want, (int, float)):               # noch nie gezogen: Von allein bekäme die Beschreibung des Punkts in einem niedrigen Fenster nichts ab
+            note = min(self.below.winfo_reqheight(), all_ // 4)
+            self.pan.sashpos(1, all_ - note)
+            self.pan.sashpos(0, (all_ - note) * 2 // 5)
+        else:
+            self.pan.sashpos(1, all_ - min(max(int(want * self.app.scale), self.below.winfo_reqheight() // 2), all_ // 2))
+
+    def _note_moved(self):
+        if (now := round(self.below.winfo_height() / self.app.scale)) != self.app.cfg.get("testplan_note"):
+            self._option("testplan_note", now)
+
     # ---------- Liste ----------
+    def case_name(self, p: dict) -> str:
+        """Fall, den der Punkt nachprüft, sonst der Entwurf, der aus ihm entstanden ist."""
+        if p["linked"]:
+            c = next((c for c in self.app.known_cases if c.id == p["linked"]), None)
+            return "🔗 " + (c.title if c else tr("gelöscht"))
+        c = self.app.known.read(f) if (f := self.case_file(p)) else None
+        return "✎ " + c.title if c else ""
+
     def fill(self, choose: str = ""):
         self._filling = True
         shut = {self.tree.item(i, "text") for i in self.tree.get_children() if not self.tree.item(i, "open")}
@@ -425,10 +453,10 @@ class Window(tk.Toplevel):
                 continue
             left = sum(p["state"] in TODO for p in points)
             row = self.tree.insert("", "end", iid=f"g{n}", text=name, open=name not in shut, tags=("head",),
-                                   values=(tr(name) if name == NO_EMPIRE else name, (tr(f"{left} offen") if left else tr("fertig")) if points else ""))
+                                   values=(tr(name) if name == NO_EMPIRE else name, "", (tr(f"{left} offen") if left else tr("fertig")) if points else ""))
             for p in shown:
                 ids.append(p["id"])
-                self.tree.insert(row, "end", iid=p["id"], tags=(p["state"],), values=("      " + self.name(p), tr(STATES[p["state"]])))
+                self.tree.insert(row, "end", iid=p["id"], tags=(p["state"],), values=("      " + self.name(p), self.case_name(p), tr(STATES[p["state"]])))
         self._filling = False
         want = choose or self.now
         want = want if want in ids else self.plan.next_after("") if self.plan.next_after("") in ids else ids[0] if ids else ""
@@ -859,7 +887,7 @@ class Link(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, text="Verknüpfen", style="Touch.TButton", command=self.save, state="disabled")
         self.btn.pack(side="right")
-        ttk.Button(low, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="TouchStop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.btn_off = ttk.Button(low, text="Verknüpfung lösen", style="Touch.TButton", command=lambda: self.put(""), state="normal" if point["linked"] else "disabled")
         self.btn_off.pack(side="left")
         self.tree = app._tree(f, (("title", "Titel", 380, True), ("status", "Status", 160, False), ("day", "Angelegt", 95, False)), name="plan-link")
@@ -954,7 +982,7 @@ class Edit(tk.Toplevel):
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
-        ttk.Button(row, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(row, text="Abbrechen", style="TouchStop.TButton", command=self.destroy).pack(side="right", padx=8)
         now = win.plan.get(win.now)
         have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": "", "wrong": ""}
         self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}

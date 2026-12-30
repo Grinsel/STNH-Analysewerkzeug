@@ -345,5 +345,86 @@ class InTheTool(AppCase):
         self.assertGreater(len(sweep.State(win.state_.file).items), 0)
 
 
+class WithoutLocal(InTheTool):
+    """Ganz ohne lokale KI: Claude sucht, Gemini prüft nach (G244)."""
+
+    def setUp(self):
+        super().setUp()
+        self.win.close()
+        app = self.app
+        app.cfg["ai_order"], app.cfg["ai_use"] = ["claude", "gemini"], {"ollama": False}
+        self.far, self.questions, self.yes, self.said = [], [], True, {}
+
+        def ask(who):
+            def run(prompt, *a, **k):
+                self.far.append(who)
+                got = self.said[who](prompt) if who in self.said else self.answer(prompt)
+                if isinstance(got, Exception):
+                    raise got
+                return got
+            return run
+        for target, name, value in ((app, "_run_claude", ask("claude")), (app, "_run_cloud", lambda p, model, prompt, *a, **k: ask(p.id)(prompt)), (app, "_run_ollama", self.never), (gui, "find_claude", lambda: ["claude"]),
+                                    (gui.cloud, "ready", lambda e: e == "gemini"), (sweep.messagebox, "askyesno", lambda *a, **k: self.questions.append(a) or self.yes)):
+            p = mock.patch.object(target, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        app.ais_changed()
+        self.win = sweep.show(app)
+
+    def counted(self):
+        """Vor der Rückfrage wird gezählt, im Hintergrund."""
+        self.win.run_ai()
+        end = time.time() + 20
+
+        def poll():
+            self.app.after(10, poll) if (self.win.counting or not self.questions) and time.time() < end else self.app.quit()
+        self.app.after(0, poll)
+        self.app.mainloop()                                                                   # nicht update(): Der Hintergrund liest Felder des Werkzeugs
+
+    def test_asked_with_the_number_before(self):
+        self.yes = False
+        self.counted()
+        self.assertEqual((len(self.questions), self.far, self.app._busy), (1, [], False))
+        n = len(sweep.packs(self.win.state_.todo(traits, self.win.world))) + len(self.win.state_.open_cards("Claude"))
+        self.assertGreater(n, 1)
+        self.assertIn(f"{n} Anfragen an Claude", self.questions[0][1])
+
+    def test_one_looks_and_the_other_checks(self):
+        win, self.playing = self.win, True                                                    # Stellaris stört nur eine KI auf diesem PC
+        self.said["claude"] = lambda p: "\n".join(f"P{n} | ok" for n in range(1, 14))
+        self.counted()
+        self.wait()
+        self.assertEqual(set(self.far), {"claude"})
+        self.assertIn("Fertig. Alle", win.var_state.get())
+        self.assertEqual({v["model"] for v in win.state_.items.values()}, {"Claude"})
+        self.assertEqual((win.btn_claude.needs, "Gemini" in win.btn_claude.cget("text")), ("gemini", True))
+        self.far.clear()
+        self.said["gemini"] = lambda p: "\n".join(f"P{n} | BESTÄTIGT | a.txt:1" for n in range(1, 20))
+        win.tree.selection_set([i for i, g in win.rows.items() if g.level == sweep.MAYBE and not g.says][:2])
+        self.app.update()
+        win.run_claude()
+        self.wait()
+        self.assertEqual(set(self.far), {"gemini"})
+        self.assertIn("Gemini", self.questions[-1][1])
+        self.assertEqual(self.errors, [])
+        done = [g for g in win.found if g.says]
+        self.assertTrue(done)
+        self.assertEqual({(g.by, g.says) for g in done}, {(sweep.verdicts.OTHER, sweep.verdicts.YES)})
+        self.assertIn("Gemini", done[0].said["why"])
+
+    def test_used_up_keeps_what_is_there(self):
+        self.said["claude"] = lambda p: gui.costs.UsedUp("Leer.") if len(self.far) > 1 else "\n".join(f"P{n} | ok" for n in range(1, 14))
+        self.counted()
+        self.wait()
+        self.assertEqual((len(self.far), self.errors), (2, []))
+        self.assertTrue(self.win.state_.items)
+        self.assertIn("Leer.", self.win.var_state.get())
+        self.assertIn("Angehalten", self.win.var_state.get())
+
+
+for _name in [n for n in dir(InTheTool) if n.startswith("test_") and n not in vars(WithoutLocal)]:
+    setattr(WithoutLocal, _name, None)                                                        # die Tests der lokalen KI gelten dort nicht
+
+
 if __name__ == "__main__":
     unittest.main()

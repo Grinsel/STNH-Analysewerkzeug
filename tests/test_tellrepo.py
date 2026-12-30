@@ -202,7 +202,7 @@ class NoDoubles(unittest.TestCase):
         with self.assertRaises(NotThere):
             t.post(account, "a", "b", self.POST)
         account.report.assert_not_called()
-        account.issues.side_effect, account.issues.return_value, account.report.return_value = None, [self.issue(9, self.POST)], 10
+        account.issues.side_effect, account.issues.return_value, account.report.return_value = None, [self.issue(9, self.POST, title="[Bug] A")], 10
         self.assertEqual(t.post(account, "a", "b", self.POST), (9, False))
         account.report.assert_not_called()
         self.assertEqual(t.post(account, "a", "b", ""), (10, True))
@@ -448,7 +448,7 @@ class InTheTool(AppCase):
 
     def test_already_there_from_the_import(self):
         self.linked()
-        self.issues.append({"number": 31, "body": "<!-- report x -->\n### Discord\n\nhttps://discord.com/channels/1/2\n"})
+        self.issues.append({"number": 31, "title": "Borg text missing", "body": "<!-- report x -->\n### Discord\n\nhttps://discord.com/channels/1/2\n"})
         w = t.Window(self.app, self.account)
         w.send()
         self.wait(w)

@@ -40,7 +40,7 @@ Under **⚙ Settings**, at **Version of the mod**, you choose the beta or the pu
 |---|---|
 | Forum | `stnh_bugs_forum`, the **↗ Forum** button opens it |
 | Report | the same, with the line “Mod Edition: Public (Steam Workshop)” |
-| “Mod versions”, “Please retest?” | hidden, there is no history of changes |
+| “Please retest?” | hidden, there is no history of changes |
 | “Save started with” | stays empty, enter it by hand if you know it |
 
 Wherever the guides say “Beta”, they otherwise mean the selected version.
@@ -303,8 +303,12 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
 
 ## 11. Mod versions
 
-Tab **🔄 Mod versions**, beta only. **▶ What is new?** compares two beta versions from the Git history (read-only, Fork doesn't need to be open). By default, your last installed version is compared with the current one.
+Tab **🔄 Mod versions** shows what differs between two editions of the mod. On the left and on the right you choose a source and a state: Workshop, beta and, for developers, the publishing folder and the development state. **▶ What is new?** compares them, read-only, Fork doesn't need to be open. By default, the beta compares your last installed version with the current one, otherwise the Workshop is compared with the newest one on your PC.
 
+- If a source has a Git history, its latest states are in the list, also those of other branches. Without Git there is only the folder as it is now, and the tool compares file by file.
+- If a folder is missing, the top says which one. **⚙ Enter folders …** takes you there.
+- **📋 Summary …** copies a short version in English, for example for Discord: what is new, what is fixed according to its status, and what exists only in development so far. If one side is not public, the tool asks first.
+- Reports from the reports repo that name a changed place are shown with their number. Changed does not mean fixed, only the status says that.
 - The comparison is by events, script objects and text keys, not by lines. A click shows old and new.
 - **Concerns** shows at the top what belongs to your cases (including archived ones): perhaps a bug has been fixed.
 - New game? Some changes don't take effect in a running save. For maps it says “New game needed”, and for preset empires, start systems, origins and events that only run at game start, “New game probably needed”. The second is a guess. If nothing is shown, the tool doesn't know. On the case there is the tick **Needs a new game** for this (bug report and “💬 Developer …”). In “Reports”, 🆕 then appears before the status.

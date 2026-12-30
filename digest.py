@@ -21,13 +21,13 @@ import cases as cs
 import lang
 import places
 import aibutton
+import ais
 import report as rp
 import retested
 import suggest
 from lang import tr
 
 MARK = "ZUSAMMENFASSUNG EINES FALLS"            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
-LIMIT = {"ollama": 45000, "claude": 120000}     # Zeichen des Verlaufs, die in eine Anfrage passen
 FINAL = re.compile(r"(\d+)_R(\d+)_endergebnis\.txt")
 CAUSE = re.compile(r"^#+\s*\**Ursache\b", re.M)
 ASSUMED = "Assumption, not confirmed yet:"
@@ -113,7 +113,7 @@ def case_part(app, engine: str) -> tuple[str, list[str], list[dict]]:
     """Der offene Fall als Text für die KI, dazu was gekürzt wurde, und die Runden."""
     case = app.case_id(create=False)
     rounds = history(app.journal.case_dir(case) if case else None, app.txt_bug_ai.get("1.0", "end"))
-    limit = LIMIT[engine] if engine != "ollama" else min(LIMIT[engine], int(int(app.cfg.get("ollama_num_ctx", 32768)) * 1.5))
+    limit = ais.get(engine).talk if not ais.local(engine) else min(ais.get(engine).talk, int(int(app.cfg.get("ollama_num_ctx", 32768)) * 1.5))
     valid, notes = overtaken(rounds)
     text, cut = told(valid, limit)
     desc = app.txt_desc.get("1.0", "end").strip()
@@ -148,10 +148,10 @@ class Preview(tk.Toplevel):
         app._wrapped(ttk.Label(f, text=self.HINT if app.expert else self.PLAIN or self.HINT, style="Muted.TLabel")).pack(fill="x")
         row = ttk.Frame(f)
         row.pack(fill="x", pady=8)
-        self.btns = {"ollama": aibutton.Button(row, app, "ollama", text="🖥  Lokal zusammenfassen", command=lambda: self.ask("ollama")),
-                     "claude": aibutton.Button(row, app, "claude", text="☁  Mit Claude zusammenfassen", command=lambda: self.ask("claude"))}
-        for b in self.btns.values() if app.expert else ():
-            b.pack(side="left", padx=(0, 6))
+        self.pair = aibutton.Pair(row, app, "🖥  Lokal zusammenfassen", "☁  Mit Claude zusammenfassen", self.ask)
+        self.btns = {"ollama": self.pair.first, "claude": self.pair.second}
+        if app.expert:
+            self.pair.place(app.shelf, padx=(0, 6))
         self.more(row)
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="left", padx=8)
@@ -159,7 +159,7 @@ class Preview(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_take = ttk.Button(low, text="Angekreuztes übernehmen", style="Accent.TButton", command=self.take, state="disabled")
         self.btn_take.pack(side="right")
-        ttk.Button(low, text="Abbrechen", command=self.close).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.close).pack(side="right", padx=8)
         self.var_info = tk.StringVar(self)
         ttk.Label(low, textvariable=self.var_info, style="Muted.TLabel").pack(side="left")
         self.txt, self.use, self.lbl, self.seen = {}, {}, {}, {}
@@ -222,11 +222,11 @@ class Preview(tk.Toplevel):
             self.var_info.set("Dieses Fenster gehört zu einem anderen Fall. Bitte dort öffnen.")
             return
         if not app.engine_ready(engine):
-            self.var_info.set("Claude Code wurde nicht gefunden." if engine == "claude" else "Es ist kein lokales Modell da. Läuft Ollama?")
+            self.var_info.set(ais.missing(engine))
             return
         text = self.prompt(engine)
         if not app.may_ask(engine):
-            self.var_info.set("Nicht gestartet, Claude wurde nicht gefragt.")
+            self.var_info.set(ais.say("Nicht gestartet, Claude wurde nicht gefragt.", engine))
             return
         self.engine, self.source = engine, text.lower()
         app._ai_case, app._extra_dirs = "", []                  # alles Nötige steht im Auftrag
@@ -251,7 +251,7 @@ class Preview(tk.Toplevel):
         said = "\n".join(v for k, v in found.items() if k not in ("LEFT OUT", "CERTAINTY"))
         odd = [n for n in dict.fromkeys(re.findall(r"[A-Za-z]\w*_\w+", said)) if n.lower() not in self.source]
         return ([tr(f"⚠ Steht nicht im Fall: {', '.join(odd[:6])}")] if odd else []) + (
-            [tr("⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte mit dem Fall vergleichen.")] if self.engine == "ollama" else [])
+            [tr("⚠ Lokale Modelle verwechseln leicht ähnliche Namen. Bitte mit dem Fall vergleichen.")] if ais.local(self.engine) else [])
 
     def fill(self, new: dict[str, str], left: str = ""):
         now = self.current()
@@ -353,7 +353,7 @@ Belegt ist nur, was eine gezeigte Zeile, der Befund oder ein Test im Spiel zeigt
         out = {"title_en": got["TITLE"].splitlines()[0].strip(" .*") if got["TITLE"] else "", "problem": got["PROBLEM"], "cause": got["CAUSE"], "fix": got["FIX"]}
         # Dem Wort der KI allein wird nicht geglaubt: Eine Lösung ist erst nach einem Test sicher, eine Ursache nicht gegen das Urteil des Prüfers.
         # Die lokale KI darf eine Ursache nur belegt nennen, wenn die Gegenprüfung sie bestätigt hat
-        doubt = app._verdict in ("TEILWEISE", "UNKLAR", "WIDERLEGT", cs.NO_EVIDENCE) or self.engine == "ollama" and app._verdict != "BESTÄTIGT"
+        doubt = app._verdict in ("TEILWEISE", "UNKLAR", "WIDERLEGT", cs.NO_EVIDENCE) or ais.local(self.engine) and app._verdict != "BESTÄTIGT"
         if out["cause"] and (not sure("cause") or doubt):
             out["cause"] = f"{ASSUMED}\n{out['cause']}"
         if out["fix"] and not (sure("fix") and self.tested):
@@ -385,6 +385,7 @@ def to_report(app) -> ToReport | None:
 
 class ToSuggestion(Preview):
     TITLE = "Vorschlag aus diesem Fall"
+    settles = False                                         # der Fall gilt danach als „so gewollt“, siehe as_kind
     HINT = ("Kein Fehler, sondern eine Idee? Beschreibung, Analyse und Rückfragen werden auf die drei Felder des Vorschlags verteilt, mit KI auf Englisch. "
             "Der Fall bleibt erhalten und verweist danach auf den Vorschlag.")
     PLAIN = "Kein Fehler, sondern eine Idee? Beschreibung und Bericht kommen in die drei Felder des Vorschlags. Bitte auf Englisch schreiben, der Kanal ist englisch. Der Fall bleibt erhalten und verweist danach auf den Vorschlag."
@@ -443,16 +444,44 @@ Seine Gründe. Nennt er keine, bleibt der Abschnitt leer.
         suggest.write(f, s)
         app._to_suggestion = f.stem
         app.jlog("Vorschlag aus dem Fall gemacht", meta={"Datei": f.name})
-        app.after_idle(lambda: made(app, self.case, f))
+        app.after_idle(lambda: made(app, self.case, f, self.settles))
 
 
-def made(app, case: str, f: Path):
+def made(app, case: str, f: Path, close: bool = False):
     """Der Vorschlag ist angelegt, der Fall gespeichert. Ein Entwurf bliebe sonst doppelt offen: einmal fragen, dann den Vorschlag zeigen."""
     c = app.known.read(app.CASES / f"{case}.json")
     if c and c.status in cs.UNSENT and messagebox.askyesno("Vorschlag angelegt", "Soll der Fall jetzt ins Archiv? Er bleibt dort mit allem Inhalt erhalten und verweist auf den Vorschlag.\n\n"
                                                            "Bei „Nein“ bleibt er als Entwurf in der Liste."):
         app.to_archive([c.file])
     app.open_suggestion(f)
+    if close:
+        settled(app, case)
+
+
+def as_kind(app) -> ToSuggestion | None:
+    """„Kein Fehler, ein Vorschlag“ aus der Auswahl des Status: Vorschlag anlegen, den Fall schließen und im Berichte-Repo Bescheid geben. Wer das Fenster schließt, ändert nichts."""
+    case = app.case_id(create=False)
+    got = to_suggestion(app)
+    if got:
+        got.settles = True
+    elif suggest.find(app.SUGGESTIONS, app._to_suggestion):
+        settled(app, case)
+    return got
+
+
+def settled(app, case: str):
+    """Ein gemeldeter Fall gilt als „so gewollt“. Steht er im Berichte-Repo, öffnet sich dort die Vorschau, abgeschickt wird erst mit dem Knopf darin."""
+    import followup
+    import statuspush
+    if app.case_id(create=False) != case or (r := app.report_page).status in cs.UNSENT:
+        return
+    if r.status != "so gewollt":
+        r.set_status("so gewollt")
+        app.refresh_cases()
+        app.cases_page.fill()
+    item = statuspush.idea(app, case, app._case_title(), followup.issue(app, r.link, app._report))
+    if item:
+        statuspush.Window(app, app, [item])
 
 
 def to_suggestion(app) -> ToSuggestion | None:

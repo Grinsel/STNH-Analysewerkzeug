@@ -26,7 +26,8 @@ import ourrepo
 HEADS = ("Version", "Kind of problem", "What I wanted to do", "What happened", "What I expected", "Fingerprint", "Error report", "Setup check", "Settings", "AI", "Last steps", "Open case", "Last AI request")
 KINDS = {"crash": "Absturz", "error": "Fehlermeldung", "wrong": "falsches Ergebnis", "hang": "hängt", "unclear": "unverständlich", "wish": "Wunsch"}
 SETTINGS = ("mode", "lang", "theme", "form", "safe_colours", "zoom", "icon", "ollama_model", "vision_model", "ollama_num_ctx", "local_tools", "review", "review_engine", "review_rounds", "loc_lang", "editor")      # nur diese, nie die ganze Datei
-STEPS = {"Knopf", "Haken", "Auswahl", "Taste", "Reiter", "Fenster", "Start", "KI", "FEHLER"}      # was im Ende des Verlaufs stehen darf. Meldungen, Rückfragen und Fälle nennen Titel
+STEPS = {"Knopf", "Haken", "Auswahl", "Taste", "Reiter", "Fenster", "Start", "KI", "FEHLER", "Meldung", "Antwort", "Fall"}      # was im Verlauf stehen darf. Meldungen und Rückfragen nur als Vorlage, ohne das Eingesetzte
+ANSWER = re.compile(r"(True|False|None|yes|no|ok|cancel|retry|abgebrochen|)")
 ISSUE = ourrepo.HOME + "/issues/new"
 HEAD, TITLE = "[A.R.G.U.S.]", 120                # Anfang und Länge des Titels
 MOST = 60000                                     # Zeichen, mehr nimmt GitHub in einem Bericht nicht an
@@ -98,7 +99,13 @@ def leaks(text: str, names=None, addresses=(), secrets=()) -> list[str]:
 
 
 def mark_of(entry: str) -> str:
-    """„KeyError-pages.fill-3f2a9c“ aus einem Programmfehler, leer ohne. Ohne Zeilennummer: Sie ändert sich mit jeder Version."""
+    """„KeyError-pages.fill-3f2a9c“ aus einem Programmfehler, „Hang-beginner._pick_save-…“ aus einem Hänger, leer ohne. Ohne Zeilennummer: Sie ändert sich mit jeder Version."""
+    if m := re.search(r"Fenster = Thread 0x0*([0-9a-f]+)", entry):      # neueste Zeile zuerst, anders als bei einem Programmfehler
+        stack = next((x for x in re.split(r"\n\s*\n", entry[m.end():]) if re.search(rf"hread 0x0*{m[1]}\b", x.strip().split("\n")[0])), "")
+        ran = [(re.split(r"[\\/]", x[1])[-1].rsplit(".", 1)[0], x[2]) for x in re.finditer(r'File "([^"\n]{1,500})", line \d{1,7} in ([\w<>]{1,200})', stack)]
+        own = next((x for x in ran if x[0] not in ("activity", "crash") and (Path(__file__).parent / f"{x[0]}.py").is_file()), None)
+        where = ".".join(own) if own else "?"
+        return f"Hang-{where}-{hashlib.sha1(f'Hang {where}'.encode()).hexdigest()[:6]}"
     kind = next((m[1] for line in reversed(entry.strip().splitlines()) if (m := re.match(r"(?:[\w]+\.)*(\w*(?:Error|Exception|Interrupt|Exit|Failed|UsedUp|NoAnswer)\w*)\b", line))), "")
     if not kind:
         return ""
@@ -108,14 +115,24 @@ def mark_of(entry: str) -> str:
     return f"{kind}-{where}-{hashlib.sha1(f'{kind} {where}'.encode()).hexdigest()[:6]}"
 
 
-def steps(lines: list[tuple[str, str]], most: int = 40) -> str:
-    """lines: (Art, Zeile) aus dem Ablauf-Protokoll. Nur Bedienung, keine Meldungen, keine Titel."""
+def steps(lines: list[tuple[str, str]], most: int = 40, room: int = 0) -> str:
+    """lines: (Art, Zeile) aus dem Ablauf-Protokoll. Bedienung und Meldungen, aber keine Titel, Namen und Pfade. room: so viele Zeichen, die neuesten zählen."""
+    import lang                                              # erst hier: Der Notbericht muss auch ohne Oberfläche gehen
+
     def short(kind: str, line: str) -> str:
         line = line.rstrip("\n")
+        if kind in ("Meldung", "Antwort") and (m := re.match(r"(\S+\s+\S+[^\S\n]*)(.*)", line)):
+            fits = lang.outline(m[2]) if kind == "Meldung" else m[2].strip() if ANSWER.fullmatch(m[2].strip()) else ""
+            return m[1] + (fits or f"({len(m[2])} Zeichen)")
+        if kind == "Fenster" and (m := re.match(r"(.*?\b(?:Rückfrage|Hinweis) „)([^“]*)“ ?(.*)", line)):
+            return f"{m[1]}{lang.outline(m[2]) or '…'}“ {lang.outline(m[3]) or f'({len(m[3])} Zeichen)'}"
         if kind == "Auswahl":                                # was gewählt wurde, kann ein Titel sein
             line = re.sub(r" = .*?(?=  \[|$)", " = …", line)
         return re.sub(r"(„[^„“:]{3,40}): [^“]*“", r"\1: …“", line)      # „Antworten der KIs: <Titel>“
-    return "\n".join(short(*x) for x in [x for x in lines if x[0] in STEPS][-most:])
+    out = [short(*x) for x in [x for x in lines if x[0] in STEPS][-most:]]
+    while room and out and sum(len(x) + 1 for x in out) > room:
+        del out[:max(1, len(out) // 20)]
+    return "\n".join(out)
 
 
 def settings(cfg: dict) -> str:

@@ -2,6 +2,7 @@
 import json
 import struct
 import sys
+import time
 import tempfile
 import tkinter as tk
 import unittest
@@ -153,6 +154,48 @@ class InTheTool(AppCase):
         app.update()
         self.assertEqual((app.cfg["form"], app.cfg["theme"]), (look.ROUND, "starnight"))
         self.assertEqual(json.loads(gui.CONFIG_FILE.read_text(encoding="utf-8"))["form"], look.ROUND)
+
+    def test_while_scrolling_no_label_is_on_a_wrong_row(self):
+        app, page = self.app, self.app.cases_page
+        app.CASES.mkdir(exist_ok=True)
+        for n in range(90):
+            status = cases.STATUS[n % len(cases.STATUS)]
+            (app.CASES / f"2026-12-10_1200{n:02d}.json" if n < 60 else app.CASES / f"2026-12-10_1201{n - 60:02d}.json").write_text(json.dumps({"when": "2026-12-10 12:00", "title": f"Fall {n}", "desc": "x", "status": status}), encoding="utf-8")
+        app.deiconify()
+        app.main.select(app.page_cases)
+        app.refresh_cases()
+        tree = page.tree
+        shown = lambda: [(b, m) for b in (page.pills, page.dots) for m in b.marks if m.winfo_manager()]
+
+        def right():
+            for b, m in shown():
+                box = tree.bbox(m.row, b.column)
+                self.assertTrue(box and box[1] <= m.winfo_y() < box[1] + box[3], (m.row, box, m.winfo_y()))
+        bar = next(w for w in tree.master.winfo_children() if isinstance(w, ttk.Scrollbar))
+        moves = (lambda: tree.event_generate("<MouseWheel>", delta=-120), lambda: tree.yview_scroll(1, "pages"), lambda: tree.tk.call(*tree.tk.splitlist(bar.cget("command")), "moveto", .5), lambda: tree.see(tree.get_children()[-1]),
+                 lambda: tree.event_generate("<MouseWheel>", delta=120))
+        for form in (look.SQUARE, look.ROUND, look.CLASSIC):
+            app.set_theme("starnight", form)
+            page.fill()
+            tree.yview_moveto(0)
+            app.update()
+            for move in moves:
+                page.pills.place()
+                page.dots.place()
+                app.update_idletasks()
+                self.assertEqual(bool(shown()), form != look.CLASSIC)
+                right()
+                before = tree.yview()
+                move()
+                app.update_idletasks()                                          # so, wie es gleich danach zu sehen ist
+                self.assertNotEqual(tree.yview(), before)
+                self.assertEqual(shown(), [])
+            end = time.time() + 5
+            while form != look.CLASSIC and not shown() and time.time() < end:   # von selbst wieder da
+                app.update()
+                time.sleep(.01)
+            self.assertEqual(bool(shown()), form != look.CLASSIC)
+            right()
 
     def test_labels_follow_the_table(self):
         app, page = self.app, self.app.cases_page

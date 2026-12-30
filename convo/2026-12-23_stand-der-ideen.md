@@ -322,6 +322,23 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G234 | Webseite: „Experte“ zeigt die Kapitel aus „Fortgeschritten“ mit | 1.228.0 |
 | G233 | Die lokale KI findet mehr: Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, Blöcke in langen Dateien | 1.229.0 |
 | G231 | Das Repo heißt STNH-ARGUS, der Name steht im Code nur an einer Stelle | 1.230.0 |
+| G235 | Ein Link zum Beitrag von jemand anderem: Rückfrage mit drei Antworten, kein Status an fremde Berichte, lösen, melden ohne Discord | 1.231.0 |
+| G236 | „Weiter“ nennt den Grund am Feld, melden ohne Stellaris und ohne Mod | 1.232.0 |
+| G237 | Gemeldete und geholte Fälle analysieren, Gründe sichtbar beim Mauszeiger | 1.233.0 |
+| G238 | Offene Dateiauswahl ist kein Hänger, Problem-Bericht mit Meldungen und ganzer Sitzung | 1.234.0 |
+| G239 | Farbige Schilder sind beim Scrollen kurz weg | 1.235.0 |
+| G240 | Fassung je Ordner einstellbar, Rückfrage bei veröffentlichter Version | 1.236.0 |
+| G241 | Anfänger: Bericht abschließen, „Meine Meldungen“, Verwerfen in jeder Stufe | 1.237.0 |
+| G242 | Tabulator-Taste geht durch alle Felder in Lesereihenfolge | 1.238.0 |
+| G243 | Von selbst abgleichen, beim Start und in Abständen | 1.239.0 |
+| G244 | KI frei wählbar: Hauptkraft und Prüfer, ohne lokale KI (MIDAS folgt eigens) | 1.241.0 |
+| G245 | ChatGPT direkt über Codex, in der Sandbox von Windows und nur lesend | 1.243.0 |
+| G246 | Zustand jeder KI in der Leiste, weinrote Knöpfe zum Abbrechen und Löschen | 1.244.0 |
+| G247 | „Texte & Vorschau“ mit der eigenen Sprache neben Englisch | 1.245.0 |
+| G248 | Kleines aus der Testliste | 1.246.0 |
+| G249 | „Ich bin Entwickler“: Rolle und zusätzliche Ordner | 1.247.0 |
+| G250 | Beliebige Fassungen der Mod vergleichen | 1.248.0 |
+| G253 | Rundgang als Testnutzer in vier Rollen | 1.249.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 
