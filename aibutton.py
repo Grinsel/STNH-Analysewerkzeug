@@ -4,7 +4,7 @@ Was nicht eingerichtet ist, ist ausgegraut, und ein Klick darauf sagt, was fehlt
   lacks    was fehlt für diese KI? Name des Schritts in „Experte einrichten“, leer = nichts
   Button   Knopf, der eine KI braucht. Er sperrt sich selbst, solange sie fehlt, und wird von allein wieder benutzbar
   Pair     zwei Knöpfe für dieselbe Aufgabe, lokal und Claude. Hat der Tester eine Reihenfolge festgelegt, steht dort seine Hauptkraft und daneben ein Menü mit den übrigen
-  More     Menü „Andere KI“ neben einem einzelnen Knopf: alle übrigen, die eingerichtet und eingeschaltet sind
+  More     Menü „Andere KI“ neben einem einzelnen Knopf: alle übrigen, die eingeschaltet sind. Fehlt noch etwas, steht es grau dabei
   answer   kleines Fenster: Das fehlt, und hier geht es zum passenden Schritt
 
 Welche KI hinter einem Knopf steckt, sagt ais.pick. Benutzt der Tester diese KI nicht, ist der Knopf nicht grau, sondern weg (gate, siehe level.Shelf).
@@ -118,6 +118,14 @@ def named(engine: str) -> str:
     return tr("lokal") if ais.local(engine) else a.name if (a := ais.get(engine)) else engine
 
 
+def add_to(m: tk.Menu, app, engine: str, label: str, go, on: bool, over: tk.Misc) -> None:
+    """Eine KI im Menü „Andere KI“. Ist sie noch nicht eingerichtet, steht sie grau da, und ein Klick sagt, was fehlt. Sonst meint man, sie sei nicht vorgesehen."""
+    if gone := lacks(app, engine):
+        m.add_command(label=f"{label} · {tr('noch nicht eingerichtet')}", foreground=app.pal["muted"], command=lambda: answer(app, gone, over))
+    else:
+        m.add_command(label=label, command=lambda: go(engine), state="normal" if on else "disabled")
+
+
 class Pair:
     """first: Knopf für die lokale KI oder die Hauptkraft. second: Claude, solange es keine eigene Reihenfolge gibt. more: alle übrigen, nur mit eigener Reihenfolge."""
 
@@ -154,9 +162,7 @@ class Pair:
         m.delete(0, "end")
         m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
         for e in self.rest():
-            gone = lacks(self.app, e)
-            m.add_command(label=tr(self.text(e)), command=(lambda gone=gone: answer(self.app, gone, self.more.winfo_toplevel())) if gone else lambda e=e: self.go(e),
-                          state="disabled" if str(self.first.want) == "disabled" and not gone else "normal")
+            add_to(m, self.app, e, tr(self.text(e)), self.go, str(self.first.want) != "disabled", self.more.winfo_toplevel())
 
     def place(self, shelf, **how) -> None:
         """Nebeneinander packen und gleich zeigen, was gebraucht wird."""
@@ -179,14 +185,15 @@ class More(ttk.Menubutton):
         self.bind("<Destroy>", lambda e: e.widget is self and self in app.ai_menus and app.ai_menus.remove(self), add="+")
 
     def rest(self) -> list[str]:
-        return [e for e in ais.order(self.app) if e != self.button.needs and ais.there(self.app, e)]
+        """Eingeschaltet und eingerichtet, dazu die gewählten, denen noch etwas fehlt."""
+        return [e for e in ais.order(self.app) if e != self.button.needs and (ais.there(self.app, e) or ais.offered(self.app, e) and lacks(self.app, e))]
 
     def fill(self) -> None:
         m, p = self.menu, self.app.pal
         m.delete(0, "end")
         m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"], disabledforeground=p["muted"])
         for e in self.rest():
-            m.add_command(label=f"{'🖥' if ais.local(e) else '☁'}  {tr(self.words)} ({named(e)})", command=lambda e=e: self.go(e), state=str(self.button.want))
+            add_to(m, self.app, e, f"{'🖥' if ais.local(e) else '☁'}  {tr(self.words)} ({named(e)})", self.go, str(self.button.want) != "disabled", self.winfo_toplevel())
 
     def show(self) -> None:
         self.app.shelf.look(self)

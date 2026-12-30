@@ -376,6 +376,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G287 | Testpunkte im Werkzeug anlegen, in neuen oder vorhandenen Plänen | 1.282.0 |
 | G288 | Testplan mit Übersicht über alle Listen, Ordner „testplaene“, Haken je Liste | 1.284.0 |
 | G289 | „＋ Eigener Punkt“ und „🌐 Punkt für andere Tester …“ nebeneinander, Wahl der Liste, Weitergeben per Rechtsklick | 1.285.0 |
+| G290 | MIDAS: KI für Suche und Gegenprüfung je Lauf wählbar, nicht eingerichtete grau mit Erklärung | 1.286.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

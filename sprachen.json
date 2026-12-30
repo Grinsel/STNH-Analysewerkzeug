@@ -15370,5 +15370,45 @@
  "🌐 Auch anderen Testern geben …": {
   "en": "🌐 Give it to other testers too …",
   "fi": "🌐 Anna myös muille testaajille …"
+ },
+ "noch nicht eingerichtet": {
+  "en": "not set up yet",
+  "fi": "ei vielä määritetty"
+ },
+ "Gegenprüfen": {
+  "en": "Double-check",
+  "fi": "Tarkista uudelleen"
+ },
+ "Die lokale KI": {
+  "en": "The local AI",
+  "fi": "Paikallinen tekoäly"
+ },
+ "lokale KI": {
+  "en": "local AI",
+  "fi": "paikallinen tekoäly"
+ },
+ "der lokalen KI": {
+  "en": "the local AI",
+  "fi": "paikallinen tekoäly"
+ },
+ "Übrig sind {}, sie sind markiert.": {
+  "en": "{} are left, they are selected.",
+  "fi": "Jäljellä on {}, ne on valittu."
+ },
+ "Der letzte Lauf ist nicht fertig. Begonnen hat er mit {}.": {
+  "en": "The last run is not finished. It was started with {}.",
+  "fi": "Viimeisin ajo ei ole valmis. Sen aloitti {}."
+ },
+ "Der letzte Lauf ist nicht fertig. Begonnen hat er mit der lokalen KI.": {
+  "en": "The last run is not finished. It was started with the local AI.",
+  "fi": "Viimeisin ajo ei ole valmis. Sen aloitti paikallinen tekoäly."
+ },
+ "Der angehaltene Lauf hat mit {} begonnen. Damit weitermachen?\n\nNein macht mit {} weiter. Was schon geprüft ist, bleibt.": {
+  "en": "The stopped run was started with {}. Go on with it?\n\nNo goes on with {}. What has already been checked stays.",
+  "fi": "Pysäytetyn ajon aloitti {}. Jatketaanko sillä?\n\nEi: jatkaa {}. Jo tarkistettu säilyy."
+ },
+ "Zeilen zum Nachprüfen: {}\nAnfragen an die lokale KI: {}\n\nDas kostet nichts, aber sie irrt sich öfter als eine KI im Internet. Nach jeder Anfrage wird gespeichert.": {
+  "en": "Rows to double-check: {}\nRequests to the local AI: {}\n\nThis costs nothing, but it is wrong more often than an AI on the internet. Everything is saved after each request.",
+  "fi": "Tarkistettavia rivejä: {}\nPyyntöjä paikalliselle tekoälylle: {}\n\nTämä ei maksa mitään, mutta se erehtyy useammin kuin internetissä toimiva tekoäly. Jokaisen pyynnön jälkeen tallennetaan."
  }
 }

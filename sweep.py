@@ -36,6 +36,7 @@ import costs
 import councilors
 import councilstat
 import jobnames
+import followup
 import lang
 import nature
 import origins
@@ -210,6 +211,16 @@ Die Punkte ({len(pack)}):
 """ + "\n\n".join(items)
 
 
+def shown(engine: str) -> str:
+    """So heißt sie bei ihren Urteilen."""
+    return "lokale KI" if ais.local(engine) else ais.get(engine).name
+
+
+def tell(text: str, engine: str) -> str:
+    """Ein Satz über Claude, für die KI, die es wirklich war."""
+    return tr(text).replace("Claude", tr("Die lokale KI")) if ais.local(engine) else ais.say(text, engine)
+
+
 def second(pack: list, answer: str) -> list[tuple]:
     """[(Zeile, Urteil, Grund)]. Wozu nichts Brauchbares dasteht, das bleibt offen."""
     out = {}
@@ -232,11 +243,13 @@ class State:
     def __init__(self, file: Path):
         self.file, self.sure, self.items, self.version, self.total, self.skipped = Path(file), [], {}, "", 0, 0
         self.asked = 0                                       # so viele Einträge gehen an die KI, 0 = alle
+        self.begun = ""                                      # diese KI hat den Lauf begonnen, der noch nicht fertig ist
         try:
             d = json.loads(self.file.read_text(encoding="utf-8"))
             self.sure, self.items = [x for x in d["sure"] if isinstance(x, dict)], {k: v for k, v in d["items"].items() if isinstance(v, dict)}
             self.version, self.total = str(d.get("version", "")), int(d.get("total", 0))
             self.skipped, self.asked = int(d.get("skipped", 0)), int(d.get("asked", 0))
+            self.begun = str(d.get("begun") or "")
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             self.sure, self.items = [], {}
 
@@ -244,7 +257,7 @@ class State:
         with SAVING:                                         # zwei Läufe dicht hintereinander benutzen dieselbe Zwischendatei
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "asked": self.asked, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"version": self.version, "total": self.total, "skipped": self.skipped, "asked": self.asked, "begun": self.begun, "sure": self.sure, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
 
     def checked(self, area, world, version: str) -> None:
@@ -322,7 +335,7 @@ class State:
         other = {} if engine == ais.CLAUDE else {"by": verdicts.OTHER}
         for g, said, why in got:
             for r in g.rows:
-                r["claude"] = r["found"]["claude"] = {"says": said, "why": f"{ais.get(engine).name}: {why}" if other else why} | other
+                r["claude"] = r["found"]["claude"] = {"says": said, "why": f"{shown(engine)}: {why}" if other else why} | other
         self.save()
 
 
@@ -380,6 +393,12 @@ class Group:
         return self.said["by"] if self.said.get("by") in verdicts.SOURCES else verdicts.CLAUDE if self.said else ""
 
     @property
+    def whose(self) -> str:
+        """Von wem das Urteil stammt, so wie es in der Tabelle steht. Bei „andere KI“ nennt der Grund ihren Namen."""
+        name = next((n for n in (*(a.name for a in ais.table().values()), shown(ais.LOCAL)) if self.said.get("why", "").startswith(n + ": ")), "") if self.by == verdicts.OTHER else ""
+        return name or self.by
+
+    @property
     def local(self) -> str:
         """Was die lokale KI zu dieser Karte sagt. Hat sie den Verdacht selbst gemeldet, ist es ein Ja."""
         return cards.YES if not self.own else "" if self.level == SURE else cards.together([(r.get("local") or {}).get("says", "") for r in self.rows])
@@ -397,7 +416,7 @@ class Group:
     @property
     def trail(self) -> str:
         """Der ganze Weg der Karte."""
-        way = [cards.FOUND] * self.own + [cards.LOCAL.get(self.local, "")] * bool(self.local) + [f"{tr(self.says)} ({tr(self.by)})"] * bool(self.says)
+        way = [cards.FOUND] * self.own + [cards.LOCAL.get(self.local, "")] * bool(self.local) + [f"{tr(self.says)} ({tr(self.whose)})"] * bool(self.says)
         return " → ".join(tr(x) for x in way)
 
     @property
@@ -405,7 +424,7 @@ class Group:
         """Zelle „Urteil“. Sie ist nie leer."""
         if not self.says:
             return tr("noch nicht bestätigt" if self.same_text else SURE if self.level == SURE else self.stage)
-        return f"{tr('kein Fehler' if self.level == SURE and self.refuted else self.says)} ({tr(self.by)})"
+        return f"{tr('kein Fehler' if self.level == SURE and self.refuted else self.says)} ({tr(self.whose)})"
 
     def ids(self) -> dict[str, str]:
         return {f"{AUTO} {self.level} {self.kind} {self.cause}".lower(): self.rows[0]["key"]}
@@ -503,7 +522,10 @@ class Window(tk.Toplevel):
         self.btn_sure.pack(side="left")
         self.btn_ai = aibutton.Button(row, app, "ollama", other="Verdachtsfälle suchen", text="🖥 Mit der lokalen KI prüfen", command=self.run_ai)
         self.btn_ai.pack(side="left", padx=6)
-        app.shelf.add(self.btn_ai)
+        self.more_ai = aibutton.More(row, app, self.btn_ai, "Verdachtsfälle suchen", self.run_ai)
+        self.more_ai.pack(side="left", padx=(0, 6))
+        self.looker = ""                       # für diesen Lauf gewählt, die Einstellung bleibt
+        app.shelf.add(self.btn_ai, self.more_ai)
         self.counting = False                                # zählt gerade, wie viele Anfragen es würden
         self.btn_stop = ttk.Button(row, text="⏹ Nach diesem Häppchen anhalten", style="Stop.TButton", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left")
@@ -562,7 +584,9 @@ class Window(tk.Toplevel):
             self.btn_claude.configure(text=self.btn_claude.own_text)
         self.btn_claude.follow = follow
         follow()
-        app.shelf.add(self.btn_claude)
+        self.more_claude = aibutton.More(low, app, self.btn_claude, "Gegenprüfen", self.run_claude)
+        self.more_claude.pack(side="left", padx=(0, 6))
+        app.shelf.add(self.btn_claude, self.more_claude)
         app.shelf.show(app.shelf.on)
         self.btn_judge = tip(ttk.Button(low, text="✎ Urteil eintragen …", command=lambda: Judge(self), state="disabled"), "Für Funde, die außerhalb von MIDAS geprüft wurden, und für sichere, die kein Fehler sind")
         self.btn_judge.pack(side="left", padx=(0, 6))
@@ -640,6 +664,8 @@ class Window(tk.Toplevel):
             pace = self.app.cfg.get("sweep_pace")
             secs = pace.get(self.asker, 0) if isinstance(pace, dict) else 0
             text.append(f"Mit {self.asker} wären es noch {n} Anfragen." if self.engine and not ais.local(self.engine) else "" if not self.engine else f"Mit der lokalen KI wären es noch {n} Häppchen, etwa {max(1, round(n * secs / 60))} Minuten." if secs else f"Mit der lokalen KI wären es noch {n} Häppchen. Wie lange das etwa dauert, steht nach dem ersten da.")
+        if st.begun and not self.running:
+            text.append(f"Der letzte Lauf ist nicht fertig. Begonnen hat er mit {ais.get(st.begun).name}." if ais.get(st.begun) and not ais.local(st.begun) else "Der letzte Lauf ist nicht fertig. Begonnen hat er mit der lokalen KI.")
         if st.version and st.skipped:
             text.append(tr(getattr(self.area, "SKIPPED", "Abgeschaltet und deshalb nicht geprüft: {}.")).replace("{}", str(st.skipped)))
         if st.version and version and st.version != version:
@@ -710,19 +736,28 @@ class Window(tk.Toplevel):
         self.stop = True
         self.tell_state("Hält nach dem laufenden Häppchen an …")
 
-    def run_ai(self):
+    def run_ai(self, engine: str = ""):
+        """engine: für diesen Lauf ausgesucht. Leer: die übliche, oder die eines angehaltenen Laufs, wenn der Tester das möchte."""
         app = self.app
         if not self._ready():
             return
-        engine = self.engine
+        self.looker = ""
+        began = self.state_.begun
+        if not engine and began and began != self.engine and ais.used(app, began) and app.engine_ready(began):
+            name = lambda e: "der lokalen KI" if ais.local(e) else ais.get(e).name
+            same = messagebox.askyesnocancel("Mit KI prüfen", f"Der angehaltene Lauf hat mit {tr(name(began))} begonnen. Damit weitermachen?\n\nNein macht mit {tr(name(self.engine))} weiter. Was schon geprüft ist, bleibt.", parent=self)
+            if same is None:
+                return
+            engine = began if same else ""
+        engine = self.looker = engine or self.engine
         here = ais.local(engine)
         if not app.engine_ready(engine):
             self.tell_state(ais.missing(engine))
             return
-        area, model, self.empty = self.area, self.asker, ""
+        area, model, self.empty = self.area, self.called(engine), ""
         if not here:                                         # erst zählen, dann fragen: Jedes Häppchen ist eine Anfrage
             if self.world is None:
-                self._count()
+                self._count(engine)
                 return
             n = len(packs(self.state_.todo(area, self.world))) + len(self.state_.open_cards(model))
             if not n:
@@ -784,18 +819,23 @@ class Window(tk.Toplevel):
                     app.q.put(("callback", lambda secs=round(spent / (count - left), 1): self._pace(model, secs)))
                 app.q.put(("callback", self._more))
             return f"{silent}"
+        self.state_.begun = engine
+        self.state_.save()
         app._ai_case, app._extra_dirs, app._paid = "", [], set() if here else {engine}      # gefragt wurde gerade
-        app.run_ai(engine, "", self.raw, self.badge, self._ai_done, job=job, apart=True, beside=("MIDAS benutzt gerade die lokale KI. Danach geht es wieder." if here else ais.say("MIDAS fragt gerade Claude. Danach geht es wieder.", engine), "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
+        app.run_ai(engine, "", self.raw, self.badge, lambda silent: self._ai_done(silent, engine), job=job, apart=True, beside=("MIDAS benutzt gerade die lokale KI. Danach geht es wieder." if here else ais.say("MIDAS fragt gerade Claude. Danach geht es wieder.", engine), "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
 
     @property
     def engine(self) -> str:
-        """Wer nach Verdachtsfällen sucht: die lokale KI oder die Hauptkraft des Testers."""
-        return ais.pick(self.app, ais.LOCAL)
+        """Wer nach Verdachtsfällen sucht: die lokale KI oder die Hauptkraft des Testers. Während eines Laufs die, die er dafür ausgesucht hat."""
+        return self.looker if self.looker and self.running else ais.pick(self.app, ais.LOCAL)
 
     @property
     def asker(self) -> str:
         """Unter diesem Namen stehen ihre Funde und die Trefferquote."""
-        return self.app.model() if ais.local(self.engine) or not self.engine else ais.get(self.engine).name
+        return self.called(self.engine)
+
+    def called(self, engine: str) -> str:
+        return self.app.model() if ais.local(engine) or not engine else ais.get(engine).name
 
     def checker(self) -> str:
         """Wer die Verdachtsfälle nachprüft: eine zweite KI, die nicht auf diesem PC läuft. Gibt es nur eine, prüft sie selbst nach."""
@@ -806,7 +846,7 @@ class Window(tk.Toplevel):
         two = [e for e in far if e != self.engine]
         return next((e for e in two if ais.there(app, e)), "") or next((e for e in far if ais.there(app, e)), "") or (far[0] if far else "")
 
-    def _count(self):
+    def _count(self, engine: str):
         """Mod einlesen, damit die Zahl der Anfragen vor der Rückfrage feststeht."""
         if self.counting:
             return
@@ -826,7 +866,7 @@ class Window(tk.Toplevel):
             if self.winfo_exists():
                 self.tell_state(why)
                 if not why and not self.app._busy:
-                    self.run_ai()
+                    self.run_ai(engine)
         threading.Thread(target=work, daemon=True).start()
 
     # ---------- Schritt 3: Claude oder eine andere KI, nur auf Knopfdruck ----------
@@ -839,16 +879,20 @@ class Window(tk.Toplevel):
     def requests(n: int) -> int:
         return -(-n // CHECK)
 
-    def run_claude(self):
+    def run_claude(self, engine: str = ""):
+        """engine: für diesen Lauf ausgesucht, leer = die übliche"""
         app, area, rows = self.app, self.area, self.doubtful()
         if not rows or not self._ready():
             return
-        engine = self.checker()
+        engine = engine or self.checker()
         if not app.engine_ready(engine):
             self.tell_state(ais.missing(engine))
             return
         n, extra = self.requests(len(rows)), len(rows) - sum(g.level == MAYBE and not g.says for g in self.chosen())
-        if not messagebox.askyesno(ais.say("Von Claude gegenprüfen", engine), ais.say(f"Markierte Zeilen mit Verdacht: {len(rows) - extra}\n" + (f"Dazu Stichproben, zu denen die lokale KI „nein“ sagt: {extra}\n" if extra else "") + f"Anfragen an Claude: {n}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. "
+        if ais.local(engine):
+            if not messagebox.askyesno("Gegenprüfen", f"Zeilen zum Nachprüfen: {len(rows)}\nAnfragen an die lokale KI: {n}\n\nDas kostet nichts, aber sie irrt sich öfter als eine KI im Internet. Nach jeder Anfrage wird gespeichert.", default="no", parent=self):
+                return
+        elif not messagebox.askyesno(ais.say("Von Claude gegenprüfen", engine), ais.say(f"Markierte Zeilen mit Verdacht: {len(rows) - extra}\n" + (f"Dazu Stichproben, zu denen die lokale KI „nein“ sagt: {extra}\n" if extra else "") + f"Anfragen an Claude: {n}\n\nDas kostet Kontingent. Claude sieht dabei in den Dateien von Mod und Grundspiel nach. "
                                    "Nach jeder Anfrage wird gespeichert.", engine), default="no", parent=self):
             return
         self.stop, wanted = False, [self._id(g) for g in rows]
@@ -861,19 +905,19 @@ class Window(tk.Toplevel):
             for k, pack in enumerate(parts, 1):
                 if self.stop or app._cancel:
                     break
-                text = ais.say(f"Claude prüft: Anfrage {k} von {len(parts)}.", engine)
+                text = tell(f"Claude prüft: Anfrage {k} von {len(parts)}.", engine)
                 app.q.put(("callback", lambda text=text, k=k: (app.side_tell(f"MIDAS: {k} von {len(parts)}"), self.winfo_exists() and self.tell_state(text))))
                 try:
-                    answer = complete(engine, second_prompt(area, world, pack), **({"look": lambda answer: True} if ais.online(engine) else {}))
+                    answer = complete(engine, second_prompt(area, world, pack), **({"look": lambda answer: True} if not ais.deep(engine) else {}))
                 except costs.UsedUp as exc:                  # was fertig ist, steht schon im Zwischenstand
                     self.empty = str(exc)
                     break
                 self.state_.judged(second(pack, answer), engine)
                 app.q.put(("callback", self._more))
             return ""
-        app._ai_case, app._extra_dirs, app._paid = "", [], {engine}      # gefragt wurde gerade
+        app._ai_case, app._extra_dirs, app._paid = "", [], set() if ais.local(engine) else {engine}      # gefragt wurde gerade
         app.run_ai(engine, "", self.raw, self.badge, lambda _: self._claude_done(wanted, engine), job=job, apart=True, reads=True,
-                   beside=(ais.say("MIDAS fragt gerade Claude. Danach geht es wieder.", engine), "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
+                   beside=("MIDAS benutzt gerade die lokale KI. Danach geht es wieder." if ais.local(engine) else ais.say("MIDAS fragt gerade Claude. Danach geht es wieder.", engine), "MIDAS läuft. Du kannst nebenher an deinen Fällen weiterarbeiten."))
 
     def _claude_done(self, wanted: list[str], engine: str = ais.CLAUDE):
         if not self.winfo_exists():
@@ -884,9 +928,11 @@ class Window(tk.Toplevel):
         done = [g.says for i, g in self.rows.items() if i in wanted and g.says]
         self.tree.selection_set(left or [i for i in wanted if i in self.rows])
         text = f"Claude: {done.count(SAYS[0])} bestätigt, {done.count(SAYS[1])} widerlegt, {done.count(SAYS[2])} unklar."
-        if left:
-            text += f" Übrig sind {len(left)}, sie sind markiert. Ein Klick auf „☁ Von Claude gegenprüfen“ macht dort weiter."
-        self.tell_state("\n".join(x for x in (tr(self.empty), ais.say(tr(text), engine)) if x))
+        if left and engine == self.checker():
+            said = tell(f"{text} Übrig sind {len(left)}, sie sind markiert. Ein Klick auf „☁ Von Claude gegenprüfen“ macht dort weiter.", engine)
+        else:
+            said = followup.join(tell(text, engine), f"Übrig sind {len(left)}, sie sind markiert." if left else "")
+        self.tell_state("\n".join(x for x in (tr(self.empty), said) if x))
         self.show()
 
     def _pace(self, model: str, secs: float):
@@ -901,15 +947,18 @@ class Window(tk.Toplevel):
             self.regroup()
             self.tell_state(self.extra)
 
-    def _ai_done(self, silent: str):
+    def _ai_done(self, silent: str, engine: str):
         if not self.winfo_exists():
             return
-        left = self.world and len(self.state_.todo(self.area, self.world)) + len(self.state_.open_cards(self.asker))
+        left = self.world and len(self.state_.todo(self.area, self.world)) + len(self.state_.open_cards(self.called(engine)))
+        if not left:
+            self.state_.begun = ""
+            self.state_.save()
         self.badge.configure(text="")
         self.regroup()
         n = sum(g.level != SURE and not g.says for g in self.found)
         if self.idle and not left:                           # sonst sähe es aus, als wäre nichts passiert
-            said = lambda text: ais.say(text, self.checker()) if ais.local(self.engine) else ais.say(tr(text), self.checker()).replace(tr("Die lokale KI"), ais.get(self.engine).name)
+            said = lambda text: ais.say(text, self.checker()) if ais.local(engine) else ais.say(tr(text), self.checker()).replace(tr("Die lokale KI"), ais.get(engine).name)
             self.tell_state(said("Die lokale KI ist fertig. Für den einen Verdachtsfall: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“." if n == 1 else
                             f"Die lokale KI ist fertig. Für die {n} Verdachtsfälle: markieren und „☁ Von Claude gegenprüfen“ oder „✎ Urteil eintragen …“." if n else
                             "Die lokale KI ist fertig, und kein Verdachtsfall wartet auf ein Urteil."))

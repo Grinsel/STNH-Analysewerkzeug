@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.286.0",
+  "datum": "30.12.2026",
+  "de": [
+   "MIDAS: Neben „Verdachtsfälle suchen“ und „Gegenprüfen“ steht „Andere KI“. Die Wahl gilt für diesen Lauf, deine Einstellung bleibt.",
+   "MIDAS: Ein angehaltener Lauf merkt sich, mit welcher KI er begonnen hat. In der Spalte „Urteil“ steht der Name der KI.",
+   "„Andere KI“ zeigt überall auch eine gewählte KI, der noch etwas fehlt: grau, und ein Klick sagt, was fehlt."
+  ],
+  "en": [
+   "MIDAS: “Other AI” is now next to “Look for suspicions” and “Double-check”. Your choice applies to this run, your setting stays.",
+   "MIDAS: a stopped run remembers which AI it was started with. The verdict column shows the name of the AI.",
+   "“Other AI” now also shows a chosen AI that still lacks something, everywhere: in grey, and a click says what is missing."
+  ],
+  "fi": [
+   "MIDAS: ”Muu tekoäly” on nyt myös kohtien ”Etsi epäilyttäviä kohtia” ja ”Tarkista uudelleen” vieressä. Valinta koskee tätä ajoa, asetuksesi säilyy.",
+   "MIDAS: pysäytetty ajo muistaa, millä tekoälyllä se aloitettiin. Arviosarakkeessa näkyy tekoälyn nimi.",
+   "”Muu tekoäly” näyttää nyt kaikkialla myös valitun tekoälyn, jolta vielä puuttuu jotain: harmaana, ja napsautus kertoo, mitä puuttuu."
+  ]
+ },
+ {
   "version": "1.285.0",
   "datum": "30.12.2026",
   "de": [
