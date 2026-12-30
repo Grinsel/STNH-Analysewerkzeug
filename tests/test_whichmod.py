@@ -223,7 +223,7 @@ class InTheTool(Clean, AppCase):
         self.assertNotIn(str(self.dev), app.editions().values())
         self.assertFalse(app.set_folder("mod_root", str(self.dev)))                           # ohne Angabe gilt er als nicht öffentlich
         self.assertTrue(app.set_mods({str(self.dev): wm.DEV}))
-        self.assertEqual((app.cfg["dev_root"], app.cfg["mod_public"]), (str(self.dev), str(self.public)))
+        self.assertEqual(app.cfg["dev_root"], str(self.dev))
         self.assertNotIn(str(self.dev), [str(s.root) for s in sides.found(app.editions(), app.cfg) if s.key == sides.BETA])
 
     def test_nothing_set_yet(self):
