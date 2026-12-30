@@ -363,6 +363,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G274 | Beiträge in Discord: Rückmeldung, Browser als zweiter Weg, Ergebnis im Protokoll | 1.270.0 |
 | G275 | „Felder ins Englische“ mit jeder eingerichteten KI | 1.271.0 |
 | G276 | Debug-Verlauf: Auswahl „Fehler“ mit Einzelheiten, Schalter mit Namen | 1.272.0 |
+| G277 | Im Repo gelöschter Bericht: auch den Fall in den Papierkorb? | 1.273.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

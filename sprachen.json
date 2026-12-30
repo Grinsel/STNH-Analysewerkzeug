@@ -15038,5 +15038,17 @@
  "Debug-Verlauf öffnen": {
   "en": "Open debug log",
   "fi": "Avaa virheenjäljitysloki"
+ },
+ "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}": {
+  "en": "The case is detached. Should it go to the recycle bin here, too?\n\n{}",
+  "fi": "Tapaus on irrotettu. Siirretäänkö se täälläkin roskakoriin?\n\n{}"
+ },
+ "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Er steht auch in Discord. Der Link dorthin geht dann verloren.": {
+  "en": "The case is detached. Should it go to the recycle bin here, too?\n\n{}\n\n⚠ It is also in Discord. The link to it will then be lost.",
+  "fi": "Tapaus on irrotettu. Siirretäänkö se täälläkin roskakoriin?\n\n{}\n\n⚠ Se on myös Discordissa. Linkki sinne menetetään silloin."
+ },
+ "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Es gibt einen Beitrag von früher. Der Link dorthin geht dann verloren.": {
+  "en": "The case is detached. Should it go to the recycle bin here, too?\n\n{}\n\n⚠ There is an earlier post. The link to it will then be lost.",
+  "fi": "Tapaus on irrotettu. Siirretäänkö se täälläkin roskakoriin?\n\n{}\n\n⚠ Siitä on aiempi viesti. Linkki siihen menetetään silloin."
  }
 }

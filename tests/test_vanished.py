@@ -10,6 +10,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import attach  # noqa: E402
+import gui  # noqa: E402
 import cases as cs  # noqa: E402
 import followup  # noqa: E402
 import myreports  # noqa: E402
@@ -136,6 +137,24 @@ class InTheTool(AppCase):
         self.assertEqual((e["status"], e["link"], e.get("report", "")), ("gemeldet", POST, ""))      # in Discord gilt er weiter
         self.assertEqual(w.nb.tab(w.lost, "state"), "hidden")
         self.assertEqual(self.app.repo.gone.rows, {})
+
+    def test_the_case_too(self):
+        f, g, h = self.make(1, URL + "5"), self.make(2, URL + "6", POST), self.make(3, URL + "7")
+        w, asked, binned = self.window([row(9)]), [], []
+
+        def ask(title, text, **more):
+            asked.append((text, more["default"]))
+            return self.yes
+        with mock.patch.object(v.messagebox, "askyesno", ask), mock.patch.object(gui.winhelp, "recycle", lambda files: binned.append(files[0]) or files[0].unlink() or True):
+            for x, self.yes in ((f, False), (g, True)):
+                w.lost.tree.selection_set(x.stem)
+                self.app.update()
+                w.lost.btns[0].invoke()
+            self.assertEqual(([d for _, d in asked], ["Discord" in t for t, _ in asked]), (["no", "no"], [False, True]))
+            self.assertEqual((binned, f.is_file(), self.read(f)["status"]), ([g], True, "Entwurf"))
+            self.app._load_case(h)                           # derselbe Weg im offenen Fall
+            self.assertTrue(whose.undo(self.app))
+        self.assertEqual((binned, len(asked), self.app.case_id(create=False)), ([g, h], 4, ""))
 
     def test_leave_it_and_the_bin(self):
         f, g = self.make(1, URL + "5"), self.make(2, URL + "6")

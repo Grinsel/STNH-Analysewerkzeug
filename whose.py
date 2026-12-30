@@ -134,11 +134,20 @@ def settle(app, answer: str):
     page.show_repo()
 
 
+def _let_go(app, parent) -> bool:
+    import vanished
+    case = app.case_id()
+    if not vanished.let_go(app, case):
+        return False
+    vanished.too(app, case, parent)
+    return True
+
+
 def undo(app, parent=None) -> bool:
     import followup
     import vanished
     if vanished.gone(app, followup.issue(app, app.report_page._saved_link, app._report)):      # hier bleibt ein Link nach Discord stehen
-        return messagebox.askyesno("Vom Bericht lösen", "Den Fall vom gelöschten Bericht lösen? Steht er auch in Discord, gilt er dort weiter als gemeldet. Sonst ist er wieder ein Entwurf.", default="no", parent=parent or app) and vanished.let_go(app, app.case_id())
+        return messagebox.askyesno("Vom Bericht lösen", "Den Fall vom gelöschten Bericht lösen? Steht er auch in Discord, gilt er dort weiter als gemeldet. Sonst ist er wieder ein Entwurf.", default="no", parent=parent or app) and _let_go(app, parent)
     if not messagebox.askyesno("Vom Bericht lösen", "Den Fall von diesem Bericht lösen? Der Link wird aus dem Fall genommen, und er ist wieder ein Entwurf.\n\nIm Berichte-Repo und in Discord ändert sich nichts.", default="no", parent=parent or app):
         return False
     settle(app, WRONG)

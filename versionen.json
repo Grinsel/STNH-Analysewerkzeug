@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.273.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Löst du einen Fall von einem Bericht, der im Berichte-Repo gelöscht ist, fragt das Werkzeug danach, ob auch der Fall in den Papierkorb soll. Vorgabe ist Nein. Steht er auch in Discord, sagt die Frage das dazu."
+  ],
+  "en": [
+   "When you detach a case from a report that was deleted in the report repo, the tool then asks whether the case should go to the recycle bin, too. The default is No. If it is also in Discord, the question says so."
+  ],
+  "fi": [
+   "Kun irrotat tapauksen raportista, joka on poistettu raporttivarastosta, työkalu kysyy, siirretäänkö myös tapaus roskakoriin. Oletus on Ei. Jos tapaus on myös Discordissa, kysymys kertoo sen."
+  ]
+ },
+ {
   "version": "1.272.0",
   "datum": "30.12.2026",
   "de": [

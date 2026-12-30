@@ -62,6 +62,7 @@ WORDS = {
     "Den Fall vom gelöschten Bericht lösen? Steht er auch in Discord, gilt er dort weiter als gemeldet. Sonst ist er wieder ein Entwurf.": "Den Fall vom gelöschten Bericht lösen? Gibt es einen Beitrag von früher, gilt er weiter als gemeldet. Sonst ist er wieder ein Entwurf.",
     "Kopiert, aber noch nicht gesendet. Im Beitrag einfügen (Strg + V), danach hier „steht im Forum“ anhaken.": "Kopiert, aber noch nicht gesendet.",
     "geht nach {}": "",
+    "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Er steht auch in Discord. Der Link dorthin geht dann verloren.": "Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{}\n\n⚠ Es gibt einen Beitrag von früher. Der Link dorthin geht dann verloren.",
 }
 
 

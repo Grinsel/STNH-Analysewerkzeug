@@ -5,6 +5,7 @@ Berichte, die im Berichte-Repo gelöscht wurden. Von selbst löscht oder ändert
   check     einzeln bei GitHub nachsehen: ohne Anmeldung, nur lesend, nur für diese Fälle
   gone      ist dieser Bericht gelöscht? Dann geht dorthin nichts mehr hinaus
   let_go    den Fall vom Bericht lösen. Ein Link nach Discord bleibt
+  too       danach die Frage, ob auch der Fall selbst in den Papierkorb soll
   Page      die Gruppe „Im Repo gelöscht“ in „🔄 Abgleichen“
 """
 from __future__ import annotations
@@ -136,6 +137,19 @@ def let_go(app, case: str) -> bool:
     return True
 
 
+def too(app, case: str, parent=None) -> bool:
+    """Nach dem Lösen: Soll der Fall auch hier weg? Vorgabe Nein, und nie endgültig. Ergebnis: Liegt er im Papierkorb?"""
+    c = next((c for c in app.known_cases if c.id == case), None)
+    if not c or app.locked:
+        return False
+    text = (f"Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{c.title[:70]}\n\n⚠ Er steht auch in Discord. Der Link dorthin geht dann verloren." if cs.DISCORD_LINK.fullmatch(c.link) else
+            f"Der Fall ist gelöst. Soll er auch hier in den Papierkorb?\n\n{c.title[:70]}")
+    if not messagebox.askyesno("Fall löschen", text, default="no", parent=parent or app):
+        return False
+    app.close_suggestion([c.file])
+    return case in app.delete_cases([c])
+
+
 class Page(ttk.Frame):
     """Immer nur ein Fall auf einmal, für alle zusammen gibt es mit Absicht nichts."""
 
@@ -145,7 +159,7 @@ class Page(ttk.Frame):
         bar = ttk.Frame(self)
         bar.pack(side="bottom", fill="x", pady=(8, 0))
         self.btns = [tip(ttk.Button(bar, text=text, command=command, **more), hint) for text, command, hint, more in (
-            ("Vom Bericht lösen", self.loosen, "Der Fall ist danach wieder ein Entwurf. Steht er auch in Discord, gilt er dort weiter als gemeldet", {}),
+            ("Vom Bericht lösen …", self.release, "Der Fall ist danach wieder ein Entwurf. Steht er auch in Discord, gilt er dort weiter als gemeldet", {}),
             ("Neu melden …", self.again, "Löst den Fall vom alten Bericht und öffnet die Vorschau. Gemeldet wird erst dort", {}),
             ("So lassen", self.keep, "Nichts ändert sich, und das Werkzeug fragt dazu nicht noch einmal", {}),
             ("🗑 Fall in den Papierkorb …", self.drop, "Nach einer Rückfrage", {"style": "Stop.TButton"}))]
@@ -194,6 +208,11 @@ class Page(ttk.Frame):
         done = let_go(self.app, x.case.id)
         self.changed("Gelöst." if done else "Den Fall gibt es hier nicht mehr.")
         return done
+
+    def release(self):
+        x = self.one()
+        if x and self.loosen() and too(self.app, x.case.id, self):
+            self.changed("")
 
     def again(self):
         import tellrepo
