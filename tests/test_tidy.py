@@ -32,7 +32,6 @@ BEFORE = [
     "DE fehlt",
     "Datei-Fehler",
     "Dateien …",
-    "Debug-Verlauf",
     "Doppelt",
     "Fall öffnen",
     "Fehlt EN + DE",
