@@ -107,7 +107,7 @@ class InTheTool(AppCase):
         lbl.event_generate("<ButtonRelease-1>", x=edge + 60, y=5, rootx=560, rooty=50)
         self.settle()
         self.assertAlmostEqual(lbl.winfo_width(), usual + 60, delta=2)
-        self.assertAlmostEqual(app.cfg[ts.KEY]["case"] * app.scale, usual + 60, delta=2)
+        self.assertAlmostEqual(app.cfg[ts.KEY][page] * app.scale, usual + 60, delta=2)
         strip._back(type("E", (), {"widget": lbl, "x": lbl.winfo_width() - 1}), page)
         self.settle()
         self.assertEqual((lbl.winfo_width(), app.cfg[ts.KEY]), (usual, {}))

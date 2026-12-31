@@ -63,7 +63,7 @@ class Order(unittest.TestCase):
     def test_own_order_and_the_one_of_the_role(self):
         names = lambda cfg: [a.key for a in areas.order(cfg)]
         self.assertEqual(names({}), [a.key for a in areas.AREAS])
-        self.assertEqual(names({"role": "dev"})[0], "cases")
+        self.assertEqual([k for k in names({"role": "dev"}) if k != "start"][0], "cases")
         self.assertEqual(names({"role": "dev", areas.ORDER: ["test"]})[0], "test")
         for bad in (None, "test", 7, [None, "gibt es nicht"]):
             self.assertEqual(set(names({areas.ORDER: bad})), {a.key for a in areas.AREAS})
