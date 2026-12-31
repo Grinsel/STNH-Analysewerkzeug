@@ -16686,5 +16686,9 @@
  "Kurz und auf Englisch, zum Weitergeben.": {
   "en": "Short and in English, for passing on.",
   "fi": "Lyhyesti ja englanniksi, jaettavaksi."
+ },
+ "Der Git-Verlauf wird noch gelesen. Einen Moment bitte.": {
+  "en": "The Git history is still being read. One moment please.",
+  "fi": "Git-historiaa luetaan vielä. Hetkinen."
  }
 }

@@ -94,7 +94,7 @@ class Judge:
 
     def stands(self, s: sides.Source) -> list[sides.Stand]:
         if s.id not in self._stands:
-            self._stands[s.id] = s.stands()
+            self._stands[s.id] = s.stands(others=True)
         return self._stands[s.id]
 
     def side(self, at: tuple[sides.Source, sides.Stand]):

@@ -59,12 +59,14 @@ class Repo(vs.MiniGit):
         return out
 
     def history(self, sha: str, n: int) -> list[tuple[str, str, float]]:
-        """[(sha, Betreff, Zeit)] ab diesem Commit, immer dem ersten Vorgänger nach."""
+        """[(sha, Betreff, Zeit)] ab diesem Commit, immer dem ersten Vorgänger nach. Fehlt schon der erste, stimmt etwas nicht: KeyError."""
         out = []
         for _ in range(n):
             try:
                 c = self.commit(sha)
             except KeyError:                                 # flach geholt, davor gibt es hier nichts
+                if not out:
+                    raise
                 break
             out.append((sha, c["subject"], c["time"]))
             if not c["parents"]:

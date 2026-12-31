@@ -387,6 +387,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G298 | „Von GitHub abmelden“ steht hinter dem Namen, mit Rückfrage | 1.294.0 |
 | G299 | Hinweise mit ganzen Sätzen in den meistbenutzten Fenstern, Grund bei grauen Knöpfen, langes Drücken | 1.295.0 |
 | G301 | Kleiner MCP-Zugang für Claude Code und Codex, fünf Abfragen, nur lesend, als Versuch | 1.296.0 |
+| G308 | Mod-Versionen: A und B zeigen, was verglichen wird, auch im selben Ordner und nach einem Pull | 1.297.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -94,10 +94,10 @@ def _history(root: Path) -> tuple[bool, list[tuple[str, float]]]:
         if not at or not conf:
             return True, []
         head = (at / "HEAD").read_text(encoding="utf-8").strip()
-        if (key := (str(at), head)) not in _seen:
-            import modnews
-            repo = modnews.Repo(conf.parent)
-            sha = repo.ref(head[4:].strip()) if head.startswith("ref:") else head
+        import modnews
+        repo = modnews.Repo(conf.parent)
+        sha = repo.ref(head[4:].strip()) if head.startswith("ref:") else head
+        if (key := (str(at), sha)) not in _seen:             # der Commit, nicht der Name des Zweigs: Der bleibt nach einem Pull gleich
             _seen[key] = tuple((subject, when) for _, subject, when in repo.history(sha, COMMITS))
         return True, list(_seen[key])
     except Exception:  # noqa: BLE001 – ein fremdes oder kaputtes Repo: dann weiß man es eben nicht

@@ -3,6 +3,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import tkinter as tk
 import unittest
@@ -14,6 +15,8 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import modnews  # noqa: E402
 import role  # noqa: E402
 import sides  # noqa: E402
+import versions  # noqa: E402
+import whichmod  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 EVENT = "country_event = {{\n\tid = STH_a.1\n\ttitle = {}\n}}\n"
@@ -87,12 +90,60 @@ class WithGit(Temp, unittest.TestCase):
         s = sides.Source(sides.BETA, self.repo)
         stands = s.stands()
         self.assertEqual([x.short for x in stands][:2], ["22222222", "11111111"])
-        self.assertIn("feature/x: Reworked", stands[2].label)                   # Zweige stehen dabei
+        self.assertEqual(len(stands), 3)                                        # andere Zweige nur auf Wunsch
+        self.assertIn("feature/x: Reworked", s.stands(others=True)[2].label)
         self.assertEqual((stands[-1].sha, stands[-1].short, s.problem), ("", "22222222", ""))
         self.assertEqual(names(s.side(stands[1]), s.side(stands[0])), {("STH_a.1", "geändert")})
         self.assertEqual(names(s.side(stands[0]), s.side(stands[-1])), set())   # der Ordner ist genau dieser Stand
         dev = sides.Source(sides.DEV, self.repo).stands()
         self.assertRegex(dev[0].label, r"^\d{4}-\d\d-\d\d \d\d:\d\d  main: 22222222")
+
+    def test_a_branch_without_the_mod_is_never_offered(self):
+        git(self.repo, "checkout", "-q", "--orphan", "alt")
+        git(self.repo, "rm", "-rfq", ".")
+        (self.repo / "readme.txt").write_text("2019", encoding="utf-8")
+        commit(self.repo, "Etwas ganz anderes")
+        git(self.repo, "checkout", "-q", "main")
+        self.assertFalse([x for x in sides.Source(sides.DEV, self.repo).stands(others=True) if "ganz anderes" in x.label])
+
+    def test_two_threads_on_one_repo_see_everything(self):
+        """Der zweite sah eine halbe Liste der Pakete, und der Verlauf hörte still auf."""
+        git(self.repo, "gc", "-q")
+        s = sides.Source(sides.BETA, self.repo)
+        real, first, got = versions.MiniGit._open_packs, threading.Event(), {}
+
+        def slow(there):
+            first.set()
+            time.sleep(0.3)
+            return real(there)
+        with mock.patch.object(versions.MiniGit, "_open_packs", staticmethod(slow)):
+            s.repo                                                              # beide mit demselben Objekt
+            two = [threading.Thread(target=lambda n=n: got.__setitem__(n, s.stands())) for n in range(2)]
+            two[0].start()
+            first.wait(5)
+            two[1].start()
+            for t in two:
+                t.join()
+        self.assertEqual([[x.short for x in got[n]] for n in range(2)], [["22222222", "11111111", "22222222"]] * 2)
+        self.assertEqual(s.problem, "")
+
+    def test_a_missing_first_commit_is_a_problem_not_a_short_history(self):
+        with self.assertRaises(KeyError):
+            sides.Source(sides.BETA, self.repo).repo.history("0" * 40, 5)
+
+    def test_after_a_pull(self):
+        """Version und Datum gehören zum neuen Stand, auch wenn der Zweig gleich heißt und das Neue in einem Paket kam."""
+        s = sides.Source(sides.BETA, self.repo)
+        s.stands()
+        old = whichmod.judge(self.repo).when
+        fill(self.repo, "vier")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-qm", "4" * 8, "--date", "2030-01-01T12:00:00")
+        with mock.patch.dict("os.environ", {"GIT_COMMITTER_DATE": "2030-01-01T12:00:00"}):
+            git(self.repo, "commit", "-q", "--amend", "--no-edit")
+        git(self.repo, "gc", "-q")
+        self.assertGreater(whichmod.judge(self.repo).when, old)
+        self.assertEqual(s.stands()[0].short, "44444444")
 
     def test_a_folder_against_a_history(self):
         other = fill(self.d / "workshop", "one", ends="\r\n")
@@ -118,7 +169,6 @@ class WithGit(Temp, unittest.TestCase):
         self.assertEqual(len(repo.ref("refs/heads/feature/x")), 40)
 
     def test_git_is_not_started_for_a_repo_that_points_elsewhere(self):
-        import versions
         self.assertTrue(versions.own(self.repo / ".git"))
         self.assertTrue(versions.recent_versions(self.repo))
         (self.repo / ".git" / "objects" / "info").mkdir(exist_ok=True)
@@ -248,15 +298,43 @@ class InTheTool(Temp, AppCase):
     def test_one_folder_with_a_history_is_enough(self):
         page = self.open(beta=self.betas())
         self.assertFalse(page.gone.winfo_manager())
-        self.assertEqual([page._chosen(k)[1].sha for k in ("old", "new")], ["", ""])             # voreingestellt ist der Ordner, wie er ist
+        self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["22222222", "33333333"])      # vorige gegen neueste
         self.assertTrue(page.row_stand.winfo_manager())
         page.cmb_old.current(2)
-        page.cmb_new.current(0)
+        page._stand_chosen("old")
         page.run()
         self.wait(lambda: not self.app._busy)
         self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["11111111", "33333333"])
         self.assertTrue(page.changes)
         self.assertEqual(len(list((self.app.journal.base / "versionen").glob("*.txt"))), 1)
+        page.refresh()                                                                           # der Stand wird mitgemerkt
+        page.sources = []
+        self.wait(lambda: page.sources and all(page.at.values()))
+        self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["11111111", "33333333"])
+
+    def test_slow_reading_never_swaps_what_is_compared(self):
+        """Beide Seiten im selben Ordner: Der Verlauf wird einmal gelesen, und vorher lässt sich nichts vergleichen."""
+        beta, real, calls = self.betas(), sides.Source.stands, []
+
+        def slow(s, others=False):
+            calls.append(s.id)
+            time.sleep(0.4)
+            return real(s, others)
+        with mock.patch.object(sides.Source, "stands", slow):
+            app, page = self.app, self.app.news_page
+            app.cfg["mods"] = [{"path": str(beta), "name": "beta", "kind": "beta"}]
+            app.cfg[page.PAIRS] = [[sides.locate.key(beta)] * 2]                                 # so stand es bis 1.297.0 da
+            app.main.select(app.page_news)
+            calls.clear()
+            page.sources = []
+            page.refresh()
+            self.wait(lambda: page.sources)
+            self.assertIsNone(page._chosen("old"))
+            self.wait(lambda: all(page.at.values()))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual([page.at[k].short for k in ("old", "new")], ["22222222", "33333333"])
+        page.stands[page.now["old"].id].insert(0, sides.Stand("neu dazu", "9" * 40, "99999999"))  # die Liste ändert sich, die Auswahl nicht
+        self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["22222222", "33333333"])
 
     def test_many_versions_a_with_b(self):
         app = self.app

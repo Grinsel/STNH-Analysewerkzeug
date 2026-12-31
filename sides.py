@@ -38,6 +38,7 @@ class Stand:
     label: str                                   # wie er in der Auswahl steht
     sha: str = ""                                # leer = der Ordner, wie er daliegt
     short: str = ""                              # Mod-Version oder Datum, für Überschriften
+    when: float = 0.0
 
 
 class Folder:
@@ -141,24 +142,39 @@ class Source:
             self._repo = modnews.Repo(f.parent)
         return self._repo
 
-    def stands(self) -> list[Stand]:
-        """Zuerst der Verlauf, neueste oben, der Zweig, der gerade gilt, vor den anderen. Am Schluss der Ordner selbst, ohne Git ist er der einzige."""
+    def stands(self, others: bool = False) -> list[Stand]:
+        """Zuerst der Verlauf, neueste oben. Am Schluss der Ordner selbst, ohne Git ist er der einzige. others: danach auch die anderen Zweige, soweit dort die Mod liegt."""
         out, seen = [], set()
         self.problem = ""
         try:
-            for branch, sha in self._branches():
+            for branch, sha in self._branches()[:None if others else 1]:
                 for sha, subject, when in self.repo.history(sha, COMMITS):
-                    if sha in seen:
+                    if sha in seen or not self._is_mod(sha):
                         continue
                     seen.add(sha)
-                    day = time.strftime("%Y-%m-%d %H:%M", time.localtime(when))
-                    if self.key != DEV and VERSION.match(subject):
-                        out.append(Stand(f"{subject[:12]}  ({day})", sha, subject[:12]))
-                    else:                                    # Entwickler schreiben dorthin, was sie getan haben
-                        out.append(Stand(f"{day}  {branch}: {subject[:60]}", sha, day))
+                    out.append(self._stand(sha, subject, when, branch))
         except Exception as exc:  # noqa: BLE001             # fremdes Repo: lieber der Ordner allein als gar nichts
             self.problem = f"Git-Verlauf nicht lesbar: {exc}"
         return out + [Stand(tr("Ordner, wie er jetzt ist"), "", self.version())]
+
+    def _is_mod(self, sha: str) -> bool:
+        """Liegt in diesem Commit überhaupt die Mod? Ein Repo kann auch Zweige mit ganz anderem enthalten."""
+        top = self.repo.tree(self.repo.root(sha))
+        return all(top.get(name, (False,))[0] for name in ("common", "events"))
+
+    def at(self, sha: str) -> Stand | None:
+        """Ein Stand, der nicht in der Liste steht, zum Beispiel ein älterer. None, wenn es ihn hier nicht gibt."""
+        try:
+            c = self.repo.commit(sha)
+            return self._stand(sha, c["subject"], c["time"]) if self._is_mod(sha) else None
+        except Exception:  # noqa: BLE001 – fremdes Repo
+            return None
+
+    def _stand(self, sha: str, subject: str, when: float, branch: str = "") -> Stand:
+        day = time.strftime("%Y-%m-%d %H:%M", time.localtime(when))
+        if self.key != DEV and VERSION.match(subject):
+            return Stand(f"{subject[:12]}  ({day})", sha, subject[:12], when)
+        return Stand(f"{day}  {branch + ': ' if branch else ''}{subject[:60]}", sha, day, when)      # Entwickler schreiben dorthin, was sie getan haben
 
     def _branches(self) -> list[tuple[str, str]]:
         if not self.repo:

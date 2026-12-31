@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.297.1",
+  "datum": "31.12.2026",
+  "de": [
+   "Mod-Versionen: A und B zeigen wieder genau das, was verglichen wird. Lag beides im selben Ordner, las das Werkzeug den Git-Verlauf zweimal zugleich und verlor dabei Stände.",
+   "Nach einem Pull stimmen Version und Datum sofort. Das gemerkte Paar kennt jetzt auch den Stand, und fremde Zweige ohne die Mod stehen nicht mehr in der Liste."
+  ],
+  "en": [
+   "Mod versions: A and B again show exactly what is compared. If both were in the same folder, the tool read the Git history twice at once and lost versions.",
+   "After a pull, version and date are right at once. The remembered pair now also knows the exact version, and unrelated branches without the mod are no longer listed."
+  ],
+  "fi": [
+   "Modin versiot: A ja B näyttävät taas täsmälleen sen, mitä verrataan. Jos molemmat olivat samassa kansiossa, työkalu luki Git-historian kahdesti yhtä aikaa ja kadotti versioita.",
+   "Pullin jälkeen versio ja päivämäärä ovat heti oikein. Muistettu pari tuntee nyt myös tarkan version, eivätkä vieraat haarat ilman modia enää näy luettelossa."
+  ]
+ },
+ {
   "version": "1.297.0",
   "datum": "31.12.2026",
   "de": [
