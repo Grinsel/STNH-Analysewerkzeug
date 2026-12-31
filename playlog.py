@@ -152,7 +152,7 @@ def settle(g: Story, chosen: dict[str, bool]) -> None:
         kept = []
         for q in main:                                       # ab hier verworfen
             a, b = cut(q, p.start)
-            at = out.index(q)
+            at = next(i for i, x in enumerate(out) if x is q)
             out[at:at + 1] = [x for x in (a, b) if x]
             if b:
                 b.valid = False
