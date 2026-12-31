@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.298.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Mod-Versionen: Für A und B gibt es nur noch je eine Auswahl. Sie zeigt Fassung, Version und Datum in einer Liste mit Suche, dazu „neueste“, „vorige“ oder „veröffentlicht“. „Stand von A“ und „Stand von B“ entfallen.",
+   "Ist eine neue Beta da, steht sie von selbst gegen die Beta, die du schon kennst. Sind A und B gleich, ist der Knopf grau, und der Grund steht daneben.",
+   "Den Ordner selbst bietet die Liste nur an, wenn du darin etwas geändert hast."
+  ],
+  "en": [
+   "Mod versions: A and B now have just one choice each. It shows folder, version and date in one list with a search, plus “newest”, “previous” or “released”. “Version of A” and “Version of B” are gone.",
+   "When a new beta has arrived, it is set against the beta you already know, all by itself. If A and B are the same, the button is grey and the reason is next to it.",
+   "The folder itself is only offered if you have changed something in it."
+  ],
+  "fi": [
+   "Modin versiot: A:lla ja B:llä on nyt vain yksi valinta. Se näyttää kansion, version ja päivämäärän yhdessä luettelossa, jossa on haku, sekä ”uusin”, ”edellinen” tai ”julkaistu”. Erilliset valinnat A:n ja B:n versiolle poistuivat.",
+   "Kun uusi beta on saapunut, sitä verrataan itsestään siihen betaan, jonka jo tunnet. Jos A ja B ovat samat, painike on harmaa ja syy lukee vieressä.",
+   "Itse kansio tarjotaan vain, jos olet muuttanut siinä jotain."
+  ]
+ },
+ {
   "version": "1.297.1",
   "datum": "31.12.2026",
   "de": [

@@ -388,6 +388,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G299 | Hinweise mit ganzen Sätzen in den meistbenutzten Fenstern, Grund bei grauen Knöpfen, langes Drücken | 1.295.0 |
 | G301 | Kleiner MCP-Zugang für Claude Code und Codex, fünf Abfragen, nur lesend, als Versuch | 1.296.0 |
 | G308 | Mod-Versionen: A und B zeigen, was verglichen wird, auch im selben Ordner und nach einem Pull | 1.297.1 |
+| G309 | Mod-Versionen: eine Auswahl je Seite, neue Beta steht von selbst da | 1.298.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

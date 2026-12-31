@@ -127,6 +127,24 @@ class WithGit(Temp, unittest.TestCase):
         self.assertEqual([[x.short for x in got[n]] for n in range(2)], [["22222222", "11111111", "22222222"]] * 2)
         self.assertEqual(s.problem, "")
 
+    def test_own_changes(self):
+        s = sides.Source(sides.BETA, self.repo)
+        self.assertIs(s.own_changes(), False)
+        f = self.repo / "events" / "e.txt"
+        old = f.read_bytes()
+        f.write_bytes(old.replace(b"\n", b"\r\n"))                               # nur andere Zeilenenden
+        self.assertIs(s.own_changes(), False)
+        f.write_bytes(old.replace(b"two", b"owt"))                               # gleich groß
+        self.assertIs(s.own_changes(), True)
+        f.write_bytes(old)
+        self.assertIs(s.own_changes(), False)
+        extra = self.repo / "common" / "neu.txt"
+        extra.write_text("a", encoding="utf-8")
+        self.assertIs(s.own_changes(), True)
+        extra.unlink()
+        (self.repo / ".git" / "HEAD").write_text("ref: refs/heads/weg", encoding="utf-8")
+        self.assertIsNone(s.own_changes())
+
     def test_a_missing_first_commit_is_a_problem_not_a_short_history(self):
         with self.assertRaises(KeyError):
             sides.Source(sides.BETA, self.repo).repo.history("0" * 40, 5)
@@ -227,10 +245,19 @@ class InTheTool(Temp, AppCase):
         app.cfg["mods"] = [{"path": str(v), "name": v.name, "kind": k.split("_")[0]} for k, v in found.items()]
         app.cfg.update(mod_beta="", mod_public="", dev_root="", release_root="", edition_of={})
         app.main.select(app.page_news)
-        page.sources = []
+        page.forget()
         page.refresh()
-        self.wait(lambda: page.sources and all(len(page.stands.get(x.id, ())) > (x.repo is not None) for x in page.now.values()))
+        self.wait(lambda: page.sources and all(p.now for p in page.pick.values()) and all(x.id in page.book.own for x in page.sources if x.repo))
         return page
+
+    def choose(self, side, word):
+        """Aufklappen und die Zeile antippen, in der das steht."""
+        page = self.app.news_page
+        page.pick[side].invoke()
+        d = page.drop
+        row = next(i for i in d.tree.get_children() if word in " ".join(map(str, d.tree.item(i, "values"))) and d.rows[i][0] == "stand")
+        d.take(row)
+        self.assertFalse(d.winfo_manager())
 
     def test_workshop_against_development(self):
         app = self.app
@@ -299,17 +326,17 @@ class InTheTool(Temp, AppCase):
         page = self.open(beta=self.betas())
         self.assertFalse(page.gone.winfo_manager())
         self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["22222222", "33333333"])      # vorige gegen neueste
-        self.assertTrue(page.row_stand.winfo_manager())
-        page.cmb_old.current(2)
-        page._stand_chosen("old")
+        self.assertIn("vorige", page.pick["old"].cget("text"))
+        self.assertIn("neueste", page.pick["new"].cget("text"))
+        self.choose("old", "11111111")
         page.run()
         self.wait(lambda: not self.app._busy)
         self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["11111111", "33333333"])
         self.assertTrue(page.changes)
         self.assertEqual(len(list((self.app.journal.base / "versionen").glob("*.txt"))), 1)
-        page.refresh()                                                                           # der Stand wird mitgemerkt
-        page.sources = []
-        self.wait(lambda: page.sources and all(page.at.values()))
+        page.forget()                                                                            # der Stand wird mitgemerkt
+        page.refresh()
+        self.wait(lambda: page.sources and all(p.now for p in page.pick.values()))
         self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["11111111", "33333333"])
 
     def test_slow_reading_never_swaps_what_is_compared(self):
@@ -325,15 +352,17 @@ class InTheTool(Temp, AppCase):
             app.cfg["mods"] = [{"path": str(beta), "name": "beta", "kind": "beta"}]
             app.cfg[page.PAIRS] = [[sides.locate.key(beta)] * 2]                                 # so stand es bis 1.297.0 da
             app.main.select(app.page_news)
+            self.app.update()
+            page.book.forget()
+            time.sleep(0.6)
             calls.clear()
-            page.sources = []
+            page.forget()
             page.refresh()
-            self.wait(lambda: page.sources)
-            self.assertIsNone(page._chosen("old"))
-            self.wait(lambda: all(page.at.values()))
+            self.assertEqual(str(page.btn.cget("state")), "disabled")
+            self.wait(lambda: all(p.now for p in page.pick.values()))
         self.assertEqual(len(calls), 1)
-        self.assertEqual([page.at[k].short for k in ("old", "new")], ["22222222", "33333333"])
-        page.stands[page.now["old"].id].insert(0, sides.Stand("neu dazu", "9" * 40, "99999999"))  # die Liste ändert sich, die Auswahl nicht
+        self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["22222222", "33333333"])
+        page.book.stands[page.now["old"].id].insert(0, sides.Stand("neu dazu", "9" * 40, "99999999"))      # die Liste ändert sich, die Auswahl nicht
         self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["22222222", "33333333"])
 
     def test_many_versions_a_with_b(self):
@@ -341,26 +370,110 @@ class InTheTool(Temp, AppCase):
         rows = {f"beta_{n}": fill(self.d / f"beta_{n}", f"t{n}") for n in range(12)}
         page = self.open(public=fill(self.d / "shop", "alt"), **rows)
         self.assertEqual(page._chosen("old")[0].key, sides.WORKSHOP)
-        a = page.pick["old"][0]
-        a.set("beta_7")
-        page._typed("old", mock.Mock(keysym="7"))
-        self.assertEqual(len(a.cget("values")), 1)
-        page._entered("old")                                                                    # genau eine passt
+        page.pick["old"].invoke()
+        d = page.drop
+        self.assertTrue(d.winfo_manager())
+        d.var.set("beta_7")
+        self.assertEqual([r[0] for r in d.rows.values()], ["head", "stand"])
+        d._only()                                                                               # genau eine passt, Enter genügt
         self.assertEqual(page.now["old"].name, "beta_7")
-        a.set("gibt es nicht")
-        page._entered("old")
-        self.assertEqual((page.now["old"].name, len(a.cget("values"))), ("beta_7", 13))
-        page._set("new", page._by(sides.locate.key(rows["beta_3"])))
+        page.pick["old"].invoke()
+        d.var.set("gibt es nicht")
+        self.assertEqual([r[0] for r in d.rows.values()], ["none"])
+        d.shut()
+        self.assertEqual(page.now["old"].name, "beta_7")
+        page._put({"old": page.pick["old"].key, "new": (sides.locate.key(rows["beta_3"]), "")})
         page.swap()
         self.assertEqual((page.now["old"].name, page.now["new"].name), ("beta_3", "beta_7"))
         page.run()
         self.wait(lambda: not app._busy)
         self.assertEqual([(c.name, c.state) for c in page.changes], [("STH_a.1", "geändert")])
+        page.forget()
         page.refresh()
         self.wait(lambda: page.now["old"])
         self.assertEqual((page.now["old"].name, page.now["new"].name), ("beta_3", "beta_7"))     # das Paar wird gemerkt
         page._fill_pairs()
         self.assertIn("beta_3", page.btn_pairs.menu.entrycget(0, "label"))
+
+    def test_a_new_beta_stands_there_by_itself(self):
+        """Nach einem Pull steht die, die man kannte, gegen die neueste, auch wenn zuletzt etwas anderes verglichen wurde."""
+        app, beta = self.app, self.betas()
+        shop = fill(self.d / "shop", "alt")
+        page = self.open(beta=beta, public=shop)
+        self.choose("old", "veröffentlicht")
+        page.run()
+        self.wait(lambda: not app._busy)
+        self.assertEqual(page.pairs()[0][0][0], sides.locate.key(shop))
+        for n in "45":
+            fill(beta, f"t{n}")
+            commit(beta, n * 8)
+        page.forget()
+        page.refresh()
+        self.wait(lambda: page.sources and all(p.now for p in page.pick.values()))
+        self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["33333333", "55555555"])
+        self.assertIn("Neue Beta 55555555 ist da.", page.lbl_tell.cget("text"))
+        page.run()
+        self.wait(lambda: not app._busy)
+        page.forget()
+        page.refresh()
+        self.wait(lambda: page.sources and all(p.now for p in page.pick.values()))
+        self.assertNotIn("Neue Beta", page.lbl_tell.cget("text"))
+
+    def test_the_folder_itself_only_with_own_changes(self):
+        beta = self.betas()
+        page = self.open(beta=beta)
+        page.pick["new"].invoke()
+        words = lambda: [str(page.drop.tree.item(i, "values")[1]) for i in page.drop.tree.get_children()]
+        self.assertEqual(words(), ["beta", "33333333", "22222222", "11111111"])
+        page.drop.shut()
+        fill(beta, "selbst geändert")
+        page = self.open(beta=beta)
+        self.assertEqual(page._chosen("new")[1].short, "33333333")                               # nie vorgewählt
+        self.choose("new", "eigenen Änderungen")
+        self.assertEqual(page._chosen("new")[1].sha, "")
+        self.choose("old", "neueste")
+        page.run()
+        self.wait(lambda: not self.app._busy)
+        self.assertEqual([c.name for c in page.changes], ["STH_a.1"])
+
+    def test_the_same_on_both_sides_is_said_not_asked(self):
+        page = self.open(beta=self.betas())
+        self.choose("old", "neueste")
+        self.assertEqual(str(page.btn.cget("state")), "disabled")
+        self.assertIn("derselbe Stand", page.lbl_tell.cget("text"))
+        with mock.patch("pages.messagebox.showinfo", side_effect=AssertionError("Fenster")):
+            page.run()
+        self.choose("old", "vorige")
+        self.assertEqual(str(page.btn.cget("state")), "normal")
+
+    def test_older_ones_and_other_branches(self):
+        beta = self.betas()
+        for n in range(8):
+            fill(beta, f"x{n}")
+            commit(beta, f"abcdef{n}{n}")
+        git(beta, "checkout", "-q", "-b", "probe")
+        fill(beta, "probe")
+        commit(beta, "cafe1234")
+        git(beta, "checkout", "-q", "main")
+        self.app.cfg["role"] = role.DEV
+        page = self.open(beta=beta)
+        page.pick["new"].invoke()
+        d = page.drop
+        kinds = lambda: [r[0] for r in d.rows.values()]
+        self.assertEqual(kinds(), ["head", *["stand"] * 5, "older"])
+        d.take(next(i for i, r in d.rows.items() if r[0] == "older"))
+        self.assertEqual(kinds(), ["head", *["stand"] * 11, "branches"])
+        d.take(next(i for i, r in d.rows.items() if r[0] == "branches"))
+        self.wait(lambda: d.book.others)
+        self.assertEqual(kinds(), ["head", *["stand"] * 12])
+        d.shut()
+        self.app.cfg["role"] = role.TESTER
+        page.pick["new"].invoke()
+        d._all.add(page.now["new"].id)
+        d.book.others.clear()
+        d.fill()
+        self.assertNotIn("branches", kinds())
+        d.shut()
 
     def test_the_older_one_belongs_left_but_nothing_is_locked(self):
         import os
@@ -370,9 +483,7 @@ class InTheTool(Temp, AppCase):
             (p / "interface" / "frontend.gui").write_text("x", encoding="utf-8")
             os.utime(p / "interface" / "frontend.gui", (at, at))
         page = self.open(beta_a=old, beta_b=new)
-        page._set("old", page._by(sides.locate.key(new)))
-        page._set("new", page._by(sides.locate.key(old)))
-        page._tell()
+        page._put({"old": (sides.locate.key(new), ""), "new": (sides.locate.key(old), "")})
         self.assertIn("A ist neuer als B", page.lbl_tell.cget("text"))
         page.swap()
         self.assertNotIn("neuer", page.lbl_tell.cget("text"))

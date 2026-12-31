@@ -134,12 +134,9 @@ class InTheTool(AppCase):
         app.cfg["mods"] = [{"path": str(v), "name": v.name, "kind": k} for k, v in found.items()]
         app.cfg.update(mod_beta="", mod_public="", dev_root="", release_root="", edition_of={})
         app.main.select(app.page_news)
-        page.sources = []
+        page.forget()
         page.refresh()
-        self.wait(lambda: page.sources and all(len(page.stands.get(x.id, ())) > (x.repo is not None) for x in page.now.values()))
-        if len(page.sources) == 1:                                              # die beiden letzten Stände desselben Ordners
-            page.cmb_old.current(1)
-            page.cmb_new.current(0)
+        self.wait(lambda: page.sources and all(p.now for p in page.pick.values()))      # bei einem Ordner die beiden letzten Stände
         page.run()
         self.wait(lambda: not app._busy)
         self.assertTrue(page.changes)

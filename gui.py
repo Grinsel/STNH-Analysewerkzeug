@@ -134,7 +134,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.297.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.298.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -2125,6 +2125,8 @@ class App(tk.Tk):
                 b.configure(state=state)
                 held.append(b)
         self._held = tuple(held)
+        if not busy and hasattr(self, "news_page"):
+            self.news_page.ready()
         if self.var_complex.get():
             self.btn_bug_local.configure(state="disabled" if ais.local(self.btn_bug_local.needs) else state)
         if hasattr(self, "btn_cancel"):

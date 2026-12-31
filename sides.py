@@ -39,6 +39,7 @@ class Stand:
     sha: str = ""                                # leer = der Ordner, wie er daliegt
     short: str = ""                              # Mod-Version oder Datum, für Überschriften
     when: float = 0.0
+    what: str = ""                               # Version oder das, was ein Entwickler dazu geschrieben hat
 
 
 class Folder:
@@ -59,7 +60,7 @@ class Folder:
                             data = f.read_bytes()
                         except OSError:
                             continue
-                        self._files[f.relative_to(self.root).as_posix()] = hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
+                        self._files[f.relative_to(self.root).as_posix()] = blob(data)
                         if len(self._files) % 500 == 0:
                             say(f"Lese Dateien … {len(self._files)}")
         return self._files
@@ -95,6 +96,25 @@ class Commit:
 
     def text(self, path: str, blob: str = "") -> str:
         return self.repo.text(blob or self.files().get(path, ""))
+
+
+def blob(data: bytes) -> str:
+    """Prüfsumme, wie Git sie bildet."""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
+
+
+def git_index(file: Path) -> dict[str, tuple[int, int, str]]:
+    """Pfad -> (Zeit, Größe, Prüfsumme) beim letzten Auschecken. Leer bei einer Fassung, die das Werkzeug nicht kennt: dann werden die Dateien gelesen."""
+    data = file.read_bytes()
+    if data[:4] != b"DIRC" or int.from_bytes(data[4:8], "big") not in (2, 3):
+        return {}
+    out, i = {}, 12
+    for _ in range(int.from_bytes(data[8:12], "big")):
+        at = i + (64 if data[i + 60] & 0x40 else 62)
+        end = data.index(b"\0", at)
+        out[data[at:end].decode("utf-8", "replace")] = (int.from_bytes(data[i + 8:i + 12], "big"), int.from_bytes(data[i + 36:i + 40], "big"), data[i + 40:i + 60].hex())
+        i += (end - i) // 8 * 8 + 8
+    return out
 
 
 def differing(a, b, say=lambda m: None) -> list[tuple[str, str, str]]:
@@ -155,7 +175,34 @@ class Source:
                     out.append(self._stand(sha, subject, when, branch))
         except Exception as exc:  # noqa: BLE001             # fremdes Repo: lieber der Ordner allein als gar nichts
             self.problem = f"Git-Verlauf nicht lesbar: {exc}"
-        return out + [Stand(tr("Ordner, wie er jetzt ist"), "", self.version())]
+        return out + [Stand(tr("Ordner, wie er jetzt ist"), "", self.version(), self.when)]
+
+    def own_changes(self) -> bool | None:
+        """Liegt im Ordner etwas anderes als im neuesten Commit? None: ließ sich nicht feststellen. Wie bei Git genügen Größe und Zeit, gelesen wird nur, was danach anders sein könnte."""
+        try:
+            want, known = Commit(self.repo, self.here()[1]).files(), git_index(role.git_dir(self.root) / "index")
+            there: dict[str, os.stat_result] = {}
+            for top in modnews.FOLDERS:
+                walk = [self.root / top] if (self.root / top).is_dir() else []
+                while walk:
+                    for e in os.scandir(walk.pop()):
+                        if e.is_dir():
+                            walk.append(Path(e.path)) if e.name != ".git" else None
+                        else:
+                            there[Path(e.path).relative_to(self.root).as_posix()] = e.stat()
+            if set(there) != set(want):
+                return True
+            written = (role.git_dir(self.root) / "index").stat().st_mtime
+            for path, sha in want.items():
+                st, ix = there[path], known.get(path)
+                if ix == (int(st.st_mtime), st.st_size, sha) and st.st_mtime < written - 2:
+                    continue
+                data = (self.root / path).read_bytes()
+                if sha not in (blob(data), blob(data.replace(b"\r\n", b"\n"))):
+                    return True
+            return False
+        except Exception:  # noqa: BLE001 – fremdes Repo
+            return None
 
     def _is_mod(self, sha: str) -> bool:
         """Liegt in diesem Commit überhaupt die Mod? Ein Repo kann auch Zweige mit ganz anderem enthalten."""
@@ -173,8 +220,9 @@ class Source:
     def _stand(self, sha: str, subject: str, when: float, branch: str = "") -> Stand:
         day = time.strftime("%Y-%m-%d %H:%M", time.localtime(when))
         if self.key != DEV and VERSION.match(subject):
-            return Stand(f"{subject[:12]}  ({day})", sha, subject[:12], when)
-        return Stand(f"{day}  {branch + ': ' if branch else ''}{subject[:60]}", sha, day, when)      # Entwickler schreiben dorthin, was sie getan haben
+            return Stand(f"{subject[:12]}  ({day})", sha, subject[:12], when, subject[:12])
+        what = f"{branch + ': ' if branch else ''}{subject[:60]}"
+        return Stand(f"{day}  {what}", sha, day, when, what)      # Entwickler schreiben dorthin, was sie getan haben
 
     def _branches(self) -> list[tuple[str, str]]:
         if not self.repo:

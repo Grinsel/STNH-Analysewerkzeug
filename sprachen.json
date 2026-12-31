@@ -1147,10 +1147,6 @@
   "en": "Mod versions",
   "fi": "Modin versiot"
  },
- "Bitte zwei verschiedene Versionen wählen.": {
-  "en": "Please choose two different versions.",
-  "fi": "Valitse kaksi eri versiota."
- },
  "Neuester": {
   "en": "Newest",
   "fi": "Uusin"
@@ -15079,14 +15075,6 @@
   "en": "Does not change how much the tool shows, the level at the top of the window does that. You enter which versions of the mod you have under “Folders”.",
   "fi": "Ei muuta sitä, kuinka paljon työkalu näyttää, sen tekee ikkunan yläosan taso. Omat modiversiosi lisäät kohdassa ”Kansiot”."
  },
- "Welche Fassung? Tippe einen Teil von Name, Version oder Datum, dann stehen nur die passenden in der Liste. Eintragen kannst du sie unter ⚙ Einstellungen, „Ordner“.": {
-  "en": "Which version? Type part of the name, version or date, then only matching ones are in the list. You enter them under ⚙ Settings, “Folders”.",
-  "fi": "Mikä versio? Kirjoita osa nimestä, versiosta tai päiväyksestä, niin luettelossa ovat vain sopivat. Lisäät ne kohdassa ⚙ Asetukset, ”Kansiot”."
- },
- "Welcher Stand dieses Ordners? Voreingestellt ist er so, wie er jetzt daliegt.": {
-  "en": "Which state of this folder? By default it is taken as it is now.",
-  "fi": "Mikä tämän kansion tila? Oletuksena se on sellaisena kuin se nyt on."
- },
  "⇄ Tauschen": {
   "en": "⇄ Swap",
   "fi": "⇄ Vaihda"
@@ -15114,14 +15102,6 @@
  "Noch nichts verglichen": {
   "en": "Nothing compared yet",
   "fi": "Mitään ei ole vielä verrattu"
- },
- "Stand von A:": {
-  "en": "State of A:",
-  "fi": "A:n tila:"
- },
- "Stand von B:": {
-  "en": "State of B:",
-  "fi": "B:n tila:"
  },
  "Alles zeigen": {
   "en": "Show everything",
@@ -16690,5 +16670,61 @@
  "Der Git-Verlauf wird noch gelesen. Einen Moment bitte.": {
   "en": "The Git history is still being read. One moment please.",
   "fi": "Git-historiaa luetaan vielä. Hetkinen."
+ },
+ "Welche Fassung und welcher Stand? Der Klick klappt eine Liste mit Suche auf. Neue Ordner trägst du unter ⚙ Einstellungen, „Ordner“ ein.": {
+  "en": "Which folder and which version of it? A click opens a list with a search. You add new folders under ⚙ Settings, “Folders”.",
+  "fi": "Mikä kansio ja mikä sen versio? Napsautus avaa luettelon, jossa on haku. Uudet kansiot lisäät kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Neue Beta {} ist da.": {
+  "en": "New beta {} has arrived.",
+  "fi": "Uusi beta {} on saapunut."
+ },
+ "A und B sind derselbe Stand. Wähle auf einer Seite einen anderen, dann lässt sich vergleichen.": {
+  "en": "A and B are the same version. Choose a different one on either side, then they can be compared.",
+  "fi": "A ja B ovat sama versio. Valitse toiselle puolelle jokin muu, niin niitä voi verrata."
+ },
+ "Der Git-Verlauf wird noch gelesen.": {
+  "en": "The Git history is still being read.",
+  "fi": "Git-historiaa luetaan vielä."
+ },
+ "wird gelesen …": {
+  "en": "being read …",
+  "fi": "luetaan …"
+ },
+ "Tippe einen Teil von Name, Version oder Datum.": {
+  "en": "Type part of the name, version or date.",
+  "fi": "Kirjoita osa nimestä, versiosta tai päiväyksestä."
+ },
+ "mit eigenen Änderungen": {
+  "en": "with your own changes",
+  "fi": "omilla muutoksilla"
+ },
+ "veröffentlicht": {
+  "en": "released",
+  "fi": "julkaistu"
+ },
+ "neueste": {
+  "en": "newest",
+  "fi": "uusin"
+ },
+ "vorige": {
+  "en": "previous",
+  "fi": "edellinen"
+ },
+ "Ältere zeigen …": {
+  "en": "Show older ones …",
+  "fi": "Näytä vanhemmat …"
+ },
+ "Andere Zweige zeigen …": {
+  "en": "Show other branches …",
+  "fi": "Näytä muut haarat …"
+ },
+ "Nichts gefunden": {
+  "en": "Nothing found",
+  "fi": "Mitään ei löytynyt"
+ },
+ "Noch keine Fassung eingetragen": {
+  "en": "No version entered yet",
+  "fi": "Yhtään versiota ei ole vielä lisätty"
  }
 }
