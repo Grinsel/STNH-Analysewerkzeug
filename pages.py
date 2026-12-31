@@ -2609,6 +2609,7 @@ class NewsPage:
         self.btn_copy.configure(state="disabled")
         for c in self.pick.values():
             c.set(None)
+        self.ready()
         self.app._set_text(self.txt, "")
         self.show_need()
         self.fill()
