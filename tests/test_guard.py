@@ -208,6 +208,7 @@ WRITES = {
     "analyzerview.build": "eigene Seite und Logs in spiellogs/_ansicht, wird jedes Mal ersetzt",
     "gamelogs.Store._alone": "leeres Zeichen im eigenen Ordner, damit Werkzeug und Helfer nicht zugleich schreiben",
     "gamelogs.Store._write": "eigenes Verzeichnis der gesicherten Spiel-Logs",
+    "measure.Book.keep": "eigene Ergebnisse der Messläufe in spiellogs",
     "practice.build.case": "erfundener Fall im eigenen Übungsordner",
     "pullcase.load": "Anhang im eigenen Ordner, eine andere Datei gleichen Namens bleibt",
     "report.make_package": "immer ein neuer eigener Ordner",
