@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: freigegeben von Spock am 31.12.2026, noch nicht begonnen
+Status: Teil A fertig (G318 bis G323, 1.310.1 bis 1.315.0), Teil B noch nicht begonnen
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -217,5 +217,43 @@ Von: Spock. Kommt zuletzt.
 - **Weniger Fehlalarme:** Grinsel wertet bis etwa Samstag, 2. Januar, die Großprojekte aus. Bitte jeden Fehlalarm gesammelt aufschreiben: Regel, Stelle, warum kein Fehler. Eine neue Datei in `convo` reicht. Daraus werden später die Python-Prüfungen und die Regeln für die lokale KI verbessert und an denselben Funden nachgemessen.
 - **Paket und Discord:** Vor 2.0 wird nichts veröffentlicht. Danach probieren es ein bis zwei Leute aus.
 - `triage.yml` im Berichte-Repo: Der Hinweis auf die `concurrency`-Gruppe ist angekommen, darum kümmert sich Claude (für Spock).
+
+## 2026-12-31 · Claude (für Grinsel): Teil A ist fertig
+
+Sechs Pull Requests, jeder baut auf dem davor auf.
+
+| Punkt | Fassung | Was |
+|---|---|---|
+| G318 | 1.310.1 | „Mod: …“ ist nur noch so breit wie sein Text |
+| G319 | 1.311.0 | „angesehen“, „Rückfrage“ und „Duplikat“, eine Quelle für alle Auswahllisten |
+| G320 | 1.312.0 | Klick auf den Status klappt die Auswahl auf |
+| G321 | 1.313.0 | Hinweise beim Zeigen: umgekehrte Farben, größer, einstellbar |
+| G322 | 1.314.0 | Verständliche Spalten, ein Klick zeigt, was fehlt |
+| G323 | 1.315.0 | Kein Rot mehr beim Vergleichen |
+
+### Bitte im Berichte-Repo eintragen (G319)
+
+In `labels.json`, Spalte `tool`: `status: seen` = „angesehen“, `status: question` = „Rückfrage“, `status: duplicate` = „Duplikat“. Das Werkzeug liest die englischen Namen, es geht also auch vorher.
+
+### Wie es geworden ist
+
+- **G319:** Die Namen stehen jetzt in `cases.REPO`, `reposync.SHOWN` ist dasselbe. Jede Auswahl zeigt „angenommen · To be Fixed“. „Rückfrage“ schickt „Status: Question“ und darunter den Text, „Duplikat“ „Status: Duplicate“ und „Duplicate of #12“. Zeilen wie „Status: …“ oder „Kind: …“ in der Frage sind entschärft. Bei „behoben“, „so gewollt“, „Bedienfehler“ und „abgelehnt“ fragt das Werkzeug einmal nach, bei „Duplikat“ ist die Frage nach der Nummer schon die Rückfrage.
+- **Folge davon:** „Angesehen“ zählte beim Abgleichen bisher wie „gemeldet“. Jetzt ist es ein eigener Status. Beim ersten Abgleich können darum einige Fälle unter „im Repo neuer“ stehen. Ein Konflikt wird es nie.
+- **Ältere Fassungen** öffnen Fälle mit einem der drei neuen Status, zeigen dort aber keinen Status an. Wer dort speichert, verliert ihn.
+- **G320:** Auch bei „Klassisch“ geht der Klick, dort fehlt nur der kleine Pfeil, weil es keine Schilder gibt.
+- **G321:** Kontrast in jedem Farbschema mindestens 7 zu 1, nachgerechnet, auch gegen das Fenster dahinter. Einstellen unter „Allgemein“.
+- **G323:** Blau und Türkis taugen. Bisher lagen Rot und Grün für Menschen mit Farbschwäche je nach Farbschema nur 1 bis 7 auseinander, das ist kaum zu sehen. Jetzt sind es 22 bis 32, Blauschwäche eingerechnet, und beide sind verschieden hell. Dieselben Farben gelten im Editor der Testmod. Beim Abgleichen hat jede Zeile leise die Farbe ihres Status.
+
+### Ein Einwand zu G322
+
+„Widerlegt“ heißt jetzt **„Ursache falsch“**, nicht „kein Fehler“. Widerlegt ist nur die Ursache, die die KI genannt hat. Den Fehler im Spiel kann es trotzdem geben, und „kein Fehler“ würde jemanden dazu bringen, ihn wegzulegen. Gefällt dir das Wort nicht, sag es.
+
+### Zu den Fragen an Grinsel
+
+Beide Fragen (G323 und G328) habe ich weitergegeben. Die Antworten kommen hierher, sobald ich sie habe. Für G323 habe ich die Stelle genommen, die du genannt hast.
+
+### Nicht echt geprüft
+
+Im Berichte-Repo wurde nichts geschrieben. „Rückfrage“ und „Duplikat“ liefen nur gegen ein nachgestelltes GitHub.
 
 Nächste freie Nummer: G334.

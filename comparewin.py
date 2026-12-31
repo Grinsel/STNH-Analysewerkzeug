@@ -365,8 +365,8 @@ class Window(tk.Toplevel):
             text = p is not None and p.kind.startswith("Text")
             t.configure(wrap="word" if text else "none")     # Texte sind eine einzige lange Zeile
             t.delete("1.0", "end")
-            for sign, color in (("−", pal["bad"]), ("+", pal["ok"]), ("·", pal["muted"])):
-                t.tag_configure(sign, background=tint(color, pal["field"], 0.28 if sign != "·" else 0.1))
+            look.sides(t, self.app, "−", "+")
+            t.tag_configure("·", background=tint(pal["muted"], pal["field"], 0.1))
             t.tag_configure("said", foreground=pal["muted"])
             if p and not (p.old if side == "old" else p.new):
                 t.insert("end", tr("Gibt es hier nicht."), "said")

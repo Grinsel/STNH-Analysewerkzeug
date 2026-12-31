@@ -409,6 +409,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G320 | Klick auf den Status in „Meldungen“ öffnet die Auswahl | 1.312.0 |
 | G321 | Hinweise beim Zeigen: umgekehrte Farben, größer, einstellbar | 1.313.0 |
 | G322 | „Meldungen“: verständliche Spalten, Klick zeigt, was fehlt, leere Spalten weg | 1.314.0 |
+| G323 | Kein Rot mehr beim Vergleichen, Statusfarben beim Abgleichen, für Farbschwäche nachgerechnet | 1.315.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

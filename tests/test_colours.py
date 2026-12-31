@@ -13,6 +13,7 @@ from test_themes import contrast  # noqa: E402
 
 SEEN = {"rotblind": ((.152286, 1.052583, -.204868), (.114503, .786281, .099216), (-.003882, -.048116, 1.051998)),
         "grünblind": ((.367322, .860646, -.227968), (.280085, .672501, .047413), (-.011820, .042940, .968881)),
+        "blaublind": ((1.255528, -.076749, -.178779), (-.078411, .930809, .147602), (.004733, .691367, .303900)),
         "gewöhnlich": ((1, 0, 0), (0, 1, 0), (0, 0, 1))}
 
 
@@ -23,9 +24,31 @@ def lab(colour: str, eye: str) -> tuple:
     return 116 * y - 16, 500 * (x - y), 200 * (y - z)
 
 
-def apart(a: str, b: str) -> float:
+RED_GREEN = ("rotblind", "grünblind", "gewöhnlich")
+
+
+def apart(a: str, b: str, eyes=RED_GREEN) -> float:
     """Abstand für das Auge, dem es am schwersten fällt."""
-    return min(sum((x - y) ** 2 for x, y in zip(lab(a, eye), lab(b, eye))) ** .5 for eye in SEEN)
+    return min(sum((x - y) ** 2 for x, y in zip(lab(a, eye), lab(b, eye))) ** .5 for eye in eyes)
+
+
+class Sides(unittest.TestCase):
+    def test_a_and_b_for_every_eye(self):
+        """Blau und Türkis beim Vergleichen, auch bei Blauschwäche und in Graustufen."""
+        self.assertEqual(set(look.SIDES), set(look.THEMES))
+        for name, (a, b) in look.SIDES.items():
+            p = look.THEMES[name]
+            self.assertGreater(apart(a, b, SEEN), 22, name)
+            self.assertGreater(min(abs(lab(a, eye)[0] - lab(b, eye)[0]) for eye in SEEN), 13, name)
+            for back in (a, b):
+                self.assertGreaterEqual(contrast(back, p["fg"]), 4.5, name)
+                self.assertGreater(apart(back, p["field"], SEEN), 15, name)
+
+    def test_soft_rows_stay_readable(self):
+        for name, p in look.THEMES.items():
+            for word in look.PILLS:
+                self.assertGreaterEqual(contrast(look.soft(word, p), p["fg"]), 4.5, (name, word))
+        self.assertEqual(look.soft("erfunden", look.THEMES["light"]), "")
 
 
 class Safe(unittest.TestCase):

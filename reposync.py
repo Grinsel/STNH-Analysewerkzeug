@@ -26,6 +26,7 @@ import caseflow
 import cases as cs
 import devtalk
 import flow
+import look
 import online
 import outlets
 import places
@@ -612,6 +613,8 @@ class Window(tk.Toplevel):
         self.told_me = answers(self.rows, app.known_cases, app.repo.heard, app.repo.me, ideas)
         for t in (self.new, self.newer, self.differs, self.ahead, self.only, self.talk):
             t.delete(*t.get_children())
+            for word in SHOWN:                               # dieselbe Farbe wie das Schild in „Meldungen“ und im Berichte-Repo, nur leiser
+                t.tag_configure(f"is {word}", background=look.soft(word, app.pal), foreground=app.pal["fg"])
         for a in self.told_me:
             self.talk.insert("", "end", iid=a.id, values=(f"#{a.row['number']}", (f"💡 {tr('Vorschlag')}: " if a.idea else "") + a.case.title, a.who, a.day, tr(devtalk.ARTS[a.art][0]), " ".join(a.text.split())[:160]))
         self.lbl_me.configure(text=" ".join(tr(x) for x in ("Kommentare von Leuten mit Rechten im Berichte-Repo, zu deinen Fällen und Vorschlägen.", "" if app.repo.me else "Du warst noch nie bei GitHub angemeldet, darum können auch eigene dabei sein.") if x))
@@ -621,12 +624,12 @@ class Window(tk.Toplevel):
             self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), shown_status(r), like))
         for x in self.shown():
             hint = "schon abgeschickt" if x.how == SENT else "vielleicht schon abgeschickt" if x.how else "nur hier behalten" if x.settled else BOTH if x.both else x.proposal
-            self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), shown_status(x.row), since(x.row), tr(hint)))
+            self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), shown_status(x.row), since(x.row), tr(hint)), tags=(f"is {x.theirs}",))
         for t, rows in ((self.newer, d.newer), (self.ahead, d.ahead)):
             for x in rows:
-                t.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), shown_status(x.row), since(x.row)))
+                t.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), shown_status(x.row), since(x.row)), tags=(f"is {x.theirs}",))
         for c, like in d.only:
-            self.only.insert("", "end", iid=c.id, values=(c.title, tr(c.status), c.day, like))
+            self.only.insert("", "end", iid=c.id, values=(c.title, tr(c.status), c.day, like), tags=(f"is {c.status}",))
         self.lbl_rest.configure(text=" ".join(tr(x) for x in (f"Schon gemeldet, auf der Seite in ein paar Minuten zu sehen: {d.soon}." if d.soon else "", f"Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {d.rest}." if d.rest else "") if x))
         lost = self.lost.fill()
         for t in (self.new, self.newer, self.differs, self.ahead, self.only):

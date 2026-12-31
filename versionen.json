@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.315.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Vergleichen: Zeilen, die es nur in A gibt, sind blau mit −, nur in B türkis mit +. Rot gibt es dort nicht mehr, kaputt ist daran ja nichts. Beides bleibt auch bei Farbschwäche unterscheidbar.",
+   "Abgleichen: Jede Zeile hat die Farbe ihres Status, wie in „Meldungen“ und im Berichte-Repo."
+  ],
+  "en": [
+   "Comparing: lines that exist only in A are blue with −, only in B turquoise with +. There is no red any more, as nothing is broken there. Both can be told apart with colour blindness too.",
+   "Syncing: every row has the colour of its status, as in “Reports” and in the report repo."
+  ],
+  "fi": [
+   "Vertailu: vain A:ssa olevat rivit ovat sinisiä ja niissä on −, vain B:ssä olevat turkooseja ja niissä on +. Punaista ei enää ole, koska mikään ei ole rikki. Ne erottuvat myös värisokeudessa.",
+   "Vertaus repoon: jokaisella rivillä on tilansa väri, kuten ilmoituksissa ja raporttirepossa."
+  ]
+ },
+ {
   "version": "1.314.0",
   "datum": "31.12.2026",
   "de": [

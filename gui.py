@@ -139,7 +139,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.314.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.315.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -5005,7 +5005,7 @@ class App(tk.Tk):
         elif known:
             self._own_model = name                           # die Einstellung bleibt, nur die Anzeige sagt, was ist
             self.cmb_model.set(tr("kein Modell da"))
-            self.say_badge(ais.LOCAL, "○ Ollama ohne Modell" if self.ollama_runs else "○ Ollama aus", p["bad"])
+            self.say_badge(ais.LOCAL, "○ Ollama ohne Modell" if self.ollama_runs else "○ Ollama aus", p["warn"])
         else:
             self.say_badge(ais.LOCAL, "Ollama: wird geprüft …", p["muted"])
         if hasattr(self, "cases_page"):

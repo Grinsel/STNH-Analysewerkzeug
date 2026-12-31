@@ -60,6 +60,10 @@ THEMES = {
 # Bei Farbschwäche: gut und schlecht in Blau und Orange statt in Grün und Rot (Reihenfolge ok, bad, warn). tests/test_colours.py rechnet nach, ob man sie unterscheidet
 SAFE = {"light": ("#0a55b0", "#a83c00", "#6a5800"), "lightgray": ("#083f86", "#7c2c00", "#4c4000"), "gray": ("#9fd0ff", "#ffb27a", "#ffe98a"), "black": ("#6db3ff", "#ff944d", "#ffe16b"),
         "blue": ("#74b6ff", "#ff9a57", "#ffe16b"), "starday": ("#0a55b0", "#a23a00", "#665400"), "starnight": ("#74b6ff", "#ff9a57", "#ffe16b"), "contrast": ("#8cc8ff", "#ff9d5c", "#fff3a0")}
+# Beim Vergleichen: Fläche für „nur in A“ (blau) und „nur in B“ (türkis). Nicht rot und grün, denn kaputt ist daran nichts. Verschieden hell, und auch bei Rot-, Grün- und Blauschwäche
+# auseinanderzuhalten, tests/test_colours.py rechnet es nach. Davor steht immer − oder +
+SIDES = {"light": ("#b4cbff", "#29a79b"), "lightgray": ("#a2bbf0", "#24a397"), "gray": ("#0b379b", "#29787a"), "black": ("#0e3183", "#116c65"), "blue": ("#033097", "#06706d"),
+         "starday": ("#b4cbff", "#29a79b"), "starnight": ("#052d8a", "#087672"), "contrast": ("#022984", "#028074")}
 STOPS = ("Stop.TButton", "SmallStop.TButton", "TouchStop.TButton")
 CLASSIC, SQUARE, ROUND = "classic", "square", "round"
 FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
@@ -83,6 +87,19 @@ SKY = ("#0a1030", "#24407f")                     # Verlauf der Kopfzeile, in all
 
 def palette(theme: str) -> dict:
     return THEMES[theme] | (dict(zip(("ok", "bad", "warn"), SAFE[theme])) if glance.safe else {})
+
+
+def sides(text: tk.Text, app, one: str, two: str) -> None:
+    """Zeilen, die es nur auf einer Seite gibt. one, two: ihre Marken im Text."""
+    for tag, back in zip((one, two), SIDES[app.cfg["theme"]]):
+        text.tag_configure(tag, background=back, foreground=app.pal["fg"])
+    text.tag_raise("sel")                                    # Markiertes bleibt zu sehen
+
+
+def soft(word: str, pal: dict) -> str:
+    """Die Farbe eines Status als leise Fläche für eine ganze Zeile, leer = ohne."""
+    got = pill(word)
+    return "#%02x%02x%02x" % mix(rgb(pal["field"]), rgb(got[0]), .22) if got else ""
 
 
 def stop() -> tuple[str, str]:

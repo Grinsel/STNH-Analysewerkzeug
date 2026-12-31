@@ -15,6 +15,7 @@ from tkinter import messagebox, simpledialog, ttk
 import bars
 import cloud
 import devtalk
+import look
 import panes
 import places
 import proposals
@@ -309,8 +310,7 @@ class Window(tk.Toplevel):
         w, p = self.dif, self.app.pal
         top = w.yview()[0]
         w.delete("1.0", "end")
-        w.tag_configure("new", foreground=p["ok"])
-        w.tag_configure("old", foreground=p["bad"])
+        look.sides(w, self.app, "old", "new")
         if text == "?":
             w.insert("1.0", tr("Das Original gibt es in der Mod nicht mehr."))
             return
@@ -634,8 +634,7 @@ class Window(tk.Toplevel):
             c.line = found[0] if len(found) == 1 else 0
         self.lbl_prop.configure(text=f"Vorschlag {self.at_offer + 1} von {len(self.offers)}")
         w.delete("1.0", "end")
-        w.tag_configure("new", foreground=p["ok"])
-        w.tag_configure("old", foreground=p["bad"])
+        look.sides(w, self.app, "old", "new")
         w.insert("end", tr("Vorher:") + "\n", "head")
         w.insert("end", c.old.strip("\n") + "\n\n", "old")
         w.insert("end", tr("Nachher:") + "\n", "head")
