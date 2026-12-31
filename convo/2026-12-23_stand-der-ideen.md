@@ -394,6 +394,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G312 | Einstellungen vergrößerbar, Anfänger tragen nie einen Ordner ein | 1.301.0 |
 | G313 | Hauptfenster beim Größerziehen: Der Inhalt ordnet sich erst, wenn die Maus ruht | 1.301.1 |
 | G314 | Abgleichen hervorgehoben und zum Üben, Hinweise an den Reitern, langes Drücken, Spalte „Fall“ nur bei Bedarf | 1.302.0 |
+| G302 | Spiel-Logs von selbst sichern, je Partie ein Ordner, auf Wunsch auch bei geschlossenem Werkzeug | 1.304.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

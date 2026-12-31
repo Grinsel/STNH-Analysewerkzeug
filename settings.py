@@ -21,6 +21,7 @@ import editors
 import flow
 import lang
 import locate
+import logpanel
 import mcpserver
 import mcpwin
 import modpanel
@@ -56,7 +57,7 @@ def folder_ok(path: str, sub: str = "") -> bool:
 
 
 # Bereiche, links in dieser Reihenfolge
-PAGES = {"general": "Allgemein", "look": "Aussehen", "folders": "Ordner", "ai": "KI", "cases": "Meldungen", "care": "Wartung", "about": "Über A.R.G.U.S."}
+PAGES = {"general": "Allgemein", "look": "Aussehen", "folders": "Ordner", "ai": "KI", "cases": "Meldungen", "logs": "Spiel-Logs", "care": "Wartung", "about": "Über A.R.G.U.S."}
 
 
 class Settings(tk.Toplevel):
@@ -135,7 +136,8 @@ class Settings(tk.Toplevel):
         s = self.app.scale
         row = ttk.Frame(page)
         row.pack(fill="x")
-        ttk.Separator(page).pack(fill="x", pady=(8, 8))
+        line = ttk.Separator(page)
+        line.pack(fill="x", pady=(8, 8))
         words = ttk.Frame(row)
         place = ttk.Frame(row)
         if under:
@@ -148,7 +150,7 @@ class Settings(tk.Toplevel):
         lbl = ttk.Label(words, text=note, style="Muted.TLabel", wraplength=int((680 if under else 400) * s), justify="left")
         if note:
             lbl.pack(anchor="w")
-        place.note = lbl
+        place.note, place.line = lbl, line
         return place
 
     def _switch(self, page, title: str, note: str, key: str, default: bool = True, command=None) -> tk.BooleanVar:
@@ -595,6 +597,10 @@ class Settings(tk.Toplevel):
             b.pack(anchor="e", pady=(4, 0))
         self.nicks.pack(anchor="e") if got else self.nicks.pack_forget()
         self.app.report_page.show_repo()
+
+    def _page_logs(self, page):
+        self.logs = logpanel.Panel(page, self)
+        self.logs.pack(fill="both", expand=True)
 
     def _page_care(self, page):
         app = self.app

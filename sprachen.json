@@ -16990,5 +16990,153 @@
  "Das ist eine Übung. Sonst stünde die Nachricht jetzt im Verlauf deines Falls.": {
   "en": "This is practice. Otherwise the message would now be in the history of your case.",
   "fi": "Tämä on harjoitus. Muuten viesti olisi nyt tapauksesi historiassa."
+ },
+ "Die Spiel-Logs ließen sich nicht sichern: {}": {
+  "en": "The game logs could not be saved: {}",
+  "fi": "Pelin lokeja ei voitu tallentaa: {}"
+ },
+ "Spiel-Logs gesichert.": {
+  "en": "Game logs saved.",
+  "fi": "Pelin lokit tallennettu."
+ },
+ "Spiel-Logs gesichert. Zusammen belegen sie mehr als {} GB, aufräumen geht unter ⚙ Einstellungen, „Spiel-Logs“.": {
+  "en": "Game logs saved. Together they take up more than {} GB, you can clean up under ⚙ Settings, “Game logs”.",
+  "fi": "Pelin lokit tallennettu. Yhteensä ne vievät yli {} Gt, siivota voi kohdassa ⚙ Asetukset, ”Pelin lokit”."
+ },
+ "Ohne Spielstand": {
+  "en": "Without a save",
+  "fi": "Ilman tallennusta"
+ },
+ "Spiel-Logs": {
+  "en": "Game logs",
+  "fi": "Pelin lokit"
+ },
+ "Platz für Spiel-Logs": {
+  "en": "Space for game logs",
+  "fi": "Tila pelin lokeille"
+ },
+ "Logs nach dem Spielen sichern": {
+  "en": "Save logs after playing",
+  "fi": "Tallenna lokit pelaamisen jälkeen"
+ },
+ "Es wird nur kopiert. In den Ordnern des Spiels ändert sich nichts.": {
+  "en": "It only copies. Nothing changes in the game's folders.",
+  "fi": "Vain kopioidaan. Pelin kansioissa ei muutu mikään."
+ },
+ "Logs auch im Hintergrund sichern": {
+  "en": "Save logs in the background too",
+  "fi": "Tallenna lokit myös taustalla"
+ },
+ "Startet mit Windows einen kleinen Helfer ohne Fenster. Er sichert auch, wenn A.R.G.U.S. zu ist, und tut nichts anderes.": {
+  "en": "Starts a small helper without a window together with Windows. It also saves when A.R.G.U.S. is closed, and does nothing else.",
+  "fi": "Käynnistää Windowsin mukana pienen apuohjelman ilman ikkunaa. Se tallentaa myös, kun A.R.G.U.S. on suljettu, eikä tee mitään muuta."
+ },
+ "Alter Autostart": {
+  "en": "Old autostart",
+  "fi": "Vanha automaattinen käynnistys"
+ },
+ "Im Autostart von Windows liegt noch eines der alten Skripte. Zusammen mit diesem hier würde doppelt gesichert.": {
+  "en": "One of the old scripts is still in the Windows autostart. Together with this one, everything would be saved twice.",
+  "fi": "Windowsin automaattisessa käynnistyksessä on vielä jokin vanhoista skripteistä. Tämän kanssa kaikki tallentuisi kahdesti."
+ },
+ "Legt die alten Verknüpfungen in den Papierkorb und schaltet das Sichern im Hintergrund ein. Vorher wird gefragt.": {
+  "en": "Moves the old shortcuts to the recycle bin and switches on saving in the background. It asks first.",
+  "fi": "Siirtää vanhat pikakuvakkeet roskakoriin ja ottaa taustatallennuksen käyttöön. Ensin kysytään."
+ },
+ "Ersetzen …": {
+  "en": "Replace …",
+  "fi": "Korvaa …"
+ },
+ "Einlesen …": {
+  "en": "Read in …",
+  "fi": "Lue sisään …"
+ },
+ "Kopiert die Sicherungen der alten Skripte hierher und ordnet sie den Partien zu. Die Originale bleiben.": {
+  "en": "Copies the backups of the old scripts here and assigns them to the games. The originals stay.",
+  "fi": "Kopioi vanhojen skriptien varmuuskopiot tänne ja liittää ne peleihin. Alkuperäiset säilyvät."
+ },
+ "Platz": {
+  "en": "Space",
+  "fi": "Tila"
+ },
+ "Ab dieser Größe sagt das Werkzeug Bescheid. Gelöscht wird nie von selbst.": {
+  "en": "From this size on, the tool lets you know. Nothing is ever deleted by itself.",
+  "fi": "Tästä koosta alkaen työkalu ilmoittaa. Mitään ei koskaan poisteta itsestään."
+ },
+ "Zeigt, was weg müsste, damit der Rest unter die Grenze passt, und fragt dann.": {
+  "en": "Shows what would have to go so that the rest fits under the limit, and then asks.",
+  "fi": "Näyttää, minkä pitäisi poistua, jotta loput mahtuvat rajan alle, ja kysyy sitten."
+ },
+ "Die Logs passen noch unter die Grenze.": {
+  "en": "The logs still fit under the limit.",
+  "fi": "Lokit mahtuvat vielä rajan alle."
+ },
+ "Öffnet den Ordner mit den gesicherten Logs.": {
+  "en": "Opens the folder with the saved logs.",
+  "fi": "Avaa kansion, jossa tallennetut lokit ovat."
+ },
+ "🧹 Aufräumen …": {
+  "en": "🧹 Clean up …",
+  "fi": "🧹 Siivoa …"
+ },
+ "ohne Grenze": {
+  "en": "no limit",
+  "fi": "ei rajaa"
+ },
+ "{} Logs aus {} Partien belegen {}.": {
+  "en": "{} logs from {} games take up {}.",
+  "fi": "{} lokia {} pelistä vie {}."
+ },
+ "Noch nichts gesichert.": {
+  "en": "Nothing saved yet.",
+  "fi": "Mitään ei ole vielä tallennettu."
+ },
+ "{} leere Logs ohne Partie wurden nicht aufgehoben. Entweder wurde da nicht gespielt, oder das Mitschreiben in der Mod war aus.": {
+  "en": "{} empty logs without a game were not kept. Either nothing was played, or logging in the mod was switched off.",
+  "fi": "{} tyhjää lokia ilman peliä ei säilytetty. Joko silloin ei pelattu tai modin kirjaus oli pois päältä."
+ },
+ "{} Sicherungen der früheren Skripte liegen im Log-Ordner von Stellaris.": {
+  "en": "{} backups of the earlier scripts are in the Stellaris log folder.",
+  "fi": "{} aiempien skriptien varmuuskopiota on Stellariksen lokikansiossa."
+ },
+ "Mit Windows startet dann ein kleiner Helfer. Er hat kein Fenster und kein Symbol, sieht alle 15 Sekunden nach, ob Stellaris läuft, und kopiert nach dem Spielen die beiden Logs. Ins Internet geht er nie.\n\nAusschalten kannst du ihn hier jederzeit. Einschalten?": {
+  "en": "A small helper then starts with Windows. It has no window and no icon, checks every 15 seconds whether Stellaris is running, and copies the two logs after playing. It never goes online.\n\nYou can switch it off here at any time. Switch it on?",
+  "fi": "Windowsin mukana käynnistyy silloin pieni apuohjelma. Sillä ei ole ikkunaa eikä kuvaketta, se katsoo 15 sekunnin välein, onko Stellaris käynnissä, ja kopioi pelaamisen jälkeen molemmat lokit. Se ei koskaan mene internetiin.\n\nVoit kytkeä sen pois täällä milloin tahansa. Otetaanko käyttöön?"
+ },
+ "Windows hat den Eintrag im Autostart nicht angenommen. Das Sichern bei offenem Werkzeug geht weiter.": {
+  "en": "Windows did not accept the autostart entry. Saving while the tool is open continues.",
+  "fi": "Windows ei hyväksynyt automaattisen käynnistyksen merkintää. Tallennus työkalun ollessa auki jatkuu."
+ },
+ "In den Papierkorb kommen:\n\n{}\n\nDafür startet der neue Helfer mit Windows. Deine bisherigen Sicherungen bleiben. Ein altes Skript, das gerade läuft, endet erst mit dem nächsten Neustart. Ersetzen?": {
+  "en": "To the recycle bin:\n\n{}\n\nThe new helper starts with Windows instead. Your existing backups stay. An old script that is running now only ends with the next restart. Replace?",
+  "fi": "Roskakoriin siirretään:\n\n{}\n\nSen sijaan uusi apuohjelma käynnistyy Windowsin mukana. Nykyiset varmuuskopiosi säilyvät. Juuri nyt käynnissä oleva vanha skripti päättyy vasta seuraavassa uudelleenkäynnistyksessä. Korvataanko?"
+ },
+ "{} Sicherungen einlesen? Die Originale bleiben, wo sie sind.": {
+  "en": "Read in {} backups? The originals stay where they are.",
+  "fi": "Luetaanko {} varmuuskopiota sisään? Alkuperäiset jäävät paikoilleen."
+ },
+ "Lese alte Sicherungen … {}/{}": {
+  "en": "Reading old backups … {}/{}",
+  "fi": "Luetaan vanhoja varmuuskopioita … {}/{}"
+ },
+ "{} Logs eingelesen. Doppelte und leere sind nicht dabei.": {
+  "en": "{} logs read in. Duplicates and empty ones are not included.",
+  "fi": "{} lokia luettu sisään. Kaksoiskappaleet ja tyhjät eivät ole mukana."
+ },
+ "Das Einlesen ging nicht: {}": {
+  "en": "Reading in failed: {}",
+  "fi": "Sisäänluku epäonnistui: {}"
+ },
+ "Spiel-Logs aufräumen": {
+  "en": "Clean up game logs",
+  "fi": "Siivoa pelin lokit"
+ },
+ "{} ältere Logs mit zusammen {} in den Papierkorb legen?": {
+  "en": "Move {} older logs with {} in total to the recycle bin?",
+  "fi": "Siirretäänkö {} vanhempaa lokia, yhteensä {}, roskakoriin?"
+ },
+ "Stellaris leert game.log und error.log bei jedem Start. Das Werkzeug legt sie nach dem Spielen gepackt in den Ordner „spiellogs“, je Partie ein Ordner. Sie bleiben auf deinem PC, denn darin stehen Namen von Mitspielern.": {
+  "en": "Stellaris empties game.log and error.log at every start. After playing, the tool puts them compressed into the folder “spiellogs”, one folder per game. They stay on your PC because they contain names of other players.",
+  "fi": "Stellaris tyhjentää game.log- ja error.log-tiedostot joka käynnistyksessä. Pelaamisen jälkeen työkalu laittaa ne pakattuina kansioon ”spiellogs”, yksi kansio peliä kohden. Ne jäävät koneellesi, koska niissä on muiden pelaajien nimiä."
  }
 }

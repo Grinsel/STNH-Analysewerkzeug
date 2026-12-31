@@ -3,13 +3,16 @@ Stellaris-Logs durchsuchen (nur lesen).
 
 - error.log : Skript- und Lokalisierungsfehler mit Datei und Zeile (wird bei jedem Spielstart neu angelegt)
 - game.log  : Ablauf (z. B. welches Event wann ausgelöst wurde)
-- backup/game_*.log : Sicherungen deines PowerShell-Skripts save_gamelog.ps1 (game.log wird bei jedem Start geleert)
+- backup/game_*.log : Sicherungen der alten Skripte save_gamelog.ps1 und logsicherung.ps1
+- spiellogs/         : eigene Sicherungen je Partie, gepackt (gamelogs.py)
 """
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
 from pathlib import Path
+
+import gamelogs
 
 
 @dataclass
@@ -19,12 +22,21 @@ class LogHit:
     text: str
 
 
+OWN = Path(__file__).resolve().parent / gamelogs.FOLDER
+
+
+def kept(kind: str = "", most: int = 5) -> list[Path]:
+    """Die neuesten eigenen Sicherungen (gamelogs.py)."""
+    return [s.file for s in gamelogs.Store(OWN).sessions() if not kind or s.kind == kind][:most]
+
+
 def log_files(log_dir: Path, backups: int = 5) -> list[Path]:
     files = [log_dir / "error.log", log_dir / "game.log"]
     bdir = log_dir / "backup"
     if bdir.is_dir():
         files += sorted(bdir.glob("error_*.log"), reverse=True)[:backups]  # neueste zuerst
         files += sorted(bdir.glob("game_*.log"), reverse=True)[:backups]
+    files += kept("error", backups) + kept("game", backups)
     return [f for f in files if f.is_file()]
 
 
@@ -38,7 +50,7 @@ def search_logs(log_dir: Path, needles: list[str], limit: int = 40) -> list[LogH
     seen_text: set[str] = set()
     for f in log_files(log_dir):
         try:
-            lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+            lines = gamelogs.read(f).splitlines()
         except OSError:
             continue
         for no, line in enumerate(lines, 1):
@@ -47,7 +59,7 @@ def search_logs(log_dir: Path, needles: list[str], limit: int = 40) -> list[LogH
                 if core in seen_text:
                     continue
                 seen_text.add(core)
-                rel = f.name if f.parent == log_dir else f"backup/{f.name}"
+                rel = f.name if f.parent == log_dir else f"{f.parent.name}/{f.name}"
                 hits.append(LogHit(rel, no, line.strip()[:400]))
                 if len(hits) >= limit:
                     return hits
@@ -72,12 +84,13 @@ def game_log_excerpt(log_dir: Path, needles: list[str], context: int = 2, max_li
     bdir = log_dir / "backup"
     if bdir.is_dir():
         files += sorted(bdir.glob("game_*.log"), reverse=True)[:5]
+    files += kept("game")
     out: list[str] = []
     for f in files:
         if not f.is_file():
             continue
         try:
-            lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+            lines = gamelogs.read(f).splitlines()
         except OSError:
             continue
         idx = [i for i, l in enumerate(lines) if rx.search(l)]

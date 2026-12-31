@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.304.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Spiel-Logs werden nach dem Spielen von selbst gesichert, gepackt und je Partie in einem eigenen Ordner. Lief das Werkzeug nicht, holt es das beim nächsten Start nach.",
+   "Einstellungen, „Spiel-Logs“: Auf Wunsch sichert ein Helfer ohne Fenster auch bei geschlossenem Werkzeug. Er ersetzt die alten PowerShell-Skripte, und ihre Sicherungen lassen sich einlesen.",
+   "Die Fehlersuche liest auch diese Sicherungen."
+  ],
+  "en": [
+   "Game logs are saved by themselves after playing, compressed and in a separate folder per game. If the tool was not running, it catches up at the next start.",
+   "Settings, “Game logs”: if you like, a helper without a window also saves while the tool is closed. It replaces the old PowerShell scripts, and their backups can be read in.",
+   "Bug search also reads these backups."
+  ],
+  "fi": [
+   "Pelin lokit tallentuvat pelaamisen jälkeen itsestään, pakattuina ja kukin peli omaan kansioonsa. Jos työkalu ei ollut käynnissä, se hoitaa asian seuraavassa käynnistyksessä.",
+   "Asetukset, ”Pelin lokit”: halutessasi apuohjelma ilman ikkunaa tallentaa myös työkalun ollessa suljettu. Se korvaa vanhat PowerShell-skriptit, ja niiden varmuuskopiot voi lukea sisään.",
+   "Virheenhaku lukee myös nämä varmuuskopiot."
+  ]
+ },
+ {
   "version": "1.303.0",
   "datum": "31.12.2026",
   "de": [

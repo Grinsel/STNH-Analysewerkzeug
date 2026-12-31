@@ -20,6 +20,7 @@ import cases as cs
 import errorhelp
 import errorlog as el
 import gamecrash
+import gamelogs
 import places
 import report as rp
 import refuse
@@ -105,6 +106,23 @@ def collect(start: float, end: float, log_dir: Path, save_root: Path, stands: el
     return left
 
 
+def keep_logs(app, late: bool = False, running=None) -> None:
+    """Logs der letzten Partie sichern, im Hintergrund. late: beim eigenen Start nachholen, solange Stellaris sie noch nicht geleert hat."""
+    if not app.cfg.get(gamelogs.OPTION, True) or not app.cfg.get("log_dir") or late and (running or (lambda: winhelp.running("stellaris.exe")))():
+        return
+    log_dir, saves, store, limit = Path(app.cfg["log_dir"]), app.save_root, gamelogs.Store(app.app_dir / gamelogs.FOLDER), app.cfg.get(gamelogs.LIMIT)
+
+    def work():
+        try:
+            got, size = store.keep(log_dir, saves), store.size()
+        except OSError as exc:
+            app.q.put(("info", f"Die Spiel-Logs ließen sich nicht sichern: {exc}"))
+            return
+        if got:
+            app.q.put(("info", "Spiel-Logs gesichert." if not limit or size <= limit * 1024 ** 3 else f"Spiel-Logs gesichert. Zusammen belegen sie mehr als {limit} GB, aufräumen geht unter ⚙ Einstellungen, „Spiel-Logs“."))
+    threading.Thread(target=work, daemon=True).start()
+
+
 class Watch:
     """Läuft das Spiel? Gefragt wird nur die Programmliste von Windows."""
 
@@ -120,9 +138,6 @@ class Watch:
 
     def look(self):
         app = self.app
-        if not app.cfg.get(OPTION, True):
-            self.start = 0.0
-            return
         on, now = self.running(), time.time()
         if on and not self.start:
             self.start = self.began(now)
@@ -130,7 +145,9 @@ class Watch:
         elif not on and self.start:
             start, self.start = self.start, 0.0
             app.activity.note("Spiel", "Stellaris ist beendet")
-            app.after(4000, lambda: self.gather(start, now))   # Log und Spielstand sind dann fertig geschrieben
+            app.after(4000, lambda: keep_logs(app))            # Log und Spielstand sind dann fertig geschrieben
+            if app.cfg.get(OPTION, True):
+                app.after(4000, lambda: self.gather(start, now))
 
     def began(self, now: float) -> float:
         """Lief das Spiel schon vor dem Werkzeug, verrät system.log den Beginn: Stellaris schreibt es beim Start."""

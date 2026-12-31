@@ -136,7 +136,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.303.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.304.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -188,6 +188,9 @@ DEFAULTS = {
     "release_root": "",
     "stands_dir": "",            # Ordner für gesicherte Stellaris-Stände, leer = grundspiel neben dem Werkzeug
     "archive": "hide",           # archivierte Fälle in „Meldungen“: hide = ausblenden, show = immer anzeigen
+    "keep_logs": True,           # game.log und error.log nach dem Spielen sichern, siehe gamelogs.py
+    "keep_logs_always": False,   # auch bei geschlossenem Werkzeug, siehe logkeeper.py
+    "keep_logs_gb": 5,           # ab dieser Größe sagt das Werkzeug Bescheid, 0 = nie
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -676,6 +679,7 @@ class App(tk.Tk):
         self.after(200, self._first_version)
         self.after(300, self._show_ai_line)
         self.after(2000, aftergame.Watch(self).run)
+        self.after(9000, lambda: aftergame.keep_logs(self, True))      # lief das Spiel, während das Werkzeug zu war?
         self.after(1200, self.check_mod_version)
         if self.mode == "anfaenger" and not self.cfg.get("choose_level") and not self.beginner.has_mod:      # vielleicht ist die Mod inzwischen da
             self.after(900, lambda: modpanel.at_start(self))

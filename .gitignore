@@ -13,6 +13,7 @@ screenshots/
 staende/
 grosspruefung/
 prompts/
+/spiellogs/
 *.sav
 *.log
 # Dateien aus der Mod und aus Stellaris (dürfen nicht weitergegeben werden)
