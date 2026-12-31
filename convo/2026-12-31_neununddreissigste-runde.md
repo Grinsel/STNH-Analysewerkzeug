@@ -252,6 +252,7 @@ Alle fünf Ursachen stimmten, danke für die genaue Suche.
 
 - Ein Schritt ohne Neuordnung kostet dort rund 0,1 s, das ist das Zeichnen des Fensters selbst. Der einzelne schlimmste Schritt bleibt ähnlich wie vorher, er kommt nur viel seltener.
 - `_follow` sammelt jetzt mehrere Meldungen zu einer.
+- **Dabei gefunden und behoben:** Bei bestimmten Größen kam und ging ein Rollbalken ohne Ende, das Fenster flackerte und reagierte kaum. Die Bremse dagegen griff nur auf schnellen Rechnern. Das betraf jedes Fenster mit `flow.Scroll`, zum Beispiel das Abgleichen, und kann auch hinter früheren Hängern stecken.
 
 ### G314, Kleines (1.302.0)
 
