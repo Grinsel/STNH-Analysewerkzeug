@@ -14,6 +14,7 @@ from typing import Callable
 
 import areas
 import logwin
+import role
 import settings
 import tabstrip
 from lang import tr
@@ -22,7 +23,7 @@ MOST = 10
 CASE = "case:"
 
 
-NOT_YET = ("log", "plan", "plays", "news", "sync", "log_")      # erst ab „Fortgeschritten“
+NOT_YET = ("tasks", "log", "plan", "plays", "news", "sync", "log_")      # erst ab „Fortgeschritten“
 
 
 @dataclass
@@ -34,13 +35,14 @@ class Spot:
     words: str = ""                              # andere Wörter dafür
     expert: bool = False
     hint: str = ""
+    dev: bool = False
 
     def text(self) -> str:
         return " ".join((self.name, tr(self.name), self.words, tr(self.words), self.where, tr(self.where), self.hint, tr(self.hint))).lower()
 
 
 # Wonach man sucht, wenn man den Namen nicht kennt
-WORDS = {"start": "anfang übersicht karten", "bug": "beschreiben analysieren ursache ki claude", "rep": "bericht melden discord forum", "cases": "fälle liste status abgleichen", "log": "error.log fehler", "loc": "texte übersetzung fehlt schlüssel",
+WORDS = {"start": "anfang übersicht karten", "bug": "beschreiben analysieren ursache ki claude", "rep": "bericht melden discord forum", "tasks": "offen übernehmen lösen zuständig", "cases": "fälle liste status abgleichen", "log": "error.log fehler", "loc": "texte übersetzung fehlt schlüssel",
          "audit": "event flag verweis", "midas": "großprüfung prüfung funde", "plan": "liste abhaken punkte", "plays": "leistung langsam spielstand jahr", "test": "ausprobieren korrektur", "text": "schreiben übersetzen",
          "news": "beta vergleichen änderung fassung", "vanilla": "grundspiel vergleichen fassung"}
 
@@ -51,7 +53,7 @@ def spots(app) -> list[Spot]:
         for i in a.items:
             name = i.name or app.strip_german(app.areas.pages[i.key]).strip()
             hint = i.hint or tabstrip.HINTS.get(name.partition(" ")[2], "")
-            out.append(Spot(i.key, name, a.name.partition(" ")[2], lambda i=i: app.go_to(i.key), WORDS.get(i.key, ""), i.expert, hint))
+            out.append(Spot(i.key, name, a.name.partition(" ")[2], lambda i=i: app.go_to(i.key), WORDS.get(i.key, ""), i.expert, hint, i.dev))
     for key, name in settings.PAGES.items():
         out.append(Spot(f"set:{key}", f"⚙ {name}", "Einstellungen", lambda key=key: app.show_settings(key)))
     case, cases = "Fall", "Meldungen"
@@ -77,7 +79,7 @@ def find(app, text: str) -> list[tuple] | str:
     out = []
     for s in app.spots:
         name = f"{s.name} {tr(s.name)}".lower()
-        if hits(words, s.text()):
+        if (not s.dev or role.of(app.cfg) == role.DEV) and hits(words, s.text()):
             out.append((not hits(words, name), s.expert and not app.expert, (s.key, tr(s.name), tr(s.where), tr("nur in „Experte“") if s.expert and not app.expert else "")))
     out.sort(key=lambda x: x[:2])
     rows = [r for *_, r in out][:MOST]

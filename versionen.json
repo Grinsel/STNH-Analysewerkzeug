@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.321.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neu für Entwickler: „Aufgaben“ zeigt alle offenen Berichte aus dem Berichte-Repo, Abstürze zuerst. Jeder Bericht beginnt mit der Stelle im Code, dem Nachstellen und dem Spielstand.",
+   "Mit einem Klick: „Übernehme ich“, „Rückfrage“, „In Entwicklung behoben“, „So gewollt“ und „Nächster“. Wer einen Bericht übernommen hat, sehen alle.",
+   "Zum Ausprobieren in den Einstellungen: „Entwickler“ als eigene Stufe. Von selbst ist das aus."
+  ],
+  "en": [
+   "New for developers: “Tasks” shows all open reports from the reports repo, crashes first. Every report starts with the place in the code, how to reproduce it and the savegame.",
+   "With one click: “I'll take it”, “Question”, “Fixed in dev”, “Working as intended” and “Next”. Everybody can see who has taken a report.",
+   "To try out in the settings: “Developer” as its own level. It is off by default."
+  ],
+  "fi": [
+   "Uutta kehittäjille: ”Tehtävät” näyttää kaikki raporttivaraston avoimet raportit, kaatumiset ensin. Jokainen raportti alkaa kohdasta koodissa, toistamisesta ja tallennuksesta.",
+   "Yhdellä napsautuksella: ”Otan tämän”, ”Kysymys”, ”Korjattu kehitysversiossa”, ”Tarkoituksella näin” ja ”Seuraava”. Kaikki näkevät, kuka on ottanut raportin.",
+   "Kokeiltavaksi asetuksissa: ”Kehittäjä” omana tasona. Oletuksena se on pois päältä."
+  ]
+ },
+ {
   "version": "1.320.0",
   "datum": "31.12.2026",
   "de": [

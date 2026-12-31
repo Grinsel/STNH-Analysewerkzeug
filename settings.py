@@ -182,6 +182,8 @@ class Settings(tk.Toplevel):
         self._lang_note()
         place = self.item(page, "Ich bin", "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Welche Fassungen der Mod du hast, trägst du unter „Ordner“ ein.")
         self.cmb_role = self._box(place, 34, self._choose_role)
+        self.var_dev = self._switch(page, "Versuch: Entwickler als eigene Stufe", "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.", role.LEVEL, False,
+                                    lambda: (app.set_option(role.LEVEL, bool(self.var_dev.get())), app.role_changed()))
         place = self.item(page, "Fassung der Mod", "Welche du gerade spielst und prüfst")
         self.cmb_edition = self._box(place, 34, lambda i: self._choose_edition())
         self.lbl_misfit = ttk.Label(page, wraplength=int(680 * app.scale), justify="left")

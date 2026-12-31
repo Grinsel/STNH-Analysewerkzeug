@@ -418,6 +418,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G334 | „Sternennacht“ hat wieder Sterne: Verlauf und Sterne reichen bis zur Suche, der Mod-Name ist auf den Kopf gezeichnet | 1.319.1 |
 | G328 | Der Fall als ein Weg mit drei Schritten, links was er schon hat, oben der nächste Schritt | 1.320.0 |
 | G335 | „Debug-Verlauf“ steht in „Problem melden“ | 1.319.2 |
+| G327 | „Aufgaben“ für Entwickler: offene Berichte der Reihe nach, mit „Übernehme ich“ und „Nächster“, dazu der Versuch mit der eigenen Stufe | 1.321.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

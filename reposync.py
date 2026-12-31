@@ -252,6 +252,8 @@ class Store:
         self.when = str(d.get("when") or "")
         self.tested = [v for v in d.get("tested") or [] if isinstance(v, str)] if isinstance(d.get("tested"), list) else []      # Versionen der Beta
         self.published = [v for v in d.get("published") or [] if isinstance(v, str)] if isinstance(d.get("published"), list) else []      # Versionen der öffentlichen Fassung
+        self.rows: list[dict] = []                           # die ganze Liste vom letzten Laden, nur für diesen Programmlauf (tasks.py)
+        self.rows_at = -1e9                                  # wann das war, time.monotonic()
         self.me = str(d.get("me") or "")                     # Name bei GitHub von der letzten Anmeldung, damit eigene Kommentare auch ohne sie erkannt werden
         self.heard = {str(x) for x in d["heard"]} if isinstance(d.get("heard"), list) else set()      # Kommentare, die erledigt sind
         self.sent = {str(k): v for k, v in part("sent").items() if isinstance(v, (int, float))}      # Fall-ID -> wann der eigene Status zuletzt hinausging, siehe statusnow.calm
@@ -272,6 +274,7 @@ class Store:
 
     def take(self, rows: list[dict], when: str):
         self.links, self.when = {}, when
+        self.rows, self.rows_at = rows, time.monotonic()
         self.listed = {r["number"] for r in rows}
         for r in rows:
             if r.get("kind") in ("bug", "suggestion"):       # ein Fall, der dort inzwischen ein Vorschlag ist, steht trotzdem dort

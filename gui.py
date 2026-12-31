@@ -124,6 +124,7 @@ import start
 import sweep
 import tabkey
 import tables
+import tasks
 import tabstrip
 import testplan
 import textfind
@@ -145,7 +146,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.320.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.321.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -842,6 +843,7 @@ class App(tk.Tk):
         self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         for page in (self.page_loc, self.page_audit, self.page_text, self.page_test):
             self.main.tab(page, state="normal" if self.expert else "hidden")
+        self._show_tasks_tab()
         self.area_bar.later()
         self.show_inside()
         self.shelf.show(self.expert)
@@ -970,6 +972,8 @@ class App(tk.Tk):
         self.audit_page.fill()
         self.cases_page.relabel()
         self.cases_page.fill()
+        self.tasks_page.relabel()
+        self.tasks_page.fill()
         self.btn_role.configure(text=self._role_text())
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.fill()
@@ -1049,7 +1053,7 @@ class App(tk.Tk):
         trees = [self.tree, self.bug_tree, self.deps_page.tree] + ([self.testmod_page.tree] if hasattr(self, "testmod_page") else []) + \
             ([self.news_page.tree] if hasattr(self, "news_page") else []) + \
             ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else []) + \
-            ([self.cases_page.tree] if hasattr(self, "cases_page") else []) + \
+            ([self.cases_page.tree] if hasattr(self, "cases_page") else []) + ([self.tasks_page.tree] if hasattr(self, "tasks_page") else []) + \
             ([self.audit_page.tree] if hasattr(self, "audit_page") else [])
         if self._devtalk and self._devtalk.winfo_exists():
             self._devtalk.fill()                             # die Nachrichten tragen ihre Farben selbst
@@ -1090,8 +1094,15 @@ class App(tk.Tk):
         self.header.show(self._header_line())
         self._show_mod()
         self.btn_role.configure(text=self._role_text())
+        self._show_tasks_tab()
         self.start_page.fill()
-        self.area_bar.later()                                # Entwickler haben eine andere Reihenfolge
+        self.show_inside()                                   # Entwickler haben eine andere Reihenfolge und „Aufgaben“
+
+    def _show_tasks_tab(self):
+        on = role.of(self.cfg) == role.DEV
+        if not on and self.main.select() == str(self.page_tasks):
+            self.main.select(self.page_cases)
+        self.main.tab(self.page_tasks, state="normal" if on else "hidden")
 
     @classmethod
     def _widgets(cls, w):
@@ -1261,6 +1272,8 @@ class App(tk.Tk):
         self.main.add(self.page_rep, text="  📝 Bugreport  ")
         self.page_cases = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_cases, text="  📋 Meldungen  ")
+        self.page_tasks = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        self.main.add(self.page_tasks, text="  ✅ Aufgaben  ")      # nur für Entwickler
         self.page_news = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_news, text="  🔄 Mod-Versionen  ")
         self.page_start = ttk.Frame(self.main)
@@ -1271,6 +1284,7 @@ class App(tk.Tk):
         self.app_dir = APP_DIR
         self.report_page = pages.ReportPage(self, self.case_sides[1].body)
         self.cases_page = casespage.CasesPage(self, self.page_cases)
+        self.tasks_page = tasks.Page(self, self.page_tasks)
         self.audit_page = auditpage.AuditPage(self, page_audit)
         self.page_log, self.log_page = page_log, logpage.LogPage(self, page_log)
         self.testmod_page = pages.TestmodPage(self, page_test)
@@ -1286,7 +1300,7 @@ class App(tk.Tk):
             self.spell.entry(e)
         flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
-        self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases, "start": self.page_start,
+        self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases, "tasks": self.page_tasks, "start": self.page_start,
                                                                "news": self.page_news}.items()})
         self.area_bar = tabstrip.Strip(self, self.areas, style="Area.TLabel")
         self.strip = tabstrip.Strip(self, areas.Inside(self.areas))      # was im offenen Bereich liegt
@@ -1364,6 +1378,12 @@ class App(tk.Tk):
         item = self.strip.book.items[key]
         return self.open_item(key) if item.window else self.main.select(self.areas.pages[key])
 
+    def show_tasks(self, who: str = tasks.ALL, status: str = ""):
+        """„Aufgaben“, gleich gefiltert. status: wie im Berichte-Repo"""
+        self.go_to("tasks")
+        if self.main.select() == str(self.page_tasks):
+            self.tasks_page.only(who, status)
+
     def show_cases(self, col: str, values: tuple[str, ...]):
         """„Meldungen“, gleich gefiltert. Über der Liste steht, was gefiltert ist."""
         self.go_to("cases")
@@ -1373,14 +1393,33 @@ class App(tk.Tk):
             t.pick(col, set(values))
 
     def _role_text(self) -> str:
+        if self.dev_level:
+            return f"👤 {tr(role.ROLES[role.DEV])}"
         return f"👤 {tr(role.ROLES[role.of(self.cfg)])} · {tr(MODES[self.mode])}"
+
+    @property
+    def dev_level(self) -> bool:
+        """Versuch: „Entwickler“ als eigene Stufe. Es ist dieselbe Ansicht wie Rolle Entwickler in „Experte“, nur ein anderer Weg dorthin."""
+        return self.cfg.get(role.LEVEL) is True and role.of(self.cfg) == role.DEV and self.expert
+
+    def choose_level(self, key: str):
+        """Aus dem Menü oben. role.DEV gibt es dort nur mit dem Versuch."""
+        if key == role.DEV:
+            if role.of(self.cfg) != role.DEV:
+                self.cfg[role.BEFORE] = role.of(self.cfg)
+            self.set_role(role.DEV)
+            self.set_mode("experte")
+            return
+        if self.dev_level:                                   # wieder hinaus: Es gilt die Rolle von vorher
+            self.set_role(self.cfg.get(role.BEFORE) if self.cfg.get(role.BEFORE) in role.ROLES else role.TESTER)
+        self.set_mode(key)
 
     def _fill_role(self):
         m = self.btn_role.menu
         m.delete(0, "end")
-        m.now = tk.StringVar(m, self.mode), tk.StringVar(m, role.of(self.cfg))
-        for key, name in MODES.items():
-            m.add_radiobutton(label=tr(name), value=key, variable=m.now[0], command=lambda key=key: self.set_mode(key))
+        m.now = tk.StringVar(m, role.DEV if self.dev_level else self.mode), tk.StringVar(m, role.of(self.cfg))
+        for key, name in (MODES | ({role.DEV: role.ROLES[role.DEV]} if self.cfg.get(role.LEVEL) is True else {})).items():
+            m.add_radiobutton(label=tr(name), value=key, variable=m.now[0], command=lambda key=key: self.choose_level(key))
         m.add_separator()
         for key, name in role.ROLES.items():
             m.add_radiobutton(label=tr(name), value=key, variable=m.now[1], command=lambda key=key: self.set_role(key))
@@ -5829,6 +5868,8 @@ class App(tk.Tk):
             self.cases_page.fill()
             if getattr(self, "clock", None):
                 self.clock.visit()
+        if hasattr(self, "tasks_page") and sel == str(self.page_tasks):
+            self.tasks_page.visit()
         if hasattr(self, "log_page") and sel == str(self.page_log):
             self.log_page.refresh()
         if sel == str(self.page_rep):

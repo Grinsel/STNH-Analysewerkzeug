@@ -23,6 +23,7 @@ import devtalk
 import flow
 import places
 import role
+import tasks
 from lang import tr
 from tips import tip
 
@@ -46,14 +47,14 @@ CARDS: dict[str, Kind] = {
     "midas": Kind("🔬 MIDAS, Großprüfung", "Die ganze Mod nach festen Regeln", lambda app: app.go_to("midas"), True),
     "news": Kind("🔄 Neue Beta vergleichen", "Was hat sich geändert?", lambda app: app.go_to("news")),
     "sync": Kind("🌐 Meldungen abgleichen", "Neues aus dem Berichte-Repo", lambda app: (app.go_to("cases"), app.cases_page.btn_sync.invoke())),
-    "next": Kind("✅ Nächsten Fehler lösen", "Offene Berichte der Reihe nach", lambda app: app.show_cases("status", OPEN)),
-    "fresh": Kind("📥 Neu gemeldet", "Noch nicht angesehen", lambda app: app.show_cases("status", ("gemeldet",))),
+    "next": Kind("✅ Nächsten Fehler lösen", "Offene Berichte der Reihe nach", lambda app: app.show_tasks()),
+    "own": Kind("🙋 Meine Aufgaben", "Was du übernommen hast", lambda app: app.show_tasks(tasks.MINE)),
+    "fresh": Kind("📥 Neu gemeldet", "Noch nicht angesehen", lambda app: app.show_tasks(status="open")),
     "versions": Kind("🔄 Fassungen vergleichen", "Entwicklungsstand gegen Beta", lambda app: app.go_to("news")),
     "plays": Kind("🎮 Partien", "Was wann gespielt wurde", lambda app: app.go_to("plays")),
     "idea": Kind("💡 Vorschlag machen", "Eine Idee statt eines Fehlers", lambda app: app.new_suggestion()),
 }
-USUAL = {role.PLAYER: ("report", "mine", "guide"), role.TESTER: ("report", "log", "plan", "midas", "news", "sync"), role.DEV: ("next", "fresh", "log", "midas", "versions", "sync")}
-OPEN = ("gemeldet", cs.SEEN, "bestätigt", "angenommen")
+USUAL = {role.PLAYER: ("report", "mine", "guide"), role.TESTER: ("report", "log", "plan", "midas", "news", "sync"), role.DEV: ("next", "own", "fresh", "midas", "versions", "sync")}
 LINES = 3                                        # so viele Zeilen je Spalte unten
 
 
@@ -209,10 +210,13 @@ class Page:
         known = [c for c in app.known_cases if not c.kind and not c.archived]
         if k == "mine" and known:
             return many(len(known), "1 Fall", "{} Fälle")
-        if k == "next" and app.repo.links:
-            return many(n, "1 offener Bericht", "{} offene Berichte") if (n := sum(c.status in OPEN for c in known)) else CARDS[k].said
-        if k == "fresh" and app.repo.links:
-            return many(n, "1 noch nicht angesehen", "{} noch nicht angesehen") if (n := sum(c.status == "gemeldet" for c in known)) else "Alles angesehen"
+        if k in ("next", "fresh") and app.repo.links:        # vom letzten Laden, alle Berichte im Repo und nicht nur die eigenen Fälle
+            raw = list({v["no"]: v.get("raw") for v in app.repo.links.values() if v.get("kind") == "bug"}.values())
+            if k == "next":
+                return many(n, "1 offener Bericht", "{} offene Berichte") if (n := sum(x in tasks.OPEN for x in raw)) else CARDS[k].said
+            return many(n, "1 noch nicht angesehen", "{} noch nicht angesehen") if (n := raw.count("open")) else "Alles angesehen"
+        if k == "own" and app.repo.rows and (me := app.tasks_page.me):
+            return many(n, "1 Bericht", "{} Berichte") if (n := len(tasks.tasks(app.repo.rows, who=tasks.MINE, me=me))) else CARDS[k].said
         if k == "sync" and app.cases_page.news:
             return many(app.cases_page.news, "1 Neuigkeit", "{} Neuigkeiten")
         if k == "midas" and app._beside and not app._beside.case:

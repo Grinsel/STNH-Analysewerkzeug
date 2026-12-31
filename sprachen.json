@@ -18310,5 +18310,189 @@
  "🗄 Ins Archiv verschieben …": {
   "en": "🗄 Move to the archive …",
   "fi": "🗄 Siirrä arkistoon …"
+ },
+ "Offene Berichte der Reihe nach: Stelle im Code, Nachstellen, Spielstand, und mit einem Klick übernehmen.": {
+  "en": "Open reports one by one: place in the code, how to reproduce, savegame, and take one with a click.",
+  "fi": "Avoimet raportit yksi kerrallaan: kohta koodissa, toistaminen, tallennus, ja napsautuksella itselle."
+ },
+ "offen übernehmen lösen zuständig": {
+  "en": "open take solve responsible",
+  "fi": "avoin ottaa ratkaista vastuu"
+ },
+ "🙋 Meine Aufgaben": {
+  "en": "🙋 My tasks",
+  "fi": "🙋 Omat tehtäväni"
+ },
+ "Was du übernommen hast": {
+  "en": "What you have taken on",
+  "fi": "Mitä olet ottanut hoitaaksesi"
+ },
+ "Bericht Nr. {} steht jetzt im Berichte-Repo auf „{}“.": {
+  "en": "Report no. {} is now “{}” in the reports repo.",
+  "fi": "Raportti nro {} on nyt raporttivarastossa tilassa ”{}”."
+ },
+ "Stelle im Code": {
+  "en": "Place in the code",
+  "fi": "Kohta koodissa"
+ },
+ "Nachstellen": {
+  "en": "How to reproduce",
+  "fi": "Toistaminen"
+ },
+ "Holt die offenen Berichte aus dem Berichte-Repo. Nur lesend.": {
+  "en": "Fetches the open reports from the reports repo. Read only.",
+  "fi": "Hakee avoimet raportit raporttivarastosta. Vain luku."
+ },
+ "Schreibt öffentlich, dass du daran arbeitest, und stellt den Bericht auf „To be Fixed“.": {
+  "en": "Publicly says that you are working on it and sets the report to “To be Fixed”.",
+  "fi": "Kertoo julkisesti, että työskentelet asian parissa, ja asettaa raportin tilaan ”To be Fixed”."
+ },
+ "Stellt öffentlich eine Frage unter dem Bericht.": {
+  "en": "Asks a public question below the report.",
+  "fi": "Esittää julkisen kysymyksen raportin alla."
+ },
+ "Stellt den Bericht öffentlich auf „Fixed in Dev“.": {
+  "en": "Publicly sets the report to “Fixed in Dev”.",
+  "fi": "Asettaa raportin julkisesti tilaan ”Fixed in Dev”."
+ },
+ "Kein Fehler: schließt den Bericht öffentlich ab, nach einer Rückfrage.": {
+  "en": "Not a bug: publicly closes the report, after asking you.",
+  "fi": "Ei virhe: sulkee raportin julkisesti kysyttyään sinulta."
+ },
+ "Der nächste Bericht in dieser Liste.": {
+  "en": "The next report in this list.",
+  "fi": "Seuraava raportti tässä luettelossa."
+ },
+ "Schreibt öffentlich, dass du nicht mehr daran arbeitest, und stellt den Bericht auf „Confirmed“.": {
+  "en": "Publicly says that you are no longer working on it and sets the report to “Confirmed”.",
+  "fi": "Kertoo julkisesti, ettet enää työskentele asian parissa, ja asettaa raportin tilaan ”Confirmed”."
+ },
+ "Weitere Anhänge": {
+  "en": "Further attachments",
+  "fi": "Muut liitteet"
+ },
+ "Kommentare": {
+  "en": "Comments",
+  "fi": "Kommentit"
+ },
+ "Stellt den Bericht im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": {
+  "en": "Sets the report in the reports repo back to “{}”. This can be seen there as well.",
+  "fi": "Palauttaa raportin raporttivarastossa tilaan ”{}”. Tämäkin näkyy siellä."
+ },
+ "Der Bericht nennt keine.": {
+  "en": "The report names none.",
+  "fi": "Raportti ei mainitse mitään."
+ },
+ "Keine Angaben.": {
+  "en": "No details.",
+  "fi": "Ei tietoja."
+ },
+ "Keiner angehängt.": {
+  "en": "None attached.",
+  "fi": "Ei liitettynä."
+ },
+ "Schwere": {
+  "en": "Severity",
+  "fi": "Vakavuus"
+ },
+ "Wer": {
+  "en": "Who",
+  "fi": "Kuka"
+ },
+ "Wer:": {
+  "en": "Who:",
+  "fi": "Kuka:"
+ },
+ "Gemeldet": {
+  "en": "Reported",
+  "fi": "Ilmoitettu"
+ },
+ "meine": {
+  "en": "mine",
+  "fi": "omat"
+ },
+ "🙋 Übernehme ich": {
+  "en": "🙋 I'll take it",
+  "fi": "🙋 Otan tämän"
+ },
+ "❓ Rückfrage …": {
+  "en": "❓ Question …",
+  "fi": "❓ Kysymys …"
+ },
+ "✔ In Entwicklung behoben": {
+  "en": "✔ Fixed in dev",
+  "fi": "✔ Korjattu kehitysversiossa"
+ },
+ "Nächster ▶": {
+  "en": "Next ▶",
+  "fi": "Seuraava ▶"
+ },
+ "Noch nichts geladen.": {
+  "en": "Nothing loaded yet.",
+  "fi": "Mitään ei ole vielä ladattu."
+ },
+ "↩ Wieder freigeben": {
+  "en": "↩ Release again",
+  "fi": "↩ Vapauta taas"
+ },
+ "{} arbeitet schon daran.\n\nTrotzdem übernehmen?": {
+  "en": "{} is already working on it.\n\nTake it anyway?",
+  "fi": "{} työskentelee jo asian parissa.\n\nOtetaanko silti?"
+ },
+ "auch erledigte": {
+  "en": "also done ones",
+  "fi": "myös valmiit"
+ },
+ "↔ Stelle vergleichen": {
+  "en": "↔ Compare this place",
+  "fi": "↔ Vertaa kohtaa"
+ },
+ "Zeigt diese Stellen in zwei Fassungen der Mod nebeneinander. Hier darfst du auch den Entwicklungsstand wählen, er wird nur verglichen.": {
+  "en": "Shows these places in two editions of the mod side by side. You may choose the development version here, it is only compared.",
+  "fi": "Näyttää nämä kohdat modin kahdessa versiossa vierekkäin. Voit valita myös kehitysversion, sitä vain verrataan."
+ },
+ "📋 Stellen kopieren": {
+  "en": "📋 Copy places",
+  "fi": "📋 Kopioi kohdat"
+ },
+ "Kopiert Dateien und Zeilen, zum Beispiel für deinen Editor.": {
+  "en": "Copies files and lines, for example for your editor.",
+  "fi": "Kopioi tiedostot ja rivit, esimerkiksi editoriasi varten."
+ },
+ "🌐 Als Fall holen …": {
+  "en": "🌐 Fetch as a case …",
+  "fi": "🌐 Hae tapaukseksi …"
+ },
+ "Holt den Bericht als eigenen Fall, zum Suchen und Analysieren.": {
+  "en": "Fetches the report as your own case, for searching and analysing.",
+  "fi": "Hakee raportin omaksi tapaukseksi hakua ja analyysia varten."
+ },
+ "Öffnet den Bericht im Browser.": {
+  "en": "Opens the report in the browser.",
+  "fi": "Avaa raportin selaimessa."
+ },
+ "1 offener Bericht ist noch frei.": {
+  "en": "1 open report is still free.",
+  "fi": "1 avoin raportti on vielä vapaana."
+ },
+ "{} offene Berichte sind noch frei.": {
+  "en": "{} open reports are still free.",
+  "fi": "{} avointa raporttia on vielä vapaana."
+ },
+ "Kein Bericht gewählt": {
+  "en": "No report selected",
+  "fi": "Raporttia ei ole valittu"
+ },
+ "auch betroffen": {
+  "en": "also affected",
+  "fi": "myös kohdannut"
+ },
+ "Versuch: Entwickler als eigene Stufe": {
+  "en": "Trial: Developer as its own level",
+  "fi": "Kokeilu: Kehittäjä omana tasona"
+ },
+ "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": {
+  "en": "“Developer” is then listed with the levels in the menu at the top. It is the same view as the role, just another way to it.",
+  "fi": "”Kehittäjä” on silloin yläreunan valikossa tasojen joukossa. Näkymä on sama kuin roolissa, vain reitti on toinen."
  }
 }
