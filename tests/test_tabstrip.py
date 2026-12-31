@@ -111,7 +111,7 @@ class InTheTool(AppCase):
         strip._back(type("E", (), {"widget": lbl, "x": lbl.winfo_width() - 1}), page)
         self.settle()
         self.assertEqual((lbl.winfo_width(), app.cfg[ts.KEY]), (usual, {}))
-        other = strip.shown()[1]
+        other = next(p for p in reversed(strip.shown()) if p != strip.book.select())      # der offene zeigt immer seinen Namen
         strip._keep(other, 10)
         strip.layout()
         self.settle()
