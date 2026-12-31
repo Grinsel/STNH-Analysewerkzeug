@@ -124,7 +124,7 @@ class Book:
 class Pick(ttk.Button):
     def __init__(self, parent, drop: "Drop", name: str, hint: str, chosen=lambda: None):
         """name: so heißt sie im Protokoll, was gewählt ist, steht dort nie"""
-        super().__init__(parent, command=lambda: drop.toggle(self), width=36)
+        super().__init__(parent, command=lambda: drop.toggle(self), width=-36)      # wenigstens so breit, sonst wie der Text
         self.drop, self.book, self.chosen, self.log_name = drop, drop.book, chosen, name
         self.source: sides.Source | None = None
         self.at: sides.Stand | None = None
