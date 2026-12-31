@@ -27,7 +27,7 @@ SMALL = 0.05                                     # darunter ist ein Unterschied 
 FILE = "messlaeufe.json"
 FOREIGN = ("version.dll", "winmm.dll", "dinput8.dll", "plugins")      # so hängen sich bekannte Beschleuniger ins Spiel. Von Haus aus liegt dort nichts davon
 HOW = ("Mit Bordmitteln misst das Spiel auch selbst, welche Skripte wie lange brauchen: Öffne im Spiel die Konsole, gib script_profiler ein, lass ein Jahr laufen und gib es noch einmal ein. Danach sichert das Werkzeug die beiden Dateien mit der Partie.")
-STEPS = ("Nimm für alle Läufe denselben Spielstand, am besten kurz vor einem Jahreswechsel.", "Stell im Launcher die Fassung ein, die unten steht, und lade den Spielstand.",
+STEPS = ("Nimm für alle Läufe denselben Spielstand, am besten kurz vor einem Jahreswechsel.", "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.",
          "Stell die schnellste Geschwindigkeit ein und lass das Spiel ein ganzes Jahr laufen, ohne zu pausieren und ohne etwas anzuklicken.", "Beende das Spiel. Der Lauf erscheint hier von selbst, danach ist die andere Fassung dran.")
 
 

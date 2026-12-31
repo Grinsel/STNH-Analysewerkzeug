@@ -135,6 +135,7 @@ PLACES = {
     "logpanel.Panel.open": (START, "öffnet den eigenen Ordner spiellogs"),
     "logpanel.Panel.replace": (GONE, "alte Verknüpfungen auf logsicherung.ps1 oder save_gamelog.ps1 im Autostart, nach einer Rückfrage in den Papierkorb"),
     "logpanel.Panel.start": (START, "der eigene Helfer logkeeper.py, nur nach einem Ja, Aufruf als Liste"),
+    "measure.Book.keep": (GONE, "ersetzt die eigenen Ergebnisse der Messläufe, erst vollständig geschrieben"),
     "practice.Room.close": (GONE, "nur der eigene Übungsordner im Zwischenspeicher von Windows, eben erst angelegt"),
     "crash._running": (GONE, "benennt die eigene Laufdatei kurz um und wieder zurück"),
     "crash.Run.leftovers": (GONE, "eigene Laufdateien in debug"),

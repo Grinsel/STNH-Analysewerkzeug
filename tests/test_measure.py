@@ -2,13 +2,17 @@
 import json
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import gamelogs as gl  # noqa: E402
 import measure as ms  # noqa: E402
+import measurewin as mw  # noqa: E402
+from appcase import AppCase  # noqa: E402
 from test_playlog import play  # noqa: E402
 
 
@@ -76,6 +80,51 @@ class Files(unittest.TestCase):
         (self.d / "plugins").mkdir()
         self.assertEqual(ms.foreign(self.d), ["version.dll", "plugins"])
         self.assertEqual(ms.foreign(Path("")), [])
+
+
+
+class InTheTool(AppCase):
+    def test_step_by_step_until_there_is_a_result(self):
+        app = self.app
+        base = Path(app.CASES).parent
+        with mock.patch.object(app, "app_dir", base), mock.patch.object(mw.Window, "versions"):
+            store, at = gl.Store(base / gl.FOLDER), time.time()
+            w = mw.Window(app)
+            self.assertIn("Wähle A und B", w.lbl_next.cget("text"))
+            w.boxes["A"].set("aaaa1111")
+            w.boxes["B"].set("aaaa1111")
+            w.btn.invoke()
+            self.assertIn("zwei verschiedene", w.lbl_why.cget("text"))
+            w.boxes["B"].set("bbbb2222")
+            w.btn.invoke()
+
+            def game(n: int, mod: str, step: int, months=((2299, 11), (2300, 12))):
+                f = base / "x.log"
+                f.write_bytes(play(months, step=step, begin=36000 + n))
+                store.put(f, "game", base / "sv", at + 3600 * (n + 1), mod)
+                w.look()
+            self.assertIn("A, Fassung aaaa1111. Lauf 1 von 6", w.lbl_next.cget("text"))
+            game(0, "aaaa1111", 10)
+            self.assertIn("B, Fassung bbbb2222", w.lbl_next.cget("text"))
+            game(1, "cccc3333", 10)
+            self.assertIn("weder A noch B", w.lbl_why.cget("text"))
+            game(2, "bbbb2222", 15, ((2299, 11), (2300, 2)))
+            self.assertIn("kein ganzes Jahr", w.lbl_why.cget("text"))
+            game(3, "bbbb2222", 15)
+            self.assertIn("wenigstens zwei Läufe", w.lbl.cget("text"))
+            game(4, "aaaa1111", 10)
+            w.destroy()
+            w = mw.Window(app)                                                   # der Messlauf geht nach einem Neustart weiter
+            self.assertEqual(len(w.runs), 3)
+            game(5, "bbbb2222", 15)
+            self.assertIn("B braucht 50 % länger", w.lbl.cget("text"))
+            with mock.patch.object(app, "copy_str") as copied:
+                w.btn_copy.invoke()
+            self.assertIn("B takes 50 % longer per year", copied.call_args[0][0])
+            self.assertEqual({r["mod"] for r in ms.Book(store.folder).rows}, {"aaaa1111", "bbbb2222"})
+            w.btn_out.invoke()
+            self.assertEqual(len(w.runs), 3)
+            w.destroy()
 
 
 if __name__ == "__main__":

@@ -17466,5 +17466,237 @@
  "Lokale KI, {}: Nach Verdachtsfällen sucht sie nicht mehr. {} frühere Urteile bleiben gespeichert, zählen aber nicht mit.": {
   "en": "Local AI, {}: it no longer searches for suspects. {} earlier verdicts stay saved but do not count.",
   "fi": "Paikallinen tekoäly, {}: se ei enää etsi epäilyjä. {} aiempaa arviota säilyy tallessa, mutta ei laske mukaan."
+ },
+ "Sekunden am 1. Januar": {
+  "en": "Seconds on 1 January",
+  "fi": "Sekunnit 1. tammikuuta"
+ },
+ "Sekunden an den übrigen Monatsersten": {
+  "en": "Seconds on the other months' first day",
+  "fi": "Sekunnit muiden kuukausien 1. päivänä"
+ },
+ "Vergleicht zwei Fassungen der Mod mit demselben Spielstand und führt dich Schritt für Schritt durch.": {
+  "en": "Compares two versions of the mod with the same save and guides you step by step.",
+  "fi": "Vertaa kahta modin versiota samalla tallennuksella ja opastaa vaihe vaiheelta."
+ },
+ "So lange stand das Log an diesem Tag. STNH schreibt am 1. Januar seine Testausgaben, das trägt vermutlich dazu bei. Wie viel, zeigt nur ein Vergleich mit und ohne sie.": {
+  "en": "This is how long the log stood on that day. STNH writes its test output on 1 January, which probably contributes. How much, only a comparison with and without it shows.",
+  "fi": "Näin kauan loki seisoi sinä päivänä. STNH kirjoittaa testitulosteensa 1. tammikuuta, mikä luultavasti vaikuttaa. Kuinka paljon, näkyy vain vertaamalla niiden kanssa ja ilman."
+ },
+ "Messung des Spiels selbst": {
+  "en": "The game's own measurement",
+  "fi": "Pelin oma mittaus"
+ },
+ "⏱ Messlauf …": {
+  "en": "⏱ Test run …",
+  "fi": "⏱ Mittausajo …"
+ },
+ "Leistung": {
+  "en": "Performance",
+  "fi": "Suorituskyky"
+ },
+ "Läuft dauernd": {
+  "en": "Runs all the time",
+  "fi": "Käy koko ajan"
+ },
+ "Schleife in Schleife": {
+  "en": "Loop inside a loop",
+  "fi": "Silmukka silmukassa"
+ },
+ "Teures zuerst": {
+  "en": "Expensive check first",
+  "fi": "Kallis tarkistus ensin"
+ },
+ "Ohne schnelle Vorprüfung": {
+  "en": "Without a quick pre-check",
+  "fi": "Ilman nopeaa esitarkistusta"
+ },
+ "Schreibt oft ins Log": {
+  "en": "Often writes to the log",
+  "fi": "Kirjoittaa usein lokiin"
+ },
+ "Paradox, Entwicklertagebuch 182 und 232 (Stellaris): Events lieber über on_actions auslösen. Ein vergessenes is_triggered_only lief dort jeden Tag auf jedem Planeten": {
+  "en": "Paradox, dev diaries 182 and 232 (Stellaris): better fire events via on_actions. A forgotten is_triggered_only ran there every day on every planet",
+  "fi": "Paradox, kehityspäiväkirjat 182 ja 232 (Stellaris): tapahtumat kannattaa laukaista on_actions-toiminnoilla. Unohtunut is_triggered_only kävi siellä joka päivä jokaisella planeetalla"
+ },
+ "Paradox, Entwicklertagebuch 182 und 232 (Stellaris): Prüfungen über alle Bevölkerungsgruppen oder Schiffe waren die teuersten": {
+  "en": "Paradox, dev diaries 182 and 232 (Stellaris): checks over all population groups or ships were the most expensive",
+  "fi": "Paradox, kehityspäiväkirjat 182 ja 232 (Stellaris): kaikkien väestöryhmien tai alusten tarkistukset olivat kalleimpia"
+ },
+ "Paradox, Entwicklertagebuch 232 (Stellaris), und events/crime_events.txt im Grundspiel: „early out before the expensive count_owned_pop“": {
+  "en": "Paradox, dev diary 232 (Stellaris), and events/crime_events.txt in the base game: “early out before the expensive count_owned_pop”",
+  "fi": "Paradox, kehityspäiväkirja 232 (Stellaris), ja peruspelin events/crime_events.txt: ”early out before the expensive count_owned_pop”"
+ },
+ "Paradox, common/on_actions/99_README_ON_ACTIONS.txt im Grundspiel: pre_triggers werden vor den übrigen geprüft": {
+  "en": "Paradox, common/on_actions/99_README_ON_ACTIONS.txt in the base game: pre_triggers are checked before the others",
+  "fi": "Paradox, peruspelin common/on_actions/99_README_ON_ACTIONS.txt: pre_triggers tarkistetaan ennen muita"
+ },
+ "Gemessen an game.log aus STNH: Am 1. Januar schreiben die Testausgaben tausende Zeilen": {
+  "en": "Measured in game.log files from STNH: on 1 January the test output writes thousands of lines",
+  "fi": "Mitattu STNH:n game.log-tiedostoista: 1. tammikuuta testitulosteet kirjoittavat tuhansia rivejä"
+ },
+ "Vermutetes Gewicht: {}. {}. Quelle: {}": {
+  "en": "Assumed weight: {}. {}. Source: {}",
+  "fi": "Oletettu paino: {}. {}. Lähde: {}"
+ },
+ "hoch": {
+  "en": "high",
+  "fi": "suuri"
+ },
+ "niedrig": {
+  "en": "low",
+  "fi": "pieni"
+ },
+ "Läuft über {} und geht dabei Schleifen ineinander durch: {}": {
+  "en": "Runs from {} and goes through nested loops: {}",
+  "fi": "Käynnistyy kohdasta {} ja käy läpi sisäkkäisiä silmukoita: {}"
+ },
+ "Läuft über {}. In einer Bedingung steht {} vor {}. Andersherum entfiele die teure Prüfung oft": {
+  "en": "Runs from {}. In a condition, {} comes before {}. The other way round, the expensive check would often be skipped",
+  "fi": "Käynnistyy kohdasta {}. Ehdossa {} on ennen kohtaa {}. Toisin päin kallis tarkistus jäisi usein pois"
+ },
+ "Läuft über {} und hat Bedingungen, aber keine pre_triggers": {
+  "en": "Runs from {} and has conditions but no pre_triggers",
+  "fi": "Käynnistyy kohdasta {} ja sisältää ehtoja, mutta ei kohtaa pre_triggers"
+ },
+ "Läuft über {} und schreibt an {} Stellen ins game.log": {
+  "en": "Runs from {} and writes to game.log in {} places",
+  "fi": "Käynnistyy kohdasta {} ja kirjoittaa game.log-tiedostoon {} kohdassa"
+ },
+ "Das Event hat kein is_triggered_only. Das Spiel prüft es immer wieder für alles, was es treffen könnte (rund {})": {
+  "en": "The event has no is_triggered_only. The game keeps checking it for everything it could apply to (about {})",
+  "fi": "Tapahtumalla ei ole kohtaa is_triggered_only. Peli tarkistaa sen yhä uudelleen kaikelle, mitä se voisi koskea (noin {})"
+ },
+ "Mit Bordmitteln misst das Spiel auch selbst, welche Skripte wie lange brauchen: Öffne im Spiel die Konsole, gib script_profiler ein, lass ein Jahr laufen und gib es noch einmal ein. Danach sichert das Werkzeug die beiden Dateien mit der Partie.": {
+  "en": "The game can also measure by itself which scripts take how long: open the console in the game, enter script_profiler, let a year pass and enter it again. After that the tool saves the two files with the game.",
+  "fi": "Peli osaa myös itse mitata, kuinka kauan mikin skripti kestää: avaa pelissä konsoli, kirjoita script_profiler, anna vuoden kulua ja kirjoita se uudelleen. Sen jälkeen työkalu tallentaa molemmat tiedostot pelin mukana."
+ },
+ "Nimm für alle Läufe denselben Spielstand, am besten kurz vor einem Jahreswechsel.": {
+  "en": "Use the same save for all runs, ideally shortly before the turn of a year.",
+  "fi": "Käytä kaikissa ajoissa samaa tallennusta, mieluiten juuri ennen vuodenvaihdetta."
+ },
+ "Stell die schnellste Geschwindigkeit ein und lass das Spiel ein ganzes Jahr laufen, ohne zu pausieren und ohne etwas anzuklicken.": {
+  "en": "Set the fastest speed and let the game run a whole year without pausing and without clicking anything.",
+  "fi": "Aseta suurin nopeus ja anna pelin kulua kokonainen vuosi pitämättä taukoa ja napsauttamatta mitään."
+ },
+ "Beende das Spiel. Der Lauf erscheint hier von selbst, danach ist die andere Fassung dran.": {
+  "en": "Quit the game. The run appears here by itself, then it is the other version's turn.",
+  "fi": "Sulje peli. Ajo ilmestyy tähän itsestään, sitten on toisen version vuoro."
+ },
+ "Der letzte Lauf zählt nicht: Er deckt kein ganzes Jahr ab, oder zwischendurch wurde ein Spielstand geladen.": {
+  "en": "The last run does not count: it does not cover a whole year, or a save was loaded in between.",
+  "fi": "Viimeinen ajo ei kelpaa: se ei kata kokonaista vuotta, tai välissä ladattiin tallennus."
+ },
+ "Messlauf: Ist eine Fassung langsamer?": {
+  "en": "Test run: is one version slower?",
+  "fi": "Mittausajo: onko jokin versio hitaampi?"
+ },
+ "Verwirft die Läufe unten und wartet ab jetzt auf neue.": {
+  "en": "Discards the runs below and waits for new ones from now on.",
+  "fi": "Hylkää alla olevat ajot ja odottaa tästä lähtien uusia."
+ },
+ "Kopiert das Ergebnis für die Entwickler, ohne Namen.": {
+  "en": "Copies the result for the developers, without names.",
+  "fi": "Kopioi tuloksen kehittäjille ilman nimiä."
+ },
+ "Nimmt den letzten Lauf heraus, zum Beispiel wenn du pausiert hast. Das Log bleibt gesichert.": {
+  "en": "Takes out the last run, for example if you paused. The log stays saved.",
+  "fi": "Poistaa viimeisen ajon, esimerkiksi jos pidit tauon. Loki säilyy tallessa."
+ },
+ "Wähle für A und B zwei verschiedene Fassungen.": {
+  "en": "Choose two different versions for A and B.",
+  "fi": "Valitse A:ksi ja B:ksi kaksi eri versiota."
+ },
+ "Der letzte Lauf zählt nicht: Eingestellt war {}, weder A noch B. Stell dieselbe Fassung auch im Werkzeug ein, unter ⚙ Einstellungen, „Ordner“.": {
+  "en": "The last run does not count: {} was set, neither A nor B. Set the same version in the tool too, under ⚙ Settings, “Folders”.",
+  "fi": "Viimeinen ajo ei kelpaa: asetettuna oli {}, ei A eikä B. Aseta sama versio myös työkalussa kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Mod-Version dieser Seite. Sie steht im Launcher, und das Werkzeug kennt die aus deinen Ordnern.": {
+  "en": "Mod version of this side. It is shown in the launcher, and the tool knows those from your folders.",
+  "fi": "Tämän puolen modiversio. Se näkyy käynnistimessä, ja työkalu tuntee kansioidesi versiot."
+ },
+ "Fassung {}": {
+  "en": "Version {}",
+  "fi": "Versio {}"
+ },
+ "Schwankung zwischen den Läufen: {} %.": {
+  "en": "Variation between the runs: {} %.",
+  "fi": "Vaihtelu ajojen välillä: {} %."
+ },
+ "▶ Neu beginnen": {
+  "en": "▶ Start over",
+  "fi": "▶ Aloita alusta"
+ },
+ "Letzten Lauf verwerfen": {
+  "en": "Discard last run",
+  "fi": "Hylkää viimeinen ajo"
+ },
+ "Lauf": {
+  "en": "Run",
+  "fi": "Ajo"
+ },
+ "Ab Spieldatum": {
+  "en": "From game date",
+  "fi": "Pelin päiväyksestä"
+ },
+ "Sekunden je Monat": {
+  "en": "Seconds per month",
+  "fi": "Sekuntia kuukaudessa"
+ },
+ "Am 1. Januar": {
+  "en": "On 1 January",
+  "fi": "1. tammikuuta"
+ },
+ "An Monatsersten": {
+  "en": "First of the month",
+  "fi": "Kuukauden 1. päivä"
+ },
+ "Im Spielordner liegt etwas, das nicht zu Stellaris gehört: {}. Es kann das Spiel beschleunigen und verfälscht die Messung, wenn es nicht bei allen Läufen gleich ist.": {
+  "en": "There is something in the game folder that does not belong to Stellaris: {}. It can speed up the game and distorts the measurement if it is not the same in all runs.",
+  "fi": "Pelin kansiossa on jotakin, joka ei kuulu Stellarikseen: {}. Se voi nopeuttaa peliä ja vääristää mittauksen, jos se ei ole sama kaikissa ajoissa."
+ },
+ "Die Läufe beginnen an verschiedenen Spieldaten. War es derselbe Spielstand?": {
+  "en": "The runs start on different game dates. Was it the same save?",
+  "fi": "Ajot alkavat eri päiväyksistä. Oliko se sama tallennus?"
+ },
+ "Wähle A und B, dann „▶ Neu beginnen“.": {
+  "en": "Choose A and B, then “▶ Start over”.",
+  "fi": "Valitse A ja B, sitten ”▶ Aloita alusta”."
+ },
+ "Für ein Ergebnis braucht es je Fassung wenigstens zwei Läufe.": {
+  "en": "A result needs at least two runs per version.",
+  "fi": "Tulokseen tarvitaan vähintään kaksi ajoa versiota kohden."
+ },
+ "Kein Unterschied außerhalb der Schwankung.": {
+  "en": "No difference beyond the variation.",
+  "fi": "Ei eroa vaihtelun ulkopuolella."
+ },
+ "Als Nächstes: {}, Fassung {}. Lauf {} von {}.": {
+  "en": "Next: {}, version {}. Run {} of {}.",
+  "fi": "Seuraavaksi: {}, versio {}. Ajo {}/{}."
+ },
+ "Alle Läufe sind da.": {
+  "en": "All runs are in.",
+  "fi": "Kaikki ajot ovat valmiina."
+ },
+ "B braucht {} % länger je Jahr.": {
+  "en": "B takes {} % longer per year.",
+  "fi": "B kestää {} % kauemmin vuotta kohti."
+ },
+ "B braucht {} % weniger Zeit je Jahr.": {
+  "en": "B takes {} % less time per year.",
+  "fi": "B kestää {} % vähemmän aikaa vuotta kohti."
+ },
+ "Achtung: Auch gegen {} vom {} ist B langsamer, um {} %.": {
+  "en": "Note: B is also slower than {} from {}, by {} %.",
+  "fi": "Huomaa: B on hitaampi myös kuin {} ({}), {} %."
+ },
+ "Vergleicht zwei Fassungen der Mod mit demselben Spielstand. Gemessen wird aus dem Log, abwechselnd und je Fassung zwei- bis dreimal.": {
+  "en": "Compares two versions of the mod with the same save. It is measured from the log, in turns and two to three times per version.",
+  "fi": "Vertaa kahta modin versiota samalla tallennuksella. Mittaus tehdään lokista, vuorotellen ja kaksi tai kolme kertaa versiota kohden."
+ },
+ "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": {
+  "en": "Set the version given above in the launcher and here in the tool, and load the save.",
+  "fi": "Valitse yllä mainittu versio käynnistimessä ja täällä työkalussa, ja lataa tallennus."
  }
 }

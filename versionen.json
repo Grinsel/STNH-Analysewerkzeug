@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.308.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neu in „Partien“: „⏱ Messlauf …“ führt durch den Vergleich zweier Fassungen mit demselben Spielstand und sagt, ob eine wirklich langsamer ist oder nur die Schwankung zu sehen ist. Ergebnisse je Fassung bleiben gemerkt.",
+   "Die Kurve zeigt auch die Zeit am 1. Januar und an den übrigen Monatsersten. Benutzt du im Spiel den Konsolenbefehl script_profiler, wird dessen Messung mitgesichert und angezeigt.",
+   "MIDAS hat einen neuen Bereich „Leistung“: Skripte, die oft laufen und viel durchgehen, mit Quelle und vermutetem Gewicht. Immer nur ein Verdacht.",
+   "Im Bericht steht dabei, wenn im Spielordner eine fremde Datei liegt, die das Spiel verändert."
+  ],
+  "en": [
+   "New in “Games”: “⏱ Test run …” guides you through comparing two versions with the same save and says whether one is really slower or only the variation shows. Results per version are remembered.",
+   "The curve also shows the time on 1 January and on the other months' first day. If you use the console command script_profiler in the game, its measurement is saved and shown too.",
+   "MIDAS has a new area “Performance”: scripts that run often and go through a lot, with source and assumed weight. Always only a suspicion.",
+   "The report mentions it if there is a third-party file in the game folder that changes the game."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Pelit”: ”⏱ Mittausajo …” opastaa kahden version vertailussa samalla tallennuksella ja kertoo, onko jokin todella hitaampi vai näkyykö vain vaihtelu. Tulokset versioittain muistetaan.",
+   "Käyrä näyttää myös ajan 1. tammikuuta ja muiden kuukausien 1. päivänä. Jos käytät pelissä konsolikomentoa script_profiler, sen mittaus tallennetaan ja näytetään myös.",
+   "MIDASissa on uusi alue ”Suorituskyky”: skriptit, jotka käyvät usein ja käyvät läpi paljon, lähteineen ja oletettuine painoineen. Aina vain epäily.",
+   "Raportissa mainitaan, jos pelin kansiossa on vieras tiedosto, joka muuttaa peliä."
+  ]
+ },
+ {
   "version": "1.307.1",
   "datum": "31.12.2026",
   "de": [
