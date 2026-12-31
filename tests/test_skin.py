@@ -99,6 +99,9 @@ class InTheTool(AppCase):
     def test_mouse_reaches_the_table(self):
         app, tree, sk = self.app, self.page.tree, self.page.skin
         rows = tree.get_children()
+        p = mock.patch.object(self.page, "pick_status")                       # ein Klick aufs Schild klappt ein echtes Menü auf, es hielte den Test an
+        p.start()
+        self.addCleanup(p.stop)
         at = lambda n: (60, tree.bbox(rows[n])[1] - sk.canvas.winfo_y() + 5)
 
         def click(n, state=0, seq="<ButtonPress-1>"):
