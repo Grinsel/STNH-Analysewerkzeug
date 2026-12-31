@@ -63,7 +63,7 @@ class Hold(ttk.Frame):
         if self._quick < self.STEPS or now - self._start > max(self.LONG, 3 * self._cost):
             self._lay()
         else:
-            self._job = self.after(int(self.REST * 1000), self._lay)
+            self._job = self.after(int(max(self.REST, min(.5, self._cost)) * 1000), self._lay)      # wo ein Schritt lange dauert, ist eine kurze Pause noch keine Ruhe
 
     def _lay(self):
         self._job, self._start, self._open = None, time.monotonic(), True
