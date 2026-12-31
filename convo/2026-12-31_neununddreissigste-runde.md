@@ -240,7 +240,18 @@ Alle fünf Ursachen stimmten, danke für die genaue Suche.
 
 ### G313, Hauptfenster ziehen (1.301.1)
 
-MESSUNG
+- Deine Idee trägt: Beim Ziehen folgt zuerst nur der Rahmen, der Inhalt ordnet sich, sobald die Maus kurz ruht, und dazwischen in Abständen, die der Rechner schafft. Ein einzelner Größenwechsel wirkt sofort. Das gilt für alle Reiter auf einmal (`flow.Hold`).
+- Gemessen auf GitHub unter Windows, Vergrößerung 2,472, mit 120 Fällen und gefülltem Bericht, dreimal 30 Schritte. Mittel je Runde und Zahl der Neuordnungen über alle drei Runden:
+
+| Reiter | vorher | nachher | geordnet |
+|---|---|---|---|
+| Bugreport | 18,6 s | 6,0 s | 14 statt 90 |
+| Fehlersuche | 9,6 s | 4,8 s | 19 statt 90 |
+| Mod-Versionen | 5,8 s | 4,0 s | 31 statt 90 |
+| Meldungen | 5,3 s | 3,5 s | 25 statt 90 |
+
+- Ein Schritt ohne Neuordnung kostet dort rund 0,1 s, das ist das Zeichnen des Fensters selbst. Der einzelne schlimmste Schritt bleibt ähnlich wie vorher, er kommt nur viel seltener.
+- `_follow` sammelt jetzt mehrere Meldungen zu einer.
 
 ### G314, Kleines (1.302.0)
 
