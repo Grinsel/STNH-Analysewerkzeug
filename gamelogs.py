@@ -239,10 +239,16 @@ class Store:
         self._write(d)
 
 
+def data(f: Path) -> bytes:
+    """Inhalt eines Logs, gepackt oder nicht."""
+    if f.suffix != ".gz":
+        return f.read_bytes()
+    with gzip.open(f, "rb") as z:
+        return z.read()
+
+
 def read(f: Path) -> str:
-    """Text eines Logs, gepackt oder nicht."""
-    data = gzip.open(f, "rb").read() if f.suffix == ".gz" else f.read_bytes()
-    return data.decode("utf-8", "replace")
+    return data(f).decode("utf-8", "replace")
 
 
 # --------------------------------------------------------------------------
