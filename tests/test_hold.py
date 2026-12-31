@@ -3,9 +3,11 @@ import sys
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import flow  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 
@@ -43,6 +45,21 @@ class Drag(AppCase):
         app.geometry("1300x760")
         app.update()
         self.assertEqual(app.main.winfo_width(), h.winfo_width())
+
+
+class Swing(AppCase):
+    def test_a_bar_that_comes_and_goes_slowly_stays_in_the_end(self):
+        """Mit Balken passt es, ohne nicht: Auf einem langsamen Rechner dauert jede Runde eine Drittelsekunde."""
+        roll = flow.Scroll(self.app)
+        now, got = 100.0, []
+        with mock.patch.object(flow.time, "monotonic", side_effect=lambda: now):
+            for _ in range(8):
+                got.append(roll._swings((980, 474, 474)))
+                now += .35
+        self.assertEqual(got, [False] * 3 + [True] * 5)
+        with mock.patch.object(flow.time, "monotonic", return_value=now + 60):
+            self.assertFalse(roll._swings((980, 474, 474)))                      # später darf er wieder gehen
+        roll.destroy()
 
 
 if __name__ == "__main__":
