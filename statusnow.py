@@ -29,6 +29,7 @@ import statuspush
 import vanished
 import whose
 from lang import tr
+from tips import tip
 
 LABEL = "🏷 Status ändern"
 CALM = 30 * 60                                   # Sekunden, so lange zählt der eben geschickte Status mehr als die Seite: Sie wird erst nach ein paar Minuten neu gebaut
@@ -86,7 +87,7 @@ class Ask(tk.Toplevel):
                                f"Was möchtest du zum Bericht Nr. {no} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.")).pack(fill="x", pady=(0, 8))
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
-        ttk.Button(low, text="🌐 Öffentlich schreiben", style="Accent.TButton", command=self.go).pack(side="right")
+        tip(ttk.Button(low, text="🌐 Öffentlich schreiben", style="Accent.TButton", command=self.go), PUBLIC).pack(side="right")
         ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
         self.lbl = app._wrapped(ttk.Label(low))
         self.lbl.pack(side="left", fill="x", expand=True)
