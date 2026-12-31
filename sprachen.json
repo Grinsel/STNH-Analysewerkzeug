@@ -17398,5 +17398,41 @@
  "In den letzten zehn davon sind es {} % weniger.": {
   "en": "In the last ten of them it is {} % less.",
   "fi": "Niistä viimeisten kymmenen aikana {} % vähemmän."
+ },
+ "Der Log-Analyzer in „Partien“ stammt von Grinsel.": {
+  "en": "The log analyzer in “Games” is by Grinsel.",
+  "fi": "”Pelit”-ikkunan loki-analysaattorin on tehnyt Grinsel."
+ },
+ "Öffnet Grinsels Log-Analyzer im Browser, mit den Logs dieser Partie schon geladen. Es bleibt alles auf deinem PC.": {
+  "en": "Opens Grinsel's log analyzer in the browser, with the logs of this game already loaded. Everything stays on your PC.",
+  "fi": "Avaa Grinselin loki-analysaattorin selaimessa, tämän pelin lokit valmiiksi ladattuina. Kaikki pysyy koneellasi."
+ },
+ "Meldungen im error.log": {
+  "en": "Messages in error.log",
+  "fi": "Viestit error.log-tiedostossa"
+ },
+ "Bereite die Logs vor …": {
+  "en": "Preparing the logs …",
+  "fi": "Valmistellaan lokeja …"
+ },
+ "📊 Im Log-Analyzer öffnen": {
+  "en": "📊 Open in the log analyzer",
+  "fi": "📊 Avaa loki-analysaattorissa"
+ },
+ "Sonst zeigt der Log-Analyzer nur, was am Ende gilt. Verworfene Jahre brächten seine Kurven durcheinander.": {
+  "en": "Otherwise the log analyzer only shows what counts in the end. Discarded years would mix up its curves.",
+  "fi": "Muuten loki-analysaattori näyttää vain sen, mikä lopussa on voimassa. Hylätyt vuodet sotkisivat sen käyrät."
+ },
+ "Spieldatum": {
+  "en": "Game date",
+  "fi": "Pelin päiväys"
+ },
+ "Stelle zeigen": {
+  "en": "Show place",
+  "fi": "Näytä kohta"
+ },
+ "mit verworfenen Jahren": {
+  "en": "with discarded years",
+  "fi": "hylättyjen vuosien kanssa"
  }
 }

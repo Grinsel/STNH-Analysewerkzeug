@@ -126,6 +126,7 @@ PLACES = {
     "caseflow.at": (GONE, "ersetzt den eigenen Fall durch seinen gesicherten Stand"),
     "caseflow.write": (GONE, "ersetzt den Fall, erst vollständig geschrieben"),
     "cases.write_fields": (GONE, "ersetzt den Fall, erst vollständig geschrieben"),
+    "analyzerview.show": (START, "die eben selbst gebaute Seite in spiellogs/_ansicht im Browser, auf Klick"),
     "gamelogs.Store._alone": (GONE, "nur das eigene Zeichen „verzeichnis.sperre“ in spiellogs"),
     "gamelogs.Store._write": (GONE, "ersetzt das eigene Verzeichnis, erst vollständig geschrieben"),
     "gamelogs.Store.move": (GONE, "eine eigene Kopie in einen anderen Ordner von spiellogs, nie über eine vorhandene"),

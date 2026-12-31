@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.306.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„🎮 Partien …“ öffnet eine Partie mit einem Klick in Grinsels Log-Analyzer: Wirtschaft, Kriege, Ranglisten und Karte im Browser, ohne Dateien zu suchen und ohne Internet. Zwei Partien stehen dort nebeneinander.",
+   "Auf der Zeitleiste stehen jetzt deine Fälle, die beim Spielen entstanden sind. Darunter siehst du die Meldungen aus dem error.log mit Spieldatum, ein Doppelklick zeigt die Stelle in der Mod."
+  ],
+  "en": [
+   "“🎮 Games …” opens a game with one click in Grinsel's log analyzer: economy, wars, rankings and map in the browser, without looking for files and without internet. Two games are shown side by side there.",
+   "The timeline now shows your cases that were created while playing. Below it are the messages from error.log with the game date, a double-click shows the place in the mod."
+  ],
+  "fi": [
+   "”🎮 Pelit …” avaa pelin yhdellä napsautuksella Grinselin loki-analysaattorissa: talous, sodat, sijoitukset ja kartta selaimessa, ilman tiedostojen etsimistä ja ilman internetiä. Kaksi peliä näkyy siellä rinnakkain.",
+   "Aikajanalla näkyvät nyt tapauksesi, jotka syntyivät pelatessa. Sen alla ovat error.log-tiedoston viestit pelin päiväyksineen, kaksoisnapsautus näyttää kohdan modissa."
+  ]
+ },
+ {
   "version": "1.305.0",
   "datum": "31.12.2026",
   "de": [
