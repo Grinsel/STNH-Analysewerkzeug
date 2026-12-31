@@ -41,6 +41,7 @@ class Book:
         self.stands: dict[str, list[sides.Stand]] = {}       # Commits, neueste zuerst, und am Schluss der Ordner selbst
         self.own: dict[str, bool | None] = {}                # Ordner -> anders als sein neuester Commit? None: nicht bekannt
         self.others: dict[str, list[sides.Stand]] = {}       # andere Zweige, erst auf Wunsch
+        self.done = False                                    # schon einmal nachgesehen?
 
     def forget(self):
         self._now += 1
@@ -69,7 +70,7 @@ class Book:
 
     def _take(self, sources, rows):
         here = {s.id for s in sources}
-        self.sources = sources
+        self.sources, self.done = sources, True
         self.stands = {k: v for k, v in self.stands.items() if k in here} | rows      # was schon da war, gilt, bis es neu gelesen ist
         self._loaded()
 

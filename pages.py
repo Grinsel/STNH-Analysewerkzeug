@@ -2525,7 +2525,6 @@ class NewsPage:
         self.shown: list[modnews.Change] = []
         self.by_hand = False                                 # hat jemand A oder B selbst gewählt? Sonst gilt die Vorgabe
         self.fresh: tuple[str, str] | None = None            # (Ordner, Version) einer neuen Beta
-        self.only: tuple[str, set[str], set[str]] | None = None      # (worum es geht, Namen, Dateien): nur diese Stellen zeigen
         both = ttk.Frame(page)
         both.pack(fill="x", pady=(0, 6))
         self.drop = standpick.Drop(app, app, self.book)      # klappt über der Seite auf
@@ -2554,10 +2553,6 @@ class NewsPage:
         both.bind("<Unmap>", lambda e: self.drop.shut(), add="+")      # anderer Reiter
         self.lbl_tell = app._wrapped(ttk.Label(self.row_tell, style="Muted.TLabel"))
         self.lbl_tell.pack(side="left", fill="x", expand=True)
-        self.row_only = ttk.Frame(page)                      # nur, wenn man von einem Fall oder Bericht kommt
-        tip(ttk.Button(self.row_only, text="Alles zeigen", style="Small.TButton", command=lambda: self.point("", (), ())), "Zeigt wieder alle Änderungen.").pack(side="right", padx=(8, 0))
-        self.lbl_only = app._wrapped(ttk.Label(self.row_only))
-        self.lbl_only.pack(side="left", fill="x", expand=True)
         self.gone = ttk.Frame(page)                          # nur, wenn es noch nichts zu vergleichen gibt
         ttk.Button(self.gone, text="⚙ Ordner eintragen …", style="Small.TButton", command=lambda: app.show_settings("folders")).pack(side="right", padx=(8, 0))
         self.lbl_gone = app._wrapped(ttk.Label(self.gone, style="Muted.TLabel"))
@@ -2609,8 +2604,7 @@ class NewsPage:
         """Vergleich gehört zu einem anderen Mod-Ordner."""
         self.changes, self.summary, self.by_hand, self.fresh = [], "", False, None
         self.book.forget()
-        self.compared, self.only = None, None
-        self.row_only.pack_forget()
+        self.compared = None
         self.btn_plan.configure(state="disabled")
         self.btn_copy.configure(state="disabled")
         for c in self.pick.values():
@@ -2651,7 +2645,6 @@ class NewsPage:
         before = {side: p.key for side, p in self.pick.items()}
         keep = self.by_hand and all(self.book.by(k) for k, _ in before.values())
         self._put(before if keep else self._usual())
-        self._go_on()
 
     def _put(self, start: dict[str, tuple[str, str]]):
         for side, p in self.pick.items():
@@ -2667,7 +2660,6 @@ class NewsPage:
         if self.drop.of:
             self.drop.fill()
         self._tell()
-        self._go_on()
 
     def pairs(self) -> list[tuple[tuple[str, str], tuple[str, str]]]:
         """[((Ordner, Commit), (Ordner, Commit))]. Bis 1.297.0 stand dort nur der Ordner. Zweimal dasselbe ist kein Paar."""
@@ -2874,7 +2866,6 @@ class NewsPage:
         self.show_need()
         self.fill()
         self.app._set_text(self.txt, text)
-        self._say_only()
         if sides.DEV in (a[0].key, b[0].key):                # davon bleibt nichts auf der Platte, und im Protokoll steht nur, dass verglichen wurde
             self.app._set_busy(False, "Versionsvergleich mit dem Entwicklungsstand fertig.")
             return
@@ -2893,40 +2884,13 @@ class NewsPage:
 
     def fill(self):
         term = self.var_search.get().strip().lower()
-        self.shown = [c for c in self.changes if (c.hint or not self.var_hits.get()) and self._pointed(c) and
+        self.shown = [c for c in self.changes if (c.hint or not self.var_hits.get()) and
                       (not term or term in c.name.lower() or term in c.file.lower())]
         self.shown.sort(key=whatnext.order)
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
             self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
                              values=(tr(whatnext.LEVELS[whatnext.level(c)]), whatnext.about(c), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file))
-
-    # ---------- Von einem Fall, einem Bericht oder einer Fundstelle hierher ----------
-    def point(self, title: str, names=(), files=()):
-        """Nur diese Stellen zeigen. Ohne title wieder alles. Gibt es noch keinen Vergleich, beginnt er mit dem zuletzt benutzten Paar."""
-        self.only = (title, {n.lower() for n in names if n}, {f.replace("\\", "/").lower() for f in files if f}) if title else None
-        self.fill()
-        self._say_only()
-        self._go_on()
-
-    def _go_on(self):
-        """Wer von einem Fall kommt, will das Ergebnis sehen, nicht erst einen Knopf suchen."""
-        if self.only and self.compared is None and not self.app._busy and self._chosen("old") and self._chosen("new") and not self._same():
-            self.run()
-
-    def _pointed(self, c: modnews.Change) -> bool:
-        return not self.only or sides.base(c.name).lower() in self.only[1] or c.file.lower() in self.only[2]
-
-    def _say_only(self):
-        if not self.only:
-            self.row_only.pack_forget()
-            return
-        n = len(self.shown)
-        self.lbl_only.configure(text=followup.join(f"Zu „{self.only[0][:80]}“:", "Klicke auf „▶ A mit B vergleichen“, dann stehen hier die geänderten Stellen." if self.compared is None else f"{n} Stellen sind zwischen A und B geändert. Geändert heißt nicht behoben." if n > 1 else
-                                                   "1 Stelle ist zwischen A und B geändert. Geändert heißt nicht behoben." if n else "Zwischen A und B hat sich an diesen Stellen nichts geändert."))
-        self.row_only.pack(fill="x", pady=(0, 6), after=self.row_tell)
-        if self.shown and self.tree.get_children():
-            self.tree.selection_set("0")
 
     def show(self):
         sel = self.tree.selection()

@@ -16726,5 +16726,149 @@
  "Noch keine Fassung eingetragen": {
   "en": "No version entered yet",
   "fi": "Yhtään versiota ei ole vielä lisätty"
+ },
+ "Mit anderer Fassung vergleichen": {
+  "en": "Compare with another version",
+  "fi": "Vertaa toiseen versioon"
+ },
+ "Vergleicht noch einmal, nur lesend.": {
+  "en": "Compares again, read-only.",
+  "fi": "Vertaa uudelleen, vain lukien."
+ },
+ "Legt einen Punkt mit Nummer und Titel an.": {
+  "en": "Creates one item with number and title.",
+  "fi": "Luo kohdan, jossa on numero ja otsikko."
+ },
+ "Legt den Unterschied als Auftrag in die Fehlersuche. Gefragt wird die KI erst, wenn du dort auf ihren Knopf klickst.": {
+  "en": "Puts the difference into bug search as a task. The AI is only asked once you click its button there.",
+  "fi": "Vie eron virheenhakuun tehtäväksi. Tekoälyltä kysytään vasta, kun napsautat siellä sen painiketta."
+ },
+ "Kopiert die Stellen mit ihren Unterschieden.": {
+  "en": "Copies the places with their differences.",
+  "fi": "Kopioi kohdat eroineen."
+ },
+ "Ändert den Status deines Falls dazu. Ins Repo geht davon nichts.": {
+  "en": "Changes the status of your own case for this. Nothing goes to the repo.",
+  "fi": "Muuttaa oman tapauksesi tilaa. Mitään ei lähde repoon."
+ },
+ "Dazu hast du keinen eigenen Fall.": {
+  "en": "You have no case of your own for this.",
+  "fi": "Sinulla ei ole tähän omaa tapausta."
+ },
+ "Der Unterschied steht jetzt als Auftrag in der Fehlersuche. Gesendet wird erst, wenn du dort auf eine KI klickst.": {
+  "en": "The difference is now in bug search as a task. It is only sent once you click an AI there.",
+  "fi": "Ero on nyt virheenhaussa tehtävänä. Se lähetetään vasta, kun napsautat siellä tekoälyä."
+ },
+ "Die Fassung, zu der gemeldet wurde. Liegt sie nicht auf deinem PC, wähle hier eine andere.": {
+  "en": "The version that was reported. If it is not on your PC, choose another one here.",
+  "fi": "Versio, josta ilmoitettiin. Jos sitä ei ole koneellasi, valitse tästä jokin muu."
+ },
+ "Mit dieser Fassung wird verglichen. Voreingestellt ist die neueste.": {
+  "en": "It is compared with this version. The newest one is preset.",
+  "fi": "Vertailu tehdään tähän versioon. Oletuksena on uusin."
+ },
+ "Damals": {
+  "en": "Then",
+  "fi": "Silloin"
+ },
+ "Jetzt": {
+  "en": "Now",
+  "fi": "Nyt"
+ },
+ "Damals:": {
+  "en": "Then:",
+  "fi": "Silloin:"
+ },
+ "gegen": {
+  "en": "against",
+  "fi": "vastaan"
+ },
+ "Gemeldet zu:": {
+  "en": "Reported for:",
+  "fi": "Ilmoitettu versiosta:"
+ },
+ "Einen Moment, die Fassungen werden gelesen …": {
+  "en": "One moment, the versions are being read …",
+  "fi": "Hetkinen, versioita luetaan …"
+ },
+ "Es ist noch keine Fassung eingetragen.": {
+  "en": "No version has been entered yet.",
+  "fi": "Yhtään versiota ei ole vielä lisätty."
+ },
+ "Das geht unter ⚙ Einstellungen, „Ordner“.": {
+  "en": "You can do that under ⚙ Settings, “Folders”.",
+  "fi": "Sen voi tehdä kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Such in der Fehlersuche nach einem Wort daraus. Mit Rechtsklick auf einen Treffer kommst du wieder hierher.": {
+  "en": "Search for a word from it in bug search. A right-click on a hit brings you back here.",
+  "fi": "Hae virheenhaussa jotakin sen sanaa. Osuman hiiren oikea painike tuo sinut takaisin tänne."
+ },
+ "Die gemeldete Fassung {} liegt nicht auf deinem PC.": {
+  "en": "The reported version {} is not on your PC.",
+  "fi": "Ilmoitettua versiota {} ei ole koneellasi."
+ },
+ "Wähle bei „Gemeldet zu“ eine andere, die ihr nahe kommt.": {
+  "en": "Choose another one close to it at “Reported for”.",
+  "fi": "Valitse kohdassa ”Ilmoitettu versiosta” jokin sitä lähellä oleva."
+ },
+ "Beide Seiten sind derselbe Stand.": {
+  "en": "Both sides are the same version.",
+  "fi": "Molemmat puolet ovat sama versio."
+ },
+ "Eine neuere Fassung ist nicht da. Wähle auf einer Seite eine andere.": {
+  "en": "There is no newer version here. Choose another one on either side.",
+  "fi": "Uudempaa versiota ei ole täällä. Valitse toiselle puolelle jokin muu."
+ },
+ "Keine der genannten Stellen gibt es in diesen beiden Fassungen.": {
+  "en": "None of the named places exist in these two versions.",
+  "fi": "Mitään mainituista kohdista ei ole näissä kahdessa versiossa."
+ },
+ "Such in der Fehlersuche nach einem Wort aus dem Bericht. Mit Rechtsklick auf einen Treffer kommst du wieder hierher.": {
+  "en": "Search for a word from the report in bug search. A right-click on a hit brings you back here.",
+  "fi": "Hae virheenhaussa jotakin raportin sanaa. Osuman hiiren oikea painike tuo sinut takaisin tänne."
+ },
+ "Die genannten Stellen sind unverändert.": {
+  "en": "The named places are unchanged.",
+  "fi": "Mainitut kohdat ovat ennallaan."
+ },
+ "Ob der Fehler weg ist, zeigt nur das Spiel.": {
+  "en": "Only the game shows whether the bug is gone.",
+  "fi": "Vain peli näyttää, onko virhe poissa."
+ },
+ "Der Fehler ist wahrscheinlich noch da.": {
+  "en": "The bug is probably still there.",
+  "fi": "Virhe on luultavasti yhä olemassa."
+ },
+ "◐ Status ändern": {
+  "en": "◐ Change status",
+  "fi": "◐ Muuta tilaa"
+ },
+ "🤖 An KI geben": {
+  "en": "🤖 Give to AI",
+  "fi": "🤖 Anna tekoälylle"
+ },
+ "Stelle": {
+  "en": "Place",
+  "fi": "Kohta"
+ },
+ "{} von {} Stellen geändert": {
+  "en": "{} of {} places changed",
+  "fi": "{}/{} kohtaa muuttunut"
+ },
+ "Der Vergleich enthält Angaben aus dem Entwicklungsstand, die nicht jeder sehen darf.\n\nBitte nur dort einfügen, wo das alle wissen dürfen, nicht in einem öffentlichen Kanal. Trotzdem kopieren?": {
+  "en": "The comparison contains details from the development state that not everyone may see.\n\nPlease only paste it where everyone is allowed to know, not in a public channel. Copy anyway?",
+  "fi": "Vertailu sisältää tietoja kehitysversiosta, joita kaikki eivät saa nähdä.\n\nLiitä se vain sinne, missä kaikki saavat tietää, ei julkiselle kanavalle. Kopioidaanko silti?"
+ },
+ "Seit der gemeldeten Fassung haben sich diese Stellen geändert. Ist der Fehler damit behoben?": {
+  "en": "These places have changed since the reported version. Does that fix the bug?",
+  "fi": "Nämä kohdat ovat muuttuneet ilmoitetun version jälkeen. Korjaako se virheen?"
+ },
+ "Und jetzt?": {
+  "en": "What now?",
+  "fi": "Entä nyt?"
+ },
+ "Gibt es hier nicht.": {
+  "en": "Does not exist here.",
+  "fi": "Ei ole täällä."
  }
 }

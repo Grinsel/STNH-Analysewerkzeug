@@ -55,6 +55,7 @@ import cloud
 import codexcli
 import cited
 import column
+import comparewin
 import costs
 import crash
 import digest
@@ -134,7 +135,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.298.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.299.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -3158,11 +3159,9 @@ class App(tk.Tk):
 
     COMPARE = "↔ Mit anderer Fassung vergleichen"
 
-    def compare_at(self, title: str, names=(), files=()):
-        """Zu „Mod-Versionen“, dort stehen nur die Änderungen an diesen Stellen. A und B sind die zuletzt benutzten."""
-        self.main.select(self.page_news)
-        self.lift()
-        self.news_page.point(title, names, files)
+    def compare_at(self, title: str, names=(), files=(), **more) -> comparewin.Window:
+        """Diese Stellen in einem eigenen Fenster: damals und jetzt."""
+        return comparewin.Window(self, title, names, files, **more)
 
     def show_place(self, file: str, line: int, name: str = ""):
         """Eine Stelle im Skript der Mod in der Fehlersuche zeigen, nur zum Lesen. Der offene Fall ändert sich nicht."""

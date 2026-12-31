@@ -139,7 +139,7 @@ def reports(app, tree, of, compare: bool = False) -> None:
             m.add_command(label=tr(f"↗ Bericht #{no} öffnen"), command=lambda no=no: postlink.report(app, no))
             m.add_command(label=tr(f"↗ Bericht #{no} auf GitHub öffnen"), command=lambda no=no: postlink.report(app, no, True))
             if compare and (names := next((v.get("names") for v in app.repo.links.values() if v["no"] == no), ())):
-                m.add_command(label=tr(app.COMPARE), command=lambda no=no, title=title, names=names: app.compare_at(f"#{no} {title or ''}".strip(), names))
+                m.add_command(label=tr(app.COMPARE), command=lambda no=no, title=title, names=names: app.compare_at(title or "", names, no=no))
         if got:
             m.add_separator()
     tree.bind("<Double-1>", double, add="+")

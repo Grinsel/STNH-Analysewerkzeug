@@ -90,7 +90,7 @@ def mentioned(side, names: set[str], say=lambda m: None) -> set[str]:
 class Judge:
     def __init__(self, sources: list[sides.Source], mine: tuple[sides.Source, sides.Stand], instead: tuple[sides.Source, sides.Stand] | None = None, say=lambda m: None, stop=lambda: False):
         self.sources, self.mine, self.instead, self.say, self.stop = sources, mine, instead, say, stop
-        self._stands, self._seen, self._sides = {}, {}, {}
+        self._stands, self._seen, self._all, self._sides = {}, {}, {}, {}
 
     def stands(self, s: sides.Source) -> list[sides.Stand]:
         if s.id not in self._stands:
@@ -108,12 +108,18 @@ class Judge:
         key = a[0].id, a[1].sha
         if key not in self._seen:
             by: dict[str, list[modnews.Change]] = {}
+            every = self._all[key] = []
             if key != (self.mine[0].id, self.mine[1].sha):
                 for c in modnews.between(self.side(a), self.side(self.mine), self.say)[0]:
                     if c.state != "nur Kommentare/Leerzeichen" and c.kind != "Datei":
                         by.setdefault(sides.base(c.name).lower(), []).append(c)
+                        every.append(c)
             self._seen[key] = by
         return self._seen[key]
+
+    def all_of(self, a: tuple) -> list[modnews.Change]:
+        self.changes(a)
+        return self._all[a[0].id, a[1].sha]
 
     def many(self, rows: list[dict], done=lambda r: None) -> list[Result]:
         out, wait = [], []

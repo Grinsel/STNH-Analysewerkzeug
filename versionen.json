@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.299.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„↔ Mit anderer Fassung vergleichen“ und „Noch aktuell? …“ öffnen jetzt dasselbe große Fenster: links die Stellen, die ein Bericht nennt, rechts „Damals“ und „Jetzt“ nebeneinander, Änderungen farbig und mit Zeichen.",
+   "Von dort geht es gleich weiter: in den Testplan, zum Status deines Falls, als Auftrag an die KI oder in die Zwischenablage. Ist ein Entwicklungsstand beteiligt, geht nichts an eine KI."
+  ],
+  "en": [
+   "“↔ Compare with another version” and “Still current? …” now open the same large window: on the left the places a report names, on the right “Then” and “Now” side by side, changes in colour and with signs.",
+   "You can go straight on from there: to the test plan, to the status of your case, as a task for the AI or to the clipboard. If a development state is involved, nothing goes to an AI."
+  ],
+  "fi": [
+   "”↔ Vertaa toiseen versioon” ja ”Vieläkö ajankohtainen? …” avaavat nyt saman suuren ikkunan: vasemmalla raportin mainitsemat kohdat, oikealla ”Silloin” ja ”Nyt” vierekkäin, muutokset väreillä ja merkeillä.",
+   "Siitä pääsee suoraan eteenpäin: testisuunnitelmaan, oman tapauksesi tilaan, tehtäväksi tekoälylle tai leikepöydälle. Jos mukana on kehitysversio, mitään ei lähde tekoälylle."
+  ]
+ },
+ {
   "version": "1.298.0",
   "datum": "31.12.2026",
   "de": [

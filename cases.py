@@ -284,6 +284,14 @@ def select(known: list[Case], status: str, text: str = "", archive: bool = True,
             and all(w in f"{c.title} {c.forum} {' '.join(c.tags)} {' '.join(c.names.values())} {c.id}".lower() for w in words)]
 
 
+def told_version(f: Path) -> str:
+    """Mod-Version, zu der dieser Fall gemeldet wurde."""
+    try:
+        return str(json.loads(f.read_text(encoding="utf-8")).get("bugreport", {}).get("vars", {}).get("mod_version") or "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
 def write_fields(f: Path, **fields) -> bool:
     """Einzelne Angaben (Status, Nachtest) eines nicht geöffneten Falls ändern, alles andere bleibt."""
     try:

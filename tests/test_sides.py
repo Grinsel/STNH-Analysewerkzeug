@@ -488,19 +488,6 @@ class InTheTool(Temp, AppCase):
         page.swap()
         self.assertNotIn("neuer", page.lbl_tell.cget("text"))
 
-    def test_from_a_case_straight_to_its_places(self):
-        app = self.app
-        page = self.open(public=fill(self.d / "a", "alt"), beta=fill(self.d / "b", "neu", {"common/buildings/n.txt": "added = { }\n"}))
-        app.compare_at("Mein Fall", ("sth_a.1",))
-        self.wait(lambda: page.compared and not app._busy)
-        self.assertEqual([c.name for c in page.shown], ["STH_a.1"])
-        self.assertIn("Mein Fall", page.lbl_only.cget("text"))
-        self.assertIn("nicht behoben", page.lbl_only.cget("text"))
-        app.compare_at("Anderer", ("sth_z.9",))
-        self.assertIn("nichts geändert", page.lbl_only.cget("text"))
-        page.point("")
-        self.assertEqual((len(page.shown), page.row_only.winfo_manager()), (len(page.changes), ""))
-
 
 if __name__ == "__main__":
     unittest.main()

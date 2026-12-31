@@ -518,7 +518,7 @@ class Window(tk.Toplevel):
         self.talk.configure(height=6)
         self.lost = vanished.Page(self.parts["lost"].page, app, self.settled_)
         self.lost.pack(fill="both", expand=True)
-        self.new.table.extra = lambda m, row: (r := next((r for r in self.data.new if str(r["number"]) == row), None)) and (got := names(r)) and m.add_command(label=tr(app.COMPARE), command=lambda: app.compare_at(f"#{r['number']} {online.title(r)}", got))
+        self.new.table.extra = lambda m, row: (r := next((r for r in self.data.new if str(r["number"]) == row), None)) and (got := names(r)) and m.add_command(label=tr(app.COMPARE), command=lambda: app.compare_at(online.title(r), got, no=r["number"], parent=self, get=lambda: (self.rows, "")))
         for t in (self.new, self.newer, self.differs, self.ahead, self.only, self.talk):
             t.log_ids = True                                 # Titel und Namen der Melder bleiben aus dem Protokoll
             t.bind("<<TreeviewSelect>>", lambda e: self.look())
@@ -699,6 +699,8 @@ class Window(tk.Toplevel):
     # ---------- Neu im Repo ----------
     def still(self, numbers: list[int] | None):
         import uptodate
+        if numbers and len(numbers) == 1:
+            return self.app.compare_at("", no=numbers[0], parent=self, get=lambda: (self.rows, ""))
         return uptodate.Window(self.app, self, numbers, lambda: (self.rows, ""))      # schon geladen, noch einmal muss es nicht sein
 
     def take(self):
