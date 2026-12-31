@@ -127,7 +127,7 @@ class Strip(flow.Calm, ttk.Frame):
             lbl.configure(takefocus=int(page == now))
             lbl.place(x=starts[n], y=0, width=wide[n], height=high)
         self._seen = pages, wide, gap
-        if int(float(str(self.cget("height")))) != high:
+        if self.winfo_pixels(self.cget("height")) != high:
             self.configure(height=high)
 
     def show_active(self) -> None:

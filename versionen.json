@@ -37,17 +37,20 @@
   "de": [
    "Neuer Kopf: links Mod und Fassung, rechts Suche, Rolle mit Stufe, Anleitung und Einstellungen. Die Zeile darunter fällt weg, der Inhalt beginnt höher.",
    "Die Suche oben findet jede Funktion und deine Fälle, auch mit anderen Wörtern. Ein Klick führt direkt hin.",
-   "Modell und Benchmarks stehen jetzt dort, wo die lokale KI benutzt wird, Benchmarks auch in den Einstellungen unter „KI“. Der Testplan liegt unter „Testen“."
+   "Modell und Benchmarks stehen jetzt dort, wo die lokale KI benutzt wird, Benchmarks auch in den Einstellungen unter „KI“. Der Testplan liegt unter „Testen“.",
+   "Behoben: Mit dem neuen Python 3.14 konnte „Mehrere Entwürfe analysieren“ melden, nichts sei fertig, obwohl die Ergebnisse da waren."
   ],
   "en": [
    "New header: mod and version on the left, search, role with level, guide and settings on the right. The row below is gone, the content starts higher.",
    "The search at the top finds every function and your cases, also by other words. A click takes you straight there.",
-   "Model and benchmarks are now where the local AI is used, benchmarks also in the settings under “AI”. The test plan is under “Test”."
+   "Model and benchmarks are now where the local AI is used, benchmarks also in the settings under “AI”. The test plan is under “Test”.",
+   "Fixed: with the new Python 3.14, analysing several drafts could say nothing was done although the results were there."
   ],
   "fi": [
    "Uusi yläpalkki: vasemmalla modi ja versio, oikealla haku, rooli ja taso, ohje ja asetukset. Alempi rivi poistui, sisältö alkaa ylempää.",
    "Ylhäällä oleva haku löytää kaikki toiminnot ja tapauksesi, myös muilla sanoilla. Napsautus vie suoraan perille.",
-   "Malli ja vertailutestit ovat nyt siellä, missä paikallista tekoälyä käytetään, vertailutestit myös asetuksissa. Testisuunnitelma on kohdassa ”Testaa”."
+   "Malli ja vertailutestit ovat nyt siellä, missä paikallista tekoälyä käytetään, vertailutestit myös asetuksissa. Testisuunnitelma on kohdassa ”Testaa”.",
+   "Korjattu: uudella Python 3.14:llä usean luonnoksen analysointi saattoi ilmoittaa, ettei mitään ole valmiina, vaikka tulokset olivat olemassa."
   ]
  },
  {
