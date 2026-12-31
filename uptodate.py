@@ -246,16 +246,17 @@ class Window(tk.Toplevel):
         for key, box in self.boxes.items():
             box.configure(values=labels if key == "mine" else [tr("nichts, dann nicht vergleichen"), *labels])
         at = lambda k: next((n for n, s in enumerate(sources) if s.id == k), None)
+        used = at(modlist.locate.key(self.app.cfg.get("mod_root") or "?"))      # die, aus der berichtet wird, nicht irgendein neuerer Arbeitsstand
         if sources:
-            self.boxes["mine"].current(n if (n := at(last.get("mine"))) is not None else 0)
+            self.boxes["mine"].current(n if (n := at(last.get("mine"))) is not None else used or 0)
             shop = next((n for n, s in enumerate(sources) if s.key == sides.WORKSHOP), None)
             self.boxes["instead"].current(0 if last.get("instead") == "" else (n if (n := at(last.get("instead"))) is not None else shop if shop is not None else -1) + 1)
         for r in self.rows:
             self.tree.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), ", ".join(online.text(t, 30) for t in r.get("tags") or () if isinstance(t, str) and t != "Bug"), online.text(r.get("mod_version"), 30) or "–", ""))
         self.lbl.configure(text=why or ("Es ist noch keine Fassung eingetragen. Das geht unter ⚙ Einstellungen, „Ordner“." if not sources else "Diese Berichte gibt es im Repo nicht oder noch nicht." if not self.rows else ""))
         self.look()
-        if self.newest and (n := at(modlist.locate.key(self.app.cfg.get("mod_root") or "?"))) is not None:
-            self.boxes["mine"].current(n)
+        if self.newest and used is not None:
+            self.boxes["mine"].current(used)
         if self.rows and sources and (self.numbers is not None or self.newest):      # wer von einem Bericht kommt, will gleich das Ergebnis sehen
             self.run()
 
