@@ -303,10 +303,11 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 - **Im Repo gelöscht** erscheint, wenn es einen deiner Berichte dort nicht mehr gibt. Wähle je Fall **Vom Bericht lösen**, **Neu melden …**, **So lassen** oder **🗑 Fall in den Papierkorb …**. Von selbst ändert sich nichts, und an gelöschte Berichte geht nichts mehr hinaus. Nach dem Lösen fragt das Werkzeug, ob auch der Fall in den Papierkorb soll.
 - Danach zeigen in „Meldungen“ die Spalten **Repo-Nr.** und **Von**, was dort steht. Der Name bleibt in dieser Liste, er kommt in keinen Fall, kein Paket und keine Anfrage an eine KI. Kennt das Repo ein Event schon, steht das im Bugreport unter der Ampel.
 - Beim Start und danach alle 30 Minuten sieht das Werkzeug von selbst nach, nur lesend. Dann steht am Knopf eine Zahl. Unter **⚙ Einstellungen** → **Meldungen** schaltest du das ab (**Beim Start nach neuen Meldungen sehen**) oder änderst den Abstand (**Danach wieder nachsehen, alle**). In deine Fälle kommt erst etwas, wenn du klickst.
+- Für Entwickler: Öffnest du einen Bericht, der noch auf „Offen“ steht, kann er im Berichte-Repo von selbst auf „Angesehen“ stehen, für alle zu sehen. Beim ersten Mal fragt das Werkzeug. Danach steht jedes Mal **↩ Rückgängig** da, und unter **⚙ Einstellungen** → **Meldungen** gibt es einen Schalter. 👀 zeigt in „Meldungen“ und beim Abgleichen, was schon jemand aus dem Team angesehen hat.
 
 ### Ist ein Bericht noch aktuell?
 
-**Noch aktuell? …** vergleicht die Fassung, zu der gemeldet wurde, mit deiner. Haben sich die Stellen geändert, die der Bericht nennt? Den Knopf gibt es beim Abgleichen, im Testpool und mit einem Rechtsklick auf Fälle mit Bericht. Es ist nur ein Vergleich, ohne KI, und das Ergebnis bleibt auf deinem PC. Geändert heißt nicht behoben: Ob ein Fehler wirklich weg ist, zeigt nur das Spiel, dafür gibt es **✅ In den Testplan**. Für Entwickler: **Alle offenen gegen meine Fassung prüfen …** im Fenster zum Abgleichen macht das für alle offenen Berichte auf einmal, auch für nicht geholte und ganz ohne Beta. Liegt die gemeldete Fassung nicht auf deinem PC, nimmt das Werkzeug eine andere und schreibt es dazu.
+**Noch aktuell? …** zeigt in einem großen Fenster, ob sich die Stellen geändert haben, die ein Bericht nennt: links die Stellen, rechts „Damals“ und „Jetzt“ nebeneinander, Änderungen farbig und mit Zeichen. Den Knopf gibt es beim Abgleichen, im Testpool und mit einem Rechtsklick auf Fälle mit Bericht. An Fällen ohne Bericht und an Fundstellen heißt derselbe Weg **↔ Mit anderer Fassung vergleichen**. Es ist nur ein Vergleich, ohne KI, und das Ergebnis bleibt auf deinem PC. Geändert heißt nicht behoben: Ob ein Fehler wirklich weg ist, zeigt nur das Spiel, dafür gibt es **✅ In den Testplan**. Liegt die gemeldete Fassung nicht auf deinem PC, wählst du oben eine andere. Kommt eine neue Beta, bietet ein Streifen oben im Fenster an, alle offenen Berichte auf einmal zu prüfen. Von Hand geht das beim Abgleichen mit **Welche Berichte betrifft die neue Beta? …**, auch für nicht geholte Berichte.
 
 ### Einen Fall holen
 
@@ -318,10 +319,10 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 
 ## 11. Mod-Versionen
 
-Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. **A** und **B** sind zwei beliebige aus deiner Liste in den Einstellungen, tippe einen Teil von Name, Version oder Datum zum Suchen. **▶ A mit B vergleichen** zeigt, was in B anders ist als in A, nur lesend. **⇄ Tauschen** dreht beide um, **🕘 Zuletzt** holt ein früheres Paar zurück. Eine Beta braucht es dafür nicht.
+Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. Für **A** und **B** gibt es je eine Auswahl, sie klappt eine Liste auf: alle Fassungen aus deinen Einstellungen, darunter ihre Stände mit Version und Datum. Oben tippst du einen Teil von Name, Version oder Datum zum Suchen. **▶ A mit B vergleichen** zeigt, was in B anders ist als in A, nur lesend. **⇄ Tauschen** dreht beide um, **🕘 Zuletzt** holt ein früheres Paar zurück. Eine Beta braucht es dafür nicht.
 
-- Hat eine Quelle einen Git-Verlauf, stehen ihre letzten Stände in der Auswahl, auch die von anderen Zweigen. Ohne Git gibt es dort nur den Ordner, wie er jetzt ist, und das Werkzeug vergleicht Datei für Datei.
-- Ist A neuer als B, sagt das Werkzeug es, hält dich aber nicht auf. Steht dort nichts zur Auswahl, führt **⚙ Ordner eintragen …** zur Liste. Mit einem Rechtsklick auf einen Fall, einen Bericht oder eine Fundstelle führt **↔ Mit anderer Fassung vergleichen** gleich zu den Änderungen an diesen Stellen.
+- Hat ein Ordner einen Git-Verlauf, stehen seine letzten fünf Stände in der Liste, **Ältere zeigen …** zeigt mehr. Ist eine neue Beta da, steht sie von selbst gegen die, die du schon kennst. Hast du im Ordner selbst etwas geändert, steht er als „mit eigenen Änderungen“ dabei. Ohne Git gibt es nur den Ordner, und das Werkzeug vergleicht Datei für Datei.
+- Ist A neuer als B, sagt das Werkzeug es, hält dich aber nicht auf. Sind beide gleich, ist der Knopf grau. Steht dort nichts zur Auswahl, führt **⚙ Ordner eintragen …** zur Liste.
 - **📋 Zusammenfassung …** kopiert eine kurze Fassung auf Englisch, zum Beispiel für Discord: was neu ist, was laut Status behoben ist und was es bisher nur in der Entwicklung gibt. Ist eine Seite nicht öffentlich, fragt das Werkzeug vorher.
 - Berichte aus dem Berichte-Repo, die eine geänderte Stelle nennen, stehen mit Nummer dabei. Geändert heißt nicht behoben, das sagt nur der Status.
 - Verglichen wird nach Events, Skriptobjekten und Textschlüsseln, nicht nach Zeilen. Klick zeigt alt und neu.
@@ -374,6 +375,12 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 - **→ Entwurf anlegen** macht daraus einen Fall in „Meldungen“. Der offene Fall bleibt, wie er ist.
 
 Abschalten: Haken **Nach dem Spielen zeigen** im Fenster oder **Übersicht nach dem Spielen** unter **⚙ Einstellungen**. Im Anfänger-Modus erscheint sie nicht. Am Spiel ändert das Werkzeug nichts, es sieht nur nach, ob es läuft.
+
+### Spiel-Logs und Partien
+
+Stellaris leert `game.log` und `error.log` bei jedem Start. Das Werkzeug sichert beide nach dem Spielen gepackt im Ordner `spiellogs`, je Partie ein Ordner. Lief es nicht, holt es das beim nächsten Start nach. Unter **⚙ Einstellungen** → **Spiel-Logs** schaltest du das ab, oder mit **Logs auch im Hintergrund sichern** auch bei geschlossenem Werkzeug an. Dort liest du auch die Sicherungen der alten Skripte ein. Die Logs bleiben auf deinem PC, denn darin stehen Namen von Mitspielern. **🎮 Partien …** im Reiter Log-Fehler zeigt je Partie, welche Jahre du wann gespielt hast. Hast du einen älteren Spielstand geladen, sind die verworfenen Jahre gestrichelt und zählen nirgends mit. War es nur ein kurzer Blick in einen alten Stand, fragt das Werkzeug, was gilt.
+
+Darunter steht, wie viele Sekunden ein Spieljahr gebraucht hat und ab wann es länger dauert. Das ist ein Hinweis, keine Ursache: Pausen und eine andere Geschwindigkeit stehen nicht im Log. Zwei Partien lassen sich nebeneinanderlegen. Punkte auf der Zeitleiste sind Fälle, die du beim Spielen angelegt hast, und zu den Meldungen aus dem `error.log` steht das Spieldatum. **📊 Im Log-Analyzer öffnen** öffnet die Partie im Browser, mit Wirtschaft, Kriegen, Ranglisten und Karte. Dieser Teil stammt von Grinsel und braucht kein Internet. Bevölkerung und Reiche stehen nur dabei, wenn das Mitschreiben im Spiel an ist: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Einstellungen
 

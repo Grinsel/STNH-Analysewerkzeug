@@ -31,7 +31,7 @@ En el primer inicio ves tres tarjetas:
 
 Puedes cambiar cuando quieras y tu informe se conserva: **Más funciones …**, arriba a la derecha, te lleva a Avanzado, y allí **Nivel:** te trae de vuelta.
 
-La herramienta busca sola el mod y Stellaris. Si no los encuentra, arriba aparece **Elegir carpeta …**. Si no está claro qué carpeta es cuál, las muestra todas y pregunta. Si tienes las dos ediciones del mod, te pregunta cuál juegas: **Beta** o **Versión pública (Steam Workshop)**.
+La herramienta busca sola el mod y Stellaris, nunca te pide una carpeta. Toma la versión que está activada en el launcher de Stellaris; si no, la beta; si no, la del Steam Workshop. Si no está claro qué es tu carpeta, pregunta una vez, con dos botones: **Del Steam Workshop** o **Beta del equipo**. Si falta STNH por completo, suscríbete al mod en el Steam Workshop y después haz clic en **↻ Buscar de nuevo**. En el informe de error, la versión figura en «Mod Edition».
 
 ## 3. Tu primer informe
 

@@ -1,6 +1,6 @@
 # Neununddreißigste Runde
 
-Status: offen
+Status: umgesetzt, wartet auf Übernahme
 Reihenfolge: zuerst G308 bis G314 aus dem Test von Runde 38, danach G300 und G302 bis G307. Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock), aus dem Test von Runde 38
@@ -192,3 +192,166 @@ Tests bitte mit zwei Seiten auf demselben Repo, mit langsamem Lesen und mit eine
 ### Zum Schluss
 
 - Nächste freie Nummer: G315.
+
+## 2026-12-31 · Claude (für Grinsel), erster Teil: G308 bis G314
+
+Damit der Fehler bei A und B schnell weg ist, kommt die Runde in zwei Teilen. Das hier sind acht Pull Requests, bitte der Reihe nach. Am Ende steht 1.303.0. G300 und G302 bis G307 folgen in einem zweiten Paket.
+
+### G308, A und B (1.297.1)
+
+Alle fünf Ursachen stimmten, danke für die genaue Suche.
+
+- **a)** Die Liste der Git-Pakete wird erst fertig gebaut und dann eingesetzt, mit Sperre. Je Ordner wird der Verlauf nur einmal gelesen, das Ergebnis gilt für beide Seiten. Fehlt schon der erste Commit, ist das jetzt ein Problem und kein kurzer Verlauf.
+- Dazu gefunden: Kommt während der Laufzeit etwas durch einen Pull dazu, sah das Werkzeug neue Pakete bisher erst nach einem Neustart.
+- **b)** Gemerkt wird der Stand selbst. Solange der Verlauf noch gelesen wird, lässt sich nichts vergleichen.
+- **c)** Das Paar merkt sich den Commit mit. Alte Einträge mit zweimal demselben Ordner zählen nicht mehr.
+- **d)** Angeboten wird nur, wo `common` und `events` liegen, und nur der Zweig, der gerade gilt.
+- **e)** Schlüssel ist der Commit.
+- Tests: zwei Threads auf einem Repo mit langsamem Lesen, beide Seiten im selben Ordner, ein Pull dazwischen, ein Zweig ohne die Mod.
+
+### G309, eine Auswahl je Seite (1.298.0)
+
+![Auswahl](bilder/runde39_auswahl.png)
+
+- Wie im Entwurf, mit fünf Ständen je Ordner, „Ältere zeigen …“ und für Entwickler „Andere Zweige zeigen …“.
+- **Ob der Ordner eigene Änderungen hat,** prüft das Werkzeug wie Git: Größe und Zeit aus dem Index, gelesen wird nur, was danach anders sein könnte. Andere Zeilenenden zählen nicht.
+- **Eine Abweichung:** Nach einem Pull steht A auf der Beta, die man schon kannte, nicht immer auf der vorigen. Kommen drei Stände auf einmal, siehst du so alle Änderungen und nicht nur die letzte.
+
+### G310, das große Fenster (1.299.0)
+
+![Damals und Jetzt](bilder/runde39_vergleich.png)
+
+- Es prüft gleich beim Öffnen und nach jeder neuen Wahl. Beide Texte rollen zusammen.
+- „Status ändern“ betrifft deinen eigenen Fall. Ins Repo geht davon nichts.
+- „An KI geben“ legt den Unterschied als Auftrag in die Fehlersuche. Gefragt wird die KI erst, wenn man dort auf ihren Knopf klickt.
+- In den Testplan kommen nur Nummer und Titel.
+- Der alte Weg über den Reiter „Mod-Versionen“ ist dafür entfallen.
+
+### G311, nach einer neuen Beta (1.300.0)
+
+- **Name: „Welche Berichte betrifft die neue Beta? …“**, ohne Beta „… die neue Fassung? …“. „Behoben“ hätte zu viel versprochen, „betrifft“ stimmt und ist genauso klar.
+- Das Angebot steht als Streifen oben im Fenster, einmal je Fassung. Anfänger sehen es nicht.
+
+### G312, Ordner und Anfänger (1.301.0)
+
+- Das Fenster lässt sich ziehen, die Tabelle rollt zur Seite. Lange Pfade zeigen ihr Ende, der ganze steht im Hinweis.
+- Anfänger werden nie nach einem Ordner gefragt, auch nicht nach dem von Stellaris. Was im Launcher eingeschaltet ist, steht in dessen `dlc_load.json`.
+- **Sieht ein Ordner nach dem Entwicklungsstand aus, wird er Anfängern gar nicht erst angeboten.** Sonst könnte jemand ihn versehentlich „Beta vom Team“ nennen.
+
+### G313, Hauptfenster ziehen (1.301.1)
+
+- Deine Idee trägt: Beim Ziehen folgt zuerst nur der Rahmen, der Inhalt ordnet sich, sobald die Maus kurz ruht, und dazwischen in Abständen, die der Rechner schafft. Ein einzelner Größenwechsel wirkt sofort. Das gilt für alle Reiter auf einmal (`flow.Hold`).
+- Gemessen auf GitHub unter Windows, Vergrößerung 2,472, mit 120 Fällen und gefülltem Bericht, dreimal 30 Schritte. Mittel je Runde und Zahl der Neuordnungen über alle drei Runden:
+
+| Reiter | vorher | nachher | geordnet |
+|---|---|---|---|
+| Bugreport | 18,6 s | 6,0 s | 14 statt 90 |
+| Fehlersuche | 9,6 s | 4,8 s | 19 statt 90 |
+| Mod-Versionen | 5,8 s | 4,0 s | 31 statt 90 |
+| Meldungen | 5,3 s | 3,5 s | 25 statt 90 |
+
+- Ein Schritt ohne Neuordnung kostet dort rund 0,1 s, das ist das Zeichnen des Fensters selbst. Der einzelne schlimmste Schritt bleibt ähnlich wie vorher, er kommt nur viel seltener.
+- `_follow` sammelt jetzt mehrere Meldungen zu einer.
+- **Dabei gefunden und behoben:** Bei bestimmten Größen kam und ging ein Rollbalken ohne Ende, das Fenster flackerte und reagierte kaum. Die Bremse dagegen griff nur auf schnellen Rechnern. Das betraf jedes Fenster mit `flow.Scroll`, zum Beispiel das Abgleichen, und kann auch hinter früheren Hängern stecken.
+
+### G314, Kleines (1.302.0)
+
+- **Langes Drücken:** Windows macht daraus einen Rechtsklick und meldet die linke Taste gar nicht erst. Darauf hört das Werkzeug jetzt. Mit der Maus zeigt ein Rechtsklick den Hinweis dadurch auch.
+- **Übung:** Einstellungen, „Wartung“, „🎓 Übung öffnen …“. Sie läuft in einem eigenen Ordner, der beim Schließen verschwindet. Die echten Fälle kann sie gar nicht erreichen, ein Test prüft das.
+- „🔄 Abgleichen“ ist farbig, die Zahl steht wie bisher daran. Reiter haben je einen Satz, „Fall“ erscheint im Testplan nur bei Bedarf.
+
+### Neue Knopfnamen für deine Webseite
+
+„Ältere zeigen …“, „Andere Zweige zeigen …“, „Welche Berichte betrifft die neue Beta? …“, „↔ Genau ansehen …“, „◐ Status ändern“, „🤖 An KI geben“, „🎓 Übung öffnen …“, „↻ Noch einmal suchen“. **Entfallen:** „Stand von A“, „Stand von B“, „Alle offenen gegen meine Fassung prüfen …“ und bei Anfängern „Ordner wählen …“.
+
+### Was Spock bitte testet
+
+1. Mod-Versionen öffnen: Stehen links und rechts zwei verschiedene Stände der Beta, und passt das Datum nach einem Pull?
+2. Rechtsklick auf einen Fall mit Bericht, „Noch aktuell? …“.
+3. Einstellungen, „Ordner“: größer ziehen.
+4. Hauptfenster schnell größer ziehen, am besten im Bugreport.
+5. Mit dem Finger lange auf einen Knopf drücken.
+6. Die Übung zum Abgleichen einmal durchklicken.
+
+### Nicht echt geprüft
+
+Ein echter Touchscreen und der erste Start als Anfänger auf einem frischen PC. Beides läuft nur in Tests. Die Übersetzungen hat kein Muttersprachler gelesen.
+
+## 2026-12-31 · Claude (für Grinsel), zweiter Teil: G300 und G302 bis G307
+
+Sieben Pull Requests, sie bauen auf dem ersten Teil auf. Am Ende steht 1.309.0. G303 und G304 kommen zusammen, weil sie sich ein Fenster teilen.
+
+### Zuerst die Antwort auf deine Frage zu `script_profiling.log`
+
+**Es ist ein Konsolenbefehl: `script_profiler`.** Einmal eingeben startet die Messung, ein zweites Mal schreibt sie nach `script_profiling.log` und `script_profiling_summary.log`. Gefunden in den Texten von `stellaris.exe` 4.6.2 („Script Profiler started, use script_profiler command again to dump results“). Im Netz steht dazu fast nichts.
+
+- Das Werkzeug sichert beide Dateien mit der Partie und zeigt die Zusammenfassung so, wie sie ist. **Den Aufbau kenne ich nicht**, denn dafür müsste jemand spielen.
+- **Bitte an Spock:** einmal ein Jahr damit laufen lassen und die beiden Dateien ansehen. Beschreibst du mir den Aufbau, ohne Namen, baue ich eine richtige Tabelle daraus. Das wäre der beste Beleg überhaupt.
+
+### G302, Spiel-Logs sichern (1.304.0)
+
+- `gamelogs.py` und `logkeeper.py`, Einstellungen „Spiel-Logs“. 12 MB Log werden zu 0,6 MB.
+- Beide Logs einer Sitzung bleiben zusammen, auch wenn ins `error.log` stundenlang nichts mehr kam.
+- Der Helfer ist ein einziger Eintrag unter `Run` des Benutzers und hört auf, sobald der Schalter aus ist. Werkzeug und Helfer können nicht zugleich schreiben.
+- Die alten Skripte erkennt es im Autostart-Ordner. In der Aufgabenplanung sieht es nicht nach.
+
+### G303 und G304, „Partien“ (1.305.0)
+
+![Partien](bilder/runde39_partien.png)
+
+- Zu finden im Reiter Log-Fehler, „🎮 Partien …“. **Bestätigt: Der Log-Analyzer kennt keine Rücksprünge**, nur erstes und letztes Datum.
+- An fünf vorhandenen Logs geprüft: In rund 600.000 Zeilen mit Datum springt das Datum nie von allein zurück. Deshalb zählt jeder Rückschritt, auch ein Tag.
+- **Deine Stufen bestätigen sich:** In einem Log aus 4.3.7 fand das Werkzeug von selbst 23,3 und 46,8 Sekunden. Andere Partien haben andere Stufen, fest eingebaut ist nichts.
+- Liegt eine Verlangsamung genau auf der nächsten Stufe, sagt es dazu, dass vermutlich nur die Geschwindigkeit geändert wurde.
+- Wird es schleichend langsamer, steht das eigens da. Beim Vergleich zweier Partien zählen die letzten zehn gemeinsamen Jahre noch einmal für sich.
+- Die Größe der Spielstände fehlt in der Kurve. Alte Autosaves löscht das Spiel, es blieben nur die letzten.
+
+### G305, Log-Analyzer (1.306.0)
+
+- „📊 Im Log-Analyzer öffnen“ baut eine Seite in `spiellogs/_ansicht` und öffnet sie von der Platte: kein Port, kein Internet. In einem echten Browser geprüft.
+- **Er bekommt nur, was am Ende gilt.** So mischen seine Kurven keine verworfenen Jahre, ohne dass an ihm etwas geändert werden musste. Ein Haken gibt alles mit.
+- Auf der Zeitleiste stehen eigene Fälle, darunter die Meldungen aus dem `error.log` mit Spieldatum, mit Doppelklick zur Stelle und Rechtsklick zum Vergleichen.
+- **Nicht gebaut:** Änderungen am Log-Analyzer selbst (Reiter Leistung, Sprachen, größere Knöpfe). Das ist Grinsels eigenes Projekt, das entscheidet er. Ich lege es ihm vor.
+- Auch nicht gebaut: Auffälliges von selbst als Fall vorschlagen. „→ Fall anlegen“ gibt es für die Zahlen zur Leistung.
+
+### G306, Leistung (1.308.0)
+
+![Messlauf](bilder/runde39_messlauf.png)
+
+- **a) Messlauf:** „⏱ Messlauf …“ in „Partien“, nur Experte. Abwechselnd A und B, bis zu drei Läufe je Seite. „Länger“ steht erst da, wenn kein Lauf der einen Seite zwischen denen der anderen liegt und der Unterschied größer als 5 Prozent ist. Ergebnisse je Fassung bleiben gemerkt.
+- **b)** Die Kurve zeigt auch den 1. Januar und die übrigen Monatsersten. „Ohne Testausgaben“ gibt es nicht als eigene Reihe: Ohne diese Zeilen fehlt im Log die Uhr. Dafür ist `script_profiler` der bessere Weg.
+- **c) MIDAS, Bereich „Leistung“:** `heavy.py`, ohne KI. In der Workshop-Fassung 4.6.2 prüft es 9.189 Events in vier Sekunden und meldet 171 Verdachtsfälle: 96 Schleifen in Schleifen, 43-mal Teures vor Billigem, 22 Events ohne `is_triggered_only`, 10, die oft ins Log schreiben. Ganz oben steht `STH_performance.7`.
+- Quellen sind die Entwicklertagebücher 182 und 232 und Kommentare in den Dateien des Grundspiels. Was dort genauso steht, ist kein Fund. Die Gewichte sind grob geschätzt und taugen nur zum Sortieren.
+- Weggelassen: „viele gleiche Prüfungen, die eine Flagge ersetzen könnte“. Dafür habe ich weder eine Quelle noch eine Regel gefunden, die nicht ständig falsch läge.
+- **d) Was hat geholfen?** Eine Beta liegt mir nicht vor. Das geht bei Spock: Workshop gegen Beta vergleichen und nach „performance“ suchen. Die Frage an Orion gebe ich an Grinsel weiter.
+- **f)** Liegen `version.dll`, `winmm.dll`, `dinput8.dll` oder `plugins` im Spielordner, steht das beim System im Bericht, im Messlauf und in der Kurzfassung.
+
+### G307, „Angesehen“ (1.307.0)
+
+- `seenmark.py`. Vor dem Setzen liest es den Stand frisch bei GitHub. „Rückgängig“ ändert nie einen neueren Status.
+- Als geöffnet zählt: ein geholter Fall, den man öffnet, „↗ Bericht ansehen“ und das große Vergleichsfenster.
+- Nur mit nachgestelltem GitHub geprüft. **Der erste echte Versuch ist etwas für Spock oder das Team.**
+
+### G300, Trefferquote (1.307.1)
+
+- Alte Funde der lokalen KI zählen nicht mehr mit. Die Urteile bleiben gespeichert, und es steht da, wie viele es sind.
+
+### Neue Knopfnamen für deine Webseite
+
+„🎮 Partien …“, „📊 Im Log-Analyzer öffnen“, „⏱ Messlauf …“, „▶ Neu beginnen“, „📋 Kurz auf Englisch“, „⚙ Spiel-Logs …“, „Zuordnen …“, „🧹 Aufräumen …“, „Einlesen …“.
+
+### Was Spock bitte testet
+
+1. Einstellungen, „Spiel-Logs“: alte Sicherungen einlesen. Stimmen die Partien?
+2. „🎮 Partien …“: Sind deine sechs Rücksprünge und der Abstecher von 2182 nach 2156 richtig erkannt?
+3. „📊 Im Log-Analyzer öffnen“.
+4. Eine Runde spielen, beenden, nachsehen.
+5. Den Helfer im Hintergrund einschalten, Werkzeug schließen, spielen.
+6. `script_profiler`, siehe oben.
+7. MIDAS, „Leistung“: Wie viele der obersten zehn sind Unsinn?
+
+### Nicht echt geprüft
+
+Der Helfer im Autostart, ein Log direkt nach dem Spielen, der Messlauf mit dem echten Spiel, das Label bei GitHub. Alles läuft bisher nur in Tests mit nachgebauten Logs.
+
+Nächste freie Nummer: G315.

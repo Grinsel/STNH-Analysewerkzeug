@@ -111,6 +111,7 @@ class InTheTool(AppCase):
         self.assertEqual({i: w.tree.set(i, "state") for i in w.tree.get_children()}, {"1": "1 Stelle geändert", "2": "unverändert", "3": "nicht vergleichbar"})
         w.tree.selection_set("1")
         app.update()
+        self.assertEqual(w.lbl_sum.cget("text"), "3 Berichte: 1 geändert, 1 unverändert, 1 nicht vergleichbar.")
         self.assertIn("STH_a.1", w.txt.get("1.0", "end"))
         self.assertIn("+", w.txt.get("1.0", "end"))
         w.tree.selection_set("1", "2")
@@ -127,6 +128,36 @@ class InTheTool(AppCase):
         self.assertEqual(len(app._testplan.plan.points), 2)
         self.assertEqual(app._testplan.plan.lists[0]["kind"], planlists.OWN)
         w.close()
+
+    def test_changed_ones_first_and_a_closer_look(self):
+        self.rows = [report(1, "Nothing named"), report(2, "STH_z.9 is odd"), report(3, "STH_a.1 is broken"), report(4, "STH_a.1 again")]
+        w = self.open()
+        w.btn.invoke()
+        self.until(lambda: len(w.results) == 4 and not w.busy)
+        self.assertEqual(w.tree.get_children(), ("4", "3", "2", "1"))
+        w.tree.selection_set("3")
+        self.app.update()
+        with mock.patch.object(self.app, "compare_at") as asked:
+            w.btn_near.invoke()
+        self.assertEqual((asked.call_args.kwargs["no"], asked.call_args.kwargs["version"]), (3, "aaaa1111"))
+        w.close()
+
+    def test_a_new_beta_offers_it_once(self):
+        app = self.app
+        app.repo.links = {"x": {"no": 1, "title": "a", "names": [], "status": "gemeldet", "kind": "bug"}}
+        self.assertEqual(up.all_label(app.cfg), up.ALL)
+        with mock.patch("gui.read_beta_version", return_value="cafe1234"):
+            app.check_mod_version()
+            self.assertTrue(app.note_beta)
+            text = next(w for w in app.note_beta.winfo_children() if w.winfo_class() == "TLabel").cget("text")
+            self.assertIn("Neue Beta cafe1234 ist da", text)
+            app.set_mode("anfaenger")
+            self.assertFalse(app.note_beta)
+            app.set_mode("experte")
+            self.assertTrue(app.note_beta)
+            app.away_offer()
+            app.check_mod_version()
+            self.assertFalse(app.note_beta)                                                      # für diese Fassung nicht noch einmal
 
     def test_one_report_starts_by_itself(self):
         w = self.open([1])

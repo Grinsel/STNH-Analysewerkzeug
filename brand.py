@@ -167,6 +167,16 @@ def starter() -> tuple[str, str]:
     return str(Path(sys.executable).with_name("pythonw.exe")), script
 
 
+def helper(name: str) -> list[str]:
+    """Aufruf eines eigenen Skripts neben dem Programm, ohne schwarzes Fenster."""
+    if own := newversion.runner():
+        return [str(own), str(HERE / name)]
+    if (py := shutil.which("pyw")) and os.path.isabs(py):
+        return [py, "-3", str(HERE / name)]
+    py = shutil.which("pythonw")
+    return [py if py and os.path.isabs(py) else str(Path(sys.executable).with_name("pythonw.exe")), str(HERE / name)]
+
+
 def folder(place: str) -> Path | None:
     """Ordner des Desktops, auch wenn er in OneDrive liegt, oder der Programme im Startmenü dieses Benutzers."""
     if sys.platform != "win32":
@@ -337,3 +347,4 @@ def about(parent, app) -> None:
         ttk.Label(f, **({"image": img} if img else {})).grid(row=2 * n, column=0, rowspan=2, padx=(0, 14), pady=(0, 12))
         ttk.Label(f, text=name, style="Head.TLabel").grid(row=2 * n, column=1, sticky="sw")
         ttk.Label(f, text=f"{words}  ·  {tr(what)}").grid(row=2 * n + 1, column=1, sticky="nw", pady=(0, 12))
+    ttk.Label(f, style="Muted.TLabel", text="Der Log-Analyzer in „Partien“ stammt von Grinsel.").grid(row=2 * len(LONG), column=0, columnspan=2, sticky="w")

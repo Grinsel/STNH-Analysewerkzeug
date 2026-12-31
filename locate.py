@@ -9,6 +9,7 @@ Stellaris, STNH (Beta und öffentliche Fassung) und die Dokumente selbst finden 
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -135,6 +136,26 @@ def candidates(stellaris_docs: list[Path]) -> list[Path]:
         found += [d for d in dict.fromkeys(dirs) if is_mod(d)]
     found += [d for lib in steam_libraries() if is_mod(d := lib / WORKSHOP)]
     return list({key(d): d for d in reversed(found)}.values())[::-1]
+
+
+def active(stellaris_docs: list[Path]) -> list[Path]:
+    """Die Ordner von STNH, die im Launcher gerade eingeschaltet sind. Er schreibt sie in dlc_load.json."""
+    out = []
+    for docs in stellaris_docs:
+        try:
+            rows = json.loads((docs / "dlc_load.json").read_text(encoding="utf-8-sig")).get("enabled_mods")
+        except (OSError, ValueError, AttributeError):
+            continue
+        for name in rows if isinstance(rows, list) else ():
+            if not isinstance(name, str) or not re.fullmatch(r"mod/[^/\\:]+\.mod", name):
+                continue
+            try:
+                m = re.search(r'^\s*path\s*=\s*"([^"]+)"', (docs / name).read_text(encoding="utf-8-sig", errors="replace"), re.M)
+            except OSError:
+                continue
+            if m and not whichmod.far(d := Path(m.group(1)) if Path(m.group(1)).is_absolute() else docs / m.group(1)) and is_mod(d):
+                out.append(d)
+    return out
 
 
 def editions(stellaris_docs: list[Path]) -> dict[str, Path]:

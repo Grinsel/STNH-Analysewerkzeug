@@ -133,6 +133,7 @@ class InTheTool(AppCase):
 
     def test_switched_off(self):
         self.app.cfg[ag.OPTION] = False
+        self.app.cfg["keep_logs"] = False                                        # beides aus: Dann fragt es Windows gar nicht erst
         asked = []
         ag.Watch(self.app, lambda: asked.append(1)).look()
         self.assertEqual(asked, [])

@@ -1147,10 +1147,6 @@
   "en": "Mod versions",
   "fi": "Modin versiot"
  },
- "Bitte zwei verschiedene Versionen wählen.": {
-  "en": "Please choose two different versions.",
-  "fi": "Valitse kaksi eri versiota."
- },
  "Neuester": {
   "en": "Newest",
   "fi": "Uusin"
@@ -2666,10 +2662,6 @@
  "＋ Neuer Bericht": {
   "en": "＋ New report",
   "fi": "＋ Uusi raportti"
- },
- "Einrichtung: Diese Ordner wurden nicht gefunden": {
-  "en": "Setup: these folders were not found",
-  "fi": "Käyttöönotto: näitä kansioita ei löytynyt"
  },
  "Ordner wählen …": {
   "en": "Choose folder …",
@@ -9767,10 +9759,6 @@
   "en": "Why? One sentence is enough.",
   "fi": "Miksi? Yksi lause riittää."
  },
- "Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.": {
-  "en": "The rate says how many findings are right. How many bugs the AI misses is only shown by the benchmarks. A verdict by Claude, a test in the game or an answer from the developers counts as checked. If they disagree, the developers come before the test and the test before Claude.",
-  "fi": "Osuus kertoo, kuinka moni löydös pitää paikkansa. Vain vertailutestit kertovat, kuinka monta virhettä tekoäly jättää huomaamatta. Tarkistetuksi lasketaan Clauden arvio, testi pelissä tai kehittäjien vastaus. Jos ne ovat ristiriidassa, kehittäjät menevät testin edelle ja testi Clauden edelle."
- },
  "Quote": {
   "en": "Rate",
   "fi": "Osuus"
@@ -11354,14 +11342,6 @@
  "ohne Urteil": {
   "en": "no verdict",
   "fi": "ei arviota"
- },
- "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
-  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted.",
-  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu."
- },
- "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
-  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} unclear.",
-  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu, {} epäselvää."
  },
  "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
   "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted.",
@@ -15079,14 +15059,6 @@
   "en": "Does not change how much the tool shows, the level at the top of the window does that. You enter which versions of the mod you have under “Folders”.",
   "fi": "Ei muuta sitä, kuinka paljon työkalu näyttää, sen tekee ikkunan yläosan taso. Omat modiversiosi lisäät kohdassa ”Kansiot”."
  },
- "Welche Fassung? Tippe einen Teil von Name, Version oder Datum, dann stehen nur die passenden in der Liste. Eintragen kannst du sie unter ⚙ Einstellungen, „Ordner“.": {
-  "en": "Which version? Type part of the name, version or date, then only matching ones are in the list. You enter them under ⚙ Settings, “Folders”.",
-  "fi": "Mikä versio? Kirjoita osa nimestä, versiosta tai päiväyksestä, niin luettelossa ovat vain sopivat. Lisäät ne kohdassa ⚙ Asetukset, ”Kansiot”."
- },
- "Welcher Stand dieses Ordners? Voreingestellt ist er so, wie er jetzt daliegt.": {
-  "en": "Which state of this folder? By default it is taken as it is now.",
-  "fi": "Mikä tämän kansion tila? Oletuksena se on sellaisena kuin se nyt on."
- },
  "⇄ Tauschen": {
   "en": "⇄ Swap",
   "fi": "⇄ Vaihda"
@@ -15115,22 +15087,6 @@
   "en": "Nothing compared yet",
   "fi": "Mitään ei ole vielä verrattu"
  },
- "Stand von A:": {
-  "en": "State of A:",
-  "fi": "A:n tila:"
- },
- "Stand von B:": {
-  "en": "State of B:",
-  "fi": "B:n tila:"
- },
- "Alles zeigen": {
-  "en": "Show everything",
-  "fi": "Näytä kaikki"
- },
- "Zeigt wieder alle Änderungen.": {
-  "en": "Shows all changes again.",
-  "fi": "Näyttää taas kaikki muutokset."
- },
  "Es gibt noch nichts zu vergleichen. Trage unter ⚙ Einstellungen, „Ordner“ zwei Fassungen ein.": {
   "en": "There is nothing to compare yet. Enter two versions under ⚙ Settings, “Folders”.",
   "fi": "Vertailtavaa ei vielä ole. Lisää kaksi versiota kohdassa ⚙ Asetukset, ”Kansiot”."
@@ -15147,22 +15103,6 @@
   "en": "About “{}”:",
   "fi": "Kohteesta ”{}”:"
  },
- "Klicke auf „▶ A mit B vergleichen“, dann stehen hier die geänderten Stellen.": {
-  "en": "Click “▶ Compare A with B”, then the changed places show up here.",
-  "fi": "Napsauta ”▶ Vertaa A:ta B:hen”, niin muuttuneet kohdat näkyvät tässä."
- },
- "{} Stellen sind zwischen A und B geändert. Geändert heißt nicht behoben.": {
-  "en": "{} places changed between A and B. Changed does not mean fixed.",
-  "fi": "{} kohtaa on muuttunut A:n ja B:n välillä. Muuttunut ei tarkoita korjattua."
- },
- "1 Stelle ist zwischen A und B geändert. Geändert heißt nicht behoben.": {
-  "en": "1 place changed between A and B. Changed does not mean fixed.",
-  "fi": "1 kohta on muuttunut A:n ja B:n välillä. Muuttunut ei tarkoita korjattua."
- },
- "Zwischen A und B hat sich an diesen Stellen nichts geändert.": {
-  "en": "Nothing changed at these places between A and B.",
-  "fi": "Näissä kohdissa mikään ei ole muuttunut A:n ja B:n välillä."
- },
  "↔ Mit anderer Fassung vergleichen": {
   "en": "↔ Compare with another version",
   "fi": "↔ Vertaa toiseen versioon"
@@ -15175,17 +15115,9 @@
   "en": "Still current? …",
   "fi": "Vieläkö ajankohtainen? …"
  },
- "Alle offenen gegen meine Fassung prüfen …": {
-  "en": "Check all open ones against my version …",
-  "fi": "Tarkista kaikki avoimet omaa versiotani vasten …"
- },
  "Haben sich die Stellen, die der Bericht nennt, in deiner Fassung der Mod geändert? Nur ein Vergleich, ohne KI.": {
   "en": "Have the places named in the report changed in your version of the mod? Only a comparison, without AI.",
   "fi": "Ovatko raportin mainitsemat kohdat muuttuneet sinun modiversiossasi? Vain vertailu, ilman tekoälyä."
- },
- "Dasselbe für alle offenen Berichte im Repo, auch wenn du sie nicht geholt hast.": {
-  "en": "The same for all open reports in the repo, even if you have not fetched them.",
-  "fi": "Sama kaikille avoimille raporteille, vaikka et olisi hakenut niitä."
  },
  "Geholte werden eigene Fälle. Der Text stammt von anderen.": {
   "en": "Fetched ones become your own cases. The text is by others.",
@@ -15243,10 +15175,6 @@
   "en": "Attention: the reported version {} is not on this PC. It was compared with {}.",
   "fi": "Huomio: raportoitu versio {} ei ole tällä koneella. Vertailussa käytettiin versiota {}."
  },
- "Vergleicht die Fassung, zu der gemeldet wurde, mit deiner. Ohne KI, nur lesend. Ob ein Fehler wirklich weg ist, zeigt nur das Spiel. Das Ergebnis bleibt auf deinem PC, kein Status ändert sich.": {
-  "en": "Compares the version the report was written for with yours. Without AI, only by reading. Only the game shows whether a bug is really gone. The result stays on your PC, no status changes.",
-  "fi": "Vertaa versiota, josta raportoitiin, omaasi. Ilman tekoälyä, vain lukemalla. Vain peli näyttää, onko vika todella poissa. Tulos jää koneellesi, mikään tila ei muutu."
- },
  "Meine Fassung:": {
   "en": "My version:",
   "fi": "Oma versioni:"
@@ -15302,10 +15230,6 @@
  "Der Vergleich ist fehlgeschlagen: {}": {
   "en": "The comparison failed: {}",
   "fi": "Vertailu epäonnistui: {}"
- },
- "Fertig: {} unverändert, {} geändert, {} nicht vergleichbar.": {
-  "en": "Done: {} unchanged, {} changed, {} not comparable.",
-  "fi": "Valmis: {} ennallaan, {} muuttunut, {} ei vertailtavissa."
  },
  "Berichte nachtesten": {
   "en": "Retest reports",
@@ -16686,5 +16610,1093 @@
  "Kurz und auf Englisch, zum Weitergeben.": {
   "en": "Short and in English, for passing on.",
   "fi": "Lyhyesti ja englanniksi, jaettavaksi."
+ },
+ "Der Git-Verlauf wird noch gelesen. Einen Moment bitte.": {
+  "en": "The Git history is still being read. One moment please.",
+  "fi": "Git-historiaa luetaan vielä. Hetkinen."
+ },
+ "Welche Fassung und welcher Stand? Der Klick klappt eine Liste mit Suche auf. Neue Ordner trägst du unter ⚙ Einstellungen, „Ordner“ ein.": {
+  "en": "Which folder and which version of it? A click opens a list with a search. You add new folders under ⚙ Settings, “Folders”.",
+  "fi": "Mikä kansio ja mikä sen versio? Napsautus avaa luettelon, jossa on haku. Uudet kansiot lisäät kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Neue Beta {} ist da.": {
+  "en": "New beta {} has arrived.",
+  "fi": "Uusi beta {} on saapunut."
+ },
+ "A und B sind derselbe Stand. Wähle auf einer Seite einen anderen, dann lässt sich vergleichen.": {
+  "en": "A and B are the same version. Choose a different one on either side, then they can be compared.",
+  "fi": "A ja B ovat sama versio. Valitse toiselle puolelle jokin muu, niin niitä voi verrata."
+ },
+ "Der Git-Verlauf wird noch gelesen.": {
+  "en": "The Git history is still being read.",
+  "fi": "Git-historiaa luetaan vielä."
+ },
+ "wird gelesen …": {
+  "en": "being read …",
+  "fi": "luetaan …"
+ },
+ "Tippe einen Teil von Name, Version oder Datum.": {
+  "en": "Type part of the name, version or date.",
+  "fi": "Kirjoita osa nimestä, versiosta tai päiväyksestä."
+ },
+ "mit eigenen Änderungen": {
+  "en": "with your own changes",
+  "fi": "omilla muutoksilla"
+ },
+ "veröffentlicht": {
+  "en": "released",
+  "fi": "julkaistu"
+ },
+ "neueste": {
+  "en": "newest",
+  "fi": "uusin"
+ },
+ "vorige": {
+  "en": "previous",
+  "fi": "edellinen"
+ },
+ "Ältere zeigen …": {
+  "en": "Show older ones …",
+  "fi": "Näytä vanhemmat …"
+ },
+ "Andere Zweige zeigen …": {
+  "en": "Show other branches …",
+  "fi": "Näytä muut haarat …"
+ },
+ "Nichts gefunden": {
+  "en": "Nothing found",
+  "fi": "Mitään ei löytynyt"
+ },
+ "Noch keine Fassung eingetragen": {
+  "en": "No version entered yet",
+  "fi": "Yhtään versiota ei ole vielä lisätty"
+ },
+ "Mit anderer Fassung vergleichen": {
+  "en": "Compare with another version",
+  "fi": "Vertaa toiseen versioon"
+ },
+ "Vergleicht noch einmal, nur lesend.": {
+  "en": "Compares again, read-only.",
+  "fi": "Vertaa uudelleen, vain lukien."
+ },
+ "Legt einen Punkt mit Nummer und Titel an.": {
+  "en": "Creates one item with number and title.",
+  "fi": "Luo kohdan, jossa on numero ja otsikko."
+ },
+ "Legt den Unterschied als Auftrag in die Fehlersuche. Gefragt wird die KI erst, wenn du dort auf ihren Knopf klickst.": {
+  "en": "Puts the difference into bug search as a task. The AI is only asked once you click its button there.",
+  "fi": "Vie eron virheenhakuun tehtäväksi. Tekoälyltä kysytään vasta, kun napsautat siellä sen painiketta."
+ },
+ "Kopiert die Stellen mit ihren Unterschieden.": {
+  "en": "Copies the places with their differences.",
+  "fi": "Kopioi kohdat eroineen."
+ },
+ "Ändert den Status deines Falls dazu. Ins Repo geht davon nichts.": {
+  "en": "Changes the status of your own case for this. Nothing goes to the repo.",
+  "fi": "Muuttaa oman tapauksesi tilaa. Mitään ei lähde repoon."
+ },
+ "Dazu hast du keinen eigenen Fall.": {
+  "en": "You have no case of your own for this.",
+  "fi": "Sinulla ei ole tähän omaa tapausta."
+ },
+ "Der Unterschied steht jetzt als Auftrag in der Fehlersuche. Gesendet wird erst, wenn du dort auf eine KI klickst.": {
+  "en": "The difference is now in bug search as a task. It is only sent once you click an AI there.",
+  "fi": "Ero on nyt virheenhaussa tehtävänä. Se lähetetään vasta, kun napsautat siellä tekoälyä."
+ },
+ "Die Fassung, zu der gemeldet wurde. Liegt sie nicht auf deinem PC, wähle hier eine andere.": {
+  "en": "The version that was reported. If it is not on your PC, choose another one here.",
+  "fi": "Versio, josta ilmoitettiin. Jos sitä ei ole koneellasi, valitse tästä jokin muu."
+ },
+ "Mit dieser Fassung wird verglichen. Voreingestellt ist die neueste.": {
+  "en": "It is compared with this version. The newest one is preset.",
+  "fi": "Vertailu tehdään tähän versioon. Oletuksena on uusin."
+ },
+ "Damals": {
+  "en": "Then",
+  "fi": "Silloin"
+ },
+ "Jetzt": {
+  "en": "Now",
+  "fi": "Nyt"
+ },
+ "Damals:": {
+  "en": "Then:",
+  "fi": "Silloin:"
+ },
+ "gegen": {
+  "en": "against",
+  "fi": "vastaan"
+ },
+ "Gemeldet zu:": {
+  "en": "Reported for:",
+  "fi": "Ilmoitettu versiosta:"
+ },
+ "Einen Moment, die Fassungen werden gelesen …": {
+  "en": "One moment, the versions are being read …",
+  "fi": "Hetkinen, versioita luetaan …"
+ },
+ "Es ist noch keine Fassung eingetragen.": {
+  "en": "No version has been entered yet.",
+  "fi": "Yhtään versiota ei ole vielä lisätty."
+ },
+ "Das geht unter ⚙ Einstellungen, „Ordner“.": {
+  "en": "You can do that under ⚙ Settings, “Folders”.",
+  "fi": "Sen voi tehdä kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Such in der Fehlersuche nach einem Wort daraus. Mit Rechtsklick auf einen Treffer kommst du wieder hierher.": {
+  "en": "Search for a word from it in bug search. A right-click on a hit brings you back here.",
+  "fi": "Hae virheenhaussa jotakin sen sanaa. Osuman hiiren oikea painike tuo sinut takaisin tänne."
+ },
+ "Die gemeldete Fassung {} liegt nicht auf deinem PC.": {
+  "en": "The reported version {} is not on your PC.",
+  "fi": "Ilmoitettua versiota {} ei ole koneellasi."
+ },
+ "Wähle bei „Gemeldet zu“ eine andere, die ihr nahe kommt.": {
+  "en": "Choose another one close to it at “Reported for”.",
+  "fi": "Valitse kohdassa ”Ilmoitettu versiosta” jokin sitä lähellä oleva."
+ },
+ "Beide Seiten sind derselbe Stand.": {
+  "en": "Both sides are the same version.",
+  "fi": "Molemmat puolet ovat sama versio."
+ },
+ "Eine neuere Fassung ist nicht da. Wähle auf einer Seite eine andere.": {
+  "en": "There is no newer version here. Choose another one on either side.",
+  "fi": "Uudempaa versiota ei ole täällä. Valitse toiselle puolelle jokin muu."
+ },
+ "Keine der genannten Stellen gibt es in diesen beiden Fassungen.": {
+  "en": "None of the named places exist in these two versions.",
+  "fi": "Mitään mainituista kohdista ei ole näissä kahdessa versiossa."
+ },
+ "Such in der Fehlersuche nach einem Wort aus dem Bericht. Mit Rechtsklick auf einen Treffer kommst du wieder hierher.": {
+  "en": "Search for a word from the report in bug search. A right-click on a hit brings you back here.",
+  "fi": "Hae virheenhaussa jotakin raportin sanaa. Osuman hiiren oikea painike tuo sinut takaisin tänne."
+ },
+ "Die genannten Stellen sind unverändert.": {
+  "en": "The named places are unchanged.",
+  "fi": "Mainitut kohdat ovat ennallaan."
+ },
+ "Ob der Fehler weg ist, zeigt nur das Spiel.": {
+  "en": "Only the game shows whether the bug is gone.",
+  "fi": "Vain peli näyttää, onko virhe poissa."
+ },
+ "Der Fehler ist wahrscheinlich noch da.": {
+  "en": "The bug is probably still there.",
+  "fi": "Virhe on luultavasti yhä olemassa."
+ },
+ "◐ Status ändern": {
+  "en": "◐ Change status",
+  "fi": "◐ Muuta tilaa"
+ },
+ "🤖 An KI geben": {
+  "en": "🤖 Give to AI",
+  "fi": "🤖 Anna tekoälylle"
+ },
+ "Stelle": {
+  "en": "Place",
+  "fi": "Kohta"
+ },
+ "{} von {} Stellen geändert": {
+  "en": "{} of {} places changed",
+  "fi": "{}/{} kohtaa muuttunut"
+ },
+ "Der Vergleich enthält Angaben aus dem Entwicklungsstand, die nicht jeder sehen darf.\n\nBitte nur dort einfügen, wo das alle wissen dürfen, nicht in einem öffentlichen Kanal. Trotzdem kopieren?": {
+  "en": "The comparison contains details from the development state that not everyone may see.\n\nPlease only paste it where everyone is allowed to know, not in a public channel. Copy anyway?",
+  "fi": "Vertailu sisältää tietoja kehitysversiosta, joita kaikki eivät saa nähdä.\n\nLiitä se vain sinne, missä kaikki saavat tietää, ei julkiselle kanavalle. Kopioidaanko silti?"
+ },
+ "Seit der gemeldeten Fassung haben sich diese Stellen geändert. Ist der Fehler damit behoben?": {
+  "en": "These places have changed since the reported version. Does that fix the bug?",
+  "fi": "Nämä kohdat ovat muuttuneet ilmoitetun version jälkeen. Korjaako se virheen?"
+ },
+ "Und jetzt?": {
+  "en": "What now?",
+  "fi": "Entä nyt?"
+ },
+ "Gibt es hier nicht.": {
+  "en": "Does not exist here.",
+  "fi": "Ei ole täällä."
+ },
+ "Welche Berichte betrifft die neue Beta? …": {
+  "en": "Which reports does the new beta affect? …",
+  "fi": "Mitä raportteja uusi beta koskee? …"
+ },
+ "Welche Berichte betrifft die neue Fassung? …": {
+  "en": "Which reports does the new version affect? …",
+  "fi": "Mitä raportteja uusi versio koskee? …"
+ },
+ "Kommt eine neue Fassung, siehst du hier, welche Berichte sie betrifft: Hat sich eine Stelle geändert, lohnt sich ein Nachtest. Verglichen wird mit der Fassung, zu der gemeldet wurde. Ohne KI, nur lesend, kein Status ändert sich.": {
+  "en": "When a new version arrives, you see here which reports it affects: if a place has changed, a retest is worthwhile. It is compared with the version that was reported. Without AI, read-only, no status changes.",
+  "fi": "Kun uusi versio saapuu, näet tästä, mitä raportteja se koskee: jos jokin kohta on muuttunut, kannattaa testata uudelleen. Vertailukohtana on versio, josta ilmoitettiin. Ilman tekoälyä, vain lukien, mikään tila ei muutu."
+ },
+ "Prüft alle offenen Berichte im Repo auf einmal: Bei welchen hat sich die Stelle geändert? Dort lohnt sich ein Nachtest.": {
+  "en": "Checks all open reports in the repo at once: for which ones has the place changed? Those are worth a retest.",
+  "fi": "Tarkistaa kerralla kaikki repon avoimet raportit: missä kohta on muuttunut? Ne kannattaa testata uudelleen."
+ },
+ "↔ Genau ansehen …": {
+  "en": "↔ Look closely …",
+  "fi": "↔ Katso tarkemmin …"
+ },
+ "Zeigt die Stellen dieses Berichts in einem großen Fenster, damals und jetzt nebeneinander.": {
+  "en": "Shows the places of this report in a large window, then and now side by side.",
+  "fi": "Näyttää tämän raportin kohdat suuressa ikkunassa, silloin ja nyt vierekkäin."
+ },
+ "{} Berichte: {} geändert, {} unverändert, {} nicht vergleichbar.": {
+  "en": "{} reports: {} changed, {} unchanged, {} not comparable.",
+  "fi": "{} raporttia: {} muuttunut, {} ennallaan, {} ei vertailtavissa."
+ },
+ "Schließt den Hinweis. Für diese Fassung fragt das Werkzeug nicht noch einmal.": {
+  "en": "Closes the notice. The tool does not ask again for this version.",
+  "fi": "Sulkee ilmoituksen. Työkalu ei kysy tästä versiosta uudelleen."
+ },
+ "Vergleicht bei allen offenen Berichten die genannten Stellen. Ohne KI, nur lesend.": {
+  "en": "Compares the named places of all open reports. Without AI, read-only.",
+  "fi": "Vertaa kaikkien avointen raporttien mainitsemia kohtia. Ilman tekoälyä, vain lukien."
+ },
+ "Neue Beta {} ist da. Offene Berichte damit prüfen?": {
+  "en": "New beta {} has arrived. Check open reports with it?",
+  "fi": "Uusi beta {} on saapunut. Tarkistetaanko avoimet raportit sillä?"
+ },
+ "Neue Fassung {} ist da. Offene Berichte damit prüfen?": {
+  "en": "New version {} has arrived. Check open reports with it?",
+  "fi": "Uusi versio {} on saapunut. Tarkistetaanko avoimet raportit sillä?"
+ },
+ "Nein, danke": {
+  "en": "No, thanks",
+  "fi": "Ei kiitos"
+ },
+ "Prüfen …": {
+  "en": "Check …",
+  "fi": "Tarkista …"
+ },
+ "Es fehlt noch etwas": {
+  "en": "Something is still missing",
+  "fi": "Jotakin puuttuu vielä"
+ },
+ "Aus dem Steam-Workshop": {
+  "en": "From the Steam Workshop",
+  "fi": "Steam Workshopista"
+ },
+ "Beta vom Team": {
+  "en": "Beta from the team",
+  "fi": "Tiimin beta"
+ },
+ "Die Fassung, die jeder im Workshop abonnieren kann.": {
+  "en": "The version everyone can subscribe to in the Workshop.",
+  "fi": "Versio, jonka kuka tahansa voi tilata Workshopista."
+ },
+ "Die Testfassung, zu der dich das Team eingeladen hat.": {
+  "en": "The test version the team invited you to.",
+  "fi": "Testiversio, johon tiimi on kutsunut sinut."
+ },
+ "Öffnet die Seite der Mod im Browser.": {
+  "en": "Opens the mod's page in the browser.",
+  "fi": "Avaa modin sivun selaimessa."
+ },
+ "Sieht noch einmal nach, ob STNH jetzt da ist.": {
+  "en": "Checks again whether STNH is there now.",
+  "fi": "Katsoo uudelleen, onko STNH nyt paikalla."
+ },
+ "STNH ist auf diesem PC nicht zu finden. Abonniere die Mod im Steam-Workshop und warte, bis Steam sie geladen hat.": {
+  "en": "STNH cannot be found on this PC. Subscribe to the mod in the Steam Workshop and wait until Steam has downloaded it.",
+  "fi": "STNH:ta ei löydy tältä koneelta. Tilaa modi Steam Workshopista ja odota, että Steam on ladannut sen."
+ },
+ "Stellaris ist auf diesem PC nicht zu finden. Melden geht trotzdem.": {
+  "en": "Stellaris cannot be found on this PC. You can still report.",
+  "fi": "Stellarista ei löydy tältä koneelta. Ilmoittaa voi silti."
+ },
+ "Woher hast du deine Fassung von STNH?": {
+  "en": "Where did you get your version of STNH?",
+  "fi": "Mistä sait STNH-versiosi?"
+ },
+ "↗ Im Steam-Workshop ansehen": {
+  "en": "↗ View in the Steam Workshop",
+  "fi": "↗ Katso Steam Workshopissa"
+ },
+ "↻ Noch einmal suchen": {
+  "en": "↻ Search again",
+  "fi": "↻ Hae uudelleen"
+ },
+ "Beschreibe einen Fehler und such die Stelle dazu in der Mod. Eine KI kann dabei helfen.": {
+  "en": "Describe a bug and search for its place in the mod. An AI can help with that.",
+  "fi": "Kuvaile virhe ja etsi sen kohta modista. Tekoäly voi auttaa siinä."
+ },
+ "Findet fehlende, doppelte und fehlerhafte Texte der Mod.": {
+  "en": "Finds missing, duplicate and faulty texts of the mod.",
+  "fi": "Löytää modin puuttuvat, kaksinkertaiset ja virheelliset tekstit."
+ },
+ "Zeigt, was das Spiel ins error.log geschrieben hat, sortiert nach Art und Menge.": {
+  "en": "Shows what the game wrote to error.log, sorted by kind and number.",
+  "fi": "Näyttää, mitä peli kirjoitti error.log-tiedostoon, lajin ja määrän mukaan."
+ },
+ "Prüft Events, Flaggen und Verweise der ganzen Mod auf verdächtige Stellen.": {
+  "en": "Checks events, flags and references of the whole mod for suspicious places.",
+  "fi": "Tarkistaa koko modin tapahtumat, liput ja viittaukset epäilyttävien kohtien varalta."
+ },
+ "Zeigt und bearbeitet Texte so, wie sie im Spiel aussehen.": {
+  "en": "Shows and edits texts the way they look in the game.",
+  "fi": "Näyttää ja muokkaa tekstejä sellaisina kuin ne näkyvät pelissä."
+ },
+ "Deine kleine Mod zum Ausprobieren von Korrekturen. Die echte Mod bleibt unberührt.": {
+  "en": "Your small mod for trying out fixes. The real mod stays untouched.",
+  "fi": "Pieni modisi korjausten kokeiluun. Varsinaiseen modiin ei kosketa."
+ },
+ "Macht aus dem Fall einen fertigen Bericht zum Melden.": {
+  "en": "Turns the case into a finished report ready to send.",
+  "fi": "Tekee tapauksesta valmiin raportin ilmoitettavaksi."
+ },
+ "Alle deine Fälle mit Status, und der Abgleich mit dem Berichte-Repo.": {
+  "en": "All your cases with their status, and the comparison with the report repo.",
+  "fi": "Kaikki tapauksesi tiloineen ja vertailu raporttirepoon."
+ },
+ "Zeigt, was sich zwischen zwei Fassungen der Mod geändert hat.": {
+  "en": "Shows what has changed between two versions of the mod.",
+  "fi": "Näyttää, mikä on muuttunut kahden modiversion välillä."
+ },
+ "Abgleichen üben": {
+  "en": "Practise comparing",
+  "fi": "Harjoittele vertailua"
+ },
+ "Dasselbe Fenster mit erfundenen Berichten. Nichts wird gespeichert, nichts geht ins Repo.": {
+  "en": "The same window with made-up reports. Nothing is saved, nothing goes to the repo.",
+  "fi": "Sama ikkuna keksityillä raporteilla. Mitään ei tallenneta, mitään ei lähde repoon."
+ },
+ "🎓 Übung öffnen …": {
+  "en": "🎓 Open practice …",
+  "fi": "🎓 Avaa harjoitus …"
+ },
+ "Übung mit erfundenen Berichten. Klicke dich ruhig durch: Nichts davon wird gespeichert, nichts geht ins Repo, deine Fälle bleiben unberührt.": {
+  "en": "Practice with made-up reports. Feel free to click around: nothing is saved, nothing goes to the repo, your cases stay untouched.",
+  "fi": "Harjoitus keksityillä raporteilla. Kokeile rauhassa: mitään ei tallenneta, mitään ei lähde repoon, eikä tapauksiisi kosketa."
+ },
+ "So sieht das Fenster aus, wenn es etwas zu tun gibt.": {
+  "en": "This is what the window looks like when there is something to do.",
+  "fi": "Tältä ikkuna näyttää, kun on jotakin tehtävää."
+ },
+ "Das ist eine Übung. Sonst ginge hier das nächste Fenster auf.": {
+  "en": "This is practice. Otherwise the next window would open here.",
+  "fi": "Tämä on harjoitus. Muuten tässä avautuisi seuraava ikkuna."
+ },
+ "Das ist eine Übung. Sonst stünde die Nachricht jetzt im Verlauf deines Falls.": {
+  "en": "This is practice. Otherwise the message would now be in the history of your case.",
+  "fi": "Tämä on harjoitus. Muuten viesti olisi nyt tapauksesi historiassa."
+ },
+ "Die Spiel-Logs ließen sich nicht sichern: {}": {
+  "en": "The game logs could not be saved: {}",
+  "fi": "Pelin lokeja ei voitu tallentaa: {}"
+ },
+ "Spiel-Logs gesichert.": {
+  "en": "Game logs saved.",
+  "fi": "Pelin lokit tallennettu."
+ },
+ "Spiel-Logs gesichert. Zusammen belegen sie mehr als {} GB, aufräumen geht unter ⚙ Einstellungen, „Spiel-Logs“.": {
+  "en": "Game logs saved. Together they take up more than {} GB, you can clean up under ⚙ Settings, “Game logs”.",
+  "fi": "Pelin lokit tallennettu. Yhteensä ne vievät yli {} Gt, siivota voi kohdassa ⚙ Asetukset, ”Pelin lokit”."
+ },
+ "Ohne Spielstand": {
+  "en": "Without a save",
+  "fi": "Ilman tallennusta"
+ },
+ "Spiel-Logs": {
+  "en": "Game logs",
+  "fi": "Pelin lokit"
+ },
+ "Platz für Spiel-Logs": {
+  "en": "Space for game logs",
+  "fi": "Tila pelin lokeille"
+ },
+ "Logs nach dem Spielen sichern": {
+  "en": "Save logs after playing",
+  "fi": "Tallenna lokit pelaamisen jälkeen"
+ },
+ "Es wird nur kopiert. In den Ordnern des Spiels ändert sich nichts.": {
+  "en": "It only copies. Nothing changes in the game's folders.",
+  "fi": "Vain kopioidaan. Pelin kansioissa ei muutu mikään."
+ },
+ "Logs auch im Hintergrund sichern": {
+  "en": "Save logs in the background too",
+  "fi": "Tallenna lokit myös taustalla"
+ },
+ "Startet mit Windows einen kleinen Helfer ohne Fenster. Er sichert auch, wenn A.R.G.U.S. zu ist, und tut nichts anderes.": {
+  "en": "Starts a small helper without a window together with Windows. It also saves when A.R.G.U.S. is closed, and does nothing else.",
+  "fi": "Käynnistää Windowsin mukana pienen apuohjelman ilman ikkunaa. Se tallentaa myös, kun A.R.G.U.S. on suljettu, eikä tee mitään muuta."
+ },
+ "Alter Autostart": {
+  "en": "Old autostart",
+  "fi": "Vanha automaattinen käynnistys"
+ },
+ "Im Autostart von Windows liegt noch eines der alten Skripte. Zusammen mit diesem hier würde doppelt gesichert.": {
+  "en": "One of the old scripts is still in the Windows autostart. Together with this one, everything would be saved twice.",
+  "fi": "Windowsin automaattisessa käynnistyksessä on vielä jokin vanhoista skripteistä. Tämän kanssa kaikki tallentuisi kahdesti."
+ },
+ "Legt die alten Verknüpfungen in den Papierkorb und schaltet das Sichern im Hintergrund ein. Vorher wird gefragt.": {
+  "en": "Moves the old shortcuts to the recycle bin and switches on saving in the background. It asks first.",
+  "fi": "Siirtää vanhat pikakuvakkeet roskakoriin ja ottaa taustatallennuksen käyttöön. Ensin kysytään."
+ },
+ "Ersetzen …": {
+  "en": "Replace …",
+  "fi": "Korvaa …"
+ },
+ "Einlesen …": {
+  "en": "Read in …",
+  "fi": "Lue sisään …"
+ },
+ "Kopiert die Sicherungen der alten Skripte hierher und ordnet sie den Partien zu. Die Originale bleiben.": {
+  "en": "Copies the backups of the old scripts here and assigns them to the games. The originals stay.",
+  "fi": "Kopioi vanhojen skriptien varmuuskopiot tänne ja liittää ne peleihin. Alkuperäiset säilyvät."
+ },
+ "Platz": {
+  "en": "Space",
+  "fi": "Tila"
+ },
+ "Ab dieser Größe sagt das Werkzeug Bescheid. Gelöscht wird nie von selbst.": {
+  "en": "From this size on, the tool lets you know. Nothing is ever deleted by itself.",
+  "fi": "Tästä koosta alkaen työkalu ilmoittaa. Mitään ei koskaan poisteta itsestään."
+ },
+ "Zeigt, was weg müsste, damit der Rest unter die Grenze passt, und fragt dann.": {
+  "en": "Shows what would have to go so that the rest fits under the limit, and then asks.",
+  "fi": "Näyttää, minkä pitäisi poistua, jotta loput mahtuvat rajan alle, ja kysyy sitten."
+ },
+ "Die Logs passen noch unter die Grenze.": {
+  "en": "The logs still fit under the limit.",
+  "fi": "Lokit mahtuvat vielä rajan alle."
+ },
+ "Öffnet den Ordner mit den gesicherten Logs.": {
+  "en": "Opens the folder with the saved logs.",
+  "fi": "Avaa kansion, jossa tallennetut lokit ovat."
+ },
+ "🧹 Aufräumen …": {
+  "en": "🧹 Clean up …",
+  "fi": "🧹 Siivoa …"
+ },
+ "ohne Grenze": {
+  "en": "no limit",
+  "fi": "ei rajaa"
+ },
+ "{} Logs aus {} Partien belegen {}.": {
+  "en": "{} logs from {} games take up {}.",
+  "fi": "{} lokia {} pelistä vie {}."
+ },
+ "Noch nichts gesichert.": {
+  "en": "Nothing saved yet.",
+  "fi": "Mitään ei ole vielä tallennettu."
+ },
+ "{} leere Logs ohne Partie wurden nicht aufgehoben. Entweder wurde da nicht gespielt, oder das Mitschreiben in der Mod war aus.": {
+  "en": "{} empty logs without a game were not kept. Either nothing was played, or logging in the mod was switched off.",
+  "fi": "{} tyhjää lokia ilman peliä ei säilytetty. Joko silloin ei pelattu tai modin kirjaus oli pois päältä."
+ },
+ "{} Sicherungen der früheren Skripte liegen im Log-Ordner von Stellaris.": {
+  "en": "{} backups of the earlier scripts are in the Stellaris log folder.",
+  "fi": "{} aiempien skriptien varmuuskopiota on Stellariksen lokikansiossa."
+ },
+ "Mit Windows startet dann ein kleiner Helfer. Er hat kein Fenster und kein Symbol, sieht alle 15 Sekunden nach, ob Stellaris läuft, und kopiert nach dem Spielen die beiden Logs. Ins Internet geht er nie.\n\nAusschalten kannst du ihn hier jederzeit. Einschalten?": {
+  "en": "A small helper then starts with Windows. It has no window and no icon, checks every 15 seconds whether Stellaris is running, and copies the two logs after playing. It never goes online.\n\nYou can switch it off here at any time. Switch it on?",
+  "fi": "Windowsin mukana käynnistyy silloin pieni apuohjelma. Sillä ei ole ikkunaa eikä kuvaketta, se katsoo 15 sekunnin välein, onko Stellaris käynnissä, ja kopioi pelaamisen jälkeen molemmat lokit. Se ei koskaan mene internetiin.\n\nVoit kytkeä sen pois täällä milloin tahansa. Otetaanko käyttöön?"
+ },
+ "Windows hat den Eintrag im Autostart nicht angenommen. Das Sichern bei offenem Werkzeug geht weiter.": {
+  "en": "Windows did not accept the autostart entry. Saving while the tool is open continues.",
+  "fi": "Windows ei hyväksynyt automaattisen käynnistyksen merkintää. Tallennus työkalun ollessa auki jatkuu."
+ },
+ "In den Papierkorb kommen:\n\n{}\n\nDafür startet der neue Helfer mit Windows. Deine bisherigen Sicherungen bleiben. Ein altes Skript, das gerade läuft, endet erst mit dem nächsten Neustart. Ersetzen?": {
+  "en": "To the recycle bin:\n\n{}\n\nThe new helper starts with Windows instead. Your existing backups stay. An old script that is running now only ends with the next restart. Replace?",
+  "fi": "Roskakoriin siirretään:\n\n{}\n\nSen sijaan uusi apuohjelma käynnistyy Windowsin mukana. Nykyiset varmuuskopiosi säilyvät. Juuri nyt käynnissä oleva vanha skripti päättyy vasta seuraavassa uudelleenkäynnistyksessä. Korvataanko?"
+ },
+ "{} Sicherungen einlesen? Die Originale bleiben, wo sie sind.": {
+  "en": "Read in {} backups? The originals stay where they are.",
+  "fi": "Luetaanko {} varmuuskopiota sisään? Alkuperäiset jäävät paikoilleen."
+ },
+ "Lese alte Sicherungen … {}/{}": {
+  "en": "Reading old backups … {}/{}",
+  "fi": "Luetaan vanhoja varmuuskopioita … {}/{}"
+ },
+ "{} Logs eingelesen. Doppelte und leere sind nicht dabei.": {
+  "en": "{} logs read in. Duplicates and empty ones are not included.",
+  "fi": "{} lokia luettu sisään. Kaksoiskappaleet ja tyhjät eivät ole mukana."
+ },
+ "Das Einlesen ging nicht: {}": {
+  "en": "Reading in failed: {}",
+  "fi": "Sisäänluku epäonnistui: {}"
+ },
+ "Spiel-Logs aufräumen": {
+  "en": "Clean up game logs",
+  "fi": "Siivoa pelin lokit"
+ },
+ "{} ältere Logs mit zusammen {} in den Papierkorb legen?": {
+  "en": "Move {} older logs with {} in total to the recycle bin?",
+  "fi": "Siirretäänkö {} vanhempaa lokia, yhteensä {}, roskakoriin?"
+ },
+ "Stellaris leert game.log und error.log bei jedem Start. Das Werkzeug legt sie nach dem Spielen gepackt in den Ordner „spiellogs“, je Partie ein Ordner. Sie bleiben auf deinem PC, denn darin stehen Namen von Mitspielern.": {
+  "en": "Stellaris empties game.log and error.log at every start. After playing, the tool puts them compressed into the folder “spiellogs”, one folder per game. They stay on your PC because they contain names of other players.",
+  "fi": "Stellaris tyhjentää game.log- ja error.log-tiedostot joka käynnistyksessä. Pelaamisen jälkeen työkalu laittaa ne pakattuina kansioon ”spiellogs”, yksi kansio peliä kohden. Ne jäävät koneellesi, koska niissä on muiden pelaajien nimiä."
+ },
+ "Deine gesicherten Partien: was wann gespielt wurde, und ab wann das Spiel langsamer wurde.": {
+  "en": "Your saved games: what was played when, and from when on the game got slower.",
+  "fi": "Tallennetut pelisi: mitä pelattiin milloin ja mistä alkaen peli hidastui."
+ },
+ "Abstecher nach {}": {
+  "en": "detour to {}",
+  "fi": "poikkeama vuoteen {}"
+ },
+ "Lücke, dann {} bis {}": {
+  "en": "gap, then {} to {}",
+  "fi": "aukko, sitten {}–{}"
+ },
+ "zurück auf {}, weiter bis {}": {
+  "en": "back to {}, on to {}",
+  "fi": "takaisin {}, eteenpäin {} asti"
+ },
+ "weiter bis {}": {
+  "en": "on to {}",
+  "fi": "eteenpäin {} asti"
+ },
+ "In diesen Logs stehen keine Zahlen zu Bevölkerung und Reichen. STNH schreibt sie nur mit, wenn es im Spiel eingeschaltet ist: Contacts → Adv Diplomacy → Advanced country data logging options.": {
+  "en": "These logs contain no numbers on population and empires. STNH only logs them if it is switched on in the game: Contacts → Adv Diplomacy → Advanced country data logging options.",
+  "fi": "Näissä lokeissa ei ole lukuja väestöstä ja valtakunnista. STNH kirjaa ne vain, jos se on kytketty päälle pelissä: Contacts → Adv Diplomacy → Advanced country data logging options."
+ },
+ "Sekunden je Spieljahr": {
+  "en": "Seconds per game year",
+  "fi": "Sekuntia pelivuotta kohti"
+ },
+ "Bevölkerung": {
+  "en": "Population",
+  "fi": "Väestö"
+ },
+ "Planeten": {
+  "en": "Planets",
+  "fi": "Planeetat"
+ },
+ "Reiche": {
+  "en": "Empires",
+  "fi": "Valtakunnat"
+ },
+ "Partien": {
+  "en": "Games",
+  "fi": "Pelit"
+ },
+ "🎮 Partien …": {
+  "en": "🎮 Games …",
+  "fi": "🎮 Pelit …"
+ },
+ "Kopiert eine kurze Zusammenfassung für die Entwickler. Namen von Spielern stehen nicht darin.": {
+  "en": "Copies a short summary for the developers. It contains no names of players.",
+  "fi": "Kopioi lyhyen yhteenvedon kehittäjille. Siinä ei ole pelaajien nimiä."
+ },
+ "Beginnt einen neuen Fall mit diesen Zahlen. Gesendet wird nichts.": {
+  "en": "Starts a new case with these numbers. Nothing is sent.",
+  "fi": "Aloittaa uuden tapauksen näillä luvuilla. Mitään ei lähetetä."
+ },
+ "Legt die Logs ohne Spielstand in den Ordner einer Partie.": {
+  "en": "Puts the logs without a save into the folder of a game.",
+  "fi": "Siirtää lokit ilman tallennusta jonkin pelin kansioon."
+ },
+ "Was die Kurve zeigt, je Spieljahr ein Wert.": {
+  "en": "What the curve shows, one value per game year.",
+  "fi": "Mitä käyrä näyttää, yksi arvo pelivuotta kohti."
+ },
+ "Legt eine zweite Partie daneben, über dieselben Spieljahre.": {
+  "en": "Puts a second game next to it, over the same game years.",
+  "fi": "Asettaa toisen pelin rinnalle samoilta pelivuosilta."
+ },
+ "Zuordnen": {
+  "en": "Assign",
+  "fi": "Liitä"
+ },
+ "Zuordnen …": {
+  "en": "Assign …",
+  "fi": "Liitä …"
+ },
+ "Zu welcher Partie gehören diese Logs? Name des Ordners:": {
+  "en": "Which game do these logs belong to? Name of the folder:",
+  "fi": "Mihin peliin nämä lokit kuuluvat? Kansion nimi:"
+ },
+ "Zahlen je Jahr": {
+  "en": "Numbers per year",
+  "fi": "Luvut vuosittain"
+ },
+ "Was schreibt am meisten ins Log?": {
+  "en": "What writes most to the log?",
+  "fi": "Mikä kirjoittaa lokiin eniten?"
+ },
+ "Lese die Logs …": {
+  "en": "Reading the logs …",
+  "fi": "Luetaan lokeja …"
+ },
+ "📋 Kurz auf Englisch": {
+  "en": "📋 Short in English",
+  "fi": "📋 Lyhyesti englanniksi"
+ },
+ "⚙ Spiel-Logs …": {
+  "en": "⚙ Game logs …",
+  "fi": "⚙ Pelin lokit …"
+ },
+ "Ob und wo gesichert wird, wie viel Platz es braucht, und alte Sicherungen einlesen.": {
+  "en": "Whether and where logs are saved, how much space they need, and reading in old backups.",
+  "fi": "Tallennetaanko ja minne, paljonko tilaa kuluu, ja vanhojen varmuuskopioiden sisäänluku."
+ },
+ "Zuletzt": {
+  "en": "Last",
+  "fi": "Viimeksi"
+ },
+ "Die Jahre danach zählen dann nicht mehr mit.": {
+  "en": "The years after it no longer count then.",
+  "fi": "Sen jälkeiset vuodet eivät silloin enää laske mukaan."
+ },
+ "Die Partie geht dort weiter, wo sie vorher war.": {
+  "en": "The game continues where it was before.",
+  "fi": "Peli jatkuu siitä, missä se oli aiemmin."
+ },
+ "Sekunden": {
+  "en": "Seconds",
+  "fi": "Sekunnit"
+ },
+ "Über der Stufe": {
+  "en": "Above the level",
+  "fi": "Tason yli"
+ },
+ "Stillstand": {
+  "en": "Standstill",
+  "fi": "Pysähdys"
+ },
+ "Zeilen": {
+  "en": "Lines",
+  "fi": "Rivit"
+ },
+ "vor allem Zeile": {
+  "en": "mostly line",
+  "fi": "enimmäkseen rivi"
+ },
+ "Noch keine Partie gesichert.": {
+  "en": "No game saved yet.",
+  "fi": "Yhtään peliä ei ole vielä tallennettu."
+ },
+ "Spiel einmal mit offenem Werkzeug. Nach dem Beenden von Stellaris steht die Partie hier. Alte Sicherungen liest du unter „⚙ Spiel-Logs …“ ein.": {
+  "en": "Play once with the tool open. After you quit Stellaris, the game is listed here. You read in old backups under “⚙ Game logs …”.",
+  "fi": "Pelaa kerran työkalu auki. Kun suljet Stellariksen, peli näkyy tässä. Vanhat varmuuskopiot luet sisään kohdassa ”⚙ Pelin lokit …”."
+ },
+ "In diesen Logs steht nichts aus einer Partie.": {
+  "en": "These logs contain nothing from a game.",
+  "fi": "Näissä lokeissa ei ole mitään pelistä."
+ },
+ "Zuletzt wurde kurz der Stand {} geladen. Geht die Partie dort weiter, oder war es nur ein Blick?": {
+  "en": "Last, the state {} was loaded briefly. Does the game continue there, or was it just a look?",
+  "fi": "Viimeksi ladattiin hetkeksi tilanne {}. Jatkuuko peli siitä, vai oliko se vain vilkaisu?"
+ },
+ "Diese beiden Partien haben keine Spieljahre gemeinsam.": {
+  "en": "These two games have no game years in common.",
+  "fi": "Näillä kahdella pelillä ei ole yhteisiä pelivuosia."
+ },
+ "Gestrichelt: vermutete Spielgeschwindigkeiten.": {
+  "en": "Dashed: assumed game speeds.",
+  "fi": "Katkoviiva: oletetut pelinopeudet."
+ },
+ "Am 1. Januar stand das Log bis zu {} Sekunden.": {
+  "en": "On 1 January the log stood still for up to {} seconds.",
+  "fi": "Tammikuun 1. päivänä loki seisoi jopa {} sekuntia."
+ },
+ "Dafür steht zu wenig im Log.": {
+  "en": "There is too little in the log for this.",
+  "fi": "Lokissa on tähän liian vähän."
+ },
+ "Vergleichen mit:": {
+  "en": "Compare with:",
+  "fi": "Vertaa:"
+ },
+ "Kein Jahr fällt deutlich aus der Reihe.": {
+  "en": "No year stands out clearly.",
+  "fi": "Mikään vuosi ei erotu selvästi."
+ },
+ "Der ältere Stand gilt": {
+  "en": "The older state counts",
+  "fi": "Vanhempi tilanne on voimassa"
+ },
+ "Es war nur ein Blick": {
+  "en": "It was just a look",
+  "fi": "Se oli vain vilkaisu"
+ },
+ "Viele Zeilen heißen nicht, dass das Skript viel Rechenzeit braucht. Es ist nur ein Hinweis, wo man nachsehen kann.": {
+  "en": "Many lines do not mean that the script needs much computing time. It is only a hint where to look.",
+  "fi": "Monta riviä ei tarkoita, että skripti vie paljon laskenta-aikaa. Se on vain vihje siitä, mistä voi katsoa."
+ },
+ "{} gemeinsame Jahre: Kein Unterschied zu „{}“, der ins Gewicht fällt.": {
+  "en": "{} years in common: no difference to “{}” that matters.",
+  "fi": "{} yhteistä vuotta: ei merkittävää eroa peliin ”{}”."
+ },
+ "{} gemeinsame Jahre: „{}“ braucht {} % länger.": {
+  "en": "{} years in common: “{}” takes {} % longer.",
+  "fi": "{} yhteistä vuotta: ”{}” kestää {} % kauemmin."
+ },
+ "{} gemeinsame Jahre: „{}“ braucht {} % weniger Zeit.": {
+  "en": "{} years in common: “{}” takes {} % less time.",
+  "fi": "{} yhteistä vuotta: ”{}” kestää {} % vähemmän aikaa."
+ },
+ "Achtung: Es unterscheidet sich mehr als eins davon ({}). Woran es liegt, lässt sich so nicht sagen.": {
+  "en": "Note: more than one of these differs ({}). That way you cannot tell what causes it.",
+  "fi": "Huomaa: näistä eroaa useampi kuin yksi ({}). Syytä ei voi näin päätellä."
+ },
+ "Unterschied: {}.": {
+  "en": "Difference: {}.",
+  "fi": "Ero: {}."
+ },
+ "Abstecher in einen alten Spielstand": {
+  "en": "detour into an old save",
+  "fi": "poikkeama vanhaan tallennukseen"
+ },
+ "gilt": {
+  "en": "counts",
+  "fi": "voimassa"
+ },
+ "verworfen": {
+  "en": "discarded",
+  "fi": "hylätty"
+ },
+ "In denselben Logs stecken noch {} andere Partien.": {
+  "en": "The same logs contain {} other games.",
+  "fi": "Samoissa lokeissa on vielä {} muuta peliä."
+ },
+ "{} Stunden gespielt": {
+  "en": "{} hours played",
+  "fi": "{} tuntia pelattu"
+ },
+ "Aus dem Log ist nicht zu sehen, ob jemand die Geschwindigkeit geändert oder kurz pausiert hat. Darum zählt der mittlere Wert, und lange Stillstände sind herausgerechnet. Eine Ursache folgt daraus nie.": {
+  "en": "The log does not show whether someone changed the speed or paused briefly. That is why the median counts, and long standstills are left out. A cause never follows from this.",
+  "fi": "Lokista ei näe, onko joku muuttanut nopeutta tai pitänyt lyhyen tauon. Siksi käytetään mediaania, ja pitkät pysähdykset on jätetty pois. Syytä tästä ei koskaan voi päätellä."
+ },
+ "doppelt so lange": {
+  "en": "twice as long",
+  "fi": "kaksi kertaa niin kauan"
+ },
+ "{}-mal so lange": {
+  "en": "{} times as long",
+  "fi": "{} kertaa niin kauan"
+ },
+ "Ab {} dauert ein Jahr {}.": {
+  "en": "From {} on, a year takes {}.",
+  "fi": "Vuodesta {} alkaen vuosi kestää {}."
+ },
+ "Beide Werte liegen genau auf einer Stufe, vermutlich wurde nur die Geschwindigkeit geändert.": {
+  "en": "Both values are exactly on a level, probably only the speed was changed.",
+  "fi": "Molemmat arvot ovat täsmälleen tasolla, luultavasti vain nopeutta muutettiin."
+ },
+ "Es wird nach und nach langsamer: Ab {} dauert ein Jahr mehr als anderthalbmal so lange wie in der schnellsten Zeit, am Ende {}-mal so lange.": {
+  "en": "It gets slower bit by bit: from {} on, a year takes more than one and a half times as long as in the fastest time, at the end {} times as long.",
+  "fi": "Peli hidastuu vähitellen: vuodesta {} alkaen vuosi kestää yli puolitoista kertaa niin kauan kuin nopeimpana aikana, lopussa {} kertaa niin kauan."
+ },
+ "In den letzten zehn davon sind es {} % mehr.": {
+  "en": "In the last ten of them it is {} % more.",
+  "fi": "Niistä viimeisten kymmenen aikana {} % enemmän."
+ },
+ "In den letzten zehn davon sind es {} % weniger.": {
+  "en": "In the last ten of them it is {} % less.",
+  "fi": "Niistä viimeisten kymmenen aikana {} % vähemmän."
+ },
+ "Der Log-Analyzer in „Partien“ stammt von Grinsel.": {
+  "en": "The log analyzer in “Games” is by Grinsel.",
+  "fi": "”Pelit”-ikkunan loki-analysaattorin on tehnyt Grinsel."
+ },
+ "Öffnet Grinsels Log-Analyzer im Browser, mit den Logs dieser Partie schon geladen. Es bleibt alles auf deinem PC.": {
+  "en": "Opens Grinsel's log analyzer in the browser, with the logs of this game already loaded. Everything stays on your PC.",
+  "fi": "Avaa Grinselin loki-analysaattorin selaimessa, tämän pelin lokit valmiiksi ladattuina. Kaikki pysyy koneellasi."
+ },
+ "Meldungen im error.log": {
+  "en": "Messages in error.log",
+  "fi": "Viestit error.log-tiedostossa"
+ },
+ "Bereite die Logs vor …": {
+  "en": "Preparing the logs …",
+  "fi": "Valmistellaan lokeja …"
+ },
+ "📊 Im Log-Analyzer öffnen": {
+  "en": "📊 Open in the log analyzer",
+  "fi": "📊 Avaa loki-analysaattorissa"
+ },
+ "Sonst zeigt der Log-Analyzer nur, was am Ende gilt. Verworfene Jahre brächten seine Kurven durcheinander.": {
+  "en": "Otherwise the log analyzer only shows what counts in the end. Discarded years would mix up its curves.",
+  "fi": "Muuten loki-analysaattori näyttää vain sen, mikä lopussa on voimassa. Hylätyt vuodet sotkisivat sen käyrät."
+ },
+ "Spieldatum": {
+  "en": "Game date",
+  "fi": "Pelin päiväys"
+ },
+ "Stelle zeigen": {
+  "en": "Show place",
+  "fi": "Näytä kohta"
+ },
+ "mit verworfenen Jahren": {
+  "en": "with discarded years",
+  "fi": "hylättyjen vuosien kanssa"
+ },
+ "Sollen andere sehen, dass du einen Bericht geöffnet hast?\n\nBei „Ja“ steht er im Berichte-Repo auf „Angesehen“, sobald du ihn öffnest, für alle zu sehen und mit deinem Namen bei GitHub. Das gilt nur für Berichte, die noch auf „Offen“ stehen und nicht von dir sind.\n\nDas Werkzeug fragt nur dieses eine Mal. Ändern geht unter ⚙ Einstellungen, „Meldungen“.": {
+  "en": "Should others see that you have opened a report?\n\nWith “Yes”, it is set to “Seen” in the report repo as soon as you open it, visible to everyone and with your name on GitHub. This only applies to reports that are still “Open” and not yours.\n\nThe tool asks only this once. You can change it under ⚙ Settings, “Messages”.",
+  "fi": "Saavatko muut nähdä, että olet avannut raportin?\n\nJos vastaat ”Kyllä”, sen tilaksi raporttirepossa tulee ”Nähty”, kun avaat sen, kaikkien nähtävissä ja GitHub-nimelläsi. Tämä koskee vain raportteja, jotka ovat vielä ”Avoin” eivätkä ole sinun.\n\nTyökalu kysyy vain tämän kerran. Voit muuttaa sen kohdassa ⚙ Asetukset, ”Viestit”."
+ },
+ "Angesehene Berichte": {
+  "en": "Reports you have seen",
+  "fi": "Nähdyt raportit"
+ },
+ "angesehen": {
+  "en": "seen",
+  "fi": "nähty"
+ },
+ "Bericht #{} als angesehen markiert.": {
+  "en": "Report #{} marked as seen.",
+  "fi": "Raportti #{} merkitty nähdyksi."
+ },
+ "Bericht #{} steht wieder auf „Offen“.": {
+  "en": "Report #{} is “Open” again.",
+  "fi": "Raportti #{} on taas ”Avoin”."
+ },
+ "Bericht #{} hat inzwischen einen anderen Status, der bleibt.": {
+  "en": "Report #{} has another status by now, which stays.",
+  "fi": "Raportilla #{} on jo toinen tila, ja se säilyy."
+ },
+ "Zeigen, dass du einen Bericht angesehen hast": {
+  "en": "Show that you have seen a report",
+  "fi": "Näytä, että olet nähnyt raportin"
+ },
+ "Öffnest du einen offenen Bericht, steht er im Berichte-Repo auf „Angesehen“, für alle zu sehen. Dafür musst du angemeldet sein und dort Rechte haben.": {
+  "en": "If you open an open report, it is set to “Seen” in the report repo, visible to everyone. For that you must be signed in and have rights there.",
+  "fi": "Kun avaat avoimen raportin, sen tilaksi raporttirepossa tulee ”Nähty”, kaikkien nähtävissä. Siihen sinun on oltava kirjautuneena ja sinulla on oltava siellä oikeudet."
+ },
+ "Stellt den Bericht im Berichte-Repo wieder auf „Offen“.": {
+  "en": "Sets the report in the report repo back to “Open”.",
+  "fi": "Palauttaa raportin tilaksi raporttirepossa ”Avoin”."
+ },
+ "Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude. Frühere Funde einer lokalen KI zählen nicht mit.": {
+  "en": "The rate says how many findings are right. How many bugs the AI misses is only shown by the benchmarks. A verdict by Claude, a test in the game or an answer from the developers counts as checked. If they disagree, the developers come before the test and the test before Claude. Earlier findings of a local AI do not count.",
+  "fi": "Osuus kertoo, kuinka moni löydös pitää paikkansa. Vain vertailutestit kertovat, kuinka monta virhettä tekoäly jättää huomaamatta. Tarkistetuksi lasketaan Clauden arvio, testi pelissä tai kehittäjien vastaus. Jos ne ovat ristiriidassa, kehittäjät menevät testin edelle ja testi Clauden edelle. Paikallisen tekoälyn aiemmat löydöt eivät laske mukaan."
+ },
+ "Lokale KI, {}: Nach Verdachtsfällen sucht sie nicht mehr. {} frühere Urteile bleiben gespeichert, zählen aber nicht mit.": {
+  "en": "Local AI, {}: it no longer searches for suspects. {} earlier verdicts stay saved but do not count.",
+  "fi": "Paikallinen tekoäly, {}: se ei enää etsi epäilyjä. {} aiempaa arviota säilyy tallessa, mutta ei laske mukaan."
+ },
+ "Sekunden am 1. Januar": {
+  "en": "Seconds on 1 January",
+  "fi": "Sekunnit 1. tammikuuta"
+ },
+ "Sekunden an den übrigen Monatsersten": {
+  "en": "Seconds on the other months' first day",
+  "fi": "Sekunnit muiden kuukausien 1. päivänä"
+ },
+ "Vergleicht zwei Fassungen der Mod mit demselben Spielstand und führt dich Schritt für Schritt durch.": {
+  "en": "Compares two versions of the mod with the same save and guides you step by step.",
+  "fi": "Vertaa kahta modin versiota samalla tallennuksella ja opastaa vaihe vaiheelta."
+ },
+ "So lange stand das Log an diesem Tag. STNH schreibt am 1. Januar seine Testausgaben, das trägt vermutlich dazu bei. Wie viel, zeigt nur ein Vergleich mit und ohne sie.": {
+  "en": "This is how long the log stood on that day. STNH writes its test output on 1 January, which probably contributes. How much, only a comparison with and without it shows.",
+  "fi": "Näin kauan loki seisoi sinä päivänä. STNH kirjoittaa testitulosteensa 1. tammikuuta, mikä luultavasti vaikuttaa. Kuinka paljon, näkyy vain vertaamalla niiden kanssa ja ilman."
+ },
+ "Messung des Spiels selbst": {
+  "en": "The game's own measurement",
+  "fi": "Pelin oma mittaus"
+ },
+ "⏱ Messlauf …": {
+  "en": "⏱ Test run …",
+  "fi": "⏱ Mittausajo …"
+ },
+ "Leistung": {
+  "en": "Performance",
+  "fi": "Suorituskyky"
+ },
+ "Läuft dauernd": {
+  "en": "Runs all the time",
+  "fi": "Käy koko ajan"
+ },
+ "Schleife in Schleife": {
+  "en": "Loop inside a loop",
+  "fi": "Silmukka silmukassa"
+ },
+ "Teures zuerst": {
+  "en": "Expensive check first",
+  "fi": "Kallis tarkistus ensin"
+ },
+ "Ohne schnelle Vorprüfung": {
+  "en": "Without a quick pre-check",
+  "fi": "Ilman nopeaa esitarkistusta"
+ },
+ "Schreibt oft ins Log": {
+  "en": "Often writes to the log",
+  "fi": "Kirjoittaa usein lokiin"
+ },
+ "Paradox, Entwicklertagebuch 182 und 232 (Stellaris): Events lieber über on_actions auslösen. Ein vergessenes is_triggered_only lief dort jeden Tag auf jedem Planeten": {
+  "en": "Paradox, dev diaries 182 and 232 (Stellaris): better fire events via on_actions. A forgotten is_triggered_only ran there every day on every planet",
+  "fi": "Paradox, kehityspäiväkirjat 182 ja 232 (Stellaris): tapahtumat kannattaa laukaista on_actions-toiminnoilla. Unohtunut is_triggered_only kävi siellä joka päivä jokaisella planeetalla"
+ },
+ "Paradox, Entwicklertagebuch 182 und 232 (Stellaris): Prüfungen über alle Bevölkerungsgruppen oder Schiffe waren die teuersten": {
+  "en": "Paradox, dev diaries 182 and 232 (Stellaris): checks over all population groups or ships were the most expensive",
+  "fi": "Paradox, kehityspäiväkirjat 182 ja 232 (Stellaris): kaikkien väestöryhmien tai alusten tarkistukset olivat kalleimpia"
+ },
+ "Paradox, Entwicklertagebuch 232 (Stellaris), und events/crime_events.txt im Grundspiel: „early out before the expensive count_owned_pop“": {
+  "en": "Paradox, dev diary 232 (Stellaris), and events/crime_events.txt in the base game: “early out before the expensive count_owned_pop”",
+  "fi": "Paradox, kehityspäiväkirja 232 (Stellaris), ja peruspelin events/crime_events.txt: ”early out before the expensive count_owned_pop”"
+ },
+ "Paradox, common/on_actions/99_README_ON_ACTIONS.txt im Grundspiel: pre_triggers werden vor den übrigen geprüft": {
+  "en": "Paradox, common/on_actions/99_README_ON_ACTIONS.txt in the base game: pre_triggers are checked before the others",
+  "fi": "Paradox, peruspelin common/on_actions/99_README_ON_ACTIONS.txt: pre_triggers tarkistetaan ennen muita"
+ },
+ "Gemessen an game.log aus STNH: Am 1. Januar schreiben die Testausgaben tausende Zeilen": {
+  "en": "Measured in game.log files from STNH: on 1 January the test output writes thousands of lines",
+  "fi": "Mitattu STNH:n game.log-tiedostoista: 1. tammikuuta testitulosteet kirjoittavat tuhansia rivejä"
+ },
+ "Vermutetes Gewicht: {}. {}. Quelle: {}": {
+  "en": "Assumed weight: {}. {}. Source: {}",
+  "fi": "Oletettu paino: {}. {}. Lähde: {}"
+ },
+ "hoch": {
+  "en": "high",
+  "fi": "suuri"
+ },
+ "niedrig": {
+  "en": "low",
+  "fi": "pieni"
+ },
+ "Läuft über {} und geht dabei Schleifen ineinander durch: {}": {
+  "en": "Runs from {} and goes through nested loops: {}",
+  "fi": "Käynnistyy kohdasta {} ja käy läpi sisäkkäisiä silmukoita: {}"
+ },
+ "Läuft über {}. In einer Bedingung steht {} vor {}. Andersherum entfiele die teure Prüfung oft": {
+  "en": "Runs from {}. In a condition, {} comes before {}. The other way round, the expensive check would often be skipped",
+  "fi": "Käynnistyy kohdasta {}. Ehdossa {} on ennen kohtaa {}. Toisin päin kallis tarkistus jäisi usein pois"
+ },
+ "Läuft über {} und hat Bedingungen, aber keine pre_triggers": {
+  "en": "Runs from {} and has conditions but no pre_triggers",
+  "fi": "Käynnistyy kohdasta {} ja sisältää ehtoja, mutta ei kohtaa pre_triggers"
+ },
+ "Läuft über {} und schreibt an {} Stellen ins game.log": {
+  "en": "Runs from {} and writes to game.log in {} places",
+  "fi": "Käynnistyy kohdasta {} ja kirjoittaa game.log-tiedostoon {} kohdassa"
+ },
+ "Das Event hat kein is_triggered_only. Das Spiel prüft es immer wieder für alles, was es treffen könnte (rund {})": {
+  "en": "The event has no is_triggered_only. The game keeps checking it for everything it could apply to (about {})",
+  "fi": "Tapahtumalla ei ole kohtaa is_triggered_only. Peli tarkistaa sen yhä uudelleen kaikelle, mitä se voisi koskea (noin {})"
+ },
+ "Mit Bordmitteln misst das Spiel auch selbst, welche Skripte wie lange brauchen: Öffne im Spiel die Konsole, gib script_profiler ein, lass ein Jahr laufen und gib es noch einmal ein. Danach sichert das Werkzeug die beiden Dateien mit der Partie.": {
+  "en": "The game can also measure by itself which scripts take how long: open the console in the game, enter script_profiler, let a year pass and enter it again. After that the tool saves the two files with the game.",
+  "fi": "Peli osaa myös itse mitata, kuinka kauan mikin skripti kestää: avaa pelissä konsoli, kirjoita script_profiler, anna vuoden kulua ja kirjoita se uudelleen. Sen jälkeen työkalu tallentaa molemmat tiedostot pelin mukana."
+ },
+ "Nimm für alle Läufe denselben Spielstand, am besten kurz vor einem Jahreswechsel.": {
+  "en": "Use the same save for all runs, ideally shortly before the turn of a year.",
+  "fi": "Käytä kaikissa ajoissa samaa tallennusta, mieluiten juuri ennen vuodenvaihdetta."
+ },
+ "Stell die schnellste Geschwindigkeit ein und lass das Spiel ein ganzes Jahr laufen, ohne zu pausieren und ohne etwas anzuklicken.": {
+  "en": "Set the fastest speed and let the game run a whole year without pausing and without clicking anything.",
+  "fi": "Aseta suurin nopeus ja anna pelin kulua kokonainen vuosi pitämättä taukoa ja napsauttamatta mitään."
+ },
+ "Beende das Spiel. Der Lauf erscheint hier von selbst, danach ist die andere Fassung dran.": {
+  "en": "Quit the game. The run appears here by itself, then it is the other version's turn.",
+  "fi": "Sulje peli. Ajo ilmestyy tähän itsestään, sitten on toisen version vuoro."
+ },
+ "Der letzte Lauf zählt nicht: Er deckt kein ganzes Jahr ab, oder zwischendurch wurde ein Spielstand geladen.": {
+  "en": "The last run does not count: it does not cover a whole year, or a save was loaded in between.",
+  "fi": "Viimeinen ajo ei kelpaa: se ei kata kokonaista vuotta, tai välissä ladattiin tallennus."
+ },
+ "Messlauf: Ist eine Fassung langsamer?": {
+  "en": "Test run: is one version slower?",
+  "fi": "Mittausajo: onko jokin versio hitaampi?"
+ },
+ "Verwirft die Läufe unten und wartet ab jetzt auf neue.": {
+  "en": "Discards the runs below and waits for new ones from now on.",
+  "fi": "Hylkää alla olevat ajot ja odottaa tästä lähtien uusia."
+ },
+ "Kopiert das Ergebnis für die Entwickler, ohne Namen.": {
+  "en": "Copies the result for the developers, without names.",
+  "fi": "Kopioi tuloksen kehittäjille ilman nimiä."
+ },
+ "Nimmt den letzten Lauf heraus, zum Beispiel wenn du pausiert hast. Das Log bleibt gesichert.": {
+  "en": "Takes out the last run, for example if you paused. The log stays saved.",
+  "fi": "Poistaa viimeisen ajon, esimerkiksi jos pidit tauon. Loki säilyy tallessa."
+ },
+ "Wähle für A und B zwei verschiedene Fassungen.": {
+  "en": "Choose two different versions for A and B.",
+  "fi": "Valitse A:ksi ja B:ksi kaksi eri versiota."
+ },
+ "Der letzte Lauf zählt nicht: Eingestellt war {}, weder A noch B. Stell dieselbe Fassung auch im Werkzeug ein, unter ⚙ Einstellungen, „Ordner“.": {
+  "en": "The last run does not count: {} was set, neither A nor B. Set the same version in the tool too, under ⚙ Settings, “Folders”.",
+  "fi": "Viimeinen ajo ei kelpaa: asetettuna oli {}, ei A eikä B. Aseta sama versio myös työkalussa kohdassa ⚙ Asetukset, ”Kansiot”."
+ },
+ "Mod-Version dieser Seite. Sie steht im Launcher, und das Werkzeug kennt die aus deinen Ordnern.": {
+  "en": "Mod version of this side. It is shown in the launcher, and the tool knows those from your folders.",
+  "fi": "Tämän puolen modiversio. Se näkyy käynnistimessä, ja työkalu tuntee kansioidesi versiot."
+ },
+ "Fassung {}": {
+  "en": "Version {}",
+  "fi": "Versio {}"
+ },
+ "Schwankung zwischen den Läufen: {} %.": {
+  "en": "Variation between the runs: {} %.",
+  "fi": "Vaihtelu ajojen välillä: {} %."
+ },
+ "▶ Neu beginnen": {
+  "en": "▶ Start over",
+  "fi": "▶ Aloita alusta"
+ },
+ "Letzten Lauf verwerfen": {
+  "en": "Discard last run",
+  "fi": "Hylkää viimeinen ajo"
+ },
+ "Lauf": {
+  "en": "Run",
+  "fi": "Ajo"
+ },
+ "Ab Spieldatum": {
+  "en": "From game date",
+  "fi": "Pelin päiväyksestä"
+ },
+ "Sekunden je Monat": {
+  "en": "Seconds per month",
+  "fi": "Sekuntia kuukaudessa"
+ },
+ "Am 1. Januar": {
+  "en": "On 1 January",
+  "fi": "1. tammikuuta"
+ },
+ "An Monatsersten": {
+  "en": "First of the month",
+  "fi": "Kuukauden 1. päivä"
+ },
+ "Im Spielordner liegt etwas, das nicht zu Stellaris gehört: {}. Es kann das Spiel beschleunigen und verfälscht die Messung, wenn es nicht bei allen Läufen gleich ist.": {
+  "en": "There is something in the game folder that does not belong to Stellaris: {}. It can speed up the game and distorts the measurement if it is not the same in all runs.",
+  "fi": "Pelin kansiossa on jotakin, joka ei kuulu Stellarikseen: {}. Se voi nopeuttaa peliä ja vääristää mittauksen, jos se ei ole sama kaikissa ajoissa."
+ },
+ "Die Läufe beginnen an verschiedenen Spieldaten. War es derselbe Spielstand?": {
+  "en": "The runs start on different game dates. Was it the same save?",
+  "fi": "Ajot alkavat eri päiväyksistä. Oliko se sama tallennus?"
+ },
+ "Wähle A und B, dann „▶ Neu beginnen“.": {
+  "en": "Choose A and B, then “▶ Start over”.",
+  "fi": "Valitse A ja B, sitten ”▶ Aloita alusta”."
+ },
+ "Für ein Ergebnis braucht es je Fassung wenigstens zwei Läufe.": {
+  "en": "A result needs at least two runs per version.",
+  "fi": "Tulokseen tarvitaan vähintään kaksi ajoa versiota kohden."
+ },
+ "Kein Unterschied außerhalb der Schwankung.": {
+  "en": "No difference beyond the variation.",
+  "fi": "Ei eroa vaihtelun ulkopuolella."
+ },
+ "Als Nächstes: {}, Fassung {}. Lauf {} von {}.": {
+  "en": "Next: {}, version {}. Run {} of {}.",
+  "fi": "Seuraavaksi: {}, versio {}. Ajo {}/{}."
+ },
+ "Alle Läufe sind da.": {
+  "en": "All runs are in.",
+  "fi": "Kaikki ajot ovat valmiina."
+ },
+ "B braucht {} % länger je Jahr.": {
+  "en": "B takes {} % longer per year.",
+  "fi": "B kestää {} % kauemmin vuotta kohti."
+ },
+ "B braucht {} % weniger Zeit je Jahr.": {
+  "en": "B takes {} % less time per year.",
+  "fi": "B kestää {} % vähemmän aikaa vuotta kohti."
+ },
+ "Achtung: Auch gegen {} vom {} ist B langsamer, um {} %.": {
+  "en": "Note: B is also slower than {} from {}, by {} %.",
+  "fi": "Huomaa: B on hitaampi myös kuin {} ({}), {} %."
+ },
+ "Vergleicht zwei Fassungen der Mod mit demselben Spielstand. Gemessen wird aus dem Log, abwechselnd und je Fassung zwei- bis dreimal.": {
+  "en": "Compares two versions of the mod with the same save. It is measured from the log, in turns and two to three times per version.",
+  "fi": "Vertaa kahta modin versiota samalla tallennuksella. Mittaus tehdään lokista, vuorotellen ja kaksi tai kolme kertaa versiota kohden."
+ },
+ "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": {
+  "en": "Set the version given above in the launcher and here in the tool, and load the save.",
+  "fi": "Valitse yllä mainittu versio käynnistimessä ja täällä työkalussa, ja lataa tallennus."
  }
 }

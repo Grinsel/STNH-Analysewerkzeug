@@ -31,7 +31,7 @@ When you start it for the first time, you see three cards:
 
 You can switch at any time, and your report stays: **More features …** at the top right takes you to Advanced, and there **Level:** brings you back.
 
-The tool looks for the mod and Stellaris by itself. If it can't find them, **Choose folder …** appears at the top. If it isn't clear which folder is which, it shows all of them and asks. If you have both versions of the mod, it asks which one you play: **Beta** or **Public version (Steam Workshop)**.
+The tool looks for the mod and Stellaris itself and never asks you for a folder. It takes the version that is switched on in the Stellaris launcher, otherwise the beta, otherwise the one from the Steam Workshop. If it is not clear what your folder is, it asks once, with two buttons: **From the Steam Workshop** or **Beta from the team**. If STNH is missing altogether, subscribe to the mod in the Steam Workshop and then click **↻ Search again**. In the bug report, the version is shown at “Mod Edition”.
 
 ## 3. Your first report
 

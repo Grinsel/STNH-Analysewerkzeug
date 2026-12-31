@@ -380,7 +380,8 @@ class Window(signwin.Signing, tk.Toplevel):
         self.lbl_way.configure(text=none if not p else self.ways["report"]._tip.text or self.ways["case"]._tip.text)
 
     def still(self):
-        uptodate.Window(self.app, self, sorted(self.one().reports))
+        nos = sorted(self.one().reports)
+        uptodate.Window(self.app, self, nos) if len(nos) > 1 else self.app.compare_at(self.one().title, no=nos[0], parent=self)
 
     def open_case(self):
         if self.app.locked:

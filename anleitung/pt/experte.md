@@ -219,6 +219,8 @@ Se o modelo escolhido souber usar ferramentas, ele pode buscar e ler no mod, no 
 
 Se você trabalha com o Claude Code ou o Codex no mesmo PC, eles podem consultar a ferramenta: ler um caso, procurar relatórios, achar um evento ou uma chave, comparar duas edições em um trecho e ler o último log. Ative em **⚙ Configurações** → **IA**, e então **📋 Mostrar a entrada …** mostra a linha pronta para copiar. A ferramenta nunca muda sozinha as configurações do Claude Code ou do Codex. A IA só pode ler, não pode alterar, apagar nem enviar nada. Ela não recebe o estado de desenvolvimento, os saves, os nomes nem os caminhos completos. O que ela consulta vai para o provedor dela e gasta a sua cota.
 
+**Treinar a comparação:** em **⚙ Configurações** → **Manutenção**, **🎓 Abrir o treino …** abre a janela de comparação com relatórios inventados. Você pode experimentar tudo: nada é salvo, nada vai para o repo, seus casos ficam como estão.
+
 ## 4. Relatório de bug com IA e tradução
 
 Os campos estão no [guia para usuários avançados](fortgeschritten.md#3-relatório-de-bug). Neste nível, você preenche no seu idioma e traduz no final.
@@ -388,6 +390,7 @@ Aba **🧩 Eventos e flags**. **▶ Verificar** lê todos os scripts do mod e do
 - Todos os civismos sem origens (cerca de 300).
 - Os cargos do conselho que não pertencem a nenhum civismo (cerca de 40).
 - As armas (cerca de 1.430): valores de combate, nomes e ícones faltando, referências mortas e níveis mais fracos que o anterior.
+- O desempenho: scripts que rodam todo mês ou todo ano e percorrem muita coisa, eventos sem `is_triggered_only`, verificações caras antes das baratas e saídas no log. Cada achado traz a fonte e um peso presumido. É sempre só uma suspeita; se custa tempo de verdade, só uma medição mostra.
 - Tradições (cerca de 570), além de categorias e perks de ascensão com todas as variantes por império: textos, tooltips vazios, efeito faltando e referências mortas.
 - Origens (cerca de 75, mais 112 impérios predefinidos): se existem sistema inicial, bandeira inicial, traços e os presentes do começo. As desligadas só são contadas.
 - Além disso: referências em textos, construções e empregos, nomes dos empregos, custos sem efeito e linha do tempo do save.
@@ -428,7 +431,7 @@ Aba **🧩 Eventos e flags**. **▶ Verificar** lê todos os scripts do mod e do
 
 - **☁ Conferir com Claude**: selecione linhas com “suspeita” e clique. Antes, aparece quantas consultas serão (até cinco linhas por consulta). O Claude olha os arquivos sozinho, o veredito fica na coluna “Veredito”, o motivo embaixo. O refutado fica cinza. Se a cota acabar, o resto continua selecionado e pode ser retomado depois. A verificação geral nunca consulta o Claude sozinha. Ao lado dos dois botões, **Outra IA** passa esta rodada para outra, a sua configuração fica.
 - **Veredito:** essa coluna nunca fica vazia: “certo”, “confirmado”, “refutado” ou “incerto” com a fonte depois (desenvolvedor, teste no jogo, Claude). Se ainda não houver, aparece onde o cartão está: “achado pela ferramenta” ou “IA local: sim”. Um veredito só vem da IA local se você mesmo a escolher em **Outra IA**. À direita da taxa de acerto aparece quantos casos suspeitos ainda esperam. Um clique mostra exatamente esses.
-- Taxa de acerto: abaixo do estado aparece quantos achados conferidos da IA local estavam certos, por exemplo “13 de 21”. **Taxa de acerto …** mostra isso por modelo e tipo de pergunta. A porcentagem só aparece a partir de 20 achados conferidos. Quantos erros a IA deixa passar, só os benchmarks dizem.
+- Taxa de acerto: abaixo do estado aparece quantos achados verificados estavam certos, por exemplo “13 de 21”. **Taxa de acerto …** mostra isso por fonte e tipo de pergunta. A porcentagem só aparece a partir de 20 achados verificados. Achados anteriores de uma IA local não contam mais, e seus vereditos sobre eles continuam guardados. Quantos bugs a IA deixa passar, só os benchmarks dizem.
 - **Pedras de toque …** (à direita da taxa de acerto) verifica, sem IA, se as regras reencontram os erros conhecidos. Por regra, aparece: reencontrados, não vistos, corrigidos aqui (o erro não existe mais nesta versão), alarmes falsos, novos e confirmados, ainda sem veredito. Os erros conhecidos também foram os modelos das regras. Por isso, mais importante que reencontrar tudo são poucos alarmes falsos e achados que ninguém conhecia.
 - **✎ Registrar veredito …** é para achados conferidos fora do MIDAS, ou para mudar um veredito. Até um achado certo pode ser arquivado assim como “não é bug”, por exemplo um traço auxiliar. Depois, ele some das sugestões e só volta se a entrada mudar. Os vereditos ficam, mesmo que a entrada seja verificada de novo depois.
 - Nada sem confirmação sai: um caso vindo de uma suspeita leva a etiqueta “Não confirmado”. Copiar para o Discord, relatar no repo de relatórios e o status “pronto” ficam bloqueados até o Claude confirmar o achado ou você vê-lo no jogo. **Relatar mesmo assim …** funciona depois de uma pergunta, e isso fica bem no topo do relatório. Casos que você mesmo criou nunca são bloqueados.
@@ -440,6 +443,10 @@ Aba **🧩 Eventos e flags**. **▶ Verificar** lê todos os scripts do mod e do
 - **Como um caso coletivo …** coloca todos os achados selecionados em um único caso, uma linha por achado com arquivo e linha, na descrição em alemão e no relatório em inglês. Você pode mudar o título. Também pode anexá-los a um caso existente: o que já está lá não entra duas vezes. Se o caso já foi relatado, fica pronto depois um complemento em inglês (➕, veja [complemento](fortgeschritten.md#complemento)). Cada achado no caso coletivo passa a contar como conhecido na verificação geral.
 
 Editar e relatar casos continua funcionando enquanto o MIDAS roda, veja a [seção 2](#2-a-janela-neste-nível).
+
+### Teste de medição: uma edição é mais lenta?
+
+**⏱ Teste de medição …** em “Partidas” compara duas edições do mod com o mesmo save. Escolha A e B, depois **▶ Começar de novo**. A janela diz qual edição é a da vez: carregar, velocidade máxima, deixar passar um ano inteiro, fechar. Depois de duas a três rodadas por edição, ela mostra se B leva mais tempo ou se a diferença é só a variação. O próprio jogo mede com ainda mais precisão: no console dele, `script_profiler` liga a medição, e o mesmo comando outra vez grava o resultado. A ferramenta o guarda com a partida. Se houver na pasta do jogo um arquivo de terceiros que acelera o jogo, isso aparece na janela e no relatório.
 
 ## 12. Comparar versões do Stellaris
 

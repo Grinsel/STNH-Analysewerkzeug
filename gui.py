@@ -55,6 +55,7 @@ import cloud
 import codexcli
 import cited
 import column
+import comparewin
 import costs
 import crash
 import digest
@@ -93,6 +94,8 @@ import outlets
 import pages
 import pasted as paste_box
 import places
+import playwin
+import postlink
 import proof
 import proposals
 import precheck
@@ -104,6 +107,7 @@ import role
 import rulelab
 import scanner
 import scriptedit
+import seenmark
 import settings
 import setupwin
 import spell
@@ -123,6 +127,7 @@ import triage
 import trouble
 import troublewin
 import typos
+import uptodate
 import textpage
 import whichmod
 import whose
@@ -134,7 +139,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.297.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.309.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -186,6 +191,9 @@ DEFAULTS = {
     "release_root": "",
     "stands_dir": "",            # Ordner für gesicherte Stellaris-Stände, leer = grundspiel neben dem Werkzeug
     "archive": "hide",           # archivierte Fälle in „Meldungen“: hide = ausblenden, show = immer anzeigen
+    "keep_logs": True,           # game.log und error.log nach dem Spielen sichern, siehe gamelogs.py
+    "keep_logs_always": False,   # auch bei geschlossenem Werkzeug, siehe logkeeper.py
+    "keep_logs_gb": 5,           # ab dieser Größe sagt das Werkzeug Bescheid, 0 = nie
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -576,6 +584,7 @@ class App(tk.Tk):
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         outlets.start(self.cfg)
+        self.note_beta: ttk.Frame | None = None              # Streifen „Neue Beta ist da“
         self.note_all: ttk.Frame | None = None               # Streifen „Discord wird nicht mehr benutzt“
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
@@ -673,9 +682,13 @@ class App(tk.Tk):
         self.after(200, self._first_version)
         self.after(300, self._show_ai_line)
         self.after(2000, aftergame.Watch(self).run)
+        self.after(9000, lambda: aftergame.keep_logs(self, True))      # lief das Spiel, während das Werkzeug zu war?
         self.after(1200, self.check_mod_version)
+        if self.mode == "anfaenger" and not self.cfg.get("choose_level") and not self.beginner.has_mod:      # vielleicht ist die Mod inzwischen da
+            self.after(900, lambda: modpanel.at_start(self))
         self.after(400, lambda: self.mode != "anfaenger" and logwin.reopen(self))
         self.show_note()
+        self.show_offer()
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ======================================================================
@@ -796,7 +809,7 @@ class App(tk.Tk):
         first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.log_row, self.strip, self.main)
+        full = (self.top_row, self.log_row, self.strip, self.hold)
         for w in (*full, self.beginner):
             w.pack_forget()
         if self.cfg.get("choose_level"):
@@ -804,13 +817,15 @@ class App(tk.Tk):
             self.cards.pack(fill="both", expand=True)
             return
         if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
+            self.show_offer()
             self.beginner.pack(fill="both", expand=True)
             self.beginner.enter()
             return
+        self.show_offer()
         self.top_row.pack(fill="x")
         self.log_row.pack(side="bottom", fill="x")
         self.strip.pack(fill="x", padx=10)
-        self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         for page in (self.page_loc, self.page_audit, self.page_text, self.page_test):
             self.main.tab(page, state="normal" if self.expert else "hidden")
         self.strip.later()
@@ -1217,8 +1232,9 @@ class App(tk.Tk):
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
-        self.main = ttk.Notebook(self, style="Bare.TNotebook", takefocus=0)      # die Reiter selbst zeigt tabstrip.Strip
-        self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        self.hold = flow.Hold(self)                          # beim Ziehen am Fenster ordnet sich der Inhalt erst, wenn kurz Ruhe ist
+        self.main = self.hold.hold(ttk.Notebook(self.hold, style="Bare.TNotebook", takefocus=0))      # die Reiter selbst zeigt tabstrip.Strip
+        self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         page_loc = self.page_loc = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         page_bug = self.page_bug = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.page_rep = ttk.Frame(self.main, padding=(0, 6, 0, 0))
@@ -1258,7 +1274,7 @@ class App(tk.Tk):
         flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
         self.strip = tabstrip.Strip(self, self.main, {page_bug: "bug", page_loc: "loc", page_log: "log", page_audit: "audit", self.page_text: "text", page_test: "test", self.page_rep: "rep", self.page_cases: "cases", self.page_news: "news"})
-        self.strip.pack(fill="x", padx=10, before=self.main)
+        self.strip.pack(fill="x", padx=10, before=self.hold)
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
         frame = self.look.frame(parent)
@@ -1801,6 +1817,28 @@ class App(tk.Tk):
             self.note_all.destroy()
             self.note_all = None
 
+    OFFER = "check_reports"                                  # Version, zu der die Frage unten noch offen ist
+
+    def show_offer(self):
+        """Nach einer neuen Fassung, einmal: ein Streifen oben im Fenster, keine Meldung davor. Anfänger haben mit fremden Berichten nichts zu tun."""
+        if self.note_beta:
+            self.note_beta.destroy()
+            self.note_beta = None
+        ver = self.cfg.get(self.OFFER)
+        if not ver or ver != pages.rp.mod_hash(self.version) or self.mode == "anfaenger" or not self.repo.links:
+            return
+        f = self.note_beta = ttk.Frame(self, padding=(10, 6))
+        tip(ttk.Button(f, text="Nein, danke", style="Small.TButton", command=self.away_offer), "Schließt den Hinweis. Für diese Fassung fragt das Werkzeug nicht noch einmal.").pack(side="right", padx=(6, 0))
+        tip(ttk.Button(f, text="Prüfen …", style="Small.TButton", command=lambda: (self.away_offer(), uptodate.Window(self, newest=True))), "Vergleicht bei allen offenen Berichten die genannten Stellen. Ohne KI, nur lesend.").pack(side="right", padx=(10, 0))
+        self._wrapped(ttk.Label(f, text=f"Neue Fassung {ver} ist da. Offene Berichte damit prüfen?" if self.edition == locate.PUBLIC else f"Neue Beta {ver} ist da. Offene Berichte damit prüfen?")).pack(side="left", fill="x", expand=True)
+        there = self.pack_slaves()
+        f.pack(side="top", fill="x", **({"before": there[0]} if there else {}))
+
+    def away_offer(self):
+        self.cfg.pop(self.OFFER, None)
+        self.save_cfg()
+        self.show_offer()
+
     def _discord(self, on: bool):
         if not on and self.key_owner:
             self.key_owner.hotkey_off()
@@ -1958,11 +1996,6 @@ class App(tk.Tk):
         self.tip_mod.text = path
         self.lbl_mod.configure(text=f"Mod: {Path(path).name}{me}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
                                foreground=self.pal["muted" if ok else "warn"])
-
-    def _pick(self, var: tk.StringVar):
-        d = filedialog.askdirectory(initialdir=var.get() or None)
-        if d:
-            var.set(str(Path(d)))
 
     # ======================================================================
     # Hintergrundarbeit
@@ -2125,6 +2158,8 @@ class App(tk.Tk):
                 b.configure(state=state)
                 held.append(b)
         self._held = tuple(held)
+        if not busy and hasattr(self, "news_page"):
+            self.news_page.ready()
         if self.var_complex.get():
             self.btn_bug_local.configure(state="disabled" if ais.local(self.btn_bug_local.needs) else state)
         if hasattr(self, "btn_cancel"):
@@ -3156,11 +3191,9 @@ class App(tk.Tk):
 
     COMPARE = "↔ Mit anderer Fassung vergleichen"
 
-    def compare_at(self, title: str, names=(), files=()):
-        """Zu „Mod-Versionen“, dort stehen nur die Änderungen an diesen Stellen. A und B sind die zuletzt benutzten."""
-        self.main.select(self.page_news)
-        self.lift()
-        self.news_page.point(title, names, files)
+    def compare_at(self, title: str, names=(), files=(), **more) -> comparewin.Window:
+        """Diese Stellen in einem eigenen Fenster: damals und jetzt."""
+        return comparewin.Window(self, title, names, files, **more)
 
     def show_place(self, file: str, line: int, name: str = ""):
         """Eine Stelle im Skript der Mod in der Fehlersuche zeigen, nur zum Lesen. Der offene Fall ändert sich nicht."""
@@ -4405,9 +4438,14 @@ class App(tk.Tk):
         public = self.edition == locate.PUBLIC
         seen = "last_mod_version" + ("_public" if public else "")
         last = self.cfg.get(seen, "")
+        if last == ver and self.cfg.get(self.OFFER) == ver and not self.note_beta:      # vom letzten Mal noch offen
+            self.show_offer()
         if last != ver:
             self.cfg[seen] = ver
             save_config(self.cfg)
+            if last:
+                self.set_option(self.OFFER, ver)
+                self.show_offer()
             if last and public:
                 self.var_info.set(f"Neue Version {ver} der öffentlichen Fassung (vorher {last}).")
             elif last:
@@ -4417,6 +4455,13 @@ class App(tk.Tk):
     # ---------- Fälle speichern / laden ----------
     CASES = APP_DIR / "faelle"
     SUGGESTIONS = APP_DIR / "vorschlaege"
+
+    def show_plays(self):
+        """Gesicherte Partien, höchstens ein Fenster."""
+        if win := next((w for w in self.winfo_children() if isinstance(w, playwin.Window)), None):
+            win.lift()
+            return win
+        return playwin.Window(self)
 
     def show_testplan(self):
         """Eigenes Fenster mit den Punkten, die in diesem Durchgang zu prüfen sind."""
@@ -4641,6 +4686,8 @@ class App(tk.Tk):
             f = Path(shutil.move(str(f), str(self.CASES / f.name)))
         self._load_case(f)
         self.main.select(self.page_rep)
+        if (c := self.known.read(f)) and c.report and not c.sent:      # aus dem Berichte-Repo geholt und jetzt wirklich geöffnet
+            self.after(400, lambda: seenmark.opened(self, postlink.number(c.report)))
         if back and self._merged_into:
             self.var_info.set(f"Fall aus dem Archiv zurückgeholt. Sein Inhalt steht auch in „{self._merged_into.get('title', '')}“.")
         elif back:

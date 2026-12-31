@@ -337,7 +337,94 @@ class InTheTool(Clean, AppCase):
         got = {k: v for k, v in self.kinds().items() if k.startswith("kopie_")}
         self.assertEqual((len(got), sorted(set(got.values()))), (3, ["", wm.PUBLIC] if "kopie_1" in got else [""]))
         app._settings.close()
+    def beginner(self, *roots, active=()):
+        """Erster Start als Anfänger."""
+        app = self.app
+        self.roots = list(roots)
+        app.cfg.update(mods=[], mods_out=[], edition_of={}, mod_root="", mod_beta="", mod_public="", dev_root="", release_root="")
+        app.var_mod.set("")
+        app.set_mode("anfaenger")
+        seen = []
+        with mock.patch.object(app, "show_settings", seen.append), mock.patch.object(locate, "active", lambda docs: list(active)), mock.patch.object(app.beginner, "go", side_effect=app.beginner.go) as went:
+            modpanel.at_start(app, lambda docs: wm.look(docs, fresh=True))
+            end = time.time() + 8
+            while time.time() < end and not went.called:
+                app.update()
+                time.sleep(.02)
+            app.update()
+        self.assertEqual(seen, [])                                              # nie die Einstellungen, nie ein Ordner
+        self.assertNotIn("Ordner wählen …", [w.cget("text") for w in self.every(app.beginner) if w.winfo_class() == "TButton"])
+        return app.beginner
 
+    def every(self, w):
+        for k in w.winfo_children():
+            yield k
+            yield from self.every(k)
+
+    def test_beginner_with_the_workshop_only(self):
+        b = self.beginner(self.public)
+        self.assertEqual((Path(self.app.cfg["mod_root"]), b.unclear, self.app.edition), (self.public, [], locate.PUBLIC))
+
+    def test_beginner_with_workshop_and_beta(self):
+        self.beginner(self.public, self.beta)
+        self.assertEqual(Path(self.app.cfg["mod_root"]), self.beta)
+        self.beginner(self.public, self.beta, active=[self.public])             # es gilt, was im Launcher eingeschaltet ist
+        self.assertEqual(Path(self.app.cfg["mod_root"]), self.public)
+
+    def test_beginner_with_an_unclear_copy(self):
+        odd = stnh(self.d / "kopie", "99999999")
+        b = self.beginner(self.public, odd)
+        self.assertEqual((Path(self.app.cfg["mod_root"]), b.unclear), (self.public, []))      # still beiseite
+        b = self.beginner(odd)
+        self.assertEqual(b.unclear, [str(odd)])
+        self.assertTrue(b.row_which.winfo_manager())
+        self.assertFalse(b._setup_rows[0][1].winfo_manager())
+        next(w for w in b.row_which.winfo_children() if w.winfo_class() == "TButton" and w.cget("text") == "Beta vom Team").invoke()
+        self.assertEqual((Path(self.app.cfg["mod_root"]), self.app.edition), (odd, locate.BETA))
+        self.assertFalse(b.row_which.winfo_manager())
+
+    def test_beginner_without_the_mod(self):
+        for roots in ((), (self.dev,)):                                          # der Entwicklungsstand wird nicht einmal angeboten
+            b = self.beginner(*roots)
+            self.assertEqual((self.app.cfg["mod_root"], b.unclear), ("", []))
+            self.assertTrue(b._setup_rows[0][1].winfo_manager())
+            self.assertIn("Steam-Workshop", b._setup_rows[0][1].winfo_children()[0].cget("text"))
+
+    def test_the_folder_list_grows_with_the_window(self):
+        far = stnh(self.d / ("sehr_langer_name_" * 4) / "kopie", "99999999")
+        self.start()
+        self.app.set_mods({str(far): wm.BETA})
+        self.app.deiconify()
+        self.app.show_settings("folders")
+        w = self.app._settings
+        for _ in range(10):
+            self.app.update()
+        cell = w.mods.tree.set(locate.key(far), "root")
+        self.assertTrue(cell.startswith("…") and cell.endswith("kopie"))
+        before, high = w.mods.tree.winfo_height(), w.winfo_height()
+        w.geometry(f"{w.winfo_width() + 150}x{high + 160}")
+        end = time.time() + 5
+        while time.time() < end and not (w.winfo_height() > high and w.mods.tree.winfo_height() - before >= w.winfo_height() - high - 4):
+            self.app.update()
+            time.sleep(.01)
+        gained = w.winfo_height() - high                                         # auf einem niedrigen Bildschirm weniger als gewünscht
+        self.assertGreater(gained, 10)
+        self.assertGreaterEqual(w.mods.tree.winfo_height() - before, gained - 4)
+        w.close()
+
+
+class Launcher(unittest.TestCase):
+    def test_what_is_switched_on(self):
+        with tempfile.TemporaryDirectory() as d:
+            docs = Path(d)
+            here = docs / "mod" / "stnh"
+            here.mkdir(parents=True)
+            (docs / "mod" / "a.mod").write_text(f'path="{here.as_posix()}"\n', encoding="utf-8")
+            (docs / "dlc_load.json").write_text(json.dumps({"enabled_mods": ["mod/a.mod", "mod/../../x.mod", 5, "mod/weg.mod"]}), encoding="utf-8")
+            with mock.patch.object(locate, "is_mod", lambda p: True):
+                self.assertEqual(locate.active([docs, docs / "gibt_es_nicht"]), [here])
+            (docs / "dlc_load.json").write_text("[]", encoding="utf-8")
+            self.assertEqual(locate.active([docs]), [])
 
 REAL_SETTINGS, REAL_EDITIONS = locate.settings, locate.editions
 

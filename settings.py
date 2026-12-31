@@ -21,6 +21,7 @@ import editors
 import flow
 import lang
 import locate
+import logpanel
 import mcpserver
 import mcpwin
 import modpanel
@@ -29,8 +30,10 @@ import newversion
 import outlets
 import pinwin
 import places
+import practice
 import role
 import sample
+import seenmark
 import standfolder
 import tags
 import whose
@@ -55,7 +58,7 @@ def folder_ok(path: str, sub: str = "") -> bool:
 
 
 # Bereiche, links in dieser Reihenfolge
-PAGES = {"general": "Allgemein", "look": "Aussehen", "folders": "Ordner", "ai": "KI", "cases": "Meldungen", "care": "Wartung", "about": "Über A.R.G.U.S."}
+PAGES = {"general": "Allgemein", "look": "Aussehen", "folders": "Ordner", "ai": "KI", "cases": "Meldungen", "logs": "Spiel-Logs", "care": "Wartung", "about": "Über A.R.G.U.S."}
 
 
 class Settings(tk.Toplevel):
@@ -66,8 +69,6 @@ class Settings(tk.Toplevel):
         self.app, s = app, app.scale
         self.title("Einstellungen")
         self.transient(app)
-        self.resizable(False, False)
-        places.remember(app, self, "settings")
         f = ttk.Frame(self, padding=(14, 14))
         f.pack(fill="both", expand=True)
         low = ttk.Frame(f)
@@ -97,6 +98,8 @@ class Settings(tk.Toplevel):
         self.open(page if page in self.keys else app.cfg.get("settings_page") if app.cfg.get("settings_page") in self.keys else "general")
         app.apply_theme()                                    # ruft auch relabel
         self.relabel()
+        self.update_idletasks()
+        places.remember(app, self, "settings_size", (self.winfo_reqwidth(), self.winfo_reqheight()))
         self._watch()
         self.nav.focus_set()
 
@@ -126,13 +129,16 @@ class Settings(tk.Toplevel):
                 w.grid_remove()
         self.stage.configure(width=wide, height=high)
         self.stage.grid_propagate(False)
+        self.update_idletasks()
+        self.minsize(min(self.winfo_reqwidth(), self.winfo_screenwidth()), min(self.winfo_reqheight(), self.winfo_screenheight() - places.bar(self.app)))
 
     def item(self, page: ttk.Frame, title: str, note: str = "", under: bool = False) -> ttk.Frame:
         """Eine Zeile: links Name und Erklärung, rechts (oder darunter) Platz für die Bedienung. Ergebnis: dieser Platz."""
         s = self.app.scale
         row = ttk.Frame(page)
         row.pack(fill="x")
-        ttk.Separator(page).pack(fill="x", pady=(8, 8))
+        line = ttk.Separator(page)
+        line.pack(fill="x", pady=(8, 8))
         words = ttk.Frame(row)
         place = ttk.Frame(row)
         if under:
@@ -145,7 +151,7 @@ class Settings(tk.Toplevel):
         lbl = ttk.Label(words, text=note, style="Muted.TLabel", wraplength=int((680 if under else 400) * s), justify="left")
         if note:
             lbl.pack(anchor="w")
-        place.note = lbl
+        place.note, place.line = lbl, line
         return place
 
     def _switch(self, page, title: str, note: str, key: str, default: bool = True, command=None) -> tk.BooleanVar:
@@ -281,6 +287,8 @@ class Settings(tk.Toplevel):
         self.rows: dict[str, tuple[tk.StringVar, ttk.Label, str]] = {}
         self.mods = modpanel.Panel(self.item(page, "Meine Fassungen der Mod", under=True), app, self.relabel)
         self.mods.pack(fill="both", expand=True)
+        for w in (self.mods.master, self.mods.master.master):      # wird das Fenster größer, bekommt die Tabelle den Platz
+            w.pack_configure(fill="both", expand=True)
         table = ttk.Frame(page)
         table.pack(fill="x")
         table.columnconfigure(2, weight=1)
@@ -548,6 +556,8 @@ class Settings(tk.Toplevel):
         self.every.pack()
         self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
         self.var_discord.set(outlets.discord())              # ohne eigene Wahl gilt der gemeinsame Schalter
+        if role.of(app.cfg) == role.DEV:
+            self.var_seen = self._switch(page, "Zeigen, dass du einen Bericht angesehen hast", "Öffnest du einen offenen Bericht, steht er im Berichte-Repo auf „Angesehen“, für alle zu sehen. Dafür musst du angemeldet sein und dort Rechte haben.", seenmark.KEY, default=False)
         self.cmb_place = self._box(self.item(page, "Beiträge öffnen in", "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl."), 18, lambda i: app.set_option(outlets.PLACE, (outlets.APP, outlets.BROWSER)[i]))
         self.cmb_place.log_name = "Beiträge öffnen in"
         place = self.item(page, "Dein Name in älteren Berichten", "So heißt du in Berichten, die aus Discord übernommen sind. Mehrere Namen sind möglich, sie gehen nirgends hinaus.")
@@ -591,6 +601,10 @@ class Settings(tk.Toplevel):
         self.nicks.pack(anchor="e") if got else self.nicks.pack_forget()
         self.app.report_page.show_repo()
 
+    def _page_logs(self, page):
+        self.logs = logpanel.Panel(page, self)
+        self.logs.pack(fill="both", expand=True)
+
     def _page_care(self, page):
         app = self.app
         if newversion.packed():                              # wer es über Fork holt, bekommt neue Versionen dort
@@ -600,6 +614,7 @@ class Settings(tk.Toplevel):
         for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
                                            ("Problem mit A.R.G.U.S.?", "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.", "🛠 Problem melden …", app.show_trouble),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),
+                                           *((("Abgleichen üben", "Dasselbe Fenster mit erfundenen Berichten. Nichts wird gespeichert, nichts geht ins Repo.", "🎓 Übung öffnen …", lambda: practice.Window(app)),) if app.expert else ()),
                                            ("Spielstände", "Gleiche Spielstände belegen danach nur einmal Platz. Kein Fall verliert etwas.", "💾 Gleiche Spielstände zusammenlegen", app.merge_saves)):
             ttk.Button(self.item(page, title, note), text=text, command=command).pack()
 

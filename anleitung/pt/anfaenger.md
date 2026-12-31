@@ -31,7 +31,7 @@ Na primeira vez que abrir, você vê três cartões:
 
 Você pode trocar quando quiser, o seu relatório continua: **Mais funções …**, no canto superior direito, leva ao nível avançado, e lá o **Nível:** traz você de volta.
 
-A ferramenta procura o mod e o Stellaris sozinha. Se não os encontrar, aparece **Escolher pasta …** no topo. Se não estiver claro qual pasta é qual, ela mostra todas e pergunta. Se você tiver as duas edições do mod, ela pergunta qual você joga: **Beta** ou **Versão pública (Steam Workshop)**.
+A ferramenta procura sozinha o mod e o Stellaris, e nunca pede uma pasta a você. Ela pega a edição ativada no launcher do Stellaris, senão a beta, senão a do Steam Workshop. Se não estiver claro o que é a sua pasta, ela pergunta uma vez, com dois botões: **Do Steam Workshop** ou **Beta da equipe**. Se o STNH faltar por completo, assine o mod no Steam Workshop e depois clique em **↻ Procurar de novo**. No relatório de bug, a edição aparece em “Mod Edition”.
 
 ## 3. Seu primeiro relatório
 

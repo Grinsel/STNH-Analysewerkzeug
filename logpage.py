@@ -16,6 +16,7 @@ import tables
 import widetable
 from emptyhint import EmptyHint
 from lang import tr
+from tips import tip
 
 
 def search_places(app, refs: list[tuple[str, int]], facts: list[str], head: str, label: str = "im error.log genannt"):
@@ -64,6 +65,8 @@ class LogPage:
         ttk.Checkbutton(top, text="Nur mit Skriptstelle", variable=self.var_place, command=self.fill).pack(side="left")
         self.btn_case = ttk.Button(top, text="→ Fall anlegen", command=self.to_case)
         self.btn_case.pack(side="right")
+        self.btn_play = tip(ttk.Button(top, text="🎮 Partien …", command=app.show_plays), "Deine gesicherten Partien: was wann gespielt wurde, und ab wann das Spiel langsamer wurde.")
+        self.btn_play.pack(side="right", padx=6)
         self.var_info = tk.StringVar(value="Zeigt die Fehler, die Stellaris selbst ins error.log schreibt. Gleiche Meldungen stehen "
                                            "nur einmal da. Ein Fall entsteht erst, wenn du auf „→ Fall anlegen“ klickst.")
         app._wrapped(ttk.Label(page, textvariable=self.var_info, style="Muted.TLabel")).pack(fill="x", pady=(0, 6))

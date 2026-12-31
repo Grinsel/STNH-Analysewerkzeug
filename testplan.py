@@ -536,12 +536,22 @@ class Window(tk.Toplevel):
             return int(400 * self.app.scale)
         return min(self._least_body(), self.held[wide].room() - self.held[wide].thick() - self._least_list(wide))
 
-    def _columns(self, e):
+    _with_case = True
+
+    def _show_case(self):
+        """„Fall“ nur, wenn in wenigstens einer Zeile einer steht. Sonst nimmt die Spalte den Titeln den Platz weg."""
+        want = any(self.tree.set(k, "case") for g in self.tree.get_children() for k in self.tree.get_children(g))
+        if want != self._with_case:
+            self._with_case = want
+            self.tree.configure(displaycolumns=("title", "case", "state") if want else ("title", "state"))
+            self._columns()
+
+    def _columns(self, e=None):
         """„Stand“ bleibt immer ganz zu sehen. Tk lässt die Spalten nach dem Öffnen breiter, als Platz ist."""
-        state = int(130 * self.app.scale)
-        rest = max(2 * int(60 * self.app.scale), e.width - state - 4)
-        case = min(int(260 * self.app.scale), rest * 3 // 10)
-        for col, wide in (("state", state), ("case", case), ("title", rest - case)):
+        state, wide = int(130 * self.app.scale), e.width if e else self.tree.winfo_width()
+        rest = max(2 * int(60 * self.app.scale), wide - state - 4)
+        case = min(int(260 * self.app.scale), rest * 3 // 10) if self._with_case else 0
+        for col, wide in (("state", state), *([("case", case)] if case else []), ("title", rest - case)):
             if int(self.tree.column(col, "width")) != wide:
                 self.tree.column(col, width=wide)
 
@@ -702,6 +712,7 @@ class Window(tk.Toplevel):
                 ids.append(p["id"])
                 self.tree.insert(row, "end", iid=p["id"], tags=(p["state"],), values=("      " + self.name(p), self.case_name(p), tr(STATES[p["state"]])))
         self._filling = False
+        self._show_case()
         want = choose or self.now
         want = want if want in ids else self.plan.next_after("") if self.plan.next_after("") in ids else ids[0] if ids else ""
         if want:

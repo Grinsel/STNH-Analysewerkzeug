@@ -49,7 +49,6 @@ BEFORE = [
     "Neuester",
     "Nur mit Skriptstelle",
     "Nur neue",
-    "Ordner wählen …",
     "Original aus STNH laden",
     "Platzhaltertext",
     "Problem und Ursache als Kasten",

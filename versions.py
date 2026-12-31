@@ -14,6 +14,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import threading
 import time
 import zlib
 from pathlib import Path
@@ -47,10 +48,22 @@ class MiniGit:
     def __init__(self, git_dir: Path):
         self.d = Path(git_dir)
         self._packs: list[tuple[Path, bytes, int]] | None = None
+        self._there: list[Path] = []
+        self._lock = threading.Lock()
 
-    def _load_packs(self):
-        self._packs = []
-        for idx in sorted((self.d / "objects" / "pack").glob("*.idx")):
+    def _load_packs(self) -> bool:
+        """Neu lesen, wenn sich dort etwas geändert hat. Die Liste wird erst fertig gebaut und dann eingesetzt: Ein zweiter Thread sähe sonst eine halbe und fände Commits nicht."""
+        with self._lock:
+            there = sorted((self.d / "objects" / "pack").glob("*.idx"))
+            if self._packs is not None and there == self._there:
+                return False
+            self._packs, self._there = self._open_packs(there), there
+            return True
+
+    @staticmethod
+    def _open_packs(there: list[Path]) -> list[tuple[Path, bytes, int]]:
+        out = []
+        for idx in there:
             try:
                 data = idx.read_bytes()
             except OSError:
@@ -58,7 +71,8 @@ class MiniGit:
             if data[:4] != b"\377tOc" or struct.unpack(">I", data[4:8])[0] != 2:
                 continue
             n = struct.unpack(">I", data[8 + 255 * 4:8 + 256 * 4])[0]
-            self._packs.append((idx.with_suffix(".pack"), data, n))
+            out.append((idx.with_suffix(".pack"), data, n))
+        return out
 
     def _find(self, sha: bytes) -> tuple[Path, int] | None:
         if self._packs is None:
@@ -163,6 +177,8 @@ class MiniGit:
             head, body = raw.split(b"\0", 1)
             return {b"commit": 1, b"tree": 2, b"blob": 3, b"tag": 4}.get(head.split()[0], 0), body
         hit = self._find(sha)
+        if not hit and self._load_packs():                   # inzwischen wurde etwas geholt
+            hit = self._find(sha)
         if not hit:
             raise KeyError(hx)
         return self._read_packed(*hit, depth)

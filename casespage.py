@@ -78,7 +78,7 @@ class CasesPage:
         self.away_shown = False                              # Archiv bis zum nächsten Start zeigen, auch wenn es sonst ausgeblendet ist
         find.add(ttk.Button(find, text="💡 Neuer Vorschlag", command=app.new_suggestion))
         find.add(tip(ttk.Button(find, text="🌐 Fall holen …", command=lambda: pullcase.Window(app)), "Einen Fall aus dem Berichte-Repo holen, nur lesend."))
-        self.btn_sync = tip(ttk.Button(find, text="🔄 Abgleichen", command=lambda: reposync.Window(app)), "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend.")
+        self.btn_sync = tip(ttk.Button(find, text="🔄 Abgleichen", style="Accent.TButton", command=lambda: reposync.Window(app)), "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend.")
         find.add(self.btn_sync)
         # Was sich auf markierte Zeilen bezieht. Der Platz bleibt frei, damit die Tabelle nicht springt
         many = self.bar = flow.Flow(page, app.scale)
@@ -245,7 +245,7 @@ class CasesPage:
             self.shown[c.id] = c
             self.tree.insert("", "end", iid=c.id, values=(self._status(c) + (f" → {tr('Vorschlag')}" if not c.kind and self._idea_of(c) in there else ""), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open, c.tests, c.tests_open), self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
-                                                          self._hint_text(c), f"#{r['no']}" if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
+                                                          self._hint_text(c), f"#{r['no']}" + " 👀" * (r.get("raw") == "seen") if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
         self.tree.table.arrow()
         self.tree.table.told()
@@ -628,11 +628,11 @@ class CasesPage:
             m.add_command(label=tr("↗ Bericht ansehen"), command=lambda: postlink.report(self.app, no))
             m.add_command(label=tr("↗ Auf GitHub öffnen"), command=lambda: postlink.report(self.app, no, True))
         if nos := [n for c in sel if (n := followup.issue(self.app, c.link, c.report))]:
-            m.add_command(label=tr(uptodate.BUTTON) + (f" ({len(nos)})" if len(nos) > 1 else ""), command=lambda: uptodate.Window(self.app, numbers=nos))
+            m.add_command(label=tr(uptodate.BUTTON) + (f" ({len(nos)})" if len(nos) > 1 else ""), command=lambda: uptodate.Window(self.app, numbers=nos) if len(nos) > 1 else self.app.compare_at(self.app.label(sel[0]), no=nos[0]))
             m.add_command(label=tr("🌐 Punkt für andere Tester …"), command=lambda: newpoint.from_case(self.app, sel[0]))
+        elif one and not sel[0].kind and (names := self.app.news_page.names_of(sel[0].file)):      # mit Bericht ist es derselbe Weg wie „Noch aktuell?“
+            m.add_command(label=tr(self.app.COMPARE), command=lambda: self.app.compare_at(self.app.label(sel[0]), names, version=cs.told_version(sel[0].file), case=sel[0]))
         m.add_command(label="🏷 " + tr("Tags …"), command=self.pick_tags, state="normal" if any(not c.kind for c in sel) else "disabled")
-        if one and not sel[0].kind and (names := self.app.news_page.names_of(sel[0].file)):
-            m.add_command(label=tr(self.app.COMPARE), command=lambda: self.app.compare_at(self.app.label(sel[0]), names))
         idea = one and not sel[0].kind and suggest.find(self.app.SUGGESTIONS, self._idea_of(sel[0]))
         m.add_command(label=tr("↗ Vorschlag dazu öffnen" if idea else "💡 Vorschlag daraus machen …"), command=(lambda: self.app.open_suggestion(idea)) if idea else self.to_suggestion,
                       state="normal" if one and not sel[0].kind and not busy else "disabled")
@@ -720,8 +720,11 @@ class CasesPage:
     def set_status(self):
         status, sel, app = cs.STATUS[self.cmb_set.current()], self._chosen(), self.app
         self.cmb_set.set("")
-        keep = self.tree.selection()
-        failed, held = 0, []
+        self.apply_status(status, sel)
+
+    def apply_status(self, status: str, sel: list[cs.Case]):
+        """Auch von anderen Fenstern aus."""
+        app, keep, failed, held = self.app, self.tree.selection(), 0, []
         if status == "bereit":                               # ein unbestätigter Verdacht wird nicht nebenbei fertig
             held = [c for c in sel if (app.held if c.id == app.case_id(create=False) else c.held)]
             sel = [c for c in sel if c not in held]

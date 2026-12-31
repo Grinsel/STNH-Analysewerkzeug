@@ -58,6 +58,11 @@ def status(r: dict) -> str:
     return pullcase.STATUS.get(r.get("status"), "gemeldet")
 
 
+def shown_status(r: dict) -> str:
+    """Zum Anzeigen: „Angesehen“ gibt es nur im Repo. Beim Vergleichen zählt es wie „gemeldet“ und ist nie ein Konflikt."""
+    return f"👀 {tr('angesehen')}" if r.get("status") == "seen" else tr(status(r))
+
+
 def further(mine: str, theirs: str) -> str:
     """MINE, THEIRS oder leer, wenn sich die beiden ausschließen."""
     if mine not in WAY or theirs not in WAY or mine == theirs:
@@ -271,7 +276,7 @@ class Store:
         self.listed = {r["number"] for r in rows}
         for r in rows:
             if r.get("kind") in ("bug", "suggestion"):       # ein Fall, der dort inzwischen ein Vorschlag ist, steht trotzdem dort
-                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "kind": r["kind"]} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
+                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "raw": online.text(r.get("status"), 40), "kind": r["kind"]} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
                 for link in {pullcase.address(r), pullcase.link_of(r)}:
                     self.links[flat(link)] = got
         self.save()
@@ -390,9 +395,9 @@ AUTO = "repo_auto"                               # Einstellung: neuere Stände a
 
 
 class Window(tk.Toplevel):
-    def __init__(self, app, get=fetch, account: signin.Account | None = None, ask=vanished.check):
-        """ask: sieht bei GitHub nach einem einzelnen Bericht, siehe vanished.check"""
-        super().__init__(app)
+    def __init__(self, app, get=fetch, account: signin.Account | None = None, ask=vanished.check, parent=None):
+        """parent: Fenster darunter, wenn app nicht das Werkzeug selbst ist (practice.py). ask: sieht bei GitHub nach einem einzelnen Bericht, siehe vanished.check"""
+        super().__init__(parent or app)
         self.ask = ask
         self.app, self.get, self.rows, self.busy, self.later = app, get, [], False, set()
         self.account = account or signin.Account()
@@ -440,7 +445,8 @@ class Window(tk.Toplevel):
         self.btn_take.pack(side="left")
         self.btn_still = tip(ttk.Button(bar, text="Noch aktuell? …", command=lambda: self.still([int(i) for i in self.new.selection()]), state="disabled"), "Haben sich die Stellen, die der Bericht nennt, in deiner Fassung der Mod geändert? Nur ein Vergleich, ohne KI.")
         self.btn_still.pack(side="left", padx=6)
-        self.btn_still_all = tip(ttk.Button(self.top, text="Alle offenen gegen meine Fassung prüfen …", command=lambda: self.still(None)), "Dasselbe für alle offenen Berichte im Repo, auch wenn du sie nicht geholt hast.")
+        import uptodate                                      # erst hier: uptodate braucht dieses Modul
+        self.btn_still_all = tip(ttk.Button(self.top, text=uptodate.all_label(app.cfg), command=lambda: self.still(None)), "Prüft alle offenen Berichte im Repo auf einmal: Bei welchen hat sich die Stelle geändert? Dort lohnt sich ein Nachtest.")
         self.btn_still_all.pack(side="right", padx=6, anchor="n")
         app._wrapped(ttk.Label(self.pages[0], text="Geholte werden eigene Fälle. Der Text stammt von anderen.", style="Muted.TLabel")).pack(side="bottom", fill="x", pady=(6, 0))
         self.new = app._tree(self.pages[0], (("no", "Repo-Nr.", 75, False), ("title", "Titel", 330, True), ("edition", "Fassung", 130, False), ("version", "Mod-Version", 110, False), ("who", "Von", 110, False), ("day", "Datum", 95, False),
@@ -518,7 +524,7 @@ class Window(tk.Toplevel):
         self.talk.configure(height=6)
         self.lost = vanished.Page(self.parts["lost"].page, app, self.settled_)
         self.lost.pack(fill="both", expand=True)
-        self.new.table.extra = lambda m, row: (r := next((r for r in self.data.new if str(r["number"]) == row), None)) and (got := names(r)) and m.add_command(label=tr(app.COMPARE), command=lambda: app.compare_at(f"#{r['number']} {online.title(r)}", got))
+        self.new.table.extra = lambda m, row: (r := next((r for r in self.data.new if str(r["number"]) == row), None)) and (got := names(r)) and m.add_command(label=tr(app.COMPARE), command=lambda: app.compare_at(online.title(r), got, no=r["number"], parent=self, get=lambda: (self.rows, "")))
         for t in (self.new, self.newer, self.differs, self.ahead, self.only, self.talk):
             t.log_ids = True                                 # Titel und Namen der Melder bleiben aus dem Protokoll
             t.bind("<<TreeviewSelect>>", lambda e: self.look())
@@ -600,13 +606,13 @@ class Window(tk.Toplevel):
         if not self.told_me:
             self.lbl_me.configure(text=why_none(self.rows, app.known_cases, app.repo.heard, app.repo.me, ideas))
         for r, like in d.new:
-            self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), tr(status(r)), like))
+            self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), shown_status(r), like))
         for x in self.shown():
             hint = "schon abgeschickt" if x.how == SENT else "vielleicht schon abgeschickt" if x.how else "nur hier behalten" if x.settled else BOTH if x.both else x.proposal
-            self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), tr(x.theirs), since(x.row), tr(hint)))
+            self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), shown_status(x.row), since(x.row), tr(hint)))
         for t, rows in ((self.newer, d.newer), (self.ahead, d.ahead)):
             for x in rows:
-                t.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), tr(x.theirs), since(x.row)))
+                t.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), shown_status(x.row), since(x.row)))
         for c, like in d.only:
             self.only.insert("", "end", iid=c.id, values=(c.title, tr(c.status), c.day, like))
         self.lbl_rest.configure(text=" ".join(tr(x) for x in (f"Schon gemeldet, auf der Seite in ein paar Minuten zu sehen: {d.soon}." if d.soon else "", f"Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {d.rest}." if d.rest else "") if x))
@@ -699,6 +705,8 @@ class Window(tk.Toplevel):
     # ---------- Neu im Repo ----------
     def still(self, numbers: list[int] | None):
         import uptodate
+        if numbers and len(numbers) == 1:
+            return self.app.compare_at("", no=numbers[0], parent=self, get=lambda: (self.rows, ""))
         return uptodate.Window(self.app, self, numbers, lambda: (self.rows, ""))      # schon geladen, noch einmal muss es nicht sein
 
     def take(self):

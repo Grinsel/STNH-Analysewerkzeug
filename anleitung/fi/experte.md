@@ -219,6 +219,8 @@ Jos valittu malli osaa käyttää työkaluja, se saa etsiä ja lukea modista, St
 
 Jos käytät Claude Codea tai Codexia samalla tietokoneella, ne voivat katsoa asioita työkalusta: lukea tapauksen, etsiä raportteja, löytää tapahtuman tai avaimen, verrata kahta versiota yhdessä kohdassa ja lukea viimeisimmän lokin. Ota käyttöön kohdassa **⚙ Asetukset** → **Tekoäly**, niin **📋 Näytä merkintä …** näyttää valmiin rivin kopioitavaksi. Työkalu ei koskaan itse muuta Claude Coden tai Codexin asetuksia. Tekoäly voi vain lukea, ei muuttaa, poistaa eikä lähettää mitään. Kehitysversiota, tallennuksia, nimiä tai kokonaisia polkuja se ei saa. Se, mitä se hakee, menee sen palveluntarjoajalle ja kuluttaa kiintiötä.
 
+**Harjoittele vertailua:** Kohdassa **⚙ Asetukset** → **Ylläpito** painike **🎓 Avaa harjoitus …** avaa vertailuikkunan keksityillä raporteilla. Voit kokeilla kaikkea: mitään ei tallenneta, mitään ei lähde repoon, ja tapauksesi pysyvät ennallaan.
+
 ## 4. Vikaraportti tekoälyllä ja kääntäminen
 
 Kentät kerrotaan [edistyneen ohjeessa](fortgeschritten.md#3-vikaraportti). Tällä tasolla täytät ne omalla kielelläsi ja käännät lopuksi.
@@ -388,6 +390,7 @@ Välilehti **🧩 Tapahtumat ja liput**. **▶ Tarkista** lukee modin ja peruspe
 - Kaikki valtioelementit ilman alkuperiä (noin 300).
 - Neuvoston paikat, jotka eivät kuulu mihinkään valtioelementtiin (noin 40).
 - Aseet (noin 1 430): puuttuvat taisteluarvot, nimet ja kuvakkeet, viittaukset tyhjään ja tasot, jotka ovat heikompia kuin edeltäjänsä.
+- Suorituskyky: skriptit, jotka käyvät joka kuukausi tai joka vuosi ja käyvät läpi paljon, tapahtumat ilman kohtaa `is_triggered_only`, kalliit tarkistukset ennen halpoja ja tulosteet lokiin. Jokaisessa löydössä on lähde ja oletettu paino. Se on aina vain epäily, ja vasta mittaus näyttää, viekö se todella aikaa.
 - Perinteet (noin 570) sekä kategoriat ja nousuedut (ascension perks) kaikkine imperiumikohtaisine muunnelmineen: tekstit, tyhjät työkaluvihjeet, puuttuva vaikutus ja viittaukset tyhjään.
 - Alkuperät (noin 75, lisäksi 112 valmista imperiumia): onko aloitusjärjestelmä, aloituslippu, ominaisuudet ja alussa annettavat lahjat olemassa. Pois kytketyt vain lasketaan.
 - Lisäksi viittaukset teksteissä, rakennukset ja työpaikat, työpaikkojen nimet, kustannukset ilman vaikutusta ja tallennusten aikajana.
@@ -428,7 +431,7 @@ Yksittäiset alueet:
 
 - **☁ Anna Clauden tarkistaa**: valitse ”epäily”-rivit ja napsauta. Ensin näkyy, montako kyselyä siitä tulee (enintään viisi riviä kyselyä kohti). Claude katsoo itse tiedostoista, arvio näkyy sarakkeessa ”Arvio” ja perustelu alhaalla. Kumotut muuttuvat harmaiksi. Jos kiintiö loppuu, loput jäävät valituiksi ja niitä voi jatkaa myöhemmin. Laaja tarkistus ei koskaan kysy Claudelta itsestään. Kummankin painikkeen vieressä **Muu tekoäly** antaa tämän ajon toiselle tekoälylle, asetuksesi säilyy.
 - **Arvio:** tämä sarake ei ole koskaan tyhjä: ”varma”, ”vahvistettu”, ”kumottu” tai ”epäselvää” ja perässä lähde (kehittäjä, testi pelissä, Claude). Jos arviota ei vielä ole, siinä lukee, missä kortti on menossa: ”työkalun löytämä” tai ”paikallinen tekoäly: kyllä”. Arvio tulee paikalliselta tekoälyltä vain, jos valitset sen itse kohdasta **Muu tekoäly**. Osumatarkkuuden oikealla puolella lukee, montako epäilyä vielä odottaa. Sen napsautus näyttää juuri ne.
-- Osumatarkkuus: tilan alla lukee, moniko paikallisen tekoälyn tarkistetuista löydöistä piti paikkansa, esimerkiksi ”13/21”. **Osumatarkkuus …** näyttää sen mallin ja kysymyslajin mukaan. Prosentti näkyy vasta 20 tarkistetusta löydöstä alkaen. Sen, montako vikaa tekoälyltä jää huomaamatta, kertovat vain vertailutestit.
+- Osumatarkkuus: tilan alla näkyy, moniko tarkistettu löytö piti paikkansa, esimerkiksi ”13/21”. **Osumatarkkuus …** näyttää sen lähteen ja kysymyslajin mukaan. Prosentti näkyy vasta 20 tarkistetusta löydöstä alkaen. Paikallisen tekoälyn aiemmat löydöt eivät enää laske mukaan, mutta arviosi niistä säilyvät. Vain benchmarkit kertovat, montako virhettä tekoäly ei huomaa.
 - **Koetinkivet …** (osumatarkkuuden oikealla puolella) katsoo ilman tekoälyä, löytävätkö säännöt tunnetut viat uudelleen. Jokaiselle säännölle näkyy: löydetty uudelleen, jäänyt huomaamatta, täällä korjattu (vikaa ei enää ole tässä versiossa), väärät osumat, uusi ja vahvistettu, vielä ilman arviota. Tunnetut viat olivat myös sääntöjen mallit. Kaiken löytämistä tärkeämpää on siksi, että vääriä osumia on vähän ja löytyy sellaista, mitä kukaan ei vielä tiennyt.
 - **✎ Kirjaa arvio …** on löydöille, jotka on tarkistettu MIDASin ulkopuolella, tai arvion muuttamiseen. Myös varman löydön voi näin kirjata ”ei virheeksi”, esimerkiksi apuominaisuuden. Se puuttuu sen jälkeen ehdotuksista ja palaa vasta, kun merkintä muuttuu. Arviot säilyvät, vaikka merkintä tarkistettaisiin myöhemmin uudelleen.
 - Vahvistamaton ei lähde ulos: epäilystä tehdyssä tapauksessa on kyltti ”Vahvistamatta”. Kopiointi Discordia varten, ilmoittaminen raporttivarastoon ja tila ”valmis” ovat lukittuina, kunnes Claude vahvistaa löydön tai olet nähnyt sen pelissä. **Ilmoita silti …** toimii vahvistuksen jälkeen, ja silloin se lukee raportin alussa. Itse luomiasi tapauksia ei koskaan lukita.
@@ -440,6 +443,10 @@ Yksittäiset alueet:
 - **Yhdeksi koontitapaukseksi …** vie kaikki valitut löydöt yhteen tapaukseen, yksi rivi löytöä kohti tiedostoineen ja riveineen, saksaksi kuvauksessa ja englanniksi raportissa. Otsikon voit muuttaa. Löydöt voi myös liittää olemassa olevaan tapaukseen: siellä jo oleva ei tule kahteen kertaan. Jos tapaus on jo ilmoitettu, sen jälkeen on valmiina englanninkielinen lisäilmoitus (➕, katso [Lisäilmoitus](fortgeschritten.md#lisäilmoitus)). Jokainen kokoomatapauksen löytö lasketaan sen jälkeen laajassa tarkistuksessa tunnetuksi.
 
 Tapausten muokkaaminen ja ilmoittaminen toimivat MIDASin ollessa käynnissä, katso [kohta 2](#2-ikkuna-tällä-tasolla).
+
+### Mittausajo: onko jokin versio hitaampi?
+
+**⏱ Mittausajo …** kohdassa ”Pelit” vertaa kahta modin versiota samalla tallennuksella. Valitse A ja B, sitten **▶ Aloita alusta**. Ikkuna kertoo, minkä version vuoro on: lataa, suurin nopeus, anna kokonaisen vuoden kulua, sulje. Kahden tai kolmen ajon jälkeen versiota kohden näkyy, kestääkö B kauemmin vai onko ero vain vaihtelua. Vielä tarkemmin mittaa peli itse: sen konsolissa `script_profiler` kytkee mittauksen päälle, ja sama komento uudelleen kirjoittaa tuloksen. Työkalu tallentaa sen pelin mukana. Jos pelin kansiossa on vieras tiedosto, joka nopeuttaa peliä, se mainitaan ikkunassa ja raportissa.
 
 ## 12. Stellaris-versioiden vertailu
 

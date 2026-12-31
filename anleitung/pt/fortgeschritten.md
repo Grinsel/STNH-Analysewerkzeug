@@ -303,10 +303,11 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 - **Excluído do repositório** aparece quando um dos seus relatórios não existe mais lá. Para cada caso escolha **Desvincular do relatório**, **Relatar de novo …**, **Deixar assim** ou **🗑 Caso para a lixeira …**. Nada muda sozinho, e nada mais é enviado a relatórios excluídos. Depois de soltar, a ferramenta pergunta se o caso também deve ir para a lixeira.
 - Depois, em “Relatórios”, as colunas **Nº no repo** e **De** mostram o que está lá. O nome fica nessa lista, não entra em nenhum caso, pacote ou consulta a uma IA. Se o repo já conhecer um evento, isso aparece no relatório de bug, abaixo do semáforo.
 - Ao iniciar e depois a cada 30 minutos a ferramenta olha sozinha, só para ler. O botão mostra então um número. Em **⚙ Configurações** → **Relatórios** você desliga isso (**Procurar novos relatórios ao iniciar**) ou muda o intervalo (**Depois olhar de novo a cada**). Nada entra nos seus casos até você clicar.
+- Para desenvolvedores: se você abrir um relatório que ainda está em “Aberto”, ele pode passar sozinho para “Visto” no repo de relatórios, visível para todos. Na primeira vez a ferramenta pergunta. Depois, **↩ Desfazer** aparece todas as vezes, e em **⚙ Configurações** → **Relatórios** há um interruptor. 👀 mostra em “Relatórios” e na comparação o que alguém da equipe já viu.
 
 ### Um relatório ainda está atual?
 
-**Ainda atual? …** compara a edição para a qual o relatório foi feito com a sua. Os trechos que o relatório cita mudaram? O botão aparece na sincronização, no grupo de testes e com um clique direito em casos com relatório. É só uma comparação, sem IA, e o resultado fica no seu PC. Mudado não quer dizer corrigido: se um bug sumiu mesmo, só o jogo mostra, e para isso existe **✅ Para o plano de teste**. Para desenvolvedores: **Conferir todos os abertos com a minha edição …** na janela de sincronização faz isso para todos os relatórios abertos de uma vez, também para os não buscados e mesmo sem nenhuma Beta. Se a edição relatada não estiver no seu PC, a ferramenta usa outra e avisa.
+**Ainda atual? …** mostra em uma janela grande se mudaram os locais que um relatório cita: à esquerda os locais, à direita “Antes” e “Agora” lado a lado, com as mudanças em cores e com sinais. O botão está na comparação, no grupo de testes e com um clique direito em casos com relatório. Em casos sem relatório e nas ocorrências, o mesmo caminho se chama **↔ Comparar com outra versão**. É só uma comparação, sem IA, e o resultado fica no seu PC. Mudado não quer dizer resolvido: se um bug sumiu mesmo, só o jogo mostra, e para isso existe **✅ Para o plano de teste**. Se a edição relatada não estiver no seu PC, você escolhe outra no alto. Quando chega uma nova beta, uma faixa no alto da janela oferece verificar de uma vez todos os relatórios abertos. À mão, isso se faz na comparação com **Quais relatórios a nova beta afeta? …**, também para relatórios não buscados.
 
 ### Buscar um caso
 
@@ -318,10 +319,10 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 
 ## 11. Versões do mod
 
-A aba **🔄 Versões do mod** mostra o que muda entre duas versões do mod. **A** e **B** são duas quaisquer da sua lista nas configurações, digite parte do nome, da versão ou da data para procurar. **▶ Comparar A com B** mostra o que é diferente em B em relação a A, só lendo. **⇄ Trocar** inverte as duas, **🕘 Recentes** traz de volta um par anterior. Não precisa de beta.
+A aba **🔄 Versões do mod** mostra o que é diferente entre duas edições do mod. Para **A** e para **B** há uma seleção cada, que abre uma lista: todas as edições das suas configurações e, abaixo de cada uma, as versões dela com número e data. No alto você digita parte do nome, da versão ou da data para procurar. **▶ Comparar A com B** mostra o que é diferente em B em relação a A, só leitura. **⇄ Trocar** inverte os dois, **🕘 Recentes** traz de volta um par anterior. Para isso não é preciso uma beta.
 
-- Se uma fonte tem histórico Git, os últimos estados dela estão na lista, também os de outros ramos. Sem Git há só a pasta como está agora, e a ferramenta compara arquivo por arquivo.
-- Se A for mais nova que B, a ferramenta avisa, mas não impede. Se não houver nada para escolher, **⚙ Informar pastas …** leva à lista. Com um clique direito em um caso, um relato ou um resultado, **↔ Comparar com outra versão** leva direto às mudanças nesses lugares.
+- Se uma pasta tem histórico Git, as últimas cinco versões dela estão na lista, **Mostrar as mais antigas …** mostra mais. Se chegou uma nova beta, ela já aparece sozinha contra a que você conhece. Se você mesmo mudou algo na pasta, ela aparece como “com alterações suas”. Sem Git há só a pasta, e a ferramenta compara arquivo por arquivo.
+- Se A for mais nova que B, a ferramenta avisa, mas não impede você. Se as duas forem iguais, o botão fica cinza. Se não houver nada para escolher, **⚙ Informar pastas …** leva à lista.
 - **📋 Resumo …** copia uma versão curta em inglês, por exemplo para o Discord: o que é novo, o que está corrigido segundo o status e o que por enquanto só existe no desenvolvimento. Se um lado não é público, a ferramenta pergunta antes.
 - Os relatos do repositório que citam um lugar alterado aparecem com o número. Alterado não quer dizer corrigido, só o status diz isso.
 - A comparação é por eventos, objetos de script e chaves de texto, não por linhas. Um clique mostra antigo e novo.
@@ -374,6 +375,12 @@ Se a ferramenta estiver aberta enquanto você joga, ela mostra um resumo curto d
 - **→ Criar rascunho** transforma isso em um caso em “Relatórios”. O caso aberto fica como está.
 
 Para desligar: desmarque **Mostrar depois de jogar** na janela ou **Resumo pós-jogo** em **⚙ Configurações**. No modo iniciante, ele não aparece. A ferramenta não muda nada no jogo, só verifica se ele está em execução.
+
+### Logs do jogo e partidas
+
+O Stellaris esvazia `game.log` e `error.log` a cada início. Depois do jogo, a ferramenta guarda os dois compactados na pasta `spiellogs`, uma pasta por partida. Se ela não estava rodando, faz isso no próximo início. Em **⚙ Configurações** → **Logs do jogo** você desliga isso, ou com **Guardar os logs também em segundo plano** liga mesmo com a ferramenta fechada. Lá você também importa os backups dos scripts antigos. Os logs ficam no seu PC, porque contêm nomes de outros jogadores. **🎮 Partidas …** na aba Erros do log mostra, para cada partida, quais anos você jogou e quando. Se você carregou um save mais antigo, os anos descartados aparecem tracejados e não contam em lugar nenhum. Se foi só uma olhada rápida em um estado antigo, a ferramenta pergunta o que vale.
+
+Embaixo aparece quantos segundos um ano no jogo levou e a partir de quando passa a demorar mais. É uma pista, não uma causa: pausas e outra velocidade não estão no log. Duas partidas podem ser colocadas lado a lado. Os pontos na linha do tempo são casos que você criou enquanto jogava, e as mensagens do `error.log` trazem a data do jogo. **📊 Abrir no analisador de logs** abre a partida no navegador, com economia, guerras, classificações e mapa. Essa parte é de Grinsel e não precisa de internet. População e impérios só aparecem se o registro estiver ligado no jogo: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Configurações
 

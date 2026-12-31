@@ -303,10 +303,11 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
 - **Poistettu reposta** ilmestyy, kun jotakin raporttiasi ei siellä enää ole. Valitse kullekin tapaukselle **Irrota raportista**, **Ilmoita uudelleen …**, **Jätä ennalleen** tai **🗑 Tapaus roskakoriin …**. Mikään ei muutu itsestään, eikä poistettuihin raportteihin enää lähetetä mitään. Irrottamisen jälkeen työkalu kysyy, siirretäänkö myös tapaus roskakoriin.
 - Sen jälkeen Ilmoitukset-välilehden sarakkeet **Repon nro** ja **Keneltä** näyttävät, mitä repossa on. Nimi pysyy tässä luettelossa, eikä se mene mihinkään tapaukseen, pakettiin tai tekoälylle lähtevään kyselyyn. Jos repo tuntee jo tapahtuman, se lukee vikaraportissa liikennevalon alla.
 - Käynnistyksessä ja sen jälkeen 30 minuutin välein työkalu katsoo itse, vain lukien. Painikkeessa näkyy silloin luku. Kohdassa **⚙ Asetukset** → **Viestit** poistat sen käytöstä (**Etsi uusia raportteja käynnistettäessä**) tai muutat väliä (**Katso sen jälkeen uudelleen, väli**). Tapauksiisi tulee jotain vasta, kun napsautat.
+- Kehittäjille: kun avaat raportin, joka on vielä ”Avoin”, sen tila raporttirepossa voi muuttua itsestään muotoon ”Nähty”, kaikkien nähtävissä. Ensimmäisellä kerralla työkalu kysyy. Sen jälkeen tarjolla on joka kerta **↩ Kumoa**, ja kohdassa **⚙ Asetukset** → **Viestit** on kytkin. 👀 näyttää kohdassa ”Viestit” ja vertailussa, minkä joku tiimistä on jo nähnyt.
 
 ### Onko raportti vielä ajan tasalla?
 
-**Vieläkö ajankohtainen? …** vertaa versiota, josta ilmoitettiin, omaasi. Ovatko raportissa mainitut kohdat muuttuneet? Painike löytyy vertailun yhteydestä, testipoolista ja napsauttamalla hiiren oikealla tapauksia, joilla on raportti. Se on pelkkä vertailu ilman tekoälyä, ja tulos jää tietokoneellesi. Muuttunut ei tarkoita korjattua: vain peli näyttää, onko vika todella poissa, ja sitä varten on **✅ Testisuunnitelmaan**. Kehittäjille: **Tarkista kaikki avoimet omaa versiotani vasten …** vertailuikkunassa tekee tämän kaikille avoimille raporteille kerralla, myös noutamattomille ja kokonaan ilman betaa. Jos ilmoitettu versio ei ole tietokoneellasi, työkalu käyttää toista ja mainitsee sen.
+**Vieläkö ajankohtainen? …** näyttää suuressa ikkunassa, ovatko raportin mainitsemat kohdat muuttuneet: vasemmalla kohdat, oikealla ”Silloin” ja ”Nyt” vierekkäin, muutokset väreillä ja merkeillä. Painike on vertailussa, testipoolissa ja hiiren oikean painikkeen valikossa tapauksissa, joilla on raportti. Tapauksissa ilman raporttia ja löydetyissä kohdissa sama reitti on nimeltään **↔ Vertaa toiseen versioon**. Kyse on vain vertailusta ilman tekoälyä, ja tulos jää koneellesi. Muuttunut ei tarkoita korjattua: vain peli näyttää, onko virhe todella poissa, ja sitä varten on **✅ Testisuunnitelmaan**. Jos ilmoitettua versiota ei ole koneellasi, valitset ylhäältä jonkin muun. Kun uusi beta saapuu, ikkunan yläreunan palkki tarjoutuu tarkistamaan kaikki avoimet raportit kerralla. Käsin se onnistuu vertailussa painikkeella **Mitä raportteja uusi beta koskee? …**, myös raporteille, joita et ole hakenut.
 
 ### Tapauksen hakeminen
 
@@ -318,10 +319,10 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
 
 ## 11. Modin versiot
 
-Välilehti **🔄 Modin versiot** näyttää, mitä eroa kahdella modin versiolla on. **A** ja **B** ovat mitkä tahansa kaksi asetusten listastasi, hae kirjoittamalla osa nimestä, versiosta tai päiväyksestä. **▶ Vertaa A:ta B:hen** näyttää, mikä B:ssä on toisin kuin A:ssa, vain lukemalla. **⇄ Vaihda** kääntää ne toisin päin, **🕘 Viimeksi** tuo aiemman parin takaisin. Betaa ei tarvita.
+Välilehti **🔄 Modin versiot** näyttää, mikä kahdessa modin versiossa on erilaista. **A**:lla ja **B**:llä on kummallakin yksi valinta, joka avaa luettelon: kaikki asetustesi versiot ja niiden alla tilat versioineen ja päivämäärineen. Ylhäällä kirjoitat osan nimestä, versiosta tai päiväyksestä hakeaksesi. **▶ Vertaa A:ta B:hen** näyttää, mikä B:ssä on toisin kuin A:ssa, vain lukien. **⇄ Vaihda** vaihtaa ne keskenään, **🕘 Viimeksi** palauttaa aiemman parin. Betaa siihen ei tarvita.
 
-- Jos lähteellä on Git-historia, sen viimeisimmät tilat ovat luettelossa, myös muiden haarojen. Ilman Gitiä siellä on vain kansio sellaisena kuin se on nyt, ja työkalu vertaa tiedosto kerrallaan.
-- Jos A on uudempi kuin B, työkalu kertoo sen, mutta ei estä sinua. Jos valittavaa ei ole, **⚙ Anna kansiot …** vie listaan. Napsauta tapausta, raporttia tai osumaa hiiren oikealla: **↔ Vertaa toiseen versioon** vie suoraan näiden kohtien muutoksiin.
+- Jos kansiolla on Git-historia, sen viisi viimeisintä tilaa ovat luettelossa, **Näytä vanhemmat …** näyttää lisää. Kun uusi beta on saapunut, sitä verrataan itsestään siihen, jonka jo tunnet. Jos olet itse muuttanut kansiossa jotakin, se on mukana merkinnällä ”omilla muutoksilla”. Ilman Gitiä on vain kansio, ja työkalu vertaa tiedosto kerrallaan.
+- Jos A on uudempi kuin B, työkalu kertoo sen mutta ei estä. Jos molemmat ovat samat, painike on harmaa. Jos valittavaa ei ole, **⚙ Anna kansiot …** vie luetteloon.
 - **📋 Yhteenveto …** kopioi lyhyen englanninkielisen version, esimerkiksi Discordiin: mikä on uutta, mikä on tilan mukaan korjattu ja mikä on toistaiseksi vain kehityksessä. Jos toinen puoli ei ole julkinen, työkalu kysyy ensin.
 - Raporttirepon raportit, joissa mainitaan muutettu kohta, näkyvät numeroineen. Muutettu ei tarkoita korjattua, sen kertoo vain tila.
 - Vertailu tehdään tapahtumittain, skriptikohteittain ja tekstiavaimittain, ei riveittäin. Napsautus näyttää vanhan ja uuden.
@@ -374,6 +375,12 @@ Jos työkalu on käynnissä pelaamisen ajan, se näyttää Stellariksen sulkemis
 - **→ Luo luonnos** tekee siitä tapauksen Ilmoitukset-välilehdelle. Avoin tapaus pysyy ennallaan.
 
 Kytke pois: valintaruutu **Näytä pelaamisen jälkeen** ikkunassa tai **Yhteenveto pelaamisen jälkeen** kohdassa **⚙ Asetukset**. Aloittelijan tilassa yhteenvetoa ei näytetä. Työkalu ei muuta peliä, se vain katsoo, onko peli käynnissä.
+
+### Pelin lokit ja pelit
+
+Stellaris tyhjentää `game.log`- ja `error.log`-tiedostot joka käynnistyksessä. Pelaamisen jälkeen työkalu tallentaa molemmat pakattuina kansioon `spiellogs`, yksi kansio peliä kohden. Jos se ei ollut käynnissä, se hoitaa asian seuraavassa käynnistyksessä. Kohdassa **⚙ Asetukset** → **Pelin lokit** kytket tämän pois, tai valinnalla **Tallenna lokit myös taustalla** päälle myös työkalun ollessa suljettu. Siellä luet sisään myös vanhojen skriptien varmuuskopiot. Lokit jäävät koneellesi, koska niissä on muiden pelaajien nimiä. **🎮 Pelit …** Lokivirheet-välilehdellä näyttää jokaisesta pelistä, mitä vuosia pelasit milloin. Jos latasit vanhemman tallennuksen, hylätyt vuodet ovat katkoviivalla, eikä niitä lasketa mihinkään. Jos se oli vain lyhyt vilkaisu vanhaan tilanteeseen, työkalu kysyy, mikä on voimassa.
+
+Sen alla näkyy, montako sekuntia pelivuosi kesti ja mistä alkaen se kestää kauemmin. Se on vihje, ei syy: tauot ja muuttunut nopeus eivät näy lokissa. Kaksi peliä voi asettaa rinnakkain. Aikajanan pisteet ovat tapauksia, jotka loit pelatessasi, ja `error.log`-tiedoston viesteissä on pelin päiväys. **📊 Avaa loki-analysaattorissa** avaa pelin selaimessa: talous, sodat, sijoitukset ja kartta. Tämän osan on tehnyt Grinsel, eikä se tarvitse internetiä. Väestö ja valtakunnat ovat mukana vain, jos kirjaus on pelissä päällä: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Asetukset
 

@@ -219,6 +219,8 @@ Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fall
 
 Arbeitest du mit Claude Code oder Codex auf demselben PC, können sie im Werkzeug nachsehen: einen Fall lesen, Berichte suchen, ein Event oder einen Schlüssel finden, zwei Fassungen an einer Stelle vergleichen und das letzte Protokoll lesen. Einschalten unter **⚙ Einstellungen** → **KI**, dann zeigt **📋 Eintrag zeigen …** die fertige Zeile zum Kopieren. Die Einstellungen von Claude Code oder Codex ändert das Werkzeug nie selbst. Die KI kann nur lesen, nichts ändern, löschen oder senden. Entwicklungsstand, Spielstände, Namen und volle Pfade bekommt sie nicht. Was sie abfragt, geht an ihren Anbieter und kostet Kontingent.
 
+**Abgleichen üben:** Unter **⚙ Einstellungen** → **Wartung** öffnet **🎓 Übung öffnen …** das Fenster zum Abgleichen mit erfundenen Berichten. Du kannst alles ausprobieren: Nichts wird gespeichert, nichts geht ins Repo, deine Fälle bleiben, wie sie sind.
+
 ## 4. Bugreport mit KI und Übersetzen
 
 Die Felder stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md#3-bugreport). In dieser Stufe füllst du sie auf Deutsch aus und übersetzt am Ende.
@@ -388,6 +390,7 @@ Reiter **🧩 Events & Flags**. **▶ Prüfen** liest alle Skripte der Mod und d
 - Alle Staatselemente ohne Ursprünge (rund 300).
 - Die Ratsposten, die zu keinem Staatselement gehören (rund 40).
 - Die Waffen (rund 1.430): fehlende Kampfwerte, Namen und Icons, Verweise ins Leere und Stufen, die schwächer sind als ihr Vorgänger.
+- Die Leistung: Skripte, die jeden Monat oder jedes Jahr laufen und dabei viel durchgehen, Events ohne `is_triggered_only`, teure Prüfungen vor billigen und Ausgaben ins Log. Bei jedem Fund stehen die Quelle und ein vermutetes Gewicht. Es ist immer nur ein Verdacht, ob es wirklich Zeit kostet, zeigt erst eine Messung.
 - Traditionen (rund 570), dazu Kategorien und Aufstiegsvorteile mit allen Varianten je Reich: Texte, leere Tooltips, fehlende Wirkung und Verweise ins Leere.
 - Ursprünge (rund 75, dazu 112 vorgegebene Reiche): ob es Startsystem, Startflagge, Eigenschaften und die Gaben beim Start gibt. Abgeschaltete werden nur gezählt.
 - Dazu Verweise in Texten, Gebäude und Stellen, Namen der Stellen, Kosten ohne Wirkung und Verlauf im Spielstand.
@@ -428,7 +431,7 @@ Einzelne Bereiche:
 
 - **☁ Von Claude gegenprüfen**: Zeilen mit „Verdacht“ markieren und klicken. Vorher steht da, wie viele Anfragen das werden (bis zu fünf Zeilen je Anfrage). Claude sieht selbst in den Dateien nach, das Urteil steht in der Spalte „Urteil“, der Grund unten. Widerlegtes wird grau. Ist das Kontingent leer, bleibt der Rest markiert und lässt sich später fortsetzen. Von selbst fragt die Großprüfung Claude nie. Neben beiden Knöpfen lässt **Andere KI** eine andere für diesen Lauf ran, deine Einstellung bleibt.
 - **Urteil:** Diese Spalte ist nie leer: „sicher“, „bestätigt“, „widerlegt“ oder „unklar“ mit der Quelle dahinter (Entwickler, Test im Spiel, Claude). Gibt es noch keines, steht dort, wo die Karte gerade ist: „vom Werkzeug gefunden“ oder „lokale KI: ja“. Ein Urteil kommt nur dann von der lokalen KI, wenn du sie unter **Andere KI** selbst dafür wählst. Rechts neben der Trefferquote steht, wie viele Verdachtsfälle noch warten. Ein Klick darauf zeigt genau diese.
-- Trefferquote: Unter dem Stand steht, wie viele geprüfte Funde der lokalen KI gestimmt haben, zum Beispiel „13 von 21“. **Trefferquote …** zeigt das je Modell und Art der Frage. Prozent erscheint erst ab 20 geprüften Funden. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
+- Trefferquote: Unter dem Stand steht, wie viele geprüfte Funde gestimmt haben, zum Beispiel „13 von 21“. **Trefferquote …** zeigt das je Quelle und Art der Frage. Prozent erscheint erst ab 20 geprüften Funden. Frühere Funde einer lokalen KI zählen nicht mehr mit, deine Urteile dazu bleiben gespeichert. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks.
 - **Prüfsteine …** (rechts neben der Trefferquote) sieht nach, ob die Regeln die bekannten Fehler wiederfinden, ohne KI. Je Regel steht da: wiedergefunden, übersehen, hier behoben (den Fehler gibt es in dieser Fassung nicht mehr), falsche Treffer, neu und bestätigt, noch ohne Urteil. Die bekannten Fehler waren auch die Vorlagen der Regeln. Wichtiger als alles wiederzufinden sind deshalb wenige falsche Treffer und Funde, die noch niemand kannte.
 - **✎ Urteil eintragen …** ist für Funde, die außerhalb von MIDAS geprüft wurden, oder um ein Urteil zu ändern. Auch ein sicherer Fund lässt sich so als „kein Fehler“ ablegen, zum Beispiel eine Hilfseigenschaft. Er fehlt danach in den Vorschlägen und kommt erst wieder, wenn sich der Eintrag ändert. Urteile bleiben, auch wenn der Eintrag später neu geprüft wird.
 - Unbestätigtes geht nicht hinaus: Ein Fall aus einem Verdacht trägt das Schild „Unbestätigt“. Kopieren für Discord, Melden ins Berichte-Repo und der Status „bereit“ sind gesperrt, bis Claude den Fund bestätigt oder du ihn im Spiel gesehen hast. **Trotzdem melden …** geht nach einer Rückfrage, dann steht es ganz oben im Bericht. Fälle, die du selbst angelegt hast, sind nie gesperrt.
@@ -440,6 +443,10 @@ Einzelne Bereiche:
 - **Als ein Sammelfall …** legt alle markierten Funde in einen einzigen Fall, eine Zeile je Fund mit Datei und Zeile, auf Deutsch in der Beschreibung und auf Englisch im Bericht. Den Titel kannst du ändern. Du kannst sie auch an einen bestehenden Fall anhängen: Was dort schon steht, kommt nicht doppelt. Ist der Fall schon gemeldet, liegt danach eine englische Nachmeldung bereit (➕, siehe [Nachmeldung](fortgeschritten.md#nachmeldung)). Jeder Fund im Sammelfall gilt danach in der Großprüfung als bekannt.
 
 Fälle bearbeiten und melden geht weiter, während MIDAS läuft, siehe [Abschnitt 2](#2-das-fenster-in-dieser-stufe).
+
+### Messlauf: Ist eine Fassung langsamer?
+
+**⏱ Messlauf …** in „Partien“ vergleicht zwei Fassungen der Mod mit demselben Spielstand. Wähle A und B, dann **▶ Neu beginnen**. Das Fenster sagt, welche Fassung dran ist: laden, schnellste Geschwindigkeit, ein ganzes Jahr laufen lassen, beenden. Nach zwei bis drei Läufen je Fassung steht da, ob B länger braucht oder ob der Unterschied nur die Schwankung ist. Noch genauer misst das Spiel selbst: In seiner Konsole schaltet `script_profiler` die Messung ein, derselbe Befehl noch einmal schreibt das Ergebnis. Das Werkzeug sichert es mit der Partie. Liegt im Spielordner eine fremde Datei, die das Spiel beschleunigt, steht es im Fenster und im Bericht.
 
 ## 12. Stellaris-Fassungen vergleichen
 

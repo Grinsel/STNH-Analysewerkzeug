@@ -31,7 +31,7 @@ Al primo avvio vedi tre schede:
 
 Puoi cambiare in qualsiasi momento, la tua segnalazione resta: **Altre funzioni …** in alto a destra porta ad Avanzato, lì **Livello:** ti riporta indietro.
 
-Lo strumento cerca da sé la mod e Stellaris. Se non li trova, in alto c’è **Scegliere cartella …**. Se non è chiaro quale cartella sia quale, le mostra tutte e chiede. Se hai entrambe le edizioni della mod, ti chiede a quale giochi: **Beta** o **Versione pubblica (Steam Workshop)**.
+Lo strumento cerca da sé la mod e Stellaris, e non ti chiede mai una cartella. Prende l’edizione attivata nel launcher di Stellaris, altrimenti la beta, altrimenti quella dello Steam Workshop. Se non è chiaro cosa sia la tua cartella, lo chiede una volta, con due pulsanti: **Dallo Steam Workshop** o **Beta del team**. Se STNH manca del tutto, iscriviti alla mod nello Steam Workshop e poi clicca su **↻ Cercare di nuovo**. Nella segnalazione bug l’edizione è indicata in «Mod Edition».
 
 ## 3. La tua prima segnalazione
 

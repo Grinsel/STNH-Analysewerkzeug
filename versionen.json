@@ -1,5 +1,248 @@
 [
  {
+  "version": "1.309.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Anleitungen und alle neuen Texte in zehn Sprachen: Spiel-Logs und Partien, Leistung, Messlauf, „Angesehen“ und der neue Bereich in MIDAS."
+  ],
+  "en": [
+   "Guides and all new texts in ten languages: game logs and games, performance, test run, “Seen” and the new area in MIDAS."
+  ],
+  "fi": [
+   "Ohjeet ja kaikki uudet tekstit kymmenellä kielellä: pelin lokit ja pelit, suorituskyky, mittausajo, ”Nähty” ja MIDASin uusi alue."
+  ]
+ },
+ {
+  "version": "1.308.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neu in „Partien“: „⏱ Messlauf …“ führt durch den Vergleich zweier Fassungen mit demselben Spielstand und sagt, ob eine wirklich langsamer ist oder nur die Schwankung zu sehen ist. Ergebnisse je Fassung bleiben gemerkt.",
+   "Die Kurve zeigt auch die Zeit am 1. Januar und an den übrigen Monatsersten. Benutzt du im Spiel den Konsolenbefehl script_profiler, wird dessen Messung mitgesichert und angezeigt.",
+   "MIDAS hat einen neuen Bereich „Leistung“: Skripte, die oft laufen und viel durchgehen, mit Quelle und vermutetem Gewicht. Immer nur ein Verdacht.",
+   "Im Bericht steht dabei, wenn im Spielordner eine fremde Datei liegt, die das Spiel verändert."
+  ],
+  "en": [
+   "New in “Games”: “⏱ Test run …” guides you through comparing two versions with the same save and says whether one is really slower or only the variation shows. Results per version are remembered.",
+   "The curve also shows the time on 1 January and on the other months' first day. If you use the console command script_profiler in the game, its measurement is saved and shown too.",
+   "MIDAS has a new area “Performance”: scripts that run often and go through a lot, with source and assumed weight. Always only a suspicion.",
+   "The report mentions it if there is a third-party file in the game folder that changes the game."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Pelit”: ”⏱ Mittausajo …” opastaa kahden version vertailussa samalla tallennuksella ja kertoo, onko jokin todella hitaampi vai näkyykö vain vaihtelu. Tulokset versioittain muistetaan.",
+   "Käyrä näyttää myös ajan 1. tammikuuta ja muiden kuukausien 1. päivänä. Jos käytät pelissä konsolikomentoa script_profiler, sen mittaus tallennetaan ja näytetään myös.",
+   "MIDASissa on uusi alue ”Suorituskyky”: skriptit, jotka käyvät usein ja käyvät läpi paljon, lähteineen ja oletettuine painoineen. Aina vain epäily.",
+   "Raportissa mainitaan, jos pelin kansiossa on vieras tiedosto, joka muuttaa peliä."
+  ]
+ },
+ {
+  "version": "1.307.1",
+  "datum": "31.12.2026",
+  "de": [
+   "MIDAS: Alte Funde der lokalen KI zählen nicht mehr in der Trefferquote, denn nach Verdachtsfällen sucht nur noch Claude. Deine Urteile dazu bleiben gespeichert."
+  ],
+  "en": [
+   "MIDAS: old findings of the local AI no longer count in the hit rate, because only Claude still searches for suspects. Your verdicts on them stay saved."
+  ],
+  "fi": [
+   "MIDAS: paikallisen tekoälyn vanhat löydöt eivät enää laske osumatarkkuuteen, koska vain Claude etsii epäilyjä. Arviosi niistä säilyvät tallessa."
+  ]
+ },
+ {
+  "version": "1.307.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Für Entwickler: Öffnest du einen offenen Bericht, kann er im Berichte-Repo von selbst auf „Angesehen“ stehen. Beim ersten Mal fragt das Werkzeug, danach geht es still, mit „Rückgängig“ und einem Schalter in den Einstellungen.",
+   "👀 zeigt in „Meldungen“ und beim Abgleichen, was schon jemand aus dem Team angesehen hat."
+  ],
+  "en": [
+   "For developers: if you open an open report, it can be set to “Seen” in the report repo by itself. The first time the tool asks, after that it happens quietly, with “Undo” and a switch in the settings.",
+   "👀 shows in “Messages” and when comparing what someone from the team has already seen."
+  ],
+  "fi": [
+   "Kehittäjille: kun avaat avoimen raportin, sen tila raporttirepossa voi muuttua itsestään muotoon ”Nähty”. Ensimmäisellä kerralla työkalu kysyy, sen jälkeen se tapahtuu hiljaa, ja mukana on ”Kumoa” ja kytkin asetuksissa.",
+   "👀 näyttää kohdassa ”Viestit” ja vertailussa, minkä joku tiimistä on jo nähnyt."
+  ]
+ },
+ {
+  "version": "1.306.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„🎮 Partien …“ öffnet eine Partie mit einem Klick in Grinsels Log-Analyzer: Wirtschaft, Kriege, Ranglisten und Karte im Browser, ohne Dateien zu suchen und ohne Internet. Zwei Partien stehen dort nebeneinander.",
+   "Auf der Zeitleiste stehen jetzt deine Fälle, die beim Spielen entstanden sind. Darunter siehst du die Meldungen aus dem error.log mit Spieldatum, ein Doppelklick zeigt die Stelle in der Mod."
+  ],
+  "en": [
+   "“🎮 Games …” opens a game with one click in Grinsel's log analyzer: economy, wars, rankings and map in the browser, without looking for files and without internet. Two games are shown side by side there.",
+   "The timeline now shows your cases that were created while playing. Below it are the messages from error.log with the game date, a double-click shows the place in the mod."
+  ],
+  "fi": [
+   "”🎮 Pelit …” avaa pelin yhdellä napsautuksella Grinselin loki-analysaattorissa: talous, sodat, sijoitukset ja kartta selaimessa, ilman tiedostojen etsimistä ja ilman internetiä. Kaksi peliä näkyy siellä rinnakkain.",
+   "Aikajanalla näkyvät nyt tapauksesi, jotka syntyivät pelatessa. Sen alla ovat error.log-tiedoston viestit pelin päiväyksineen, kaksoisnapsautus näyttää kohdan modissa."
+  ]
+ },
+ {
+  "version": "1.305.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neu bei „Log-Fehler“: „🎮 Partien …“. Je gesicherter Partie siehst du, welche Jahre du wann gespielt hast. Lädst du einen älteren Spielstand, sind die verworfenen Jahre gekennzeichnet und zählen nirgends mit.",
+   "Dort steht auch, wie viele Sekunden ein Spieljahr gebraucht hat, ab wann es länger dauert, und was am meisten ins Log schreibt. Zwei Partien lassen sich nebeneinanderlegen."
+  ],
+  "en": [
+   "New at “Log errors”: “🎮 Games …”. For each saved game you see which years you played when. If you load an older save, the discarded years are marked and count nowhere.",
+   "It also shows how many seconds a game year took, from when on it takes longer, and what writes most to the log. Two games can be put side by side."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Lokivirheet”: ”🎮 Pelit …”. Näet jokaisesta tallennetusta pelistä, mitä vuosia pelasit milloin. Jos lataat vanhemman tallennuksen, hylätyt vuodet on merkitty, eikä niitä lasketa mihinkään.",
+   "Siellä näkyy myös, montako sekuntia pelivuosi kesti, mistä alkaen se kestää kauemmin ja mikä kirjoittaa lokiin eniten. Kaksi peliä voi asettaa rinnakkain."
+  ]
+ },
+ {
+  "version": "1.304.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Spiel-Logs werden nach dem Spielen von selbst gesichert, gepackt und je Partie in einem eigenen Ordner. Lief das Werkzeug nicht, holt es das beim nächsten Start nach.",
+   "Einstellungen, „Spiel-Logs“: Auf Wunsch sichert ein Helfer ohne Fenster auch bei geschlossenem Werkzeug. Er ersetzt die alten PowerShell-Skripte, und ihre Sicherungen lassen sich einlesen.",
+   "Die Fehlersuche liest auch diese Sicherungen."
+  ],
+  "en": [
+   "Game logs are saved by themselves after playing, compressed and in a separate folder per game. If the tool was not running, it catches up at the next start.",
+   "Settings, “Game logs”: if you like, a helper without a window also saves while the tool is closed. It replaces the old PowerShell scripts, and their backups can be read in.",
+   "Bug search also reads these backups."
+  ],
+  "fi": [
+   "Pelin lokit tallentuvat pelaamisen jälkeen itsestään, pakattuina ja kukin peli omaan kansioonsa. Jos työkalu ei ollut käynnissä, se hoitaa asian seuraavassa käynnistyksessä.",
+   "Asetukset, ”Pelin lokit”: halutessasi apuohjelma ilman ikkunaa tallentaa myös työkalun ollessa suljettu. Se korvaa vanhat PowerShell-skriptit, ja niiden varmuuskopiot voi lukea sisään.",
+   "Virheenhaku lukee myös nämä varmuuskopiot."
+  ]
+ },
+ {
+  "version": "1.303.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Anleitungen und alle neuen Texte in zehn Sprachen: die Auswahl für A und B, das große Vergleichsfenster, die Übung zum Abgleichen und der Start für Anfänger."
+  ],
+  "en": [
+   "Guides and all new texts in ten languages: the choice for A and B, the large comparison window, the practice for comparing and the start for beginners."
+  ],
+  "fi": [
+   "Ohjeet ja kaikki uudet tekstit kymmenellä kielellä: A:n ja B:n valinta, suuri vertailuikkuna, vertailun harjoitus ja aloittelijoiden alku."
+  ]
+ },
+ {
+  "version": "1.302.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„🔄 Abgleichen“ ist jetzt farbig hervorgehoben. Unter Einstellungen, „Wartung“, lässt sich das Abgleichen in der Stufe „Experte“ mit erfundenen Berichten üben.",
+   "Jeder Reiter oben sagt beim Darüberfahren, wofür er da ist. Mit dem Finger zeigt langes Drücken den Hinweis, mit der Maus auch ein Rechtsklick.",
+   "Testplan: Die Spalte „Fall“ erscheint nur noch, wenn ein Punkt einen Fall hat."
+  ],
+  "en": [
+   "“🔄 Compare” now stands out in colour. Under Settings, “Maintenance”, you can practise comparing with made-up reports at the level “Expert”.",
+   "Every tab at the top says what it is for when you hover over it. With a finger, a long press shows the hint, with the mouse a right-click does too.",
+   "Test plan: the “Case” column only appears if an item has a case."
+  ],
+  "fi": [
+   "”🔄 Vertaa” erottuu nyt värillään. Kohdassa Asetukset, ”Huolto”, vertailua voi harjoitella keksityillä raporteilla tasolla ”Asiantuntija”.",
+   "Jokainen yläreunan välilehti kertoo osoitettaessa, mihin se on tarkoitettu. Sormella pitkä painallus näyttää vihjeen, hiirellä myös oikea painike.",
+   "Testisuunnitelma: sarake ”Tapaus” näkyy vain, jos jollakin kohdalla on tapaus."
+  ]
+ },
+ {
+  "version": "1.301.1",
+  "datum": "31.12.2026",
+  "de": [
+   "Das Hauptfenster folgt beim schnellen Größerziehen sofort: Erst zieht nur der Rahmen mit, der Inhalt ordnet sich, sobald die Maus kurz ruht."
+  ],
+  "en": [
+   "The main window follows at once when you quickly drag it larger: first only the frame moves, the content is arranged as soon as the mouse rests for a moment."
+  ],
+  "fi": [
+   "Pääikkuna seuraa heti, kun sitä suurennetaan nopeasti: ensin liikkuu vain kehys, ja sisältö järjestyy, kun hiiri hetken lepää."
+  ]
+ },
+ {
+  "version": "1.301.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Einstellungen: Das Fenster lässt sich größer ziehen und merkt sich seine Größe. Die Liste der Fassungen rollt auch zur Seite und zeigt bei langen Pfaden das Ende.",
+   "Anfänger werden nie nach einem Ordner gefragt. Das Werkzeug nimmt die Fassung, die im Launcher eingeschaltet ist. Fehlt STNH, sagt es, wie man sie bekommt."
+  ],
+  "en": [
+   "Settings: the window can be made larger and remembers its size. The list of versions also scrolls sideways and shows the end of long paths.",
+   "Beginners are never asked for a folder. The tool takes the version that is switched on in the launcher. If STNH is missing, it says how to get it."
+  ],
+  "fi": [
+   "Asetukset: ikkunaa voi suurentaa ja se muistaa kokonsa. Versioluettelo vierii myös sivulle ja näyttää pitkistä poluista lopun.",
+   "Aloittelijoilta ei koskaan kysytä kansiota. Työkalu ottaa version, joka on käytössä käynnistimessä. Jos STNH puuttuu, se kertoo, miten sen saa."
+  ]
+ },
+ {
+  "version": "1.300.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Aus „Alle offenen gegen meine Fassung prüfen …“ wird „Welche Berichte betrifft die neue Beta? …“. Oben steht eine Zusammenfassung, Geändertes kommt zuerst, und „↔ Genau ansehen …“ zeigt einen Bericht im großen Fenster.",
+   "Kommt eine neue Beta oder Fassung, bietet ein Streifen oben im Fenster diese Prüfung einmal an."
+  ],
+  "en": [
+   "“Check all open ones against my version …” is now “Which reports does the new beta affect? …”. A summary is at the top, changed ones come first, and “↔ Look closely …” shows a report in the large window.",
+   "When a new beta or version arrives, a strip at the top of the window offers this check once."
+  ],
+  "fi": [
+   "”Tarkista kaikki avoimet omaan versiooni …” on nyt ”Mitä raportteja uusi beta koskee? …”. Ylhäällä on yhteenveto, muuttuneet tulevat ensin, ja ”↔ Katso tarkemmin …” näyttää raportin suuressa ikkunassa.",
+   "Kun uusi beta tai versio saapuu, ikkunan yläreunan palkki tarjoaa tätä tarkistusta kerran."
+  ]
+ },
+ {
+  "version": "1.299.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„↔ Mit anderer Fassung vergleichen“ und „Noch aktuell? …“ öffnen jetzt dasselbe große Fenster: links die Stellen, die ein Bericht nennt, rechts „Damals“ und „Jetzt“ nebeneinander, Änderungen farbig und mit Zeichen.",
+   "Von dort geht es gleich weiter: in den Testplan, zum Status deines Falls, als Auftrag an die KI oder in die Zwischenablage. Ist ein Entwicklungsstand beteiligt, geht nichts an eine KI."
+  ],
+  "en": [
+   "“↔ Compare with another version” and “Still current? …” now open the same large window: on the left the places a report names, on the right “Then” and “Now” side by side, changes in colour and with signs.",
+   "You can go straight on from there: to the test plan, to the status of your case, as a task for the AI or to the clipboard. If a development state is involved, nothing goes to an AI."
+  ],
+  "fi": [
+   "”↔ Vertaa toiseen versioon” ja ”Vieläkö ajankohtainen? …” avaavat nyt saman suuren ikkunan: vasemmalla raportin mainitsemat kohdat, oikealla ”Silloin” ja ”Nyt” vierekkäin, muutokset väreillä ja merkeillä.",
+   "Siitä pääsee suoraan eteenpäin: testisuunnitelmaan, oman tapauksesi tilaan, tehtäväksi tekoälylle tai leikepöydälle. Jos mukana on kehitysversio, mitään ei lähde tekoälylle."
+  ]
+ },
+ {
+  "version": "1.298.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Mod-Versionen: Für A und B gibt es nur noch je eine Auswahl. Sie zeigt Fassung, Version und Datum in einer Liste mit Suche, dazu „neueste“, „vorige“ oder „veröffentlicht“. „Stand von A“ und „Stand von B“ entfallen.",
+   "Ist eine neue Beta da, steht sie von selbst gegen die Beta, die du schon kennst. Sind A und B gleich, ist der Knopf grau, und der Grund steht daneben.",
+   "Den Ordner selbst bietet die Liste nur an, wenn du darin etwas geändert hast."
+  ],
+  "en": [
+   "Mod versions: A and B now have just one choice each. It shows folder, version and date in one list with a search, plus “newest”, “previous” or “released”. “Version of A” and “Version of B” are gone.",
+   "When a new beta has arrived, it is set against the beta you already know, all by itself. If A and B are the same, the button is grey and the reason is next to it.",
+   "The folder itself is only offered if you have changed something in it."
+  ],
+  "fi": [
+   "Modin versiot: A:lla ja B:llä on nyt vain yksi valinta. Se näyttää kansion, version ja päivämäärän yhdessä luettelossa, jossa on haku, sekä ”uusin”, ”edellinen” tai ”julkaistu”. Erilliset valinnat A:n ja B:n versiolle poistuivat.",
+   "Kun uusi beta on saapunut, sitä verrataan itsestään siihen betaan, jonka jo tunnet. Jos A ja B ovat samat, painike on harmaa ja syy lukee vieressä.",
+   "Itse kansio tarjotaan vain, jos olet muuttanut siinä jotain."
+  ]
+ },
+ {
+  "version": "1.297.1",
+  "datum": "31.12.2026",
+  "de": [
+   "Mod-Versionen: A und B zeigen wieder genau das, was verglichen wird. Lag beides im selben Ordner, las das Werkzeug den Git-Verlauf zweimal zugleich und verlor dabei Stände.",
+   "Nach einem Pull stimmen Version und Datum sofort. Das gemerkte Paar kennt jetzt auch den Stand, und fremde Zweige ohne die Mod stehen nicht mehr in der Liste."
+  ],
+  "en": [
+   "Mod versions: A and B again show exactly what is compared. If both were in the same folder, the tool read the Git history twice at once and lost versions.",
+   "After a pull, version and date are right at once. The remembered pair now also knows the exact version, and unrelated branches without the mod are no longer listed."
+  ],
+  "fi": [
+   "Modin versiot: A ja B näyttävät taas täsmälleen sen, mitä verrataan. Jos molemmat olivat samassa kansiossa, työkalu luki Git-historian kahdesti yhtä aikaa ja kadotti versioita.",
+   "Pullin jälkeen versio ja päivämäärä ovat heti oikein. Muistettu pari tuntee nyt myös tarkan version, eivätkä vieraat haarat ilman modia enää näy luettelossa."
+  ]
+ },
+ {
   "version": "1.297.0",
   "datum": "31.12.2026",
   "de": [

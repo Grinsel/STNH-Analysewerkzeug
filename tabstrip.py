@@ -14,6 +14,8 @@ from tkinter import ttk
 
 import faces
 import flow
+import lang
+from lang import tr
 from tips import tip
 
 KEY = "tab_widths"                               # Einstellung: Name des Reiters -> Breite bei Vergrößerung 1
@@ -32,6 +34,19 @@ def widths(full: list[int], small: list[int], own: list[int], active: int, room:
         if sum(out) > room and n != active:
             out[n] = min(out[n], small[n])
     return out
+
+
+HINTS = {
+    "Fehlersuche": "Beschreibe einen Fehler und such die Stelle dazu in der Mod. Eine KI kann dabei helfen.",
+    "Lokalisierung": "Findet fehlende, doppelte und fehlerhafte Texte der Mod.",
+    "Log-Fehler": "Zeigt, was das Spiel ins error.log geschrieben hat, sortiert nach Art und Menge.",
+    "Events & Flags": "Prüft Events, Flaggen und Verweise der ganzen Mod auf verdächtige Stellen.",
+    "Texte & Vorschau": "Zeigt und bearbeitet Texte so, wie sie im Spiel aussehen.",
+    "Testmod": "Deine kleine Mod zum Ausprobieren von Korrekturen. Die echte Mod bleibt unberührt.",
+    "Bugreport": "Macht aus dem Fall einen fertigen Bericht zum Melden.",
+    "Meldungen": "Alle deine Fälle mit Status, und der Abgleich mit dem Berichte-Repo.",
+    "Mod-Versionen": "Zeigt, was sich zwischen zwei Fassungen der Mod geändert hat.",
+}
 
 
 class Strip(flow.Calm, ttk.Frame):
@@ -58,6 +73,10 @@ class Strip(flow.Calm, ttk.Frame):
     def name(self, page: str) -> str:
         """Wie er im Notebook steht, übersetzt: „🔎 Fehlersuche“"""
         return str(self.book.tab(page, "text")).strip()
+
+    def _german(self, page: str) -> str:
+        """Name ohne Zeichen davor, wie er im Quelltext steht."""
+        return next((t for nb, child, t in reversed(lang._tabs) if nb is self.book and str(child) == page), "").strip().partition(" ")[2]
 
     def _measure(self, pages: list[str]) -> tuple[list[int], list[int]]:
         style = ttk.Style(self)
@@ -98,7 +117,8 @@ class Strip(flow.Calm, ttk.Frame):
             text = name.split(" ")[0] if cut else name
             if str(lbl.cget("text")) != text:
                 lbl.tk.call(lbl._w, "configure", "-text", text)      # schon übersetzt
-            lbl._tip.text = name.partition(" ")[2] if cut else ""
+            plain, hint = name.partition(" ")[2], tr(HINTS.get(self._german(page), ""))
+            lbl._tip.text = "\n".join(x for x in (plain if cut else "", hint) if x)
             lbl.state(["selected" if page == now else "!selected"])
             lbl.configure(takefocus=int(page == now))
             lbl.place(x=x, y=0, width=wide[n], height=high)

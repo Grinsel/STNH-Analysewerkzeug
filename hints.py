@@ -289,8 +289,16 @@ def install(app: tk.Misc) -> None:
             w.state(["!pressed"])
             t.show()
             w.after(STAY, t.hide)
+    def held_down(e):
+        """Langes Drücken mit dem Finger wird in Windows zum Rechtsklick, die linke Taste meldet es gar nicht erst. Mit der Maus geht es dadurch auch."""
+        w = e.widget
+        if isinstance(w, tk.Misc) and not w.bind("<Button-3>") and not w.bind("<ButtonRelease-3>") and (t := ready(w)):
+            stop()
+            t.show()
+            w.after(STAY, lambda: w.winfo_exists() and t.hide())
     for name in CLASSES:
         app.bind_class(name, "<Enter>", enter, add="+")
+        app.bind_class(name, "<ButtonRelease-3>", held_down, add="+")
         if name in ("TButton", "TCheckbutton", "TRadiobutton"):      # die übrigen klappen schon beim Drücken auf
             app.bind_class(name, "<ButtonPress-1>", press, add="+")
             app.bind_class(name, "<ButtonRelease-1>", stop, add="+")

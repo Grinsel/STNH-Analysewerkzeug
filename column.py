@@ -61,12 +61,22 @@ class Column(ttk.Frame):
         self.heights = [0] * self.PARTS
         self._busy = False
         self._last, self._pull, self._focus = None, None, None
-        self.canvas.bind("<Configure>", lambda e: self.follow())
+        self._soon = None
+        self.canvas.bind("<Configure>", lambda e: self.later())
         top = self.winfo_toplevel()
         for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
             top.bind(seq, self._wheel, add="+")
 
     # ---------- Anordnen ----------
+    def later(self):
+        """Mehrere Meldungen hintereinander zählen als eine."""
+        if self._soon is None:
+            self._soon = self.after_idle(self._now)
+
+    def _now(self):
+        self._soon = None
+        self.follow()
+
     def follow(self):
         """Billig genug, um mehrmals je Sekunde gefragt zu werden: Gearbeitet wird nur, wenn sich etwas geändert hat."""
         if self._busy or not self.canvas.winfo_viewable():

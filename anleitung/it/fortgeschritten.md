@@ -303,10 +303,11 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 - **Cancellato dal repo** appare quando una delle tue segnalazioni lì non esiste più. Per ogni caso scegli **Scollegare dalla segnalazione**, **Segnala di nuovo …**, **Lasciare così** o **🗑 Caso nel cestino …**. Nulla cambia da solo, e alle segnalazioni cancellate non si invia più nulla. Dopo il distacco lo strumento chiede se anche il caso deve finire nel cestino.
 - Poi in «Segnalazioni» le colonne **N. repo** e **Da** mostrano cosa c’è lì. Il nome resta in questo elenco, non entra in nessun caso, pacchetto o richiesta a un’IA. Se il repo conosce già un evento, c’è scritto nella segnalazione bug sotto il semaforo.
 - All’avvio e poi ogni 30 minuti lo strumento guarda da solo, in sola lettura. Sul pulsante appare allora un numero. In **⚙ Impostazioni** → **Segnalazioni** lo disattivi (**Cercare nuove segnalazioni all’avvio**) o cambi l’intervallo (**Poi ricontrollare, ogni**). Nei tuoi casi non entra nulla finché non clicchi.
+- Per gli sviluppatori: se apri una segnalazione ancora in stato «Aperto», nel repo segnalazioni può passare da sola a «Visto», visibile a tutti. La prima volta lo strumento lo chiede. Dopo compare ogni volta **↩ Annulla modifica**, e in **⚙ Impostazioni** → **Segnalazioni** c’è un interruttore. 👀 mostra in «Segnalazioni» e durante il confronto cosa qualcuno del team ha già visto.
 
 ### Una segnalazione è ancora attuale?
 
-**Ancora attuale? …** confronta l’edizione per cui è stata fatta la segnalazione con la tua. I punti citati dalla segnalazione sono cambiati? Il pulsante c’è durante l’allineamento, nel pool di test e con un clic destro sui casi che hanno una segnalazione. È solo un confronto, senza IA, e il risultato resta sul tuo PC. Cambiato non vuol dire risolto: se un bug è davvero sparito lo dice solo il gioco, e per questo c’è **✅ Nel piano di test**. Per gli sviluppatori: **Controlla tutte quelle aperte con la mia edizione …** nella finestra di allineamento lo fa per tutte le segnalazioni aperte in una volta, anche per quelle non prese e del tutto senza Beta. Se l’edizione segnalata non è sul tuo PC, lo strumento ne usa un’altra e te lo scrive.
+**Ancora attuale? …** mostra in una finestra grande se sono cambiati i punti citati da una segnalazione: a sinistra i punti, a destra «Allora» e «Adesso» affiancati, con le modifiche a colori e con simboli. Il pulsante c’è nel confronto, nel pool di test e con un clic destro sui casi con segnalazione. Nei casi senza segnalazione e nei riscontri la stessa strada si chiama **↔ Confronta con un’altra versione**. È solo un confronto, senza IA, e il risultato resta sul tuo PC. Cambiato non vuol dire risolto: se un bug è davvero sparito lo mostra solo il gioco, per questo c’è **✅ Nel piano di test**. Se l’edizione segnalata non è sul tuo PC, ne scegli un’altra in alto. Quando arriva una nuova beta, una striscia in alto nella finestra propone di controllare in una volta tutte le segnalazioni aperte. A mano si fa nel confronto con **Quali segnalazioni riguarda la nuova beta? …**, anche per le segnalazioni non prese.
 
 ### Prendere un caso
 
@@ -318,10 +319,10 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 
 ## 11. Versioni mod
 
-La scheda **🔄 Versioni mod** mostra che cosa cambia tra due versioni della mod. **A** e **B** sono due qualsiasi del tuo elenco nelle impostazioni, scrivi una parte di nome, versione o data per cercare. **▶ Confronta A con B** mostra che cosa è diverso in B rispetto ad A, solo leggendo. **⇄ Scambia** le inverte, **🕘 Recenti** riporta una coppia precedente. Non serve una beta.
+La scheda **🔄 Versioni mod** mostra cosa è diverso tra due edizioni della mod. Per **A** e per **B** c’è una scelta ciascuno, che apre un elenco: tutte le edizioni delle tue impostazioni e, sotto ognuna, le sue versioni con numero e data. In alto scrivi una parte del nome, della versione o della data per cercare. **▶ Confronta A con B** mostra cosa è diverso in B rispetto ad A, in sola lettura. **⇄ Scambia** inverte i due, **🕘 Recenti** richiama una coppia precedente. Per questo non serve una beta.
 
-- Se una fonte ha una cronologia Git, i suoi ultimi stati sono nell’elenco, anche quelli di altri rami. Senza Git c’è solo la cartella com’è adesso, e lo strumento confronta file per file.
-- Se A è più recente di B, lo strumento lo dice, ma non ti ferma. Se non c’è nulla da scegliere, **⚙ Indica cartelle …** porta all’elenco. Con un clic destro su un caso, una segnalazione o un risultato, **↔ Confronta con un’altra versione** porta subito alle modifiche in quei punti.
+- Se una cartella ha una cronologia Git, nell’elenco ci sono le sue ultime cinque versioni, **Mostrare le più vecchie …** ne mostra di più. Se è arrivata una nuova beta, si trova da sola contro quella che già conosci. Se hai cambiato tu qualcosa nella cartella, compare come «con modifiche tue». Senza Git c’è solo la cartella, e lo strumento confronta file per file.
+- Se A è più recente di B, lo strumento te lo dice ma non ti ferma. Se sono uguali, il pulsante è grigio. Se non c’è nulla da scegliere, **⚙ Indica cartelle …** porta all’elenco.
 - **📋 Riassunto …** copia una versione breve in inglese, per esempio per Discord: che cosa è nuovo, che cosa è risolto secondo lo stato e che cosa esiste per ora solo in sviluppo. Se un lato non è pubblico, lo strumento chiede prima.
 - Le segnalazioni del repository che nominano un punto cambiato compaiono con il loro numero. Cambiato non vuol dire risolto, lo dice solo lo stato.
 - Il confronto è per eventi, oggetti di script e chiavi di testo, non per righe. Un clic mostra vecchio e nuovo.
@@ -374,6 +375,12 @@ Se lo strumento è acceso mentre giochi, dopo la chiusura di Stellaris mostra un
 - **→ Creare bozza** ne fa un caso in «Segnalazioni». Il caso aperto resta com’è.
 
 Per disattivare: la casella **Mostrare dopo il gioco** nella finestra o **Riepilogo dopo il gioco** in **⚙ Impostazioni**. In modalità principiante non compare. Lo strumento non cambia nulla nel gioco, controlla solo se è in esecuzione.
+
+### Log di gioco e partite
+
+Stellaris svuota `game.log` e `error.log` a ogni avvio. Dopo il gioco, lo strumento li salva entrambi compressi nella cartella `spiellogs`, una cartella per partita. Se non era in esecuzione, recupera all’avvio successivo. In **⚙ Impostazioni** → **Log di gioco** puoi disattivarlo, oppure con **Salvare i log anche in background** attivarlo anche a strumento chiuso. Lì importi anche i backup dei vecchi script. I log restano sul tuo PC, perché contengono nomi di altri giocatori. **🎮 Partite …** nella scheda Errori di log mostra per ogni partita quali anni hai giocato e quando. Se hai caricato un salvataggio più vecchio, gli anni scartati sono tratteggiati e non contano da nessuna parte. Se era solo una rapida occhiata a un vecchio stato, lo strumento chiede quale vale.
+
+Sotto vedi quanti secondi ha richiesto un anno di gioco e da quando ci vuole di più. È un indizio, non una causa: le pause e una velocità diversa non sono nel log. Due partite si possono affiancare. I punti sulla linea del tempo sono casi che hai creato mentre giocavi, e per i messaggi di `error.log` è indicata la data di gioco. **📊 Aprire nell’analizzatore di log** apre la partita nel browser, con economia, guerre, classifiche e mappa. Questa parte è di Grinsel e non ha bisogno di Internet. Popolazione e imperi ci sono solo se la registrazione è attivata nel gioco: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Impostazioni
 

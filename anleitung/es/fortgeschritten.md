@@ -303,10 +303,11 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 - **Borrado del repo** aparece cuando uno de tus informes ya no existe allí. Elige para cada caso **Desvincular del informe**, **Informar de nuevo …**, **Dejar como está** o **🗑 Caso a la papelera …**. Nada cambia solo, y a los informes borrados ya no se envía nada. Después de separarlo, la herramienta pregunta si el caso también debe ir a la papelera.
 - Después, en «Informes», las columnas **N.º repo** y **De** muestran lo que hay allí. El nombre se queda en esa lista; no va a ningún caso, paquete ni consulta a una IA. Si el repo ya conoce un evento, el informe de error lo indica debajo del semáforo.
 - Al iniciar y después cada 30 minutos la herramienta mira por sí sola, solo para leer. Entonces el botón muestra un número. En **⚙ Ajustes** → **Mensajes** lo desactivas (**Buscar informes nuevos al iniciar**) o cambias el intervalo (**Después volver a mirar cada**). A tus casos no llega nada hasta que haces clic.
+- Para desarrolladores: si abres un informe que sigue en «Abierto», puede pasar solo a «Visto» en el repo de informes, visible para todos. La primera vez, la herramienta pregunta. Después, **↩ Deshacer** se ofrece cada vez, y hay un interruptor en **⚙ Ajustes** → **Mensajes**. 👀 muestra en «Informes» y al comparar lo que alguien del equipo ya ha visto.
 
 ### ¿Sigue vigente un informe?
 
-**¿Sigue vigente? …** compara la edición para la que se hizo el informe con la tuya. ¿Han cambiado los puntos que menciona el informe? El botón está al comparar, en el grupo de pruebas y, con clic derecho, en los casos con informe. Es solo una comparación, sin IA, y el resultado se queda en tu PC. Cambiado no significa corregido: solo el juego muestra si un error ha desaparecido de verdad, para eso está **✅ Al plan de pruebas**. Para desarrolladores: **Comprobar todos los abiertos con mi edición …** en la ventana de comparación lo hace para todos los informes abiertos de una vez, también para los que no has traído y sin ninguna beta. Si la edición informada no está en tu PC, la herramienta usa otra y lo indica.
+**¿Sigue vigente? …** muestra en una ventana grande si han cambiado los puntos que menciona un informe: a la izquierda los puntos, a la derecha «Entonces» y «Ahora» lado a lado, los cambios en color y con signos. El botón está al comparar, en el grupo de pruebas y con un clic derecho en los casos con informe. En los casos sin informe y en las coincidencias, el mismo camino se llama **↔ Comparar con otra versión**. Es solo una comparación, sin IA, y el resultado se queda en tu PC. Cambiado no significa corregido: solo el juego muestra si un error ha desaparecido de verdad, y para eso está **✅ Al plan de pruebas**. Si la edición informada no está en tu PC, eliges otra arriba. Cuando llega una beta nueva, una franja en la parte superior de la ventana ofrece comprobar de una vez todos los informes abiertos. A mano se hace al comparar con **¿A qué informes afecta la nueva beta? …**, también para los informes no descargados.
 
 ### Traer un caso
 
@@ -318,10 +319,10 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 
 ## 11. Versiones del mod
 
-La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos versiones del mod. **A** y **B** son dos cualesquiera de tu lista en los ajustes; escribe parte del nombre, la versión o la fecha para buscar. **▶ Comparar A con B** muestra qué es distinto en B respecto a A, solo leyendo. **⇄ Intercambiar** las invierte, **🕘 Recientes** recupera una pareja anterior. No hace falta una beta.
+La pestaña **🔄 Versiones del mod** muestra lo que es distinto entre dos ediciones del mod. **A** y **B** tienen cada uno su selección, que despliega una lista: todas las ediciones de tus ajustes y, debajo de cada una, sus versiones con número y fecha. Arriba escribes una parte del nombre, la versión o la fecha para buscar. **▶ Comparar A con B** muestra lo que es distinto en B respecto a A, solo lectura. **⇄ Intercambiar** los intercambia, **🕘 Recientes** recupera una pareja anterior. Para esto no hace falta una beta.
 
-- Si una fuente tiene historial de Git, sus últimos estados están en la lista, también los de otras ramas. Sin Git solo está la carpeta tal como está ahora, y la herramienta compara archivo por archivo.
-- Si A es más nueva que B, la herramienta lo dice, pero no te detiene. Si no hay nada que elegir, **⚙ Indicar carpetas …** lleva a la lista. Con un clic derecho en un caso, un informe o un resultado, **↔ Comparar con otra versión** lleva directamente a los cambios en esos lugares.
+- Si una carpeta tiene historial de Git, sus cinco últimas versiones están en la lista, **Mostrar las anteriores …** muestra más. Cuando hay una beta nueva, se coloca sola frente a la que ya conoces. Si has cambiado algo tú mismo en la carpeta, aparece como «con cambios propios». Sin Git solo existe la carpeta, y la herramienta compara archivo por archivo.
+- Si A es más nuevo que B, la herramienta lo dice, pero no te detiene. Si los dos son iguales, el botón está en gris. Si no hay nada para elegir, **⚙ Indicar carpetas …** lleva a la lista.
 - **📋 Resumen …** copia una versión corta en inglés, por ejemplo para Discord: qué es nuevo, qué está corregido según el estado y qué existe por ahora solo en desarrollo. Si un lado no es público, la herramienta pregunta antes.
 - Los informes del repositorio de informes que nombran un lugar cambiado aparecen con su número. Cambiado no significa corregido, eso solo lo dice el estado.
 - Se compara por eventos, objetos de script y claves de texto, no por líneas. Un clic muestra lo antiguo y lo nuevo.
@@ -374,6 +375,12 @@ Si la herramienta está abierta mientras juegas, al salir de Stellaris muestra u
 - **→ Crear borrador** lo convierte en un caso en «Informes». El caso abierto queda como está.
 
 Para desactivarlo: la casilla **Mostrar tras jugar** en la ventana o **Resumen tras jugar** en **⚙ Ajustes**. En el nivel Principiante no aparece. La herramienta no cambia nada en el juego, solo mira si está en marcha.
+
+### Registros del juego y partidas
+
+Stellaris vacía `game.log` y `error.log` en cada inicio. Después de jugar, la herramienta guarda ambos comprimidos en la carpeta `spiellogs`, una carpeta por partida. Si no estaba en marcha, lo hace en el siguiente inicio. En **⚙ Ajustes** → **Registros del juego** puedes desactivarlo, o con **Guardar los registros también en segundo plano** activarlo también con la herramienta cerrada. Allí también importas las copias de seguridad de los scripts antiguos. Los registros se quedan en tu PC, porque contienen nombres de otros jugadores. **🎮 Partidas …** en la pestaña Errores del registro muestra para cada partida qué años jugaste y cuándo. Si cargaste una partida guardada anterior, los años descartados aparecen en línea discontinua y no cuentan en ningún sitio. Si fue solo un vistazo breve a un estado antiguo, la herramienta pregunta cuál vale.
+
+Debajo ves cuántos segundos tardó un año de juego y a partir de cuándo tarda más. Es una pista, no una causa: las pausas y otra velocidad no figuran en el registro. Se pueden poner dos partidas una al lado de otra. Los puntos de la línea de tiempo son casos que creaste mientras jugabas, y los mensajes de `error.log` llevan la fecha del juego. **📊 Abrir en el analizador de registros** abre la partida en el navegador, con economía, guerras, clasificaciones y mapa. Esta parte es de Grinsel y no necesita Internet. La población y los imperios solo aparecen si el registro está activado en el juego: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Ajustes
 

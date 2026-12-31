@@ -387,6 +387,20 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G298 | „Von GitHub abmelden“ steht hinter dem Namen, mit Rückfrage | 1.294.0 |
 | G299 | Hinweise mit ganzen Sätzen in den meistbenutzten Fenstern, Grund bei grauen Knöpfen, langes Drücken | 1.295.0 |
 | G301 | Kleiner MCP-Zugang für Claude Code und Codex, fünf Abfragen, nur lesend, als Versuch | 1.296.0 |
+| G308 | Mod-Versionen: A und B zeigen, was verglichen wird, auch im selben Ordner und nach einem Pull | 1.297.1 |
+| G309 | Mod-Versionen: eine Auswahl je Seite, neue Beta steht von selbst da | 1.298.0 |
+| G310 | Ein Bericht gegen eine Fassung: eigenes großes Fenster mit „Damals“ und „Jetzt“ | 1.299.0 |
+| G311 | „Welche Berichte betrifft die neue Beta?“ mit Zusammenfassung und Angebot nach einer neuen Fassung | 1.300.0 |
+| G312 | Einstellungen vergrößerbar, Anfänger tragen nie einen Ordner ein | 1.301.0 |
+| G313 | Hauptfenster beim Größerziehen: Der Inhalt ordnet sich erst, wenn die Maus ruht | 1.301.1 |
+| G314 | Abgleichen hervorgehoben und zum Üben, Hinweise an den Reitern, langes Drücken, Spalte „Fall“ nur bei Bedarf | 1.302.0 |
+| G302 | Spiel-Logs von selbst sichern, je Partie ein Ordner, auf Wunsch auch bei geschlossenem Werkzeug | 1.304.0 |
+| G303 | Partien im Log erkennen: Rücksprünge, Abstecher, Lücken, neues Spiel | 1.305.0 |
+| G304 | Leistung aus dem game.log: Sekunden je Spieljahr, Vergleich zweier Partien | 1.305.0 |
+| G305 | Grinsels Log-Analyzer in „Partien“, dazu eigene Fälle und Meldungen auf der Zeitleiste | 1.306.0 |
+| G307 | „Angesehen“ setzt sich von selbst, wenn ein Entwickler einen Bericht öffnet | 1.307.0 |
+| G300 | Trefferquote in MIDAS ohne alte Funde der lokalen KI | 1.307.1 |
+| G306 | Messlauf für zwei Fassungen, Stotterer am Jahresende, MIDAS-Bereich „Leistung“, script_profiler, fremde Beschleuniger | 1.308.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

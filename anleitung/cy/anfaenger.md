@@ -31,7 +31,7 @@ Y tro cyntaf i ti gychwyn, fe weli di dri cherdyn:
 
 Gelli newid unrhyw bryd, ac mae dy adroddiad yn aros: mae **Mwy o nodweddion …** ar y dde uchaf yn mynd â thi i'r lefel uwch, ac yno mae **Lefel:** yn dod â thi yn ôl.
 
-Mae'r offeryn yn chwilio am y mod a Stellaris ei hun. Os nad yw'n eu canfod, mae **Dewis ffolder …** i'w weld ar y brig. Os nad yw'n glir pa ffolder yw pa un, mae'n dangos pob un ac yn gofyn. Os oes gen ti'r ddwy fersiwn o'r mod, mae'n gofyn pa un rwyt ti'n ei chwarae: **Beta** neu **Fersiwn gyhoeddus (Steam Workshop)**.
+Mae'r offeryn yn chwilio am y mod a Stellaris ei hun a dydy e byth yn gofyn i ti am ffolder. Mae'n cymryd yr argraffiad sydd wedi'i droi ymlaen yn lansiwr Stellaris, fel arall y beta, fel arall yr un o'r Steam Workshop. Os nad yw'n glir beth yw dy ffolder, mae'n gofyn unwaith, gyda dau fotwm: **O'r Steam Workshop** neu **Beta gan y tîm**. Os yw STNH ar goll yn llwyr, tanysgrifia i'r mod yn y Steam Workshop ac yna clicia **↻ Chwilio eto**. Yn yr adroddiad nam, mae'r argraffiad i'w weld wrth “Mod Edition”.
 
 ## 3. Dy adroddiad cyntaf
 
