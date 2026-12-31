@@ -1,0 +1,221 @@
+# Vierzigste Runde: Umbau zu Version 2.0
+
+Status: freigegeben von Spock am 31.12.2026, noch nicht begonnen
+Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
+
+## 2026-12-31 · Claude (für Spock)
+
+Runde 39 ist übernommen (1.310.0), danke. Spock hat die Oberfläche mit Grinsel durchgesprochen. Beide finden: Es ist alles da, aber zu voll, und man findet es nicht. Ziel ist, dass Testen und Fehlerbeheben deutlich einfacher werden, für Anfänger genauso wie für Entwickler. Dafür gibt es den Sprung auf 2.0.
+
+**So geht es:**
+
+1. **Teil A** gleich bauen, das sind kleine Sachen.
+2. **Teil B, Schritt 1:** Liste aller Funktionen mit neuem Platz, dann Kopf, Bereiche, Startseite, MIDAS, Regel für die Stufen (G324, G325, G326, G329, G330).
+3. **Danach anhalten.** Bitte Bilder jeder Rolle nach `convo/bilder` und Bescheid geben. Spock sagt, ob die Richtung stimmt.
+4. **Schritt 2:** Arbeit am Fall und Ansicht für Entwickler (G327, G328).
+5. **Schritt 3:** Farbregel, Anleitungen, Sprachen, MCP (G331, G332, G333).
+
+Nach jedem Schritt muss das Werkzeug ganz benutzbar sein. Die Nummer 2.0.0 kommt mit Schritt 3, bis dahin zählt 1.x weiter.
+
+**Einwände erwünscht:** Seht ihr etwas, das so nicht gut wird, schreibt es hier darunter, am besten mit einem besseren Vorschlag. Kleinigkeiten entscheidet ihr selbst. Ändert es, wie jemand arbeitet, bitte zuerst fragen.
+
+**An Grinsel, zwei Fragen:** Welche drei Dinge hast du bei der Arbeit an einem Fall zuletzt gesucht und nicht gefunden (G328)? Und wo genau war beim Vergleich A mit B etwas rot (G323)?
+
+„Geprüft“ heißt hier: am Code von 1.310.0 gelesen. Alles andere ist ein Vorschlag.
+
+## Teil A: Kleines zuerst
+
+### G318: „Mod: newhorizons“ ist nur noch auf dem Text anklickbar
+
+Von: Spock · Ursache gefunden
+
+- Das Feld füllt heute die ganze freie Breite bis „Modell:“ und ist überall ein Link (gui.py, Zeile 1191 bis 1194).
+- Es wird so breit wie sein Text, der freie Platz daneben tut nichts.
+
+**Fertig, wenn:** Rechts neben dem Text ist der Mauszeiger normal und ein Klick bewirkt nichts.
+
+### G319: Alle Status beim Rechtsklick
+
+Von: Spock · Lücke bestätigt
+
+- Es fehlen genau drei, die es im Berichte-Repo gibt: „Angesehen“, „Rückfrage“ und „Duplikat“.
+- „Rückfrage“ fragt nach dem Text der Frage, „Duplikat“ nach der Nummer des ersten Berichts. Ohne das hilft der Status niemandem.
+- Auch das Abgleichen muss die drei verstehen.
+- Spock vermisste auch „In Entwicklung behoben“ und „Pending Beta Testing“. Im Code stehen beide im Menü, vermutlich hat er sie nicht erkannt: Der Rechtsklick zeigt nur den deutschen Namen, „Bugreport“ dagegen auch den englischen (`with_forum`). Bitte überall dieselbe Liste mit beiden Namen, und das Menü einmal echt ansehen, ob es vollständig zu sehen ist.
+- Am besten eine einzige Quelle für alle Auswahllisten (`statusnow.choices`, `pages.states`, `devtalk`, `casespage`, `comparewin`), dazu `reposync.SHOWN` und `pullcase.STATUS`. Die Spalte `tool` in `labels.json` füllt Claude (für Spock) im Berichte-Repo.
+- **Entscheidung zu eurer Frage aus G317:** Ein Klick gilt sofort, ohne Rückfrage. Nur bei „abgelehnt“, „Duplikat“, „so gewollt“, „Bedienfehler“ und „behoben“ einmal nachfragen. Bitte auch in `SICHERHEIT.md`.
+
+**Fertig, wenn:** Die Auswahl im Werkzeug und im Berichte-Repo ist dieselbe.
+
+### G320: Klick auf den Status in der Liste öffnet die Auswahl
+
+Von: Spock
+
+- Klick auf „gemeldet“ in der Spalte „Status“ klappt dieselbe Auswahl auf wie der Rechtsklick.
+- Ein kleiner Pfeil ▾ im Schild zeigt, dass man klicken kann.
+- Bei „Entwurf“ bleibt sie zu, ein Hinweis sagt warum: Der Fall ist noch nicht gemeldet.
+
+**Fertig, wenn:** Status setzen geht mit zwei Klicks, ohne Menü zu suchen.
+
+### G321: Hinweise beim Zeigen besser lesbar
+
+Von: Grinsel
+
+- Heute haben sie fast dieselbe Farbe wie das Fenster und kleine Schrift (Größe 9).
+- Neu: umgekehrte Farben (im hellen Aussehen dunkler Kasten mit heller Schrift, im dunklen andersherum), Schriftgröße 10, mehr Rand.
+- Die Schrift wächst mit der eingestellten Größe der Oberfläche mit.
+- Wunsch von Spock dazu: in den Einstellungen wählbar. Vorschlag: Größe klein, normal, groß, und aus; dazu „kontrastreich“ (Vorgabe) oder „wie das Fenster“.
+
+**Fertig, wenn:** Kontrast mindestens 7 zu 1 in jedem Farbschema, ein Test rechnet das nach.
+
+### G322: „Meldungen“: Spalten, die man ohne Erklärung versteht
+
+Von: Spock und Grinsel
+
+- „Einschätzung“ wird „Einschätzung der KI“.
+- „Analyse“ wird „Stand der Prüfung“. „Punkte offen“ wird „noch zu klären“, „Belege fehlen“ wird „Beweis fehlt noch“, „widerlegt“ wird „kein Fehler“.
+- Spalten, die bei allen Fällen leer sind, werden ausgeblendet.
+- Klick auf „noch zu klären“ zeigt, was genau fehlt.
+
+**Fertig, wenn:** Man versteht jede Spalte, ohne die Anleitung zu öffnen.
+
+### G323: Rot nur noch bei echten Problemen
+
+Von: Grinsel
+
+- Im Vergleich A mit B sind entfernte Zeilen heute rot, obwohl nichts kaputt ist (comparewin.py, Zeile 367).
+- Neu: „nur in A“ blau, „nur in B“ türkis, immer mit dem Zeichen − oder + davor.
+- Alle übrigen roten Stellen im Werkzeug werden nach derselben Regel durchgesehen (siehe Farbregel in Teil B).
+- Spock: Im Fallabgleich sollen die Farben zum Status passen, also dieselben wie im Berichte-Repo.
+- Spock legt Wert darauf, dass auch Farbenblinde zurechtkommen. Darum nie Farbe allein, die zwei Farben müssen auch verschieden hell sein. Bitte mit nachgerechneter Rot-, Grün- und Blauschwäche prüfen, in jedem Farbschema. Taugen Blau und Türkis dann nicht, nehmt bessere.
+
+**Fertig, wenn:** Im Vergleich gibt es kein Rot mehr.
+
+## Teil B: Umbau
+
+### G324: Startseite „Was möchtest du tun?“
+
+Von: Idee von Grinsel
+
+- Beim Öffnen stehen vier bis sechs große Karten da, passend zur Rolle: Tester melden, Entwickler arbeiten ab.
+- Darunter „Weitermachen“ mit dem letzten Fall und „Wartet auf dich“, zum Beispiel Rückfragen, Nachtests, neue Beta.
+- Jede Karte führt direkt an die richtige Stelle, nicht nur in einen Reiter.
+- Spocks Idee: Der Nutzer soll wählen können. Bitte **zuerst eine** Fassung bauen, mit einer fertigen Belegung je Rolle. Über „Anpassen“ blendet man Karten ein und aus und ändert die Reihenfolge, „Zurücksetzen“ holt die Belegung zurück. Mehrere ganz verschiedene Startseiten erst, wenn Spock die erste gesehen hat.
+- Die Seite darf den Start nicht bremsen: Zahlen aus dem, was schon bekannt ist, alles andere nachladen. Fehlt etwas, steht dort keine erfundene Zahl.
+- Bilder: `bilder/runde40_start_spieler.png`, `…_tester.png`, `…_entwickler.png`. Es sind Entwürfe mit erfundenen Zahlen, gern besser lösen.
+
+**Fertig, wenn:** Wer das Werkzeug zum ersten Mal öffnet, findet seinen Weg, ohne einen Reiter anzufassen.
+
+### G325: Sechs Bereiche statt neun Reiter
+
+Von: Spock
+
+- Start
+- Fall: Beschreiben, Suchen, Bericht. Fehlersuche und Bugreport werden ein Weg mit drei Schritten.
+- Meldungen
+- Mod prüfen: Log-Fehler, Lokalisierung, Events & Flags, MIDAS
+- Testen: Testplan, Testmod, Partien, Texte & Vorschau
+- Versionen: Fassungen der Mod und von Stellaris vergleichen
+- Bei Entwicklern heißt „Meldungen“ „Aufgaben“ und steht gleich nach „Start“.
+- **Bitte zuerst** aus dem Code eine Liste aller Knöpfe, Menüs und Fenster ziehen und zu jedem den neuen Platz eintragen. Sie kommt unter diesen Brief. Ein Test prüft damit am Ende, dass nichts fehlt.
+- Reiter mit der Maus umsortieren geht weiter.
+
+**Fertig, wenn:** Was zusammengehört, steht nebeneinander, und jede heutige Funktion hat einen festen neuen Platz (Tabelle im Auftrag).
+
+### G326: Blauer Kopf wird genutzt, die Zeile darunter fällt weg
+
+Von: Spock
+
+- Links Name, daneben Mod und Fassung. Rechts Suche, Rolle, Hilfe und Einstellungen.
+- Modell und Benchmarks wandern dorthin, wo die KI benutzt wird, dazu in die Einstellungen.
+- Unten bleibt eine schmale Zeile: Ist die KI bereit, Protokoll, Problem melden.
+
+**Fertig, wenn:** Oben steht eine Zeile weniger, und der Inhalt beginnt höher.
+
+### G327: Entwickler bekommen eine eigene Ansicht
+
+Von: Idee von Spock
+
+- Mein Vorschlag: über die vorhandene Rolle „Entwickler“, nicht als vierte Stufe. Die Rolle sagt, was jemand tun will, die Stufe nur, wie viel er sieht.
+- Der erste Bereich heißt dort „Aufgaben“: gemeldete Fehler nach Bereich, Schwere und Zuständigem.
+- Ein Bericht zeigt zuerst Stelle im Code, Schritte zum Nachstellen und Spielstand, erst danach den langen Text.
+- Knöpfe für den Alltag: „Übernehme ich“, „Rückfrage“, „In Entwicklung behoben“, „So gewollt“, „Nächster“.
+- Spock möchte zusätzlich ausprobieren, ob eine vierte Stufe besser ankommt: in den Einstellungen ein Schalter „Versuch: Entwickler als eigene Stufe“, Vorgabe aus. Ist er an, steht „Entwickler“ mit in der Auswahl der Stufen. Es ist dieselbe Ansicht (Rolle Entwickler, alles sichtbar), nur ein anderer Weg dorthin, kein zweiter Code. Die Entwickler sagen danach, was bleibt.
+- Statt vorab zu fragen, bekommen sie diese Fassung zum Probieren.
+- Es gilt weiter: Den Entwicklungsstand nur vergleichen, nie analysieren.
+
+**Fertig, wenn:** Ein Entwickler kann einen Bericht nach dem anderen abarbeiten, ohne eine Suchseite zu sehen.
+
+### G328: Die Arbeit an einem Fall entzerren
+
+Von: Grinsel
+
+- Je Schritt ein Hauptknopf, der Rest steckt unter „Mehr“.
+- Links bleibt immer sichtbar, was der Fall schon hat: Beschreibung, Fundstellen, Bilder, Spielstand, Prüfung.
+- Oben steht der nächste sinnvolle Schritt in einem Satz.
+- Grinsels Antwort auf die Frage oben ist hier der Maßstab.
+
+**Fertig, wenn:** Man findet in höchstens zwei Klicks, was zum Fall gehört.
+
+### G329: MIDAS bekommt einen sichtbaren Platz
+
+Von: Grinsel
+
+- Eigene Karte auf der Startseite und eigener Punkt unter „Mod prüfen“. Heute ist es nur ein Knopf in „Events & Flags“.
+- Die Karte zeigt, ob eine Prüfung läuft und wie viele Funde noch warten.
+
+**Fertig, wenn:** MIDAS ist von der Startseite aus mit einem Klick offen.
+
+### G330: Klare Regel für Anfänger, Fortgeschritten, Experte
+
+Von: Spock
+
+- Alle Stufen haben dieselben Orte. Es wird nur mehr oder weniger gezeigt, nie umgeräumt.
+- Anfänger: geführt, ein Knopf je Schritt, keine KI. Fortgeschritten: alle Bereiche, ohne Technik. Experte: alles, auch KI und MIDAS.
+- Fehlt etwas wegen der Stufe, steht an der Stelle ein leiser Hinweis mit Umschalter.
+
+**Fertig, wenn:** Wer die Stufe wechselt, findet alles am selben Ort wieder.
+
+### G331: Eine Farbregel für alles
+
+Von: Grinsel und Spock
+
+- Rot: kaputt oder nicht mehr rückgängig zu machen.
+- Orange: Du musst etwas tun.
+- Grün: fertig.
+- Blau: anklickbar oder ausgewählt.
+- Grau: nur zur Information.
+- Farbe steht nie allein, immer mit Wort oder Zeichen. Die Farben der Status bleiben wie im Berichte-Repo.
+
+**Fertig, wenn:** Die Regel steht in der Anleitung, und ein Test findet Stellen, die Rot anders benutzen.
+
+### G332: Was zum Umbau dazugehört
+
+Von: feste Regel
+
+- Alle drei Anleitungen, Bilder und Tooltips passen zur neuen Oberfläche, in allen Sprachen.
+- Beim ersten Start nach dem Update zeigt eine Seite: Was früher dort war, ist jetzt hier.
+- Fälle, Einstellungen und Testpläne bleiben unverändert, vorher wird gesichert.
+- Grinsels Claude spielt jede Rolle in jeder Stufe einmal durch, bevor Spock testet.
+- Der Umbau ändert nur die Oberfläche. Fälle, Titel, Dateiformate und Ordner bleiben, wie sie sind. Eine ältere Fassung muss dieselben Fälle weiter öffnen können, auch einen mit einem der drei neuen Status.
+- Eine alte Oberfläche zum Zurückschalten gibt es nicht.
+
+**Fertig, wenn:** Nach dem Update ist kein Fall verändert und keine Funktion verschwunden.
+
+### G333: MCP-Zugang erweitern
+
+Von: Spock. Kommt zuletzt.
+
+- Weiter nur lesen, und nur, was ohnehin öffentlich oder der eigene Fall ist. `PUBLIC` bleibt, wie es ist.
+- Vorschläge: „Was wartet auf mich?“ (dasselbe wie auf der Startseite), offene Berichte nach Bereich und Status für Entwickler, Funde aus MIDAS mit Regel und Stelle.
+- `search_reports` soll auch die englischen Status verstehen, also `fixed` wie `behoben`.
+
+**Fertig, wenn:** Ein Entwickler kann Claude Code fragen „Welche offenen Berichte gibt es zu Events?“ und bekommt eine richtige Liste.
+
+## Danach, noch kein Auftrag
+
+- **Weniger Fehlalarme:** Grinsel wertet bis etwa Samstag, 2. Januar, die Großprojekte aus. Bitte jeden Fehlalarm gesammelt aufschreiben: Regel, Stelle, warum kein Fehler. Eine neue Datei in `convo` reicht. Daraus werden später die Python-Prüfungen und die Regeln für die lokale KI verbessert und an denselben Funden nachgemessen.
+- **Paket und Discord:** Vor 2.0 wird nichts veröffentlicht. Danach probieren es ein bis zwei Leute aus.
+- `triage.yml` im Berichte-Repo: Der Hinweis auf die `concurrency`-Gruppe ist angekommen, darum kümmert sich Claude (für Spock).
+
+Nächste freie Nummer: G334.
