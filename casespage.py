@@ -45,7 +45,7 @@ from tips import CellTip, tip
 ALL, NONE, AUTO = "alle", "ohne Status", "automatisch gefunden"
 ARCHIVE = "Archiv"
 IN_REPO, ME = "im Repo", "ich"
-COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung", 190), ("result", "Analyse", 135), ("adds", "Nachträge", 170), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
+COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 300), ("plan", "Einschätzung der KI", 190), ("result", "Stand der Prüfung", 165), ("adds", "Nachträge", 170), ("about", "Event / Schlüssel", 170), ("tags", "Tags", 190), ("day", "Angelegt", 100),
            ("link", "Link", 60), ("where", "Ablage", 80), ("retest", "Nachtesten", 190), ("repo", "Repo-Nr.", 80), ("who", "Von", 110), ("forum", "Titel im Forum", 260))
 
 
@@ -144,6 +144,7 @@ class CasesPage:
         t = self.tree.table
         t.own, t.refill, t.every, t.parts = self.sort_by, self.fill, lambda col: self._all[col == "where"], self._parts
         t.names = lambda col, v: v if col == "tags" or col == "who" and v != ME else tr(v)
+        t.renamed = {tr(a): tr(b) for a, b in glance.WERE.items()} | glance.WERE
         t.order = {"status": cs.STATUS, "plan": (*cs.SIZES, *cs.WAYS)}
         t.offer("status", "kind", "title", "plan", "result", "adds", "tags", "where", "retest", "repo", "who")
         self.tree.table.home = ("day", True)                 # neueste oben
@@ -153,7 +154,8 @@ class CasesPage:
         self.tree.bind("<<TreeviewSelect>>", lambda e: (self._show_hint(), self._show_bar()))
         self.tree.bind("<Button-3>", self._menu)
         self.tree.bind("<Button-1>", self._sign_clicked)
-        CellTip(self.tree, "status", lambda i: "\n".join(x for x in (cs.in_forum(self.shown[i].status), retested.each(self.shown[i].tally)) if x) if i in self.shown else "")
+        CellTip(self.tree, "status", lambda i: "\n".join(x for x in (cs.in_forum(self.shown[i].status), retested.each(self.shown[i].tally), tr(self.NOT_YET if self._shut(self.shown[i]) else "Klick: Status ändern")) if x) if i in self.shown else "")
+        CellTip(self.tree, "result", lambda i: tr("Klick: Was ist noch zu klären?") if i in self.shown and self.shown[i].level in (glance.YELLOW, glance.ORANGE) else "")
         self.skin = skin.Skin(app, self.tree, ("result", int(10 * app.scale), self._light), ("status", self._sign))
         self.var_hint = tk.StringVar()
         app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(side="bottom", fill="x", pady=(4, 0), before=page.pack_slaves()[-1])      # vor der Tabelle: Wird es eng, gibt sie nach
@@ -247,11 +249,18 @@ class CasesPage:
             self.tree.insert("", "end", iid=c.id, values=(self._shown_status(c) + (f" → {tr('Vorschlag')}" if not c.kind and self._idea_of(c) in there else ""), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open, c.tests, c.tests_open), self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), f"#{r['no']}" + " 👀" * (r.get("raw") == "seen") if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
+        self.tree.table.without(self._empty(known))
         self.tree.selection_set([i for i in chosen if i in self.shown])
         self.tree.table.arrow()
         self.tree.table.told()
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items() if n or s in cs.STATUS[:3]))
+
+    def _empty(self, known: list[cs.Case]) -> set[str]:
+        """Spalten, in denen bei keinem einzigen Fall etwas steht. Ohne Fälle bleibt alles da."""
+        has = {"plan": lambda c: c.size or c.way or c.wait, "result": lambda c: c.level, "adds": lambda c: c.adds or c.tests, "about": lambda c: c.names, "tags": lambda c: c.tags, "link": lambda c: c.link,
+               "where": lambda c: c.archived or c.into, "retest": lambda c: c.id in self.hints, "repo": self.app.repo.of, "forum": lambda c: c.forum}
+        return {col for col, of in has.items() if known and not any(of(c) for c in known)}
 
     def _light(self, row: str) -> str:
         """Farbe der Ampel, leer = keine."""
@@ -261,7 +270,7 @@ class CasesPage:
         """Der Status als Schild: (Fläche, Schrift, Text)"""
         c = self.shown.get(row)
         colours = look.pill(statusnow.there(self.app, c) or c.status) if c else None
-        return (*colours, self._shown_status(c)) if colours else None
+        return (*colours, self._shown_status(c) + ("" if self._shut(c) else " ▾")) if colours else None
 
     def _shown_status(self, c: cs.Case) -> str:
         """Hat ihn jemand im Berichte-Repo geändert, steht der von dort da."""
@@ -276,7 +285,12 @@ class CasesPage:
         """Von wem ist die Meldung? Der Name aus dem Repo steht nur hier in der Liste, nie im Fall."""
         return ((self.app.repo.of(c) or {}).get("who") or "–") if c.report and not c.sent and not c.belongs else "" if c.kind else ME
 
+    news = 0                                                 # so viel Neues gab es beim letzten stillen Nachsehen
+
     def show_news(self, n: int):
+        self.news = n
+        if (page := getattr(self.app, "start_page", None)) and page.shown():
+            page.fill()
         self.btn_sync.configure(text=f"🔄 Abgleichen ({n})" if n else "🔄 Abgleichen")
 
     def _show_away(self, n: int, searched: bool):
@@ -661,8 +675,56 @@ class CasesPage:
                           state="disabled" if busy else "normal")
         return m
 
+    def _shut(self, c: cs.Case) -> bool:
+        """Vor dem Melden hat ein Fall noch keinen Status zum Weiterstellen."""
+        return not c.kind and c.status in ("", cs.STATUS[0])
+
+    def _status_clicked(self, e) -> bool:
+        """Ein Klick auf das Schild klappt dieselbe Auswahl auf wie der Rechtsklick. Mit Umschalt oder Strg wird markiert."""
+        t = self.tree
+        row = t.identify_row(e.y) if t.identify_region(e.x, e.y) == "cell" and t.table.column_at(e.x) == "status" else ""
+        if row not in self.shown or e.state & 0x5:
+            return False
+        if self._shut(self.shown[row]):
+            self.app.var_info.set(self.NOT_YET)
+        elif not self.app.locked:
+            t.after_idle(lambda: self.pick_status(row))      # erst nach dem Klick, der die Zeile markiert
+        return True
+
+    NOT_YET = "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach."
+
+    def pick_status(self, row: str) -> tk.Menu | None:
+        t = self.tree
+        if row not in self.shown or not (box := t.bbox(row, "status")):
+            return None
+        m = self._states = tables.new_menu(t)
+        statusnow.fill(self.app, m, [self.shown[row]])
+        try:
+            m.tk_popup(t.winfo_rootx() + box[0], t.winfo_rooty() + box[1] + box[3])
+        finally:
+            m.grab_release()
+        return m
+
+    def _result_clicked(self, e) -> bool:
+        """„noch zu klären“ oder „Beweis fehlt noch“: Ein Klick sagt, was."""
+        t = self.tree
+        c = self.shown.get(t.identify_row(e.y)) if t.identify_region(e.x, e.y) == "cell" and t.table.column_at(e.x) == "result" else None
+        if not c or e.state & 0x5 or c.level not in (glance.YELLOW, glance.ORANGE):
+            return False
+        t.after_idle(lambda: self.missing(c))
+        return True
+
+    def missing(self, c: cs.Case) -> glance.Missing:
+        old = getattr(self, "_missing", None)                # ein Klick auf den nächsten Fall tauscht das Fenster aus
+        if old and old.winfo_exists():
+            old.destroy()
+        self._missing = glance.Missing(self.app, c, lambda: (self.tree.selection_set(c.id), self.open_case()) if c.id in self.shown else None)
+        return self._missing
+
     def _sign_clicked(self, e):
         """Das Zeichen vor dem Titel öffnet gleich den Verlauf."""
+        if self._status_clicked(e) or self._result_clicked(e):
+            return
         t = self.tree
         c = self.shown.get(t.identify_row(e.y)) if t.identify_region(e.x, e.y) == "cell" and t.table.column_at(e.x) == "title" else None
         if not c or not c.talks or e.state & 0x5:            # mit Umschalt oder Strg wird markiert

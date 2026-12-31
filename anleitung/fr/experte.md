@@ -238,7 +238,7 @@ Dans « Rapports », la barre au-dessus du tableau a deux boutons de plus : **�
 
 ### En analyser plusieurs à la suite
 
-- Sélectionne les brouillons, puis **🖥 Analyser en local**. L’IA locale fait aussi elle-même la contre-vérification, on ne demande jamais à Claude. La colonne **Analyse** affiche ensuite :
+- Sélectionne les brouillons, puis **🖥 Analyser en local**. L’IA locale fait aussi elle-même la contre-vérification, on ne demande jamais à Claude. La colonne **État de la vérification** affiche ensuite :
   - « preuve trouvée » : cause trouvée, contre-vérification confirmée. « incertain » : pas concluant. « Preuves manquantes » : aucune cause trouvée. « Claude » : analysé par Claude, sans contre-vérification. Un clic sur l’en-tête trie.
   - Ce qui n’est pas prouvé est sélectionné à la fin. **☁ Analyser avec Claude** demande avant et indique le nombre. Une requête part par brouillon.
   - Tant que la fenêtre tourne, le reste est bloqué, sinon ce que tu tapes atterrirait dans le mauvais cas. Ton cas ouvert revient ensuite inchangé.
@@ -536,7 +536,7 @@ Les nouvelles connaissances sur Stellaris (p. ex. ce qui marche et ce qui ne mar
 
 ### Les tableaux en détail
 
-- Trier : un clic sur un en-tête trie par ordre croissant (▲), le deuxième par ordre décroissant (▼), le troisième rétablit l’ancien ordre. Shift + clic ajoute une autre colonne, p. ex. d’abord par « Analyse » (▲1) puis, à l’intérieur, par « Statut » (▲2), trois au maximum. Taper des lettres saute à la première entrée correspondante, d’abord dans la colonne triée. Pour les dépendances, l’ordre reste, il montre l’imbrication.
+- Trier : un clic sur un en-tête trie par ordre croissant (▲), le deuxième par ordre décroissant (▼), le troisième rétablit l’ancien ordre. Shift + clic ajoute une autre colonne, p. ex. d’abord par « État de la vérification » (▲1) puis, à l’intérieur, par « Statut » (▲2), trois au maximum. Taper des lettres saute à la première entrée correspondante, d’abord dans la colonne triée. Pour les dépendances, l’ordre reste, il montre l’imbrication.
 - Filtrer : un clic sur le petit **▾** d’un en-tête (ou clic droit dessus → **▾ Filtrer …**) montre toutes les valeurs de la colonne avec case et nombre. Plusieurs cases veulent dire « l’une d’elles », les filtres sur plusieurs colonnes s’appliquent tous ensemble. Au-dessus de la liste figure ce qui est filtré, un clic dessus l’enlève, **Effacer tous les filtres** enlève tout. Ctrl + Shift + L l’ouvre sans souris.
 - Mémoriser des filtres : **💾 Mémoriser …** les enregistre sous un nom, par exemple « Cas Undine ouverts ». Tu les trouves par clic droit sur un en-tête sous **Filtres enregistrés**, où ils peuvent aussi être renommés et supprimés. Au prochain démarrage, rien n’est filtré. Il y a des filtres dans les messages, les versions du mod, les résultats de la chasse aux bugs et « Bugs similaires », et pour les experts aussi dans MIDAS, la localisation, les textes et les benchmarks.
 - Largeur : si quelque chose ne tient pas, une barre de défilement apparaît en bas (ou incline la molette sur le côté, ou Shift + molette). Entre les en-têtes se trouvent de fines lignes : les faire glisser change la largeur, un double-clic l’ajuste au contenu, comme dans Excel. Un clic droit sur un en-tête ajuste une ou toutes les largeurs ou les réinitialise.

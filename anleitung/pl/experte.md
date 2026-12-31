@@ -238,7 +238,7 @@ W „Zgłoszenia” pasek nad tabelą ma o dwa przyciski więcej: **🖥 Analizu
 
 ### Analiza kilku po kolei
 
-- Zaznacz szkice, potem **🖥 Analizuj lokalnie**. Lokalna AI robi też sama kontrolę krzyżową, a Claude nigdy nie jest przy tym pytany. W kolumnie **Analiza** widać potem:
+- Zaznacz szkice, potem **🖥 Analizuj lokalnie**. Lokalna AI robi też sama kontrolę krzyżową, a Claude nigdy nie jest przy tym pytany. W kolumnie **Stan sprawdzenia** widać potem:
   - „znaleziono dowody”: przyczyna znaleziona, kontrola krzyżowa potwierdziła. „niejasne”: niejednoznaczne. „Brak dowodów”: nie znaleziono przyczyny. „Claude”: przeanalizowane przez Claude, bez kontroli krzyżowej. Kliknięcie nagłówka sortuje.
   - To, co nie ma dowodów, jest na końcu od razu zaznaczone. **☁ Analizuj z Claude** pyta przedtem i podaje liczbę. Na każdy szkic idzie jedno zapytanie.
   - Dopóki okno działa, reszta jest zablokowana, bo inaczej wpisany tekst trafiłby do złej sprawy. Twoja otwarta sprawa wraca potem bez zmian.
@@ -536,7 +536,7 @@ Nowe spostrzeżenia o Stellaris (np. co działa, a co nie) są w `regeln.md` i t
 
 ### Tabele w szczegółach
 
-- Sortowanie: kliknięcie nagłówka sortuje rosnąco (▲), drugie malejąco (▼), trzecie przywraca stary porządek. Shift + klik dodaje kolejną kolumnę, np. najpierw według „Analiza” (▲1), a w niej według „Status” (▲2), najwyżej trzy. Pisanie liter skacze do pierwszego pasującego wpisu, najpierw w posortowanej kolumnie. W zależnościach kolejność zostaje, bo pokazuje zagnieżdżenie.
+- Sortowanie: kliknięcie nagłówka sortuje rosnąco (▲), drugie malejąco (▼), trzecie przywraca stary porządek. Shift + klik dodaje kolejną kolumnę, np. najpierw według „Stan sprawdzenia” (▲1), a w niej według „Status” (▲2), najwyżej trzy. Pisanie liter skacze do pierwszego pasującego wpisu, najpierw w posortowanej kolumnie. W zależnościach kolejność zostaje, bo pokazuje zagnieżdżenie.
 - Filtrowanie: kliknięcie małego **▾** przy nagłówku (albo kliknięcie go prawym przyciskiem → **▾ Filtruj …**) pokazuje wszystkie wartości kolumny z polami i liczbą. Kilka zaznaczeń znaczy „jedno z nich”, a filtry w kilku kolumnach działają wszystkie naraz. Nad listą widać, co jest odfiltrowane, kliknięcie to usuwa, a **Wyczyść wszystkie filtry** usuwa wszystko. Ctrl + Shift + L otwiera to bez myszy.
 - Zapamiętywanie filtrów: **💾 Zapisz …** zapisuje je pod nazwą, na przykład „Otwarte sprawy Undine”. Znajdziesz je po kliknięciu nagłówka prawym przyciskiem w **Zapisane filtry**, tam można je też przemianować i usunąć. Przy następnym uruchomieniu nic nie jest filtrowane. Filtry są w zgłoszeniach, wersjach moda, trafieniach szukania błędów i „Podobnych błędach”, dla ekspertów też w MIDAS, lokalizacji, tekstach i benchmarkach.
 - Szerokość: jeśli coś się nie mieści, na dole pojawia się pasek przewijania (albo przechyl kółko myszy w bok, albo Shift + kółko). Między nagłówkami są cienkie linie: przeciąganie zmienia szerokość, dwukrotne kliknięcie dopasowuje ją do zawartości, jak w Excelu. Kliknięcie nagłówka prawym przyciskiem dopasowuje jedną lub wszystkie szerokości albo je resetuje.

@@ -17746,5 +17746,489 @@
  "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": {
   "en": "⚠ “{}” counts only on your side, nothing changed in report no. {}.",
   "fi": "⚠ ”{}” koskee vain sinua, raportissa nro {} ei muuttunut mitään."
+ },
+ "Duplikat": {
+  "en": "duplicate",
+  "fi": "kaksoiskappale"
+ },
+ "Nummer des ersten Berichts": {
+  "en": "Number of the first report",
+  "fi": "Ensimmäisen raportin numero"
+ },
+ "🌐 Öffentlich schreiben": {
+  "en": "🌐 Write publicly",
+  "fi": "🌐 Kirjoita julkisesti"
+ },
+ "⚠ Bitte die Nummer eines anderen Berichts eintragen, zum Beispiel 12.": {
+  "en": "⚠ Please enter the number of another report, for example 12.",
+  "fi": "⚠ Anna toisen raportin numero, esimerkiksi 12."
+ },
+ "⚠ Bitte die Frage eintragen.": {
+  "en": "⚠ Please enter the question.",
+  "fi": "⚠ Kirjoita kysymys."
+ },
+ "Status ändern": {
+  "en": "Change status",
+  "fi": "Muuta tila"
+ },
+ "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": {
+  "en": "Set report no. {} to “{}”? That closes it in the report repo for everybody.",
+  "fi": "Asetetaanko raportin nro {} tilaksi ”{}”? Se sulkee raportin raporttirepossa kaikilta."
+ },
+ "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": {
+  "en": "Report no. {} is a duplicate. What is the number of the first report about it?",
+  "fi": "Raportti nro {} on kaksoiskappale. Mikä on ensimmäisen raportin numero?"
+ },
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": {
+  "en": "What would you like to know about report no. {}? The question will be public below it, ideally in English.",
+  "fi": "Mitä haluat tietää raportista nro {}? Kysymys näkyy sen alla julkisesti, mieluiten englanniksi."
+ },
+ "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": {
+  "en": "The case has not been reported yet. It only gets a status after that.",
+  "fi": "Tapausta ei ole vielä ilmoitettu. Tilan se saa vasta sen jälkeen."
+ },
+ "Klick: Status ändern": {
+  "en": "Click: change status",
+  "fi": "Napsauta: muuta tila"
+ },
+ "Hinweise beim Zeigen": {
+  "en": "Hints on hover",
+  "fi": "Vihjeet osoitettaessa"
+ },
+ "normal": {
+  "en": "normal",
+  "fi": "tavallinen"
+ },
+ "kontrastreich": {
+  "en": "high contrast",
+  "fi": "suuri kontrasti"
+ },
+ "wie das Fenster": {
+  "en": "like the window",
+  "fi": "kuten ikkuna"
+ },
+ "Größe der Hinweise, oder „aus“.": {
+  "en": "Size of the hints, or “off”.",
+  "fi": "Vihjeiden koko tai ”pois”."
+ },
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": {
+  "en": "“High contrast” makes the box stand out from the window.",
+  "fi": "”Suuri kontrasti” erottaa laatikon ikkunasta."
+ },
+ "Einschätzung der KI": {
+  "en": "AI estimate",
+  "fi": "Tekoälyn arvio"
+ },
+ "Stand der Prüfung": {
+  "en": "State of the check",
+  "fi": "Tarkistuksen tila"
+ },
+ "noch zu klären": {
+  "en": "still to clarify",
+  "fi": "vielä selvitettävä"
+ },
+ "Beweis fehlt noch": {
+  "en": "proof still missing",
+  "fi": "todiste puuttuu vielä"
+ },
+ "Ursache falsch": {
+  "en": "cause is wrong",
+  "fi": "syy on väärä"
+ },
+ "Ursache gefunden, einzelnes ist noch zu klären": {
+  "en": "Cause found, some things still to clarify",
+  "fi": "Syy löytynyt, jotain on vielä selvitettävä"
+ },
+ "Beweis fehlt noch, keine Ursache gefunden": {
+  "en": "Proof still missing, no cause found",
+  "fi": "Todiste puuttuu vielä, syytä ei löytynyt"
+ },
+ "Diese Ursache ist falsch, so nicht melden": {
+  "en": "This cause is wrong, do not report it like this",
+  "fi": "Tämä syy on väärä, älä ilmoita näin"
+ },
+ "Was ist noch zu klären?": {
+  "en": "What is still to clarify?",
+  "fi": "Mitä on vielä selvitettävä?"
+ },
+ "Klick: Was ist noch zu klären?": {
+  "en": "Click: what is still to clarify?",
+  "fi": "Napsauta: mitä on vielä selvitettävä?"
+ },
+ "Öffnet den Fall, dort steht die ganze Analyse.": {
+  "en": "Opens the case, the whole analysis is there.",
+  "fi": "Avaa tapauksen, siellä on koko analyysi."
+ },
+ "leer": {
+  "en": "empty",
+  "fi": "tyhjä"
+ },
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Stand der Prüfung“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": {
+  "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"State of the check\" and within that by \"Status\". Drag the line to change the width, double-click it to fit. Right-click shows more. ▾ filters.",
+  "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Tarkistuksen tilan\" ja sen sisällä \"Tilan\" mukaan. Vedä viivaa muuttaaksesi leveyttä, kaksoisnapsautus sovittaa sen. Oikea painike näyttää lisää. ▾ suodattaa."
+ },
+ "🐞 Fall": {
+  "en": "🐞 Case",
+  "fi": "🐞 Tapaus"
+ },
+ "🔬 Mod prüfen": {
+  "en": "🔬 Check mod",
+  "fi": "🔬 Tarkista modi"
+ },
+ "🧪 Testen": {
+  "en": "🧪 Test",
+  "fi": "🧪 Testaa"
+ },
+ "🔄 Versionen": {
+  "en": "🔄 Versions",
+  "fi": "🔄 Versiot"
+ },
+ "✅ Aufgaben": {
+  "en": "✅ Tasks",
+  "fi": "✅ Tehtävät"
+ },
+ "🔬 MIDAS": {
+  "en": "🔬 MIDAS",
+  "fi": "🔬 MIDAS"
+ },
+ "🪐 Stellaris": {
+  "en": "🪐 Stellaris",
+  "fi": "🪐 Stellaris"
+ },
+ "🎮 Partien": {
+  "en": "🎮 Games",
+  "fi": "🎮 Pelit"
+ },
+ "Ein Fehler von der Beschreibung bis zum fertigen Bericht.": {
+  "en": "One bug, from the description to the finished report.",
+  "fi": "Yksi virhe kuvauksesta valmiiseen raporttiin."
+ },
+ "Sucht Fehler in der ganzen Mod: im Log, in den Texten, in den Events.": {
+  "en": "Looks for bugs in the whole mod: in the log, the texts, the events.",
+  "fi": "Etsii virheitä koko modista: lokista, teksteistä ja tapahtumista."
+ },
+ "Die Großprüfung: Python und Claude gehen die ganze Mod nach festen Regeln durch.": {
+  "en": "The big check: Python and Claude go through the whole mod by fixed rules.",
+  "fi": "Suuri tarkistus: Python ja Claude käyvät koko modin läpi kiintein säännöin."
+ },
+ "Was du im Spiel prüfen willst, und womit.": {
+  "en": "What you want to check in the game, and with what.",
+  "fi": "Mitä haluat tarkistaa pelissä ja millä."
+ },
+ "Deine Liste mit Punkten, die du im Spiel prüfen willst.": {
+  "en": "Your list of points you want to check in the game.",
+  "fi": "Luettelosi kohdista, jotka haluat tarkistaa pelissä."
+ },
+ "Was hat sich zwischen zwei Fassungen der Mod oder von Stellaris geändert?": {
+  "en": "What changed between two versions of the mod or of Stellaris?",
+  "fi": "Mikä muuttui modin tai Stellariksen kahden version välillä?"
+ },
+ "Vergleicht zwei Fassungen des Grundspiels.": {
+  "en": "Compares two versions of the base game.",
+  "fi": "Vertaa peruspelin kahta versiota."
+ },
+ "Mehr in „Experte“": {
+  "en": "More in “Expert”",
+  "fi": "Lisää tasolla ”Asiantuntija”"
+ },
+ "In dieser Stufe fehlt hier:": {
+  "en": "Missing here at this level:",
+  "fi": "Tällä tasolla tästä puuttuu:"
+ },
+ "Ein Klick wechselt zu „Experte“.": {
+  "en": "A click switches to “Expert”.",
+  "fi": "Napsautus vaihtaa tasolle ”Asiantuntija”."
+ },
+ "Stufe „Experte“. Zurück geht es oben rechts.": {
+  "en": "Level “Expert”. You can go back at the top right.",
+  "fi": "Taso ”Asiantuntija”. Takaisin pääset oikealta ylhäältä."
+ },
+ "Rolle und Stufe": {
+  "en": "Role and level",
+  "fi": "Rooli ja taso"
+ },
+ "Wer du bist und wie viel du siehst. Die Orte bleiben in jeder Stufe dieselben.": {
+  "en": "Who you are and how much you see. The places stay the same at every level.",
+  "fi": "Kuka olet ja kuinka paljon näet. Paikat pysyvät samoina joka tasolla."
+ },
+ "Nichts gefunden. Die Suche kennt Orte im Werkzeug und deine Fälle.": {
+  "en": "Nothing found. The search knows places in the tool and your cases.",
+  "fi": "Mitään ei löytynyt. Haku tuntee työkalun paikat ja tapauksesi."
+ },
+ "„{}“ gibt es nur in „Experte“. Die Stufe stellst du oben rechts um.": {
+  "en": "“{}” is only available in “Expert”. You change the level at the top right.",
+  "fi": "”{}” on vain tasolla ”Asiantuntija”. Tason vaihdat oikealta ylhäältä."
+ },
+ "nur in „Experte“": {
+  "en": "only in “Expert”",
+  "fi": "vain tasolla ”Asiantuntija”"
+ },
+ "Was möchtest du tun? Und was wartet auf dich?": {
+  "en": "What do you want to do? And what is waiting for you?",
+  "fi": "Mitä haluat tehdä? Ja mikä odottaa sinua?"
+ },
+ "🐞 Fehler melden": {
+  "en": "🐞 Report a bug",
+  "fi": "🐞 Ilmoita virheestä"
+ },
+ "Was wurde daraus?": {
+  "en": "What became of them?",
+  "fi": "Mitä niistä tuli?"
+ },
+ "❓ Kurz erklärt": {
+  "en": "❓ Briefly explained",
+  "fi": "❓ Lyhyesti selitettynä"
+ },
+ "In fünf Minuten zum ersten Bericht": {
+  "en": "Your first report in five minutes",
+  "fi": "Ensimmäinen raportti viidessä minuutissa"
+ },
+ "📄 Log ansehen": {
+  "en": "📄 Look at the log",
+  "fi": "📄 Katso lokia"
+ },
+ "Was das Spiel zuletzt gemeldet hat": {
+  "en": "What the game reported last",
+  "fi": "Mitä peli viimeksi ilmoitti"
+ },
+ "✅ Testplan weiterführen": {
+  "en": "✅ Continue the test plan",
+  "fi": "✅ Jatka testisuunnitelmaa"
+ },
+ "Punkte, die du im Spiel prüfen willst": {
+  "en": "Points you want to check in the game",
+  "fi": "Kohdat, jotka haluat tarkistaa pelissä"
+ },
+ "🔬 MIDAS, Großprüfung": {
+  "en": "🔬 MIDAS, big check",
+  "fi": "🔬 MIDAS, suuri tarkistus"
+ },
+ "Die ganze Mod nach festen Regeln": {
+  "en": "The whole mod by fixed rules",
+  "fi": "Koko modi kiintein säännöin"
+ },
+ "🔄 Neue Beta vergleichen": {
+  "en": "🔄 Compare the new beta",
+  "fi": "🔄 Vertaa uutta betaa"
+ },
+ "Was hat sich geändert?": {
+  "en": "What changed?",
+  "fi": "Mikä muuttui?"
+ },
+ "🌐 Meldungen abgleichen": {
+  "en": "🌐 Sync reports",
+  "fi": "🌐 Vertaa ilmoituksia"
+ },
+ "Neues aus dem Berichte-Repo": {
+  "en": "News from the report repo",
+  "fi": "Uutta raporttireposta"
+ },
+ "✅ Nächsten Fehler lösen": {
+  "en": "✅ Solve the next bug",
+  "fi": "✅ Ratkaise seuraava virhe"
+ },
+ "Offene Berichte der Reihe nach": {
+  "en": "Open reports one after another",
+  "fi": "Avoimet raportit järjestyksessä"
+ },
+ "📥 Neu gemeldet": {
+  "en": "📥 Newly reported",
+  "fi": "📥 Uudet ilmoitukset"
+ },
+ "Noch nicht angesehen": {
+  "en": "Not looked at yet",
+  "fi": "Ei vielä katsottu"
+ },
+ "🔄 Fassungen vergleichen": {
+  "en": "🔄 Compare versions",
+  "fi": "🔄 Vertaa versioita"
+ },
+ "Entwicklungsstand gegen Beta": {
+  "en": "Development state against beta",
+  "fi": "Kehitysversio vastaan beta"
+ },
+ "Was wann gespielt wurde": {
+  "en": "What was played when",
+  "fi": "Mitä pelattiin milloin"
+ },
+ "💡 Vorschlag machen": {
+  "en": "💡 Make a suggestion",
+  "fi": "💡 Tee ehdotus"
+ },
+ "Eine Idee statt eines Fehlers": {
+  "en": "An idea instead of a bug",
+  "fi": "Idea virheen sijaan"
+ },
+ "{} von {} Punkten erledigt": {
+  "en": "{} of {} points done",
+  "fi": "{}/{} kohtaa tehty"
+ },
+ "läuft gerade": {
+  "en": "running now",
+  "fi": "käynnissä"
+ },
+ "1 bestätigter Fund": {
+  "en": "1 confirmed finding",
+  "fi": "1 vahvistettu löytö"
+ },
+ "{} bestätigte Funde": {
+  "en": "{} confirmed findings",
+  "fi": "{} vahvistettua löytöä"
+ },
+ "Startseite anpassen": {
+  "en": "Adjust the start page",
+  "fi": "Muokkaa aloitussivua"
+ },
+ "Laut Team behoben, bitte im Spiel prüfen": {
+  "en": "Fixed according to the team, please check in the game",
+  "fi": "Tiimin mukaan korjattu, tarkista pelissä"
+ },
+ "„Abgleichen“ zeigt sie": {
+  "en": "“Sync” shows them",
+  "fi": "”Vertaa” näyttää ne"
+ },
+ "Neue Fassung der Mod": {
+  "en": "New version of the mod",
+  "fi": "Modin uusi versio"
+ },
+ "Offene Berichte damit prüfen": {
+  "en": "Check open reports with it",
+  "fi": "Tarkista avoimet raportit sillä"
+ },
+ "{} Fälle": {
+  "en": "{} cases",
+  "fi": "{} tapausta"
+ },
+ "Alles angesehen": {
+  "en": "Everything looked at",
+  "fi": "Kaikki katsottu"
+ },
+ "1 Rückfrage": {
+  "en": "1 question",
+  "fi": "1 kysymys"
+ },
+ "{} Rückfragen": {
+  "en": "{} questions",
+  "fi": "{} kysymystä"
+ },
+ "1 Bericht nachtesten": {
+  "en": "Retest 1 report",
+  "fi": "Testaa 1 raportti uudelleen"
+ },
+ "{} Berichte nachtesten": {
+  "en": "Retest {} reports",
+  "fi": "Testaa {} raporttia uudelleen"
+ },
+ "1 Neuigkeit im Berichte-Repo": {
+  "en": "1 news item in the report repo",
+  "fi": "1 uutinen raporttirepossa"
+ },
+ "{} Neuigkeiten im Berichte-Repo": {
+  "en": "{} news items in the report repo",
+  "fi": "{} uutista raporttirepossa"
+ },
+ "1 Neuigkeit": {
+  "en": "1 news item",
+  "fi": "1 uutinen"
+ },
+ "{} Neuigkeiten": {
+  "en": "{} news items",
+  "fi": "{} uutista"
+ },
+ "Offener Fall": {
+  "en": "Open case",
+  "fi": "Avoin tapaus"
+ },
+ "Entwurf vom {}": {
+  "en": "Draft from {}",
+  "fi": "Luonnos {}"
+ },
+ "Karten ein- und ausblenden und umsortieren.": {
+  "en": "Show, hide and rearrange cards.",
+  "fi": "Näytä, piilota ja järjestä kortteja."
+ },
+ "Woran arbeitest du?": {
+  "en": "What are you working on?",
+  "fi": "Minkä parissa työskentelet?"
+ },
+ "Was möchtest du tun?": {
+  "en": "What do you want to do?",
+  "fi": "Mitä haluat tehdä?"
+ },
+ "Weitermachen": {
+  "en": "Carry on",
+  "fi": "Jatka"
+ },
+ "Kein angefangener Fall.": {
+  "en": "No case started.",
+  "fi": "Ei aloitettua tapausta."
+ },
+ "Wartet auf dich": {
+  "en": "Waiting for you",
+  "fi": "Odottaa sinua"
+ },
+ "Gerade nichts.": {
+  "en": "Nothing right now.",
+  "fi": "Ei mitään juuri nyt."
+ },
+ "1 offener Bericht": {
+  "en": "1 open report",
+  "fi": "1 avoin raportti"
+ },
+ "{} offene Berichte": {
+  "en": "{} open reports",
+  "fi": "{} avointa raporttia"
+ },
+ "1 noch nicht angesehen": {
+  "en": "1 not looked at yet",
+  "fi": "1 katsomatta"
+ },
+ "{} noch nicht angesehen": {
+  "en": "{} not looked at yet",
+  "fi": "{} katsomatta"
+ },
+ "Wieder die übliche Auswahl für deine Rolle.": {
+  "en": "Back to the usual choice for your role.",
+  "fi": "Takaisin roolisi tavalliseen valintaan."
+ },
+ "Eine Stelle nach unten.": {
+  "en": "One place down.",
+  "fi": "Yksi paikka alas."
+ },
+ "Eine Stelle nach oben.": {
+  "en": "One place up.",
+  "fi": "Yksi paikka ylös."
+ },
+ "Was angehakt ist, steht auf der Startseite. Das gilt nur für deine jetzige Rolle.": {
+  "en": "What is ticked is on the start page. This only counts for your current role.",
+  "fi": "Valitut näkyvät aloitussivulla. Koskee vain nykyistä rooliasi."
+ },
+ "Zurücksetzen": {
+  "en": "Reset",
+  "fi": "Palauta"
+ },
+ "🏠 Start": {
+  "en": "🏠 Start",
+  "fi": "🏠 Alku"
+ },
+ "Beschreiben, suchen, Bericht": {
+  "en": "Describe, search, report",
+  "fi": "Kuvaa, etsi, raportoi"
+ },
+ "1 Fall": {
+  "en": "1 case",
+  "fi": "1 tapaus"
+ },
+ "  🏠 Start  ": {
+  "en": "  🏠 Start  ",
+  "fi": "  🏠 Alku  "
+ },
+ "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um.": {
+  "en": "This is available from the level “Advanced”. You change the level at the top right.",
+  "fi": "Tämä on käytössä tasosta ”Edistynyt” alkaen. Tason vaihdat oikealta ylhäältä."
+ },
+ "Anpassen …": {
+  "en": "Adjust …",
+  "fi": "Muokkaa …"
  }
 }

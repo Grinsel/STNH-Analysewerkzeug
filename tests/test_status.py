@@ -26,7 +26,7 @@ LINK = "https://discord.com/channels/1/2/3"
 
 class Names(unittest.TestCase):
     def test_order_and_names_in_the_forum(self):
-        self.assertEqual(cases.STATUS, ("Entwurf", "bereit", "gemeldet", "bestätigt", *NEW, "behoben", "abgelehnt"))
+        self.assertEqual(cases.STATUS, ("Entwurf", "bereit", "gemeldet", "angesehen", "bestätigt", "Rückfrage", *NEW, "behoben", "abgelehnt", "Duplikat"))
         self.assertEqual(cases.UNSENT, ("", "Entwurf", "bereit"))
         self.assertEqual({cases.FORUM[s] for s in cases.STATUS if s in cases.FORUM}, {"Open", "To be Fixed", "Fixed in Dev", "Pending Beta Testing", "Working as Intended", "User Error", "Closed"})
         self.assertIn("Pending Beta Testing", cases.in_forum("bitte nachtesten"))

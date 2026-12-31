@@ -238,7 +238,7 @@ Ilmoitukset-välilehdellä taulukon yläpuolisessa palkissa on kaksi painiketta 
 
 ### Usean analysointi peräkkäin
 
-- Valitse luonnokset ja napsauta **🖥 Analysoi paikallisesti**. Paikallinen tekoäly tekee myös ristiintarkistuksen itse, eikä Claudelta kysytä koskaan. Sen jälkeen sarakkeessa **Analyysi** lukee:
+- Valitse luonnokset ja napsauta **🖥 Analysoi paikallisesti**. Paikallinen tekoäly tekee myös ristiintarkistuksen itse, eikä Claudelta kysytä koskaan. Sen jälkeen sarakkeessa **Tarkistuksen tila** lukee:
   - ”näyttö löytyi”: syy löytyi ja ristiintarkistus vahvisti. ”Epäselvää”: ei yksiselitteinen. ”Todisteet puuttuvat”: syytä ei löytynyt. ”Claude”: Clauden analysoima, ilman ristiintarkistusta. Otsikon napsautus lajittelee.
   - Se, mille ei ole näyttöä, on lopuksi valmiiksi valittu. **☁ Analysoi Claudella** kysyy ensin ja kertoo määrän. Jokaista luonnosta kohti lähtee yksi kysely.
   - Niin kauan kuin ajo on käynnissä, muu on lukittu, koska muuten kirjoittamasi menisi väärään tapaukseen. Avoin tapauksesi palaa sen jälkeen muuttumattomana.
@@ -536,7 +536,7 @@ Uudet havainnot Stellariksesta (esim. mikä toimii ja mikä ei) ovat tiedostossa
 
 ### Taulukot yksityiskohtaisesti
 
-- Lajittelu: otsikon napsautus lajittelee nousevasti (▲), toinen laskevasti (▼) ja kolmas palauttaa vanhan järjestyksen. Shift + napsautus ottaa mukaan toisen sarakkeen, esim. ensin ”Analyysi” (▲1) ja sen sisällä ”Tila” (▲2), enintään kolme. Kirjainten kirjoittaminen hyppää ensimmäiseen sopivaan merkintään, ensin lajitellussa sarakkeessa. Riippuvuuksissa järjestys säilyy, sillä se näyttää sisäkkäisyyden.
+- Lajittelu: otsikon napsautus lajittelee nousevasti (▲), toinen laskevasti (▼) ja kolmas palauttaa vanhan järjestyksen. Shift + napsautus ottaa mukaan toisen sarakkeen, esim. ensin ”Tarkistuksen tila” (▲1) ja sen sisällä ”Tila” (▲2), enintään kolme. Kirjainten kirjoittaminen hyppää ensimmäiseen sopivaan merkintään, ensin lajitellussa sarakkeessa. Riippuvuuksissa järjestys säilyy, sillä se näyttää sisäkkäisyyden.
 - Suodattaminen: otsikon pienen **▾**-merkin napsautus (tai oikea painike otsikossa → **▾ Suodata …**) näyttää sarakkeen kaikki arvot rasteineen ja lukumäärineen. Useampi rasti tarkoittaa ”jokin näistä”, ja usean sarakkeen suodattimet pätevät kaikki yhtä aikaa. Luettelon yläpuolella lukee, mitä on suodatettu, sen napsautus poistaa sen, ja **Poista kaikki suodattimet** poistaa kaikki. Ctrl + Shift + L avaa tämän ilman hiirtä.
 - Suodattimien muistaminen: **💾 Tallenna …** tallentaa ne nimellä, esimerkiksi ”Avoimet Undine-tapaukset”. Löydät ne napsauttamalla otsikkoa oikealla painikkeella kohdasta **Tallennetut suodattimet**, ja siellä niitä voi myös nimetä uudelleen ja poistaa. Seuraavalla käynnistyksellä mitään ei ole suodatettu. Suodattimet ovat Ilmoitukset-välilehdellä, Modin versiot -välilehdellä, vianetsinnän osumissa ja ”Samanlaisissa vioissa”, asiantuntijoille myös MIDASissa, lokalisoinnissa, teksteissä ja vertailutesteissä.
 - Leveys: jos jokin ei mahdu, alhaalle tulee vierityspalkki (tai kallista hiiren rulla sivulle tai paina Shift + rulla). Otsikoiden välissä on ohuet viivat: vetäminen muuttaa leveyttä, ja kaksoisnapsautus sovittaa sen sisältöön kuten Excelissä. Otsikon napsautus oikealla painikkeella sovittaa tai palauttaa yhden tai kaikki leveydet.

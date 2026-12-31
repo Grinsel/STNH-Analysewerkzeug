@@ -17,12 +17,14 @@ import bugsearch
 import cases as cs
 import stages
 from lang import tr
+from tips import tip
 
 GREEN, YELLOW, ORANGE, RED = LEVELS = ("grün", "gelb", "orange", "rot")
 SIGN = {GREEN: "✓", YELLOW: "◐", ORANGE: "?", RED: "✗"}
-WORD = {GREEN: "bestätigt", YELLOW: "Punkte offen", ORANGE: "Belege fehlen", RED: "widerlegt"}
+WORD = {GREEN: "bestätigt", YELLOW: "noch zu klären", ORANGE: "Beweis fehlt noch", RED: "Ursache falsch"}      # nicht „kein Fehler“: Widerlegt ist die genannte Ursache, den Fehler kann es trotzdem geben
+WERE = {"Punkte offen": "noch zu klären", "Belege fehlen": "Beweis fehlt noch", "widerlegt": "Ursache falsch"}      # bis 1.313, steht noch in gemerkten Filtern
 STOPPED, NONE = "abgebrochen", "keine Analyse"
-HEAD = {GREEN: "Ursache gefunden und bestätigt", YELLOW: "Ursache gefunden, einzelne Punkte sind offen", ORANGE: "Belege fehlen, noch keine Ursache", RED: "Widerlegt, so nicht melden"}
+HEAD = {GREEN: "Ursache gefunden und bestätigt", YELLOW: "Ursache gefunden, einzelnes ist noch zu klären", ORANGE: "Beweis fehlt noch, keine Ursache gefunden", RED: "Diese Ursache ist falsch, so nicht melden"}
 COLOURS = {GREEN: ("#1a7f37", "#3fb950"), YELLOW: ("#e0b000", "#f2cc3a"), ORANGE: ("#c2500a", "#f0883e"), RED: ("#b3202c", "#f85149")}      # helle, dunkle Designs
 INK = {GREEN: ("#ffffff", "#000000"), YELLOW: ("#000000", "#000000"), ORANGE: ("#ffffff", "#000000"), RED: ("#ffffff", "#000000")}      # Schrift darauf
 # Bei Farbschwäche (Einstellungen, Aussehen): Blau statt Grün, und Stufen, die sich auch in der Helligkeit unterscheiden. tests/test_colours.py rechnet es nach
@@ -165,6 +167,37 @@ def next_step(d: dict, reported: bool) -> str:
 # --------------------------------------------------------------------------
 # Anzeige
 # --------------------------------------------------------------------------
+
+class Missing(tk.Toplevel):
+    """Was genau fehlt? Aus dem gespeicherten Fall, ohne ihn zu öffnen."""
+
+    def __init__(self, app, case: cs.Case, open_=lambda: None):
+        super().__init__(app)
+        import json
+        import places
+        try:
+            d = json.loads(case.file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            d = {}
+        got, s = build(d) if isinstance(d, dict) else {}, app.scale
+        self.title("Was ist noch zu klären?")
+        self.transient(app)
+        places.remember(app, self, "missing", (int(620 * s), int(320 * s)))
+        self.minsize(int(420 * s), int(220 * s))
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(10, 0))
+        ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right")
+        self.btn = tip(ttk.Button(low, text="Fall öffnen", style="Accent.TButton", command=lambda: (self.destroy(), open_())), "Öffnet den Fall, dort steht die ganze Analyse.")
+        self.btn.pack(side="right", padx=8)
+        app._wrapped(ttk.Label(f, text=case.title, style="Head.TLabel")).pack(fill="x")
+        self.lines = [str(x) for x in got.get("open") or []] or [p["text"] for p in got.get("points") or [] if p["level"] == ORANGE] or [str(got.get("what") or "–")]
+        app._wrapped(ttk.Label(f, text="\n".join(f"• {tr(x)}" for x in self.lines), justify="left")).pack(fill="x", pady=8)
+        app._wrapped(ttk.Label(f, text=next_step(got, bool(case.link) or case.status not in cs.UNSENT), style="Muted.TLabel", justify="left")).pack(fill="x")
+        self.bind("<Escape>", lambda e: self.destroy())
+        app.apply_theme()
+
 
 class Box(tk.Frame):
     """Kasten über dem Text der Analyse. Ein Klick auf die farbige Zeile klappt die Angaben ein und aus."""

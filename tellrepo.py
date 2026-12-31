@@ -51,7 +51,7 @@ def calm(text: str) -> str:
         out.append(part)
     text = re.sub(r"<!--(?=\s*report)", "< !--", "".join(out))
     text = re.sub(EDGE + r"#{1,6}[^\S\n]+(\S.*?)[^\S\n]*#*$", r"**\1**", text, flags=re.M)      # „### Cause“ finge sonst ein neues Feld an
-    return re.sub(EDGE + r"(\**(?:status|fixed in|tags)\**[^\S\n]*:)", r"- \1", text, flags=re.M | re.I).strip()
+    return re.sub(EDGE + r"(\**(?:status|fixed in|tags|kind)\**[^\S\n]*:)", r"- \1", text, flags=re.M | re.I).strip()
 
 
 def body(r: rp.Report, tags: list[str], link: str = "") -> str:
@@ -225,7 +225,7 @@ class Window(signwin.Signing, tk.Toplevel):
     def order(self) -> str:
         """Status, den der Fall schon hat und das Repo noch nicht: Dort beginnt jeder Bericht mit „Open“."""
         import reposync
-        return "" if self.status in ("", "gemeldet") else reposync.SHOWN.get(self.status, "")
+        return "" if self.status in ("", "gemeldet", cs.ASKS, cs.TWIN) else reposync.SHOWN.get(self.status, "")
 
     def ask_may(self):
         """Still nachsehen, was dieser Mensch dort darf: einen Status setzen, Bilder anhängen. Gefragt wird nur, wenn es etwas davon gibt."""

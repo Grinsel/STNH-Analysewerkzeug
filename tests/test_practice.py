@@ -63,10 +63,16 @@ class Practice(AppCase):
         app.set_mode("experte")
         app.deiconify()
         app.update()
-        strip = app.strip
-        for page in strip.shown():
-            self.assertTrue(strip.labels[page]._tip.text.strip().endswith("."), page)
-        self.assertEqual({strip._german(p) for p in strip.shown()}, set(tabstrip.HINTS))
+        seen = set()
+        for area in app.area_bar.shown():
+            self.assertRegex(app.area_bar.labels[area]._tip.text.strip(), r"[.?]$", area)
+        for page in app.areas.pages.values():
+            app.main.select(page)
+            app.update()
+            for key in app.strip.shown():
+                self.assertRegex(app.strip.labels[key]._tip.text.strip(), r"[.?]$", key)
+                seen.add(app.strip._german(key))
+        self.assertLessEqual(set(tabstrip.HINTS), seen)
 
     def test_a_long_touch_shows_the_hint_and_presses_nothing(self):
         app = self.app

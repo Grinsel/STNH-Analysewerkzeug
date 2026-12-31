@@ -75,7 +75,7 @@ class InTheTool(AppCase):
                 if cell and cell[0] >= 0:
                     self.assertTrue(status and pics, why)
                     self.assertTrue(cell[0] <= status[1] + left <= cell[0] + cell[2], why)
-                    self.assertTrue(tree.set(row, "status").startswith(status[0].rstrip("…")), why)      # immer auch ein Wort
+                    self.assertTrue(tree.set(row, "status").startswith(status[0].rstrip("… ▾")), why)      # immer auch ein Wort
             else:
                 self.assertFalse(pics, why)
 
@@ -99,6 +99,9 @@ class InTheTool(AppCase):
     def test_mouse_reaches_the_table(self):
         app, tree, sk = self.app, self.page.tree, self.page.skin
         rows = tree.get_children()
+        p = mock.patch.object(self.page, "pick_status")                       # ein Klick aufs Schild klappt ein echtes Menü auf, es hielte den Test an
+        p.start()
+        self.addCleanup(p.stop)
         at = lambda n: (60, tree.bbox(rows[n])[1] - sk.canvas.winfo_y() + 5)
 
         def click(n, state=0, seq="<ButtonPress-1>"):

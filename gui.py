@@ -37,6 +37,7 @@ from tkinter import ttk, filedialog, font as tkfont, messagebox
 import activity
 import attach
 import aftergame
+import areas
 import auditpage
 import autosync
 import bars
@@ -64,6 +65,7 @@ import devtalk
 import depspage
 import errorlog
 import faces
+import finder
 import flow
 import followup
 import ingame
@@ -115,7 +117,9 @@ import similar
 import standfolder
 import steps
 import suggest
+import suggestbox
 import stages
+import start
 import sweep
 import tabkey
 import tables
@@ -128,6 +132,7 @@ import trouble
 import troublewin
 import typos
 import uptodate
+import vanilla as stellaris
 import textpage
 import whichmod
 import whose
@@ -139,7 +144,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.310.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.319.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -814,7 +819,7 @@ class App(tk.Tk):
         first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.log_row, self.strip, self.hold)
+        full = (self.top_row, self.log_row, self.area_bar, self.strip, self.hold)
         for w in (*full, self.beginner):
             w.pack_forget()
         if self.cfg.get("choose_level"):
@@ -823,17 +828,22 @@ class App(tk.Tk):
             return
         if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
             self.show_offer()
-            self.beginner.pack(fill="both", expand=True)
-            self.beginner.enter()
+            self.header.show(self._header_line())
+            self.header.hold(self.top_row)
+            self.btn_role.configure(text=self._role_text())
+            self.area_bar.pack(fill="x", padx=10)
+            self.show_easy("case")
             return
         self.show_offer()
-        self.top_row.pack(fill="x")
+        self.header.show(self._header_line())
+        self.header.hold(self.top_row)
         self.log_row.pack(side="bottom", fill="x")
-        self.strip.pack(fill="x", padx=10)
+        self.area_bar.pack(fill="x", padx=10)
         self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         for page in (self.page_loc, self.page_audit, self.page_text, self.page_test):
             self.main.tab(page, state="normal" if self.expert else "hidden")
-        self.strip.later()
+        self.area_bar.later()
+        self.show_inside()
         self.shelf.show(self.expert)
         self.steps.relabel({} if self.expert else steps.PLAIN)
         self._hints[1][0].configure(text=self.HINT_PICTURE if self.expert else self.HINT_PLAIN)
@@ -843,7 +853,8 @@ class App(tk.Tk):
         self.report_page.show_level()
         self.cases_page.show_level()
         self._show_edition()
-        self.cmb_mode.set(tr(MODES[mode]))
+        self.btn_role.configure(text=self._role_text())
+        self.start_page.fill()                               # in „Experte“ gibt es mehr Karten
         self.report_page.preview()
         if self.expert and not getattr(self, "_engines_asked", False):      # sonst wird Ollama weder gesucht noch gestartet
             self._engines_asked = True
@@ -855,6 +866,7 @@ class App(tk.Tk):
         self.cfg["choose_level"] = False
         self.cards.destroy()
         self.set_mode(mode)
+        self.go_to("start")
         modpanel.at_start(self)
 
     def _ai_tabs(self):
@@ -864,9 +876,6 @@ class App(tk.Tk):
             want = "normal" if self.expert or bool(self._last_bug_analysis or self.txt_bug_ai.get("1.0", "2.0").strip()) else "hidden"
             if str(self.bug_nb.tab(page, "state")) != want:
                 self.bug_nb.tab(page, state=want)
-
-    def _mode_chosen(self):
-        self.set_mode(list(MODES)[self.cmb_mode.current()])
 
     @property
     def REVIEWERS(self) -> tuple[str, ...]:                  # noqa: N802
@@ -933,6 +942,7 @@ class App(tk.Tk):
             return
         rev = self.reviewer()
         lang.switch(code)
+        self.area_bar.later()
         self.strip.later()
         self.cfg["lang"] = lang.current
         save_config(self.cfg)
@@ -959,8 +969,7 @@ class App(tk.Tk):
         self.audit_page.fill()
         self.cases_page.relabel()
         self.cases_page.fill()
-        self.cmb_mode.configure(values=[tr(x) for x in MODES.values()])
-        self.cmb_mode.set(tr(MODES[self.mode]))
+        self.btn_role.configure(text=self._role_text())
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.fill()
         self.deps_page.fill()
@@ -1074,11 +1083,14 @@ class App(tk.Tk):
     def _header_line(self) -> str:
         """Fassung, Mod- und Spielversion und die eigene Rolle für die Kopfzeile. Nur hier im Fenster, in Berichte kommt die Rolle nicht."""
         mod, game = pages.rp.mod_hash(read_beta_version(Path(self.cfg["mod_root"]))), pages.rp.game_version(Path(self.cfg["game_root"]))
-        return " · ".join(x for x in (f"{tr('Beta') if self.edition == locate.BETA else tr('Öffentliche Fassung')} {mod}" if mod else "", f"Stellaris {game}" if game else "", tr(role.ROLES[role.of(self.cfg)])) if x)
+        return " · ".join(x for x in (f"{tr('Beta') if self.edition == locate.BETA else tr('Öffentliche Fassung')} {mod}" if mod else "", f"Stellaris {game}" if game else "") if x) or "STNH"      # die Rolle steht rechts daneben
 
     def role_changed(self):
         self.header.show(self._header_line())
         self._show_mod()
+        self.btn_role.configure(text=self._role_text())
+        self.start_page.fill()
+        self.area_bar.later()                                # Entwickler haben eine andere Reihenfolge
 
     @classmethod
     def _widgets(cls, w):
@@ -1143,6 +1155,7 @@ class App(tk.Tk):
 
     def _recolour(self):
         self.apply_theme()
+        self.area_bar.later()
         self.strip.later()
         self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
         self.show_earlier()
@@ -1153,45 +1166,35 @@ class App(tk.Tk):
     # Layout
     # ======================================================================
     def _build(self):
-        # Eine einzige Reihe. Was gerade läuft, steht links, die Statuszeile ganz unten
-        top = self.top_row = ttk.Frame(self, padding=(10, 8, 10, 6))
-        top.pack(fill="x")
-        near, far = int(4 * self.scale), int(12 * self.scale)
+        # Der Kopf: links Mod und Fassung oder was gerade läuft, rechts Suche, Rolle, Hilfe und Einstellungen. Bei „Eckig“ und „Rund“ liegt er auf dem Nachtblau (look.Header)
+        top = self.top_row = ttk.Frame(self, padding=(10, 5, 10, 4), style="Sky.TFrame")
+        near = int(4 * self.scale)
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
         self._settings = self._testplan = self._devtalk = None
         self.gears: list[ttk.Button] = []
         self.newer = ""                                      # neuere Version, von der das Paket weiß (newversion.tell)
-        self.btn_version = tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=lambda: newversion.show(self) if self.newer else self.show_versions()), "Was ist neu?")
-        self.btn_version.pack(side="right", padx=(near, 0))
-        self.gear(top).pack(side="right")
-        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=near)
-        self.cmb_mode = ttk.Combobox(top, state="readonly", width=14, values=[tr(x) for x in MODES.values()])
-        self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
-        self.cmb_mode.pack(side="right")
-        ttk.Label(top, text="Stufe:").pack(side="right", padx=(far, near))
         self.shelf = level.Shelf()                           # was es nur in „Experte“ gibt
         self.outlets = level.Shelf()                         # was es nur mit Discord gibt
-        bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.")
-        bench_.pack(side="right")
-        again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen.")
-        again.pack(side="right", padx=near)
-        self.cmb_model = ttk.Combobox(top, width=20, values=[self.cfg["ollama_model"]])
-        self.cmb_model.set(self.cfg["ollama_model"])
-        self.cmb_model.pack(side="right")
-        tip(self.cmb_model, "Lokales Modell.")
-        self.cmb_model.bind("<Button-1>", self._model_clicked, add="+")
-        name = ttk.Label(top, text="Modell:")
-        name.pack(side="right", padx=(far, near))
-        for w in (bench_, self.cmb_model, name):
-            w.gate = lambda: ais.used(self, ais.LOCAL)
-        again.gate = lambda: bool(ais.order(self))
-        self.shelf.add(bench_, again, self.cmb_model, name)
-        self.lbl_mod = ttk.Label(top, cursor="hand2")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
+        self.gear(top, style="Sky.TButton").pack(side="right")
+        self.help_button(top, style="Sky.TButton").pack(side="right", padx=near)
+        self.btn_role = tip(ttk.Menubutton(top, style="Sky.TMenubutton"), "Wer du bist und wie viel du siehst. Die Orte bleiben in jeder Stufe dieselben.")
+        self.btn_role.log_name = "Rolle und Stufe"
+        self.btn_role.menu = tables.new_menu(self.btn_role)
+        self.btn_role.menu.configure(postcommand=self._fill_role)
+        self.btn_role.configure(menu=self.btn_role.menu)
+        self.btn_role.pack(side="right")
+        self.var_find = tk.StringVar()
+        self.ent_find = ttk.Entry(top, textvariable=self.var_find, width=20, style="Sky.TEntry")
+        self.ent_find.log_name = "Suche oben"
+        self.ent_find.pack(side="right", padx=near)
+        pages.ReportPage._placeholder(self.ent_find, self.var_find, "🔍 Suchen")
+        self.find_box = suggestbox.Box(self, self.ent_find, lambda text: finder.find(self, text), lambda key: finder.go(self, key), least=2)
+        self.lbl_mod = ttk.Label(top, cursor="hand2", style="Sky.TLabel")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
         self.lbl_mod.bind("<Button-1>", lambda e: self.show_settings("folders"))
         self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
-        self.lbl_mod.pack(side="left", fill="x", expand=True)
+        self.lbl_mod.pack(side="left")                       # nur so breit wie sein Text: Daneben tut ein Klick nichts
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
         self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", style="Stop.TButton", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
@@ -1213,10 +1216,11 @@ class App(tk.Tk):
         self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.trace(self)),
                              "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.")
         self.btn_trace.pack(side="right")
+        self.btn_version = tip(ttk.Button(logf, text=VERSION, style="Small.TButton", command=lambda: newversion.show(self) if self.newer else self.show_versions()), "Was ist neu?")
+        self.btn_version.pack(side="right", padx=(6, 0))
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
             "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
-        self.help_button(logf, style="Small.TButton").pack(side="right", padx=(6, 0))      # oben ist im kleinsten Fenster kein Platz mehr
-        tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=lambda: logwin.show(self, "log")),
+        tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=self.show_log),
             "Alle Meldungen seit dem Start.").pack(side="right", padx=6)
         self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
         for a in reversed(list(ais.table().values())):
@@ -1259,6 +1263,8 @@ class App(tk.Tk):
         self.main.add(self.page_cases, text="  📋 Meldungen  ")
         self.page_news = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_news, text="  🔄 Mod-Versionen  ")
+        self.page_start = ttk.Frame(self.main)
+        self.main.add(self.page_start, text="  🏠 Start  ")      # hinten im Buch, vorn in der Leiste. main() öffnet sie
         self._build_bug_page(page_bug)
         self._build_loc_page(page_loc)
         self.app_dir = APP_DIR
@@ -1270,6 +1276,7 @@ class App(tk.Tk):
         self.news_page = pages.NewsPage(self, self.page_news)
         self.text_page = textpage.TextPage(self, self.page_text)
         self.beginner = beginner.BeginnerPage(self)
+        self.start_page = start.Page(self, self.page_start)
         self.show_outlets()
         self.spell = spell.Watch(self)
         for t in (self.txt_desc, *self.report_page.txt.values()):
@@ -1278,8 +1285,131 @@ class App(tk.Tk):
             self.spell.entry(e)
         flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
-        self.strip = tabstrip.Strip(self, self.main, {page_bug: "bug", page_loc: "loc", page_log: "log", page_audit: "audit", self.page_text: "text", page_test: "test", self.page_rep: "rep", self.page_cases: "cases", self.page_news: "news"})
-        self.strip.pack(fill="x", padx=10, before=self.hold)
+        self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases, "start": self.page_start,
+                                                               "news": self.page_news}.items()})
+        self.area_bar = tabstrip.Strip(self, self.areas, style="Area.TLabel")
+        self.strip = tabstrip.Strip(self, areas.Inside(self.areas))      # was im offenen Bereich liegt
+        self.main.bind("<<NotebookTabChanged>>", lambda e: self.show_inside(), add="+")
+        self.show_inside()
+
+    def _model_row(self, parent):
+        """Modell und Benchmarks dort, wo die lokale KI gebraucht wird. Dazu stehen beide unter ⚙ Einstellungen, „KI“."""
+        row = self.model_row = ttk.Frame(parent)
+        row.pack(fill="x", pady=(0, 4))
+        name = ttk.Label(row, text="Modell:")
+        name.pack(side="left")
+        self.cmb_model = ttk.Combobox(row, width=20, values=[self.cfg["ollama_model"]])
+        self.cmb_model.set(self.cfg["ollama_model"])
+        self.cmb_model.pack(side="left", padx=int(4 * self.scale))
+        tip(self.cmb_model, "Lokales Modell.")
+        self.cmb_model.bind("<Button-1>", self._model_clicked, add="+")
+        again = tip(ttk.Button(row, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen.")
+        again.pack(side="left")
+        bench_ = tip(ttk.Button(row, text="📊 Benchmarks", command=self.show_bench), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.")
+        bench_.pack(side="left", padx=int(4 * self.scale))
+        for w in (row, bench_, self.cmb_model, name):
+            w.gate = lambda: ais.used(self, ais.LOCAL)
+        again.gate = lambda: bool(ais.order(self))
+        self.shelf.add(row, bench_, again, self.cmb_model, name)
+
+    def show_bench(self):
+        return benchpage.show(self)
+
+    def show_log(self):
+        return logwin.show(self, "log")
+
+    @property
+    def spots(self) -> list[finder.Spot]:
+        if not getattr(self, "_spots", None):
+            self._spots = finder.spots(self)
+        return self._spots
+
+    LATER = "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um."
+
+    def easy_at(self) -> str:
+        """Wo ist ein Anfänger gerade?"""
+        return "start" if self.hold.winfo_manager() else "cases" if self.beginner.listed else "case"
+
+    def show_easy(self, key: str):
+        """Die drei Orte für Anfänger: Start, der geführte Bericht und die eigenen Meldungen."""
+        b, fresh = self.beginner, not self.beginner.winfo_manager()
+        if key == "start":
+            if b.winfo_manager():
+                b.keep_typed()
+                b.pack_forget()
+            self.keep_case()
+            self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+            if self.start_page.shown():
+                self._tab_changed()
+            else:
+                self.main.select(self.page_start)
+        else:
+            self.hold.pack_forget()
+            if fresh:
+                b.pack(fill="both", expand=True)
+                b.enter()
+            if key == "cases" and not b.listed:
+                b.show_list()
+            elif key == "case" and b.listed:
+                b.go(b.step)
+        self.area_bar.later()
+
+    def go_to(self, key: str):
+        """Eine Seite oder ein Fenster der Bereiche (areas.py), auch von der Suche und der Startseite aus."""
+        if self.mode == "anfaenger":
+            if key in ("start", "bug", "rep", "cases"):
+                return self.show_easy("case" if key in ("bug", "rep") else key)
+            return self.var_info.set(self.LATER)
+        item = self.strip.book.items[key]
+        return self.open_item(key) if item.window else self.main.select(self.areas.pages[key])
+
+    def show_cases(self, col: str, values: tuple[str, ...]):
+        """„Meldungen“, gleich gefiltert. Über der Liste steht, was gefiltert ist."""
+        self.go_to("cases")
+        if self.mode != "anfaenger":
+            t = self.cases_page.tree.table
+            t.clear()
+            t.pick(col, set(values))
+
+    def _role_text(self) -> str:
+        return f"👤 {tr(role.ROLES[role.of(self.cfg)])} · {tr(MODES[self.mode])}"
+
+    def _fill_role(self):
+        m = self.btn_role.menu
+        m.delete(0, "end")
+        m.now = tk.StringVar(m, self.mode), tk.StringVar(m, role.of(self.cfg))
+        for key, name in MODES.items():
+            m.add_radiobutton(label=tr(name), value=key, variable=m.now[0], command=lambda key=key: self.set_mode(key))
+        m.add_separator()
+        for key, name in role.ROLES.items():
+            m.add_radiobutton(label=tr(name), value=key, variable=m.now[1], command=lambda key=key: self.set_role(key))
+
+    def set_role(self, key: str):
+        self.cfg["role"] = key
+        self.save_cfg()
+        self.role_changed()
+
+    def show_inside(self):
+        """Die zweite Zeile steht nur da, wenn es im Bereich mehr als eines gibt."""
+        on = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.strip.book.needed()
+        if on and not self.strip.winfo_manager():
+            self.strip.pack(fill="x", padx=10, pady=(int(4 * self.scale) if self.look.modern else 0, 0), after=self.area_bar)
+        elif not on:
+            self.strip.pack_forget()
+        self.area_bar.later()
+        self.strip.later()
+
+    def strip_german(self, page: str) -> str:
+        return next((t for nb, child, t in reversed(lang._tabs) if nb is self.main and str(child) == page), "")
+
+    def open_item(self, key: str):
+        """Einträge der Bereiche, die ein eigenes Fenster haben."""
+        return {"plan": self.show_testplan, "plays": self.show_plays, "midas": lambda: sweep.show(self), "vanilla": lambda: stellaris.show(self)}[key]()
+
+    def more_of_this(self):
+        """Der leise Hinweis „Mehr in „Experte““: dieselbe Stelle, nur mit allem."""
+        self.set_mode("experte")
+        self.var_info.set("Stufe „Experte“. Zurück geht es oben rechts.")
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
         frame = self.look.frame(parent)
@@ -1550,6 +1680,7 @@ class App(tk.Tk):
             right, self.analyse_bug,
             {"für Claude Code": lambda: self.analyse_bug("copy"), "für den Browser (ChatGPT, Gemini und andere)": lambda: self.analyse_bug("browser")}, self._more_ai)
         self.btn_bug_local.why = lambda: self.ONLY_CLAUDE if self.var_complex.get() and ais.local(self.btn_bug_local.needs) else ""
+        self._model_row(right)
         rev = ttk.Frame(right)
         rev.pack(fill="x", pady=(0, 6))
         self.var_review = tk.BooleanVar(value=bool(self.cfg.get("review", True)))
@@ -1750,9 +1881,9 @@ class App(tk.Tk):
         self.txt_de, self.txt_en = self._report_tab(self.nb)
 
     # ---------- Einstellungen ----------
-    def gear(self, parent) -> ttk.Button:
+    def gear(self, parent, **kw) -> ttk.Button:
         """Knopf zu den Einstellungen. Die Flagge zeigt die Sprache, auch wer kein Deutsch kann, findet sie so."""
-        b = ttk.Button(parent, text="⚙ Einstellungen", compound="right", image=self._flags[lang.current], command=self.show_settings)
+        b = ttk.Button(parent, text="⚙ Einstellungen", compound="right", image=self._flags[lang.current], command=self.show_settings, **kw)
         self.gears.append(b)
         return b
 
@@ -1989,18 +2120,18 @@ class App(tk.Tk):
         r.preview()
 
     def _show_mod(self):
-        """Links oben. Ohne Kopfzeile (Form „Klassisch“) steht hier auch die Rolle."""
-        path, me = self.var_mod.get(), "" if self.look.modern else f" · {tr(role.ROLES[role.of(self.cfg)])}"
+        """Links oben."""
+        path = self.var_mod.get()
         ok = settings.folder_ok(path, "localisation")
         self.after_idle(self.ask_what_it_is)
         if ok and locate.edition(path) == locate.PUBLIC:     # für Beta-Tester bleibt die Zeile, wie sie war
             hint = self.misfit()
-            self.lbl_mod.configure(text="\n".join([tr("Öffentliche Fassung") + me] + ([tr(hint)] if hint else [])),
-                                   foreground=self.pal["warn" if hint else "muted"])
+            self.lbl_mod.configure(text="\n".join([tr("Öffentliche Fassung")] + ([tr(hint)] if hint else [])),
+                                   foreground=self.header.ink(bool(hint)))
             return
         self.tip_mod.text = path
-        self.lbl_mod.configure(text=f"Mod: {Path(path).name}{me}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
-                               foreground=self.pal["muted" if ok else "warn"])
+        self.lbl_mod.configure(text=f"Mod: {Path(path).name}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
+                               foreground=self.header.ink(not ok))
 
     # ======================================================================
     # Hintergrundarbeit
@@ -2187,7 +2318,7 @@ class App(tk.Tk):
             self.btn_cancel.pack_forget()
             self.btn_side.pack_forget()
             self.progress.pack_forget()
-            self.lbl_mod.pack(side="left", fill="x", expand=True)
+            self.lbl_mod.pack(side="left")                       # nur so breit wie sein Text: Daneben tut ein Klick nichts
         if msg:
             self.var_info.set(msg)
 
@@ -5005,7 +5136,7 @@ class App(tk.Tk):
         elif known:
             self._own_model = name                           # die Einstellung bleibt, nur die Anzeige sagt, was ist
             self.cmb_model.set(tr("kein Modell da"))
-            self.say_badge(ais.LOCAL, "○ Ollama ohne Modell" if self.ollama_runs else "○ Ollama aus", p["bad"])
+            self.say_badge(ais.LOCAL, "○ Ollama ohne Modell" if self.ollama_runs else "○ Ollama aus", p["warn"])
         else:
             self.say_badge(ais.LOCAL, "Ollama: wird geprüft …", p["muted"])
         if hasattr(self, "cases_page"):
@@ -5626,6 +5757,11 @@ class App(tk.Tk):
         sel = self.main.select()
         if hasattr(self, "news_page") and sel == str(self.page_news):
             self.news_page.refresh()
+        if hasattr(self, "start_page") and sel == str(self.page_start):
+            self.refresh_cases()
+            self.start_page.fill()
+            if getattr(self, "clock", None):
+                self.clock.visit()
         if hasattr(self, "cases_page") and sel == str(self.page_cases):
             self.refresh_cases()
             self.cases_page.fill()
@@ -5695,6 +5831,8 @@ def main():
             app.after(1500, lambda: level.moved(app))
         if app.mode != "anfaenger":
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
+        if not app.cfg.get("choose_level"):
+            app.go_to("start")
         app.clock = autosync.Clock(app)
         app.clock.start()
         if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start

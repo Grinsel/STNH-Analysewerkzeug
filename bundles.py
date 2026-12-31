@@ -20,7 +20,7 @@ import places
 import report as rp
 from lang import tr
 
-CLOSED = ("behoben", "abgelehnt", "so gewollt", "Bedienfehler")      # daran hängt niemand mehr etwas
+CLOSED = cs.CLOSED      # daran hängt niemand mehr etwas
 
 
 @dataclass

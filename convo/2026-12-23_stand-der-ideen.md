@@ -404,6 +404,17 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G315 | MCP-Zugang: Links bleiben ganz, das Protokoll nennt nur echte Fehler | 1.309.1 |
 | G316 | Fehlender Mod- oder Spielordner wird nicht mehr zu einem Punkt | 1.309.2 |
 | G317 | „Status ändern“ im Rechtsklick-Menü von „Meldungen“: ein Klick, gleich ins Berichte-Repo, bei allen anderen mit 🌐 zu sehen (Wunsch von Grinsel) | 1.310.0 |
+| G318 | „Mod: …“ nur noch auf dem Text anklickbar | 1.310.1 |
+| G319 | „angesehen“, „Rückfrage“ und „Duplikat“ als Status, überall dieselbe Auswahl, Nachfrage nur beim Abschließen | 1.311.0 |
+| G320 | Klick auf den Status in „Meldungen“ öffnet die Auswahl | 1.312.0 |
+| G321 | Hinweise beim Zeigen: umgekehrte Farben, größer, einstellbar | 1.313.0 |
+| G322 | „Meldungen“: verständliche Spalten, Klick zeigt, was fehlt, leere Spalten weg | 1.314.0 |
+| G323 | Kein Rot mehr beim Vergleichen, Statusfarben beim Abgleichen, für Farbschwäche nachgerechnet | 1.315.0 |
+| G325 | Bereiche statt neun Reiter, mit geprüfter Liste, dass nichts verloren geht | 1.316.0 |
+| G326 | Der Kopf wird genutzt: Suche nach Funktionen und Fällen, Rolle mit Stufe, Hilfe, Einstellungen | 1.317.0 |
+| G324 | Startseite „Was möchtest du tun?“ mit Karten je Rolle | 1.318.0 |
+| G329 | MIDAS mit eigener Karte auf der Startseite und eigenem Punkt unter „Mod prüfen“ | 1.318.0 |
+| G330 | Regel für die Stufen: überall dieselben Orte, Hinweis mit Weg, wo etwas fehlt | 1.319.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

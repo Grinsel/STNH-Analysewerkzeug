@@ -202,7 +202,9 @@ class FirstStart(AppCase):
             self.assertEqual([str(b.cget("style")) for b in app.cards.btns.values()], ["Accent.TButton", "TButton", "TButton"])      # vorgewählt
             app.cards.btns["anfaenger"].invoke()
             b = app.beginner
-            self.assertTrue(b.winfo_manager() and not app.cfg["choose_level"])
+            self.assertEqual((app.easy_at(), app.cfg["choose_level"]), ("start", False))      # zuerst die Startseite
+            app.start_page.cards["report"].press()
+            self.assertTrue(b.winfo_manager())
             app.report_page.vars["title"].set("Borg text missing")
             b.txt.insert("1.0", "The window is empty")
             with mock.patch.object(b, "_search"):

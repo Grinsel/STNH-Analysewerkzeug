@@ -114,11 +114,11 @@ class InTheTool(AppCase):
 
 
 class Shown(unittest.TestCase):
-    def test_seen_is_never_a_conflict(self):
+    def test_seen_is_newer_but_never_a_conflict(self):
         import reposync as rs
         from test_reposync import LINK, case, row
         got = rs.compare([row(2, "seen")], [case(2, "gemeldet", f"{LINK}2")])
-        self.assertEqual((got.newer, got.differs, got.ahead), ([], [], []))
+        self.assertEqual((len(got.newer), got.differs, got.ahead), (1, [], []))
         self.assertIn("👀", rs.shown_status(row(2, "seen")))
 
 

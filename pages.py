@@ -463,7 +463,7 @@ class ReportPage(stepkeys.StepKeys):
         rest = sum(w.winfo_reqheight() + (sum(p) if len(p := pads(w)) > 1 else 2 * p[0]) for w in f.grid_slaves() if w not in (self.more, self.txt_prev.master))
         least = int(str(f.grid_rowconfigure(self.txt_prev.master.grid_info()["row"])["minsize"]))
         high = max(round(60 * self.app.scale), min(need, f.winfo_height() - rest - least))
-        if int(float(str(self.more.canvas.cget("height")))) != high:
+        if self.more.canvas.winfo_pixels(self.more.canvas.cget("height")) != high:      # nie float(cget): Ab Tk 9 steht dort anfangs „7c“
             self.more.canvas.configure(height=high)
 
     def show_level(self):

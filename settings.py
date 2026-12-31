@@ -41,6 +41,7 @@ import wrongtext
 import zoom
 from lang import tr
 from online import NotThere
+import tips
 from tips import tip
 
 EDITIONS = {locate.BETA: "Beta", locate.PUBLIC: "Öffentliche Fassung (Steam-Workshop)"}
@@ -192,6 +193,23 @@ class Settings(tk.Toplevel):
         self._spell_state()
         place = self.item(page, "Editor für die Testmod", "Damit öffnen sich deine Kopien. Der eingebaute zeigt die Lösung der Analyse und den Unterschied zum Original daneben.")
         self.cmb_editor = self._box(place, 34, self._choose_editor)
+        place = self.item(page, "Hinweise beim Zeigen")
+        self.cmb_tip_style = self._box(place, 16, lambda n: self._choose_tip(tips.STYLE, n))
+        self.cmb_tip = self._box(place, 8, lambda n: self._choose_tip(tips.SIZE, n))
+        self.cmb_tip.log_name, self.cmb_tip_style.log_name = "Größe der Hinweise", "Farbe der Hinweise"
+        for box in (self.cmb_tip, self.cmb_tip_style):
+            box.pack_configure(side="left", padx=(6, 0))
+        tip(self.cmb_tip, "Größe der Hinweise, oder „aus“.")
+        tip(self.cmb_tip_style, "„kontrastreich“ hebt den Kasten vom Fenster ab.")
+
+    def _choose_tip(self, key: str, n: int):
+        self.app.set_option(key, list(tips.SIZES if key == tips.SIZE else tips.STYLES)[n])
+
+    def _show_tips(self):
+        for key, box, names, first in ((tips.SIZE, self.cmb_tip, tips.SIZES, "normal"), (tips.STYLE, self.cmb_tip_style, tips.STYLES, "strong")):
+            now = self.app.cfg.get(key)
+            box.configure(values=[tr(x) for x in names.values()])
+            box.current(list(names).index(now if now in names else first))
 
     def _lang_note(self):
         text = lang.note(lang.current)
@@ -277,9 +295,7 @@ class Settings(tk.Toplevel):
         self.lbl_link.pack(side="left", anchor="w")
 
     def _choose_role(self, n: int):
-        self.app.cfg["role"] = list(role.ROLES)[n]
-        self.app.save_cfg()
-        self.app.role_changed()
+        self.app.set_role(list(role.ROLES)[n])
         self._fit()
 
     def _page_folders(self, page):
@@ -334,6 +350,7 @@ class Settings(tk.Toplevel):
         row = ttk.Frame(page)
         row.pack(fill="x", pady=(6, 0))
         ttk.Button(row, text="🧭 Experte einrichten …", command=self._expert).pack(side="left", padx=(0, 6))
+        tip(ttk.Button(row, text="📊 Benchmarks", command=self.app.show_bench), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.").pack(side="left", padx=(0, 6))
         ttk.Button(row, text="ChatGPT: So geht es", command=lambda: messagebox.showinfo("ChatGPT: So geht es", self.HOW, parent=self)).pack(side="left")
         ttk.Separator(page).pack(fill="x", pady=(8, 8))
         self._ways()
@@ -732,6 +749,7 @@ class Settings(tk.Toplevel):
             b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
         self._zoomed()
         self._show_editor()
+        self._show_tips()
         self._show_choice()
         self._cloud_show()
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])

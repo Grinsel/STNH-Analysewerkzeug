@@ -238,7 +238,7 @@ Em “Relatórios”, a barra acima da tabela tem mais dois botões: **🖥 Anal
 
 ### Analisar vários em sequência
 
-- Selecione os rascunhos e depois **🖥 Analisar localmente**. A própria IA local também faz a verificação cruzada, e o Claude nunca é consultado. Na coluna **Análise**, aparece depois:
+- Selecione os rascunhos e depois **🖥 Analisar localmente**. A própria IA local também faz a verificação cruzada, e o Claude nunca é consultado. Na coluna **Situação da verificação**, aparece depois:
   - “com prova”: causa encontrada, verificação cruzada confirmada. “incerto”: não está claro. “Faltam provas”: nenhuma causa encontrada. “Claude”: analisado pelo Claude, sem verificação cruzada. Um clique no título da coluna ordena.
   - O que não está comprovado já vem selecionado no final. **☁ Analisar com Claude** pergunta antes e diz a quantidade. Para cada rascunho, sai uma consulta.
   - Enquanto a janela está rodando, o resto fica bloqueado, senão o que você digitasse iria para o caso errado. O seu caso aberto volta depois sem mudanças.
@@ -536,7 +536,7 @@ Novas descobertas sobre o Stellaris (por ex. o que funciona e o que não funcion
 
 ### As tabelas em detalhes
 
-- Ordenar: um clique em um título de coluna ordena em ordem crescente (▲), o segundo em decrescente (▼), o terceiro restaura a ordem antiga. Shift + clique acrescenta outra coluna, por ex. primeiro por “Análise” (▲1) e dentro dela por “Status” (▲2), no máximo três. Digitar letras pula para a primeira entrada que combine, começando pela coluna ordenada. Nas dependências a ordem não muda, ela mostra o aninhamento.
+- Ordenar: um clique em um título de coluna ordena em ordem crescente (▲), o segundo em decrescente (▼), o terceiro restaura a ordem antiga. Shift + clique acrescenta outra coluna, por ex. primeiro por “Situação da verificação” (▲1) e dentro dela por “Status” (▲2), no máximo três. Digitar letras pula para a primeira entrada que combine, começando pela coluna ordenada. Nas dependências a ordem não muda, ela mostra o aninhamento.
 - Filtrar: um clique no pequeno **▾** de um título (ou botão direito nele → **▾ Filtrar …**) mostra todos os valores da coluna com caixa e quantidade. Várias caixas querem dizer “um deles”; filtros em várias colunas valem todos juntos. Acima da lista aparece o que está filtrado; um clique ali remove, e **Limpar todos os filtros** remove tudo. Ctrl + Shift + L abre isso sem mouse.
 - Guardar filtros: **💾 Salvar …** os guarda com um nome, por exemplo “Casos Undine abertos”. Você os encontra no botão direito em um título, em **Filtros salvos**, onde também dá para renomear e excluir. No próximo início, nada está filtrado. Há filtros em relatórios, versões do mod, nos resultados da caça a bugs e em “Bugs parecidos”; para especialistas, também no MIDAS, na localização, nos textos e nos benchmarks.
 - Largura: se algo não couber, aparece embaixo uma barra de rolagem (ou incline a roda do mouse para o lado, ou Shift + roda). Entre os títulos há linhas finas: arrastar muda a largura, e o duplo clique ajusta ao conteúdo, como no Excel. O botão direito em um título ajusta uma ou todas as larguras ou as restaura.

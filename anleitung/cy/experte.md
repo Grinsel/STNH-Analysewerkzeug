@@ -238,7 +238,7 @@ Yn “Adroddiadau” mae dau fotwm ychwanegol yn y bar uwchben y tabl: **🖥 Da
 
 ### Dadansoddi sawl un yn olynol
 
-- Marcia ddrafftiau, yna **🖥 Dadansoddi'n lleol**. Mae'r AI lleol yn croeswirio ei hun hefyd, ac ni ofynnir byth i Claude. Wedyn yn y golofn **Dadansoddiad** mae:
+- Marcia ddrafftiau, yna **🖥 Dadansoddi'n lleol**. Mae'r AI lleol yn croeswirio ei hun hefyd, ac ni ofynnir byth i Claude. Wedyn yn y golofn **Cyflwr y gwiriad** mae:
   - “canfuwyd tystiolaeth”: rheswm wedi'i ganfod, croeswiriad wedi'i gadarnhau. “aneglur”: ddim yn glir. “Tystiolaeth ar goll”: dim rheswm wedi'i ganfod. “Claude”: wedi'i ddadansoddi gan Claude, heb groeswiriad. Mae clic ar y pennawd yn trefnu.
   - Mae'r rhai heb eu profi wedi'u marcio'n syth ar y diwedd. Mae **☁ Dadansoddi gyda Claude** yn gofyn ymlaen llaw ac yn nodi'r nifer. Mae un cais yn mynd allan i bob drafft.
   - Cyhyd ag y mae'r ffenestr yn rhedeg, mae'r gweddill wedi'i gloi, neu byddai'r hyn a deipir yn glanio yn yr achos anghywir. Wedyn mae dy achos agored yn dod yn ôl heb ei newid.
@@ -536,7 +536,7 @@ Mae pethau newydd a ddysgwyd am Stellaris (e.e. beth sy'n gweithio a beth sydd d
 
 ### Tablau yn fanwl
 
-- Trefnu: mae clic ar bennawd yn trefnu am i fyny (▲), yr ail am i lawr (▼), ac mae'r trydydd yn adfer yr hen drefn. Mae Shift + clic yn ychwanegu colofn arall, e.e. yn gyntaf yn ôl “Dadansoddiad” (▲1) ac o fewn hynny yn ôl “Statws” (▲2), tair ar y mwyaf. Mae teipio llythrennau yn neidio i'r cofnod addas cyntaf, yn gyntaf yn y golofn a drefnwyd. Gyda'r dibyniaethau mae'r drefn yn aros, achos mae'n dangos y nythu.
+- Trefnu: mae clic ar bennawd yn trefnu am i fyny (▲), yr ail am i lawr (▼), ac mae'r trydydd yn adfer yr hen drefn. Mae Shift + clic yn ychwanegu colofn arall, e.e. yn gyntaf yn ôl “Cyflwr y gwiriad” (▲1) ac o fewn hynny yn ôl “Statws” (▲2), tair ar y mwyaf. Mae teipio llythrennau yn neidio i'r cofnod addas cyntaf, yn gyntaf yn y golofn a drefnwyd. Gyda'r dibyniaethau mae'r drefn yn aros, achos mae'n dangos y nythu.
 - Hidlo: mae clic ar y **▾** bach wrth bennawd (neu glic de arno → **▾ Hidlo …**) yn dangos pob gwerth yn y golofn gyda thic a nifer. Ystyr sawl tic yw “un o'r rhain”, ac mae hidlyddion mewn sawl colofn i gyd yn berthnasol ar unwaith. Uwchben y rhestr mae beth sydd wedi'i hidlo, mae clic arno yn ei dynnu, a **Clirio pob hidlydd** y cyfan. Mae Ctrl + Shift + L yn agor hyn heb lygoden.
 - Cofio hidlyddion: mae **💾 Cadw …** yn eu cadw o dan enw, er enghraifft “Achosion Undine agored”. Cei hyd iddyn nhw drwy glic de ar bennawd o dan **Hidlyddion a gadwyd**, ac yno gellir eu hailenwi a'u dileu hefyd. Ar y cychwyn nesaf does dim wedi'i hidlo. Mae hidlyddion yn Adroddiadau, Fersiynau'r mod, canlyniadau Hela namau a “Namau tebyg”, ac i arbenigwyr hefyd yn MIDAS, Lleoleiddio, Testunau a'r meincnodau.
 - Lled: os nad yw rhywbeth yn ffitio, mae bar sgrolio yn ymddangos ar y gwaelod (neu gogwydda olwyn y llygoden i'r ochr, neu Shift + olwyn). Mae llinellau tenau rhwng y penawdau: mae llusgo yn newid y lled, ac mae clic dwbl yn ei addasu i'r cynnwys, fel yn Excel. Mae clic de ar bennawd yn addasu un neu bob lled neu'n eu hailosod.

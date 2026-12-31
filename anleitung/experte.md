@@ -238,7 +238,7 @@ In „Meldungen“ hat die Leiste über der Tabelle zwei Knöpfe mehr: **🖥 Lo
 
 ### Mehrere nacheinander analysieren
 
-- Entwürfe markieren, dann **🖥 Lokal analysieren**. Die lokale KI prüft auch selbst gegen, Claude wird dabei nie gefragt. In der Spalte **Analyse** steht danach:
+- Entwürfe markieren, dann **🖥 Lokal analysieren**. Die lokale KI prüft auch selbst gegen, Claude wird dabei nie gefragt. In der Spalte **Stand der Prüfung** steht danach:
   - „belegt“: Ursache gefunden, Gegenprüfung bestätigt. „unklar“: nicht eindeutig. „Belege fehlen“: keine Ursache gefunden. „Claude“: von Claude analysiert, ohne Gegenprüfung. Ein Klick auf die Überschrift sortiert.
   - Was nicht belegt ist, ist am Ende gleich markiert. **☁ Mit Claude analysieren** fragt vorher und nennt die Anzahl. Je Entwurf geht eine Anfrage raus.
   - Solange das Fenster läuft, ist der Rest gesperrt, sonst landete Getipptes im falschen Fall. Dein offener Fall kommt danach unverändert zurück.
@@ -536,7 +536,7 @@ Neue Erkenntnisse über Stellaris (z. B. was funktioniert und was nicht) stehen 
 
 ### Tabellen im Einzelnen
 
-- Sortieren: Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. Umschalt + Klick nimmt eine weitere Spalte dazu, z. B. erst nach „Analyse“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag, zuerst in der sortierten Spalte. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.
+- Sortieren: Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. Umschalt + Klick nimmt eine weitere Spalte dazu, z. B. erst nach „Stand der Prüfung“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag, zuerst in der sortierten Spalte. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.
 - Filtern: Klick auf das kleine **▾** an einer Überschrift (oder Rechtsklick darauf → **▾ Filtern …**) zeigt alle Werte der Spalte mit Haken und Anzahl. Mehrere Haken heißt „eins davon“, Filter in mehreren Spalten gelten alle zugleich. Über der Liste steht, was gefiltert ist, ein Klick darauf nimmt es weg, **Alle Filter löschen** alles. Strg + Umschalt + L öffnet das ohne Maus.
 - Filter merken: **💾 Merken …** speichert sie unter einem Namen, zum Beispiel „Offene Undine-Fälle“. Du findest sie im Rechtsklick auf eine Überschrift unter **Gemerkte Filter**, dort lassen sie sich auch umbenennen und löschen. Beim nächsten Start ist nichts gefiltert. Filter gibt es in Meldungen, Mod-Versionen, den Treffern der Fehlersuche und „Ähnliche Fehler“, für Experten auch in MIDAS, Lokalisierung, Texte und den Benchmarks.
 - Breite: Passt etwas nicht hinein, erscheint unten ein Rollbalken (oder das Mausrad zur Seite kippen, oder Umschalt + Mausrad). Zwischen den Überschriften stehen dünne Linien: Ziehen ändert die Breite, Doppelklick passt sie dem Inhalt an, wie in Excel. Rechtsklick auf eine Überschrift passt eine oder alle Breiten an oder setzt sie zurück.

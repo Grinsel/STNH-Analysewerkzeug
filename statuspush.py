@@ -25,6 +25,7 @@ import vanished
 import whose
 from lang import tr
 
+NEEDS = (cs.ASKS, cs.TWIN)                        # ohne den Text der Frage oder die Nummer des ersten Berichts hilft der Status niemandem
 PAUSE = 3000                                     # Millisekunden zwischen zwei Kommentaren, wie beim Melden mehrerer Fälle
 BUTTON = "🌐 Status auch ins Repo geben …"
 KIND, BUG, SUGGESTION = reposync.KIND, reposync.BUG, reposync.SUGGESTION
@@ -40,10 +41,11 @@ class Item:
     state: str = ""                              # was daraus wurde
     ok: bool = False
     text: str = ""                               # der Kommentar, leer = der Status
+    more: str = ""                               # was unter dem Status steht, siehe NEEDS
 
     @property
     def said(self) -> str:
-        return self.text or f"Status: {reposync.SHOWN[self.mine]}"
+        return self.text or f"Status: {reposync.SHOWN[self.mine]}" + (f"\n\n{self.more}" if self.more else "")
 
     @property
     def key(self) -> str:
@@ -185,6 +187,12 @@ class Window(signwin.Signing, tk.Toplevel):
             if got is None:
                 return
             self.skip = [] if got else again
+        import statusnow
+        for x in self.open():
+            if not x.text and x.mine in NEEDS and not x.more:
+                x.more = statusnow.ask(self.app, x.mine, x.no, self) or ""
+                if not x.more:                               # abgebrochen: Es ging noch nichts hinaus
+                    return
         self.running, self.halt = True, False
         self.next()
 

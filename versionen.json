@@ -1,5 +1,168 @@
 [
  {
+  "version": "1.319.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Klare Regel für die Stufen: Alle haben dieselben Orte, es ist nur mehr oder weniger zu sehen. Auch Anfänger haben jetzt oben Start, Fall und Meldungen, dazu Suche, Rolle, Anleitung und Einstellungen.",
+   "Beim Öffnen steht die Startseite da, in jeder Stufe."
+  ],
+  "en": [
+   "A clear rule for the levels: all have the same places, you just see more or less. Beginners now also have Start, Case and Reports at the top, plus search, role, guide and settings.",
+   "When you open the tool, you see the start page, at every level."
+  ],
+  "fi": [
+   "Selvä sääntö tasoille: kaikilla on samat paikat, näkyvissä on vain enemmän tai vähemmän. Myös aloittelijoilla on nyt ylhäällä Alku, Tapaus ja Ilmoitukset sekä haku, rooli, ohje ja asetukset.",
+   "Avattaessa näkyy aloitussivu, joka tasolla."
+  ]
+ },
+ {
+  "version": "1.318.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neu: die Startseite „Was möchtest du tun?“ mit Karten passend zu deiner Rolle, darunter „Weitermachen“ und „Wartet auf dich“. Mit „Anpassen …“ wählst du die Karten selbst.",
+   "MIDAS ist von der Startseite aus mit einem Klick offen. Die Karte zeigt, ob eine Prüfung läuft und wie viele bestätigte Funde es gibt."
+  ],
+  "en": [
+   "New: the start page “What do you want to do?” with cards for your role, below them “Carry on” and “Waiting for you”. “Adjust …” lets you choose the cards.",
+   "MIDAS opens from the start page with one click. The card shows if a check is running and how many confirmed findings there are."
+  ],
+  "fi": [
+   "Uutta: aloitussivu ”Mitä haluat tehdä?” ja roolisi mukaiset kortit, alla ”Jatka” ja ”Odottaa sinua”. Kortit valitset itse kohdasta ”Muokkaa …”.",
+   "MIDAS avautuu aloitussivulta yhdellä napsautuksella. Kortti kertoo, onko tarkistus käynnissä ja montako vahvistettua löytöä on."
+  ]
+ },
+ {
+  "version": "1.317.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neuer Kopf: links Mod und Fassung, rechts Suche, Rolle mit Stufe, Anleitung und Einstellungen. Die Zeile darunter fällt weg, der Inhalt beginnt höher.",
+   "Die Suche oben findet jede Funktion und deine Fälle, auch mit anderen Wörtern. Ein Klick führt direkt hin.",
+   "Modell und Benchmarks stehen jetzt dort, wo die lokale KI benutzt wird, Benchmarks auch in den Einstellungen unter „KI“. Der Testplan liegt unter „Testen“.",
+   "Behoben: Mit dem neuen Python 3.14 konnte „Mehrere Entwürfe analysieren“ melden, nichts sei fertig, obwohl die Ergebnisse da waren."
+  ],
+  "en": [
+   "New header: mod and version on the left, search, role with level, guide and settings on the right. The row below is gone, the content starts higher.",
+   "The search at the top finds every function and your cases, also by other words. A click takes you straight there.",
+   "Model and benchmarks are now where the local AI is used, benchmarks also in the settings under “AI”. The test plan is under “Test”.",
+   "Fixed: with the new Python 3.14, analysing several drafts could say nothing was done although the results were there."
+  ],
+  "fi": [
+   "Uusi yläpalkki: vasemmalla modi ja versio, oikealla haku, rooli ja taso, ohje ja asetukset. Alempi rivi poistui, sisältö alkaa ylempää.",
+   "Ylhäällä oleva haku löytää kaikki toiminnot ja tapauksesi, myös muilla sanoilla. Napsautus vie suoraan perille.",
+   "Malli ja vertailutestit ovat nyt siellä, missä paikallista tekoälyä käytetään, vertailutestit myös asetuksissa. Testisuunnitelma on kohdassa ”Testaa”.",
+   "Korjattu: uudella Python 3.14:llä usean luonnoksen analysointi saattoi ilmoittaa, ettei mitään ole valmiina, vaikka tulokset olivat olemassa."
+  ]
+ },
+ {
+  "version": "1.316.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Sechs Bereiche statt neun Reiter: Fall, Meldungen, Mod prüfen, Testen und Versionen, bald auch Start. Was in einem Bereich liegt, steht in der Zeile darunter. Alles Bisherige ist noch da.",
+   "MIDAS, Testplan, Partien und der Vergleich von Stellaris-Fassungen haben dort einen eigenen Eintrag. Bereiche lassen sich mit der Maus umsortieren.",
+   "Alle Stufen haben dieselben Orte. Fehlt etwas, steht dort „Mehr in „Experte““."
+  ],
+  "en": [
+   "Areas instead of nine tabs: Case, Reports, Check mod, Test and Versions, soon also Start. What is inside an area is in the row below. Everything from before is still there.",
+   "MIDAS, the test plan, playthroughs and comparing Stellaris versions have their own entry there. Areas can be rearranged with the mouse.",
+   "All levels have the same places. If something is missing, it says “More in “Expert””."
+  ],
+  "fi": [
+   "Alueet yhdeksän välilehden tilalla: Tapaus, Ilmoitukset, Tarkista modi, Testaa ja Versiot, pian myös Alku. Alueen sisältö on alemmalla rivillä. Kaikki entinen on tallella.",
+   "MIDASilla, testisuunnitelmalla, pelikerroilla ja Stellaris-versioiden vertailulla on siellä oma kohtansa. Alueita voi järjestää hiirellä.",
+   "Kaikilla tasoilla on samat paikat. Jos jotain puuttuu, siinä lukee ”Lisää tasolla ”Asiantuntija””."
+  ]
+ },
+ {
+  "version": "1.315.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Vergleichen: Zeilen, die es nur in A gibt, sind blau mit −, nur in B türkis mit +. Rot gibt es dort nicht mehr, kaputt ist daran ja nichts. Beides bleibt auch bei Farbschwäche unterscheidbar.",
+   "Abgleichen: Jede Zeile hat die Farbe ihres Status, wie in „Meldungen“ und im Berichte-Repo."
+  ],
+  "en": [
+   "Comparing: lines that exist only in A are blue with −, only in B turquoise with +. There is no red any more, as nothing is broken there. Both can be told apart with colour blindness too.",
+   "Syncing: every row has the colour of its status, as in “Reports” and in the report repo."
+  ],
+  "fi": [
+   "Vertailu: vain A:ssa olevat rivit ovat sinisiä ja niissä on −, vain B:ssä olevat turkooseja ja niissä on +. Punaista ei enää ole, koska mikään ei ole rikki. Ne erottuvat myös värisokeudessa.",
+   "Vertaus repoon: jokaisella rivillä on tilansa väri, kuten ilmoituksissa ja raporttirepossa."
+  ]
+ },
+ {
+  "version": "1.314.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„Meldungen“: „Einschätzung der KI“ und „Stand der Prüfung“ statt „Einschätzung“ und „Analyse“. Dort steht jetzt „noch zu klären“, „Beweis fehlt noch“ oder „Ursache falsch“.",
+   "Ein Klick auf „noch zu klären“ zeigt, was genau fehlt. Spalten, die bei allen Fällen leer sind, blendet das Werkzeug aus."
+  ],
+  "en": [
+   "“Reports”: “AI estimate” and “State of the check” instead of “Estimate” and “Analysis”. It now says “still to clarify”, “proof still missing” or “cause is wrong”.",
+   "A click on “still to clarify” shows exactly what is missing. Columns that are empty for all cases are hidden."
+  ],
+  "fi": [
+   "”Ilmoitukset”: ”Tekoälyn arvio” ja ”Tarkistuksen tila” entisten ”Arvio” ja ”Analyysi” tilalla. Siinä lukee nyt ”vielä selvitettävä”, ”todiste puuttuu vielä” tai ”syy on väärä”.",
+   "”Vielä selvitettävä” -kohdan napsautus näyttää, mitä puuttuu. Kaikissa tapauksissa tyhjät sarakkeet piilotetaan."
+  ]
+ },
+ {
+  "version": "1.313.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Hinweise beim Zeigen heben sich vom Fenster ab: umgekehrte Farben, größere Schrift, mehr Rand. Größe und Farbe wählst du unter Einstellungen, „Allgemein“, auch „aus“."
+  ],
+  "en": [
+   "Hints on hover stand out from the window: reversed colours, larger text, more margin. You choose size and colour under Settings, “General”, including “off”."
+  ],
+  "fi": [
+   "Vihjeet erottuvat ikkunasta: käänteiset värit, suurempi teksti, enemmän reunaa. Koon ja värin valitset kohdassa Asetukset, ”Yleiset”, myös ”pois”."
+  ]
+ },
+ {
+  "version": "1.312.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„Meldungen“: Ein Klick auf den Status klappt die Auswahl auf, der kleine Pfeil ▾ zeigt es. Bei einem Entwurf bleibt sie zu."
+  ],
+  "en": [
+   "“Reports”: a click on the status opens the list, the small arrow ▾ shows it. For a draft it stays closed."
+  ],
+  "fi": [
+   "”Ilmoitukset”: tilan napsautus avaa luettelon, pieni nuoli ▾ kertoo siitä. Luonnoksella se pysyy kiinni."
+  ]
+ },
+ {
+  "version": "1.311.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neue Status wie im Berichte-Repo: „angesehen“, „Rückfrage“ und „Duplikat“. „Rückfrage“ fragt nach dem Text, „Duplikat“ nach der Nummer des ersten Berichts.",
+   "Jede Auswahl zeigt dieselben Status, auf Deutsch und mit dem Namen im Berichte-Repo. „Status ändern“ gibt es auch beim Vergleichen eines Berichts.",
+   "„Status ändern“ fragt nur noch nach, wenn der Status den Bericht abschließt: behoben, so gewollt, Bedienfehler, abgelehnt."
+  ],
+  "en": [
+   "New statuses as in the report repo: “seen”, “Follow-up question” and “duplicate”. The question asks for its text, the duplicate for the number of the first report.",
+   "Every list shows the same statuses, in your language and with the name in the report repo. “Change status” is also there when comparing a report.",
+   "“Change status” only asks when the status closes the report: fixed, works as intended, user error, rejected."
+  ],
+  "fi": [
+   "Uudet tilat kuten raporttirepossa: ”nähty”, ”Jatkokysymys” ja ”kaksoiskappale”. Kysymys pyytää tekstin, kaksoiskappale ensimmäisen raportin numeron.",
+   "Jokainen luettelo näyttää samat tilat omalla kielelläsi ja raporttirepon nimellä. ”Muuta tila” löytyy myös raporttia verrattaessa.",
+   "”Muuta tila” kysyy vain, kun tila sulkee raportin: korjattu, toimii tarkoitetusti, käyttäjän virhe, hylätty."
+  ]
+ },
+ {
+  "version": "1.310.1",
+  "datum": "31.12.2026",
+  "de": [
+   "„Mod: …“ oben ist nur noch auf dem Text anklickbar, nicht mehr auf dem freien Platz daneben."
+  ],
+  "en": [
+   "“Mod: …” at the top can only be clicked on its text, no longer on the empty space beside it."
+  ],
+  "fi": [
+   "Ylhäällä oleva ”Modi: …” reagoi vain tekstiinsä, ei enää vieressä olevaan tyhjään tilaan."
+  ]
+ },
+ {
   "version": "1.310.0",
   "datum": "31.12.2026",
   "de": [

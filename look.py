@@ -21,6 +21,7 @@ from tkinter import ttk
 
 import bars
 import brand
+import faces
 import touch
 import glance
 
@@ -60,6 +61,10 @@ THEMES = {
 # Bei Farbschwäche: gut und schlecht in Blau und Orange statt in Grün und Rot (Reihenfolge ok, bad, warn). tests/test_colours.py rechnet nach, ob man sie unterscheidet
 SAFE = {"light": ("#0a55b0", "#a83c00", "#6a5800"), "lightgray": ("#083f86", "#7c2c00", "#4c4000"), "gray": ("#9fd0ff", "#ffb27a", "#ffe98a"), "black": ("#6db3ff", "#ff944d", "#ffe16b"),
         "blue": ("#74b6ff", "#ff9a57", "#ffe16b"), "starday": ("#0a55b0", "#a23a00", "#665400"), "starnight": ("#74b6ff", "#ff9a57", "#ffe16b"), "contrast": ("#8cc8ff", "#ff9d5c", "#fff3a0")}
+# Beim Vergleichen: Fläche für „nur in A“ (blau) und „nur in B“ (türkis). Nicht rot und grün, denn kaputt ist daran nichts. Verschieden hell, und auch bei Rot-, Grün- und Blauschwäche
+# auseinanderzuhalten, tests/test_colours.py rechnet es nach. Davor steht immer − oder +
+SIDES = {"light": ("#b4cbff", "#29a79b"), "lightgray": ("#a2bbf0", "#24a397"), "gray": ("#0b379b", "#29787a"), "black": ("#0e3183", "#116c65"), "blue": ("#033097", "#06706d"),
+         "starday": ("#b4cbff", "#29a79b"), "starnight": ("#052d8a", "#087672"), "contrast": ("#022984", "#028074")}
 STOPS = ("Stop.TButton", "SmallStop.TButton", "TouchStop.TButton")
 CLASSIC, SQUARE, ROUND = "classic", "square", "round"
 FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
@@ -74,14 +79,28 @@ SAFE_STOP = "#4a1238", "#5f1c4a"                 # dasselbe bei Farbschwäche, w
 NEW, SEEN, BUSY, DONE, NO, DRAFT = ("#b34700", "#ffffff"), ("#f2c200", "#1b1f24"), ("#7cc8f5", "#1b1f24"), ("#1a7f37", "#ffffff"), ("#8c1c3a", "#ffffff"), ("#5d6675", "#ffffff")
 NEAR = ("#a6e3a1", "#1b1f24")                     # hellgrün: fast fertig. Unterscheidet sich auch bei Farbschwäche von allen anderen
 HALF = ("#8822ff", "#ffffff")                     # violett: teilweise. Dieselbe Farbe wie im Berichte-Repo, für beide nachgerechnet
-PILLS = {"Entwurf": DRAFT, "bereit": BUSY, "gemeldet": NEW, "bestätigt": SEEN, "angenommen": BUSY, "in Entwicklung behoben": BUSY, "bitte nachtesten": BUSY, "teilweise behoben": HALF, "Tester sagt: behoben": NEAR,
-         "so gewollt": NO, "Bedienfehler": NO, "abgelehnt": NO, "behoben": DONE}
-SAFE_PILLS = {DONE: ("#0b4f96", "#ffffff"), NO: ("#4a1238", "#ffffff")}
+ASKS, TWIN = ("#1f3fa8", "#ffffff"), ("#8c959f", "#000000")      # Rückfrage und Duplikat, wie im Berichte-Repo
+PILLS = {"Entwurf": DRAFT, "bereit": BUSY, "gemeldet": NEW, "angesehen": SEEN, "bestätigt": SEEN, "Rückfrage": ASKS, "angenommen": BUSY, "in Entwicklung behoben": BUSY, "bitte nachtesten": BUSY, "teilweise behoben": HALF, "Tester sagt: behoben": NEAR,
+         "so gewollt": NO, "Bedienfehler": NO, "abgelehnt": NO, "Duplikat": TWIN, "behoben": DONE}
+SAFE_PILLS = {ASKS: ("#000090", "#ffffff"), TWIN: ("#a8a8a8", "#000000"), DONE: ("#0b4f96", "#ffffff"), NO: ("#4a1238", "#ffffff")}
 SKY = ("#0a1030", "#24407f")                     # Verlauf der Kopfzeile, in allen Farben gleich
 
 
 def palette(theme: str) -> dict:
     return THEMES[theme] | (dict(zip(("ok", "bad", "warn"), SAFE[theme])) if glance.safe else {})
+
+
+def sides(text: tk.Text, app, one: str, two: str) -> None:
+    """Zeilen, die es nur auf einer Seite gibt. one, two: ihre Marken im Text."""
+    for tag, back in zip((one, two), SIDES[app.cfg["theme"]]):
+        text.tag_configure(tag, background=back, foreground=app.pal["fg"])
+    text.tag_raise("sel")                                    # Markiertes bleibt zu sehen
+
+
+def soft(word: str, pal: dict) -> str:
+    """Die Farbe eines Status als leise Fläche für eine ganze Zeile, leer = ohne."""
+    got = pill(word)
+    return "#%02x%02x%02x" % mix(rgb(pal["field"]), rgb(got[0]), .22) if got else ""
 
 
 def stop() -> tuple[str, str]:
@@ -192,8 +211,9 @@ class Look:
                  "call": (CALL, CALL), "call_lit": (CALL_LIT, CALL_LIT), "call_focus": (CALL, p["fg"]), "stop": (stop()[0], stop()[0]), "stop_lit": (stop()[1], stop()[1]), "stop_focus": (stop()[0], p["fg"]), "on": (p["sel"], p["accent"]), "on_focus": (p["sel"], p["fg"]), "field": (p["field"], p["border"]), "field_focus": (p["field"], p["accent"]),
                  "field_off": (soft, p["border"]), "tab": (p["bg"], p["bg"]), "tab_lit": (p["head"], p["head"]), "tab_on": (p["sel"], p["sel"])}
         wide = 2 * border + self.MIDDLE
+        looks |= {"sky_" + n: looks[n] for n in ("button", "button_lit", "button_off", "button_focus", "field", "field_off", "field_focus")}      # dieselben für den Kopf: Um die runden Ecken liegt dort das Blau
         for name, (fill, edge) in looks.items():
-            data = base64.b64encode(box(wide, wide, self.radius, line, fill, edge, p["bg"]))
+            data = base64.b64encode(box(wide, wide, self.radius, line, fill, edge, SKY[1] if name.startswith("sky_") else p["bg"]))
             if name in self.images:
                 self.images[name].configure(data=data)
             else:
@@ -218,6 +238,8 @@ class Look:
         st.element_create("Look.on", "image", i["on"], **opts)
         st.element_create("Look.pick", "image", i["on"], ("focus", i["on_focus"]), **opts)
         st.element_create("Look.field", "image", i["field"], ("disabled", i["field_off"]), ("focus", i["field_focus"]), **inner)
+        st.element_create("Sky.button", "image", i["sky_button"], ("disabled", i["sky_button_off"]), ("active", i["sky_button_lit"]), ("focus", i["sky_button_focus"]), **opts)
+        st.element_create("Sky.field", "image", i["sky_field"], ("disabled", i["sky_field_off"]), ("focus", i["sky_field_focus"]), **inner)
         st.element_create("Look.box", "image", i["field"], **opts)
         st.element_create("Look.tab", "image", i["tab"], ("selected", i["tab_on"]), ("active", i["tab_lit"]), **opts)
         self._layouts()
@@ -254,11 +276,16 @@ class Look:
         st.layout("Pick.TButton", inside("Look.pick", "Button.padding", "Button.label"))
         st.layout("TMenubutton", [("Look.button", {"sticky": "nswe", "children": [("Menubutton.indicator", {"side": "right", "sticky": ""}),
                                                                                   ("Menubutton.padding", {"sticky": "we", "children": [("Menubutton.label", {"side": "left", "sticky": ""})]})]})])
+        menu = st.layout("TMenubutton")
+        st.layout("Sky.TButton", inside("Sky.button", "Button.padding", "Button.label"))
+        st.layout("Sky.TMenubutton", [("Sky.button", menu[0][1])])
+        st.layout("Sky.TEntry", inside("Sky.field", "Entry.padding", "Entry.textarea"))
         st.layout("TEntry", inside("Look.field", "Entry.padding", "Entry.textarea"))
         st.layout("TCombobox", [("Look.field", {"sticky": "nswe", "children": [("Combobox.downarrow", {"side": "right", "sticky": "ns"}),
                                                                                ("Combobox.padding", {"sticky": "nswe", "children": [("Combobox.textarea", {"sticky": "nswe"})]})]})])
         st.layout("TNotebook.Tab", inside("Look.tab", "Notebook.padding", "Notebook.label"))
-        st.layout("Strip.TLabel", inside("Look.tab", "Label.padding", "Label.label"))
+        for name in ("Strip.TLabel", "Area.TLabel"):
+            st.layout(name, inside("Look.tab", "Label.padding", "Label.label"))
         st.layout("Box.TFrame", [("Look.box", {"sticky": "nswe"})])
 
     # ---------- Einstellen ----------
@@ -359,6 +386,20 @@ class Look:
         s.configure("Bare.TNotebook", tabmargins=0)
         s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 4), bordercolor=p["border"], relief="flat")
         s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
+        s.configure("Card.TFrame", background=p["field"])      # die Karten der Startseite
+        s.configure("Card.TLabel", background=p["field"], foreground=p["muted"])
+        s.configure("CardHead.TLabel", background=p["field"], foreground=p["fg"], font=f_bold)
+        s.configure("CardBig.TLabel", background=p["field"], foreground=p["fg"], font=("Segoe UI", 12, "bold"))
+        sky = SKY[1] if self.modern else p["bg"]
+        s.configure("Sky.TFrame", background=sky)
+        for name in ("TLabel", "TButton", "TMenubutton", "TEntry"):      # die Ecken zeigen, was dahinter liegt
+            s.configure(f"Sky.{name}", background=sky if self.modern or name == "TLabel" else p["button"])
+        if not self.modern:                                  # im kleinsten Fenster zählt jeder Bildpunkt: drei Zeilen über dem Inhalt
+            for name in ("TButton", "TMenubutton"):
+                s.configure(f"Sky.{name}", padding=(10, 1))
+            s.configure("Strip.TLabel", padding=(12, 1))
+        s.configure("Area.TLabel", background=p["head"], foreground=p["muted"], font=("Segoe UI", 11, "bold"), padding=(12, 3), bordercolor=p["border"], relief="flat")      # die Bereiche, eine Stufe größer als das, was darin liegt
+        s.map("Area.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         s.configure("TPanedwindow", background=p["bg"])
         s.configure("Grip.TFrame", background=p["border"])
         app.column.canvas.configure(bg=p["bg"])
@@ -413,6 +454,10 @@ class Look:
         s.map("TNotebook.Tab", background=[], foreground=[("selected", p["selfg"])], expand=[], padding=[], lightcolor=[])
         s.configure("Strip.TLabel", padding=px(9, 5), background=p["bg"])
         s.map("Strip.TLabel", background=[], foreground=[("selected", p["selfg"])])
+        s.configure("Area.TLabel", padding=px(12, 6), background=p["bg"])
+        s.map("Area.TLabel", background=[], foreground=[("selected", p["selfg"])])
+        for name in ("TButton", "TMenubutton", "TEntry"):
+            s.map(f"Sky.{name}", background=[])
 
     # ---------- Schilder ----------
     def pill(self, colour: str, width: int, height: int) -> tk.PhotoImage:
@@ -436,8 +481,36 @@ class Header(tk.Canvas):
 
     def __init__(self, app):
         super().__init__(app, highlightthickness=0, borderwidth=0, bg=SKY[0], height=round(self.HIGH * app.scale))
-        self.app, self.line = app, ""
-        self.bind("<Configure>", lambda e: self.draw())
+        self.app, self.line, self.row, self.left = app, "", None, 0      # left: Hier endet der Name, daneben beginnen die Bedienelemente
+        self.bind("<Configure>", lambda e: (self.draw(), self.place_row()))
+
+    def ink(self, warn: bool = False) -> str:
+        """Schriftfarbe für das, was auf dem Kopf liegt. Auf dem Nachtblau ist sie in jeder Farbe dieselbe."""
+        return (CALL if warn else "#c9d6f5") if self.app.look.modern else self.app.pal["warn" if warn else "muted"]
+
+    def hold(self, row: tk.Misc):
+        """Die Bedienelemente rechts vom Namen. „Klassisch“ hat keinen Kopf, dort sind sie eine gewöhnliche Zeile."""
+        self.row = row
+        if self.app.look.modern:
+            row.pack_forget()
+            if not self.find_withtag("row"):
+                self.create_window(0, 0, window=row, anchor="nw", tags="row")
+                row.bind("<Configure>", lambda e: self.after_idle(self.place_row), add="+")
+            self.place_row()
+        else:
+            self.delete("row")
+            others = [w for w in self.app.pack_slaves() if w is not row]
+            row.pack(side="top", fill="x", **({"before": others[0]} if others else {}))
+
+    def place_row(self):
+        if self.row is None or not self.winfo_exists() or not self.find_withtag("row"):
+            return
+        s, wide = self.app.scale, self.winfo_width()
+        high = max(round(self.HIGH * s), self.row.winfo_reqheight())
+        self.coords("row", self.left, 0)
+        self.itemconfigure("row", width=max(1, wide - self.left), height=high)
+        if self.winfo_pixels(self.cget("height")) != high:
+            self.configure(height=high)
 
     def show(self, line: str = ""):
         """An die oberste Stelle, oder weg."""
@@ -450,19 +523,30 @@ class Header(tk.Canvas):
             self.pack(side="top", fill="x", **({"before": others[0]} if others else {}))
         elif not on:
             self.pack_forget()
+        if self.row is not None:                             # nach einem Wechsel der Form liegt er auf dem Kopf oder ist wieder eine eigene Zeile
+            self.hold(self.row)
 
     def draw(self):
         s, wide, high = self.app.scale, self.winfo_width(), self.winfo_height()
-        self.delete("all")
+        for i in self.find_all():
+            if "row" not in self.gettags(i):
+                self.delete(i)
+        left = round(12 * s)
+        img = brand.small(self.app, brand.chosen(self.app.cfg), round(32 * s))
+        if img:
+            left = round(12 * s) + img.width()
+        big, small = ("Segoe UI", 14, "bold"), ("Segoe UI", 9)
+        self.left = left + max(faces.wide(self, big, brand.DOTTED), faces.wide(self, small, self.line)) + round(12 * s)
+        end = self.left if self.row is not None else wide    # hinter den Bedienelementen ist die Fläche einfarbig, bis dorthin läuft der Verlauf
         a, b, n = rgb(SKY[0]), rgb(SKY[1]), 96
         for k in range(n):
-            self.create_rectangle(wide * k // n, 0, wide * (k + 1) // n + 1, high, outline="", fill="#%02x%02x%02x" % mix(a, b, k / (n - 1)))
+            self.create_rectangle(end * k // n, 0, end * (k + 1) // n + 1, high, outline="", fill="#%02x%02x%02x" % mix(a, b, k / (n - 1)))
+        self.create_rectangle(end, 0, wide, high, outline="", fill=SKY[1])
         for x, y, size in STARS:
             r = max(1, round(size * s * .6))
-            self.create_oval(x * wide, y * high, x * wide + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
-        left = round(12 * s)
-        if img := brand.small(self.app, brand.chosen(self.app.cfg), round(32 * s)):
+            if x * wide < end:                               # sonst drängten sie sich alle hinter dem Namen
+                self.create_oval(x * wide, y * high, x * wide + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
+        if img:
             self.create_image(round(6 * s), high // 2, image=img, anchor="w")
-            left = round(12 * s) + img.width()
-        self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=("Segoe UI", 14, "bold"))
-        self.create_text(left, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=("Segoe UI", 9))
+        self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=big)
+        self.create_text(left, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=small)

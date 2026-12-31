@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import gui  # noqa: E402
 import look  # noqa: E402
+import tips  # noqa: E402
 
 
 def light(colour: str) -> float:
@@ -26,6 +27,19 @@ def contrast(a: str, b: str) -> float:
 
 
 class Themes(unittest.TestCase):
+    def test_hints_stand_out(self):
+        for name in look.THEMES:
+            for safe in (False, True):
+                with mock.patch.object(look.glance, "safe", safe):
+                    p = look.palette(name)
+                back, ink, size = tips.dress(p, {})
+                self.assertGreaterEqual(contrast(back, ink), 7, name)
+                self.assertGreaterEqual(contrast(back, p["bg"]), 7, name)        # hebt sich auch vom Fenster ab
+                self.assertEqual(size, 10)
+                back, ink, _ = tips.dress(p, {tips.STYLE: "window"})
+                self.assertGreaterEqual(contrast(back, ink), 7, name)
+        self.assertEqual([tips.dress(p, {tips.SIZE: x})[2] for x in ("small", "large", "off", "Unsinn")], [9, 13, 0, 10])
+
     def test_all_text_is_readable(self):
         bad = []
         for name, p in look.THEMES.items():

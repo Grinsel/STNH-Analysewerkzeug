@@ -48,7 +48,7 @@ class Item:
     @property
     def order(self) -> str:
         """Status, der über „Open“ hinausgeht."""
-        return "" if self.case.status in ("", "gemeldet") else reposync.SHOWN.get(self.case.status, "")
+        return "" if self.case.status in ("", "gemeldet", cs.ASKS, cs.TWIN) else reposync.SHOWN.get(self.case.status, "")
 
 
 def fitting(known: list[cs.Case]) -> list[cs.Case]:

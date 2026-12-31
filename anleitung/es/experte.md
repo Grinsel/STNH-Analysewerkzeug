@@ -238,7 +238,7 @@ En «Informes», la barra de encima de la tabla tiene dos botones más: **🖥 A
 
 ### Analizar varios seguidos
 
-- Selecciona borradores y luego **🖥 Analizar en local**. La IA local hace también su propia verificación cruzada, y nunca se pregunta a Claude. Después, en la columna **Análisis** pone:
+- Selecciona borradores y luego **🖥 Analizar en local**. La IA local hace también su propia verificación cruzada, y nunca se pregunta a Claude. Después, en la columna **Estado de la comprobación** pone:
   - «con pruebas»: causa encontrada y verificación cruzada confirmada. «no está claro»: no es concluyente. «Faltan pruebas»: no se encontró ninguna causa. «Claude»: analizado por Claude, sin verificación cruzada. Un clic en el encabezado ordena.
   - Lo que no tiene pruebas queda seleccionado al final. **☁ Analizar con Claude** pregunta antes y dice el número. Sale una consulta por borrador.
   - Mientras la ventana está en marcha, el resto está bloqueado; si no, lo que escribes acabaría en el caso equivocado. Después, tu caso abierto vuelve sin cambios.
@@ -536,7 +536,7 @@ Los nuevos conocimientos sobre Stellaris (p. ej. qué funciona y qué no) están
 
 ### Las tablas en detalle
 
-- Ordenar: un clic en un encabezado ordena de forma ascendente (▲), el segundo descendente (▼) y el tercero recupera el orden anterior. Shift + clic añade otra columna, p. ej. primero por «Análisis» (▲1) y dentro por «Estado» (▲2), tres como máximo. Al teclear letras se salta a la primera entrada que coincide, primero en la columna ordenada. En las dependencias se mantiene el orden, porque muestra la anidación.
+- Ordenar: un clic en un encabezado ordena de forma ascendente (▲), el segundo descendente (▼) y el tercero recupera el orden anterior. Shift + clic añade otra columna, p. ej. primero por «Estado de la comprobación» (▲1) y dentro por «Estado» (▲2), tres como máximo. Al teclear letras se salta a la primera entrada que coincide, primero en la columna ordenada. En las dependencias se mantiene el orden, porque muestra la anidación.
 - Filtrar: un clic en el pequeño **▾** de un encabezado (o clic derecho en él → **▾ Filtrar …**) muestra todos los valores de la columna con casilla y cantidad. Varias casillas significan «uno de ellos», y los filtros en varias columnas valen todos a la vez. Encima de la lista pone lo que está filtrado; un clic ahí lo quita y **Borrar todos los filtros** lo quita todo. Ctrl + Shift + L lo abre sin ratón.
 - Guardar filtros: **💾 Guardar …** los guarda con un nombre, por ejemplo «Casos Undine abiertos». Los encuentras con clic derecho en un encabezado, en **Filtros guardados**; allí también se pueden renombrar y borrar. En el siguiente inicio no hay nada filtrado. Hay filtros en «Informes», «Versiones del mod», los resultados de la caza de errores y «Errores similares»; para expertos, también en MIDAS, «Localización», «Textos» y los benchmarks.
 - Anchura: si algo no cabe, abajo aparece una barra de desplazamiento (o inclina la rueda del ratón hacia un lado, o Shift + rueda). Entre los encabezados hay líneas finas: arrastrar cambia la anchura y con doble clic se ajusta al contenido, como en Excel. Con clic derecho en un encabezado se ajusta una o todas las anchuras, o se restablecen.

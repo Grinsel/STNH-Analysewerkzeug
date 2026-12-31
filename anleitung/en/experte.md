@@ -238,7 +238,7 @@ In “Reports”, the bar above the table has two more buttons: **🖥 Analyse l
 
 ### Analysing several one after another
 
-- Select drafts, then **🖥 Analyse locally**. The local AI also cross-checks itself, and Claude is never asked. The **Analysis** column then shows:
+- Select drafts, then **🖥 Analyse locally**. The local AI also cross-checks itself, and Claude is never asked. The **State of the check** column then shows:
   - “evidence found”: cause found, cross-check confirmed. “unclear”: not conclusive. “Evidence missing”: no cause found. “Claude”: analysed by Claude, without cross-check. A click on the heading sorts.
   - Those not backed up are already selected at the end. **☁ Analyse with Claude** asks first and states the number. One request goes out per draft.
   - While the window is running, the rest is locked, otherwise what you type would end up in the wrong case. Your open case comes back unchanged afterwards.
@@ -536,7 +536,7 @@ New findings about Stellaris (e.g. what works and what doesn't) are in `regeln.m
 
 ### Tables in detail
 
-- Sorting: a click on a heading sorts ascending (▲), the second descending (▼), the third restores the old order. Shift + click adds another column, e.g. first by “Analysis” (▲1) and within that by “Status” (▲2), at most three. Typing letters jumps to the first matching entry, first in the sorted column. In the dependencies the order stays, as it shows the nesting.
+- Sorting: a click on a heading sorts ascending (▲), the second descending (▼), the third restores the old order. Shift + click adds another column, e.g. first by “State of the check” (▲1) and within that by “Status” (▲2), at most three. Typing letters jumps to the first matching entry, first in the sorted column. In the dependencies the order stays, as it shows the nesting.
 - Filtering: clicking the small **▾** on a heading (or right-clicking it → **▾ Filter …**) shows all values of the column with ticks and counts. Several ticks mean “one of these”, and filters in several columns all apply at once. Above the list you see what is filtered; a click on it removes it, **Clear all filters** removes everything. Ctrl + Shift + L opens this without a mouse.
 - Saving filters: **💾 Save …** stores them under a name, for example “Open Undine cases”. You find them by right-clicking a heading under **Saved filters**, where they can also be renamed and deleted. At the next start nothing is filtered. There are filters in Reports, Mod versions, the bug hunting results and “Similar bugs”, and for experts also in MIDAS, Localisation, Texts and Benchmarks.
 - Width: if something doesn't fit, a scroll bar appears at the bottom (or tilt the mouse wheel sideways, or Shift + mouse wheel). There are thin lines between the headings: dragging changes the width, double-clicking fits it to the content, as in Excel. Right-clicking a heading fits one or all widths or resets them.

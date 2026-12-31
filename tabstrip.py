@@ -2,7 +2,7 @@
 Die Reiter oben im Hauptfenster als eigene Leiste. ttk.Notebook kann einzelne Reiter nicht verschieden breit machen, darum zeigt es hier nur noch die Seiten und führt Buch.
 
   widths  wie breit ist jeder, und wer zeigt nur sein Symbol?
-  Strip   die Leiste. Am rechten Rand eines Reiters zieht man ihn breiter oder schmaler, ein Doppelklick dort stellt ihn zurück
+  Strip   die Leiste, zweimal: oben die Bereiche, darunter die Einträge des offenen (areas.py). Am rechten Rand eines Reiters zieht man ihn breiter oder schmaler, ein Doppelklick dort stellt ihn zurück
 
 Passen nicht alle nebeneinander, zeigen die hinteren zuerst nur noch ihr Symbol, der Name steht dann beim Mauszeiger. Der aktive zeigt immer seinen ganzen Namen. Reicht auch das nicht,
 verschiebt das Mausrad die Reihe. Kein Reiter wird unerreichbar.
@@ -37,6 +37,7 @@ def widths(full: list[int], small: list[int], own: list[int], active: int, room:
 
 
 HINTS = {
+    "Start": "Was möchtest du tun? Und was wartet auf dich?",
     "Fehlersuche": "Beschreibe einen Fehler und such die Stelle dazu in der Mod. Eine KI kann dabei helfen.",
     "Lokalisierung": "Findet fehlende, doppelte und fehlerhafte Texte der Mod.",
     "Log-Fehler": "Zeigt, was das Spiel ins error.log geschrieben hat, sortiert nach Art und Menge.",
@@ -50,14 +51,15 @@ HINTS = {
 
 
 class Strip(flow.Calm, ttk.Frame):
-    def __init__(self, app, book: ttk.Notebook, names: dict):
-        """names: Seite -> fester Name für die Einstellung"""
+    def __init__(self, app, book, names: dict | None = None, style: str = "Strip.TLabel"):
+        """book: ein Notebook, oder was sich so gibt (areas.py). names: Seite -> fester Name für die Einstellung"""
         super().__init__(app, height=1)
-        self.app, self.book, self.names = app, book, {str(p): n for p, n in names.items()}
+        self.app, self.book, self.look = app, book, style
+        self.names = {str(p): n for p, n in (names or {p: p for p in book.tabs()}).items()}
         self.labels: dict[str, ttk.Label] = {}
         self.at, self._drag, self._seen = 0, None, None      # at: so weit ist die Reihe nach links geschoben
         for page in book.tabs():
-            lbl = self.labels[page] = tip(ttk.Label(self, style="Strip.TLabel", anchor="center", takefocus=0), "")
+            lbl = self.labels[page] = tip(ttk.Label(self, style=style, anchor="center", takefocus=0), "")
             for ev, fn in (("<ButtonPress-1>", self._press), ("<B1-Motion>", self._move), ("<ButtonRelease-1>", self._release), ("<Double-Button-1>", self._back), ("<Motion>", self._over), ("<Leave>", self._out),
                            ("<MouseWheel>", self._wheel), ("<Left>", lambda e, p: self._step(-1)), ("<Right>", lambda e, p: self._step(1))):
                 lbl.bind(ev, lambda e, fn=fn, p=page: fn(e, p), add="+")
@@ -76,12 +78,14 @@ class Strip(flow.Calm, ttk.Frame):
 
     def _german(self, page: str) -> str:
         """Name ohne Zeichen davor, wie er im Quelltext steht."""
+        if hasattr(self.book, "german"):
+            return self.book.german(page).strip().partition(" ")[2]
         return next((t for nb, child, t in reversed(lang._tabs) if nb is self.book and str(child) == page), "").strip().partition(" ")[2]
 
     def _measure(self, pages: list[str]) -> tuple[list[int], list[int]]:
         style = ttk.Style(self)
-        font = style.lookup("Strip.TLabel", "font") or "TkDefaultFont"
-        pad = [int(float(str(x))) for x in self.tk.splitlist(style.lookup("Strip.TLabel", "padding") or "0")] or [0]
+        font = style.lookup(self.look, "font") or "TkDefaultFont"
+        pad = [int(float(str(x))) for x in self.tk.splitlist(style.lookup(self.look, "padding") or "0")] or [0]
         room = 2 * pad[0] + round(8 * self.app.scale)        # Rand der Fläche dazu
         return [faces.wide(self, font, self.name(p)) + room for p in pages], [faces.wide(self, font, self.name(p).split(" ")[0]) + room for p in pages]
 
@@ -107,7 +111,7 @@ class Strip(flow.Calm, ttk.Frame):
         total = sum(wide) + gap * (len(wide) - 1)
         self.at = max(0, min(self.at, total - room))
         high = max(l.winfo_reqheight() for l in self.labels.values())
-        x = -self.at
+        starts = [-self.at + sum(wide[:n]) + gap * n for n in range(len(wide))]
         for page, lbl in self.labels.items():
             if page not in pages:
                 lbl.place_forget()
@@ -117,14 +121,13 @@ class Strip(flow.Calm, ttk.Frame):
             text = name.split(" ")[0] if cut else name
             if str(lbl.cget("text")) != text:
                 lbl.tk.call(lbl._w, "configure", "-text", text)      # schon übersetzt
-            plain, hint = name.partition(" ")[2], tr(HINTS.get(self._german(page), ""))
+            plain, hint = name.partition(" ")[2], tr((self.book.hint(page) if hasattr(self.book, "hint") else "") or HINTS.get(self._german(page), ""))
             lbl._tip.text = "\n".join(x for x in (plain if cut else "", hint) if x)
             lbl.state(["selected" if page == now else "!selected"])
             lbl.configure(takefocus=int(page == now))
-            lbl.place(x=x, y=0, width=wide[n], height=high)
-            x += wide[n] + gap
+            lbl.place(x=starts[n], y=0, width=wide[n], height=high)
         self._seen = pages, wide, gap
-        if int(float(str(self.cget("height")))) != high:
+        if self.winfo_pixels(self.cget("height")) != high:
             self.configure(height=high)
 
     def show_active(self) -> None:
@@ -161,17 +164,39 @@ class Strip(flow.Calm, ttk.Frame):
             self._drag = page, e.x_root, e.widget.winfo_width()
         else:
             self._drag = None
+            self._carry = (page, e.x_root) if hasattr(self.book, "move") else None
             self.book.select(page)
             self.labels[page].focus_set()
 
+    def _sort(self, e):
+        """Einen Bereich mit der Maus an eine andere Stelle ziehen."""
+        page, start = self._carry
+        if abs(e.x_root - start) < 12 * self.app.scale or not self._seen:
+            return
+        pages, wide, gap = self._seen
+        x, left = e.x_root - self.winfo_rootx() + self.at, 0
+        to = len(pages)
+        for n, w in enumerate(wide):
+            if x < left + w / 2:
+                to = n
+                break
+            left += w + gap
+        at = pages.index(page)
+        if to not in (at, at + 1):
+            self.book.move(page, pages[to] if to < len(pages) else "")
+            self.layout()
+
     def _move(self, e, page: str):
         if not self._drag:
+            if getattr(self, "_carry", None):
+                self._sort(e)
             return
         page, start, wide = self._drag
         self._keep(page, max(round(20 * self.app.scale), wide + e.x_root - start), save=False)
         self.layout()
 
     def _release(self, e, page: str):
+        self._carry = None
         if self._drag:
             self._drag = None
             self.app.save_cfg()

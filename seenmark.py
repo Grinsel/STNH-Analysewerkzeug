@@ -15,6 +15,7 @@ import threading
 from tkinter import messagebox, ttk
 
 import online
+import pullcase
 import role
 import signin
 from lang import tr
@@ -121,6 +122,6 @@ def bar(app, text: str, hint: str, undo) -> None:
 def show(app, no: int, raw: str) -> None:
     for v in app.repo.links.values():
         if v["no"] == no:
-            v["raw"] = raw
+            v["raw"], v["status"] = raw, pullcase.STATUS.get(raw, "gemeldet")
     app.repo.save()
     app.cases_page.fill()

@@ -12,6 +12,7 @@ import glance  # noqa: E402
 import gui  # noqa: E402
 import look  # noqa: E402
 import precheck  # noqa: E402
+import tables  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 ANALYSIS = "### Ursache\n**Gesichert:** Der Text `ap_x_desc` ruft einen Befehl auf, den es nicht gibt (common/a.txt, Zeile 5). Die Mod ersetzt die Datei. Das ist der dritte Satz.\n### Lösung\n1. Den Block übernehmen.\n```\ncode = 1. Test\n```\n### Dateien\nkeine"
@@ -97,7 +98,7 @@ class InTheTool(AppCase):
         app._load_case(f)
         box = app.glance_box
         self.assertEqual((box.data["level"], box.winfo_manager()), (glance.YELLOW, "pack"))
-        self.assertIn("◐  Gelb: Ursache gefunden, einzelne Punkte sind offen", box.head.cget("text"))
+        self.assertIn("◐  Gelb: Ursache gefunden, einzelnes ist noch zu klären", box.head.cget("text"))
         said = "\n".join(str(w.cget("text")) for w in box.body.winfo_children() if isinstance(w, gui.tk.Label))
         for x in ("Was ist es?", "Was ist die Lösung?", "Was machst du jetzt?", "• Die drei _delayed-Texte sind leer"):
             self.assertIn(x, said)
@@ -115,13 +116,43 @@ class InTheTool(AppCase):
         app.new_case()
         self.assertEqual(box.winfo_manager(), "")
 
+    def test_a_click_says_what_is_missing(self):
+        app, page = self.app, self.app.cases_page
+        f = self.case(verdict="TEILWEISE", analysis="### Ursache\nx", glance={"level": glance.YELLOW}, stages={"done": True, "steps": [{"text": "Welche Karte?", "state": "unklar"}]})
+        app.refresh_cases()
+        page.fill()
+        c = page.shown[f.stem]
+        w = page.missing(c)
+        self.assertTrue(w.lines and w.lines[0].strip("– "))
+        again = page.missing(c)
+        self.assertFalse(w.winfo_exists())
+        again.destroy()
+
+    def test_empty_columns_step_aside(self):
+        app, page = self.app, self.app.cases_page
+        f = self.case(verdict="", analysis="")
+        app.refresh_cases()
+        page.fill()
+        t = page.tree.table
+        self.assertIn("result", t.empty)
+        self.assertNotIn("result", t.shown_cols())
+        self.assertIn("title", t.shown_cols())
+        self.assertEqual(t.hidden, [])                                           # die eigene Auswahl bleibt, wie sie ist
+        cases.write_fields(f, verdict="BESTÄTIGT", analysis="x")
+        app.refresh_cases()
+        page.fill()
+        self.assertIn("result", t.shown_cols())
+        t.renamed = dict(glance.WERE)
+        with mock.patch.object(tables.widetable, "prefs", return_value={"saved": {"alt": {"result": ["◐ Punkte offen"]}}}):
+            self.assertEqual(t.saved(), {"alt": {"result": ["◐ noch zu klären"]}})
+
     def test_same_level_in_the_list(self):
         app, page = self.app, self.app.cases_page
         ids = [self.case(verdict=v, analysis=a).stem for v, a in (("WIDERLEGT", "x"), ("BESTÄTIGT", "x"), ("", ""), (cases.NO_EVIDENCE, ""))]
         app.refresh_cases()
         page.sort_by("result")
         self.assertEqual(list(page.tree.get_children()), [ids[1], ids[3], ids[0], ids[2]])
-        self.assertEqual([page.tree.set(i, "result").strip() for i in ids], ["✗ widerlegt", "✓ bestätigt", "", "? Belege fehlen"])
+        self.assertEqual([page.tree.set(i, "result").strip() for i in ids], ["✗ Ursache falsch", "✓ bestätigt", "", "? Beweis fehlt noch"])
         self.assertEqual([page._light(i) for i in ids], [glance.COLOURS[x][int(app.dark)] if x else "" for x in (glance.RED, glance.GREEN, "", glance.ORANGE)])
 
     def run_ai(self, stop):

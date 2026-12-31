@@ -27,7 +27,7 @@ from tips import tip
 BUTTON = "🔁 Nachgetestet …"
 BY = followup.RETEST
 SEEN = "bestätigt"
-CLOSED = ("behoben", "so gewollt", "Bedienfehler", "abgelehnt")      # hat das Team abgeschlossen. „Geht bei mir“ ändert daran nichts
+CLOSED = cs.CLOSED      # hat das Team abgeschlossen. „Geht bei mir“ ändert daran nichts
 
 
 def clean(v) -> list[dict]:
