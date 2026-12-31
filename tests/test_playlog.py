@@ -64,7 +64,7 @@ class Pieces(unittest.TestCase):
         self.assertEqual(self.valid(g), [("2180.1.1", "2182.6.30"), ("2182.7.1", "2190.1.1")])
         trip, = [p for p in g.pieces if p.trip]
         self.assertEqual(pl.date(trip.start), "2156.4.1")
-        self.assertIn("Abstecher nach 2156", pl.told(g))
+        self.assertEqual(pl.told(g), "2180 bis 2182, Abstecher nach 2156, weiter bis 2190")
 
     def test_a_new_game_in_the_same_session(self):
         a, b = tell(play(((2150, 1), (2150, 4)), "[galaxy_generator.cpp:4569]: Generating World! Specified Seed: 5", ((2150, 1), (2152, 1))))

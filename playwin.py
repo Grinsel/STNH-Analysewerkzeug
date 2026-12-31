@@ -404,11 +404,13 @@ class Window(tk.Toplevel):
             v = tempo.versus(a.tempo, b.tempo, a.about, b.about)
             if not v.rows:
                 return tr("Diese beiden Partien haben keine Spieljahre gemeinsam.")
-            k = round((v.factor - 1) * 100)
+            k, end = round((v.factor - 1) * 100), round((v.late - 1) * 100)
             n, other = len(v.rows), names[1]
             return " ".join((tr(f"{n} gemeinsame Jahre: Kein Unterschied zu „{other}“, der ins Gewicht fällt.") if abs(k) <= 5 else tr(f"{n} gemeinsame Jahre: „{other}“ braucht {k} % länger.") if k > 0 else tr(f"{n} gemeinsame Jahre: „{other}“ braucht {-k} % weniger Zeit."),
-                             tr(f"Achtung: Es unterscheidet sich mehr als eins davon ({', '.join(v.differ)}). Woran es liegt, lässt sich so nicht sagen.") if len(v.differ) > 1 else tr(f"Unterschied: {v.differ[0]}.") if v.differ else ""))
-        out = [tempo.said(m) for m in a.tempo.marks[:4]] or ([tr("Kein Jahr fällt deutlich aus der Reihe.")] if a.tempo.years else [])
+                             tr(f"In den letzten zehn davon sind es {end} % mehr.") if end - k > 10 else tr(f"In den letzten zehn davon sind es {-end} % weniger.") if k - end > 10 else "",
+                             tr(f"Achtung: Es unterscheidet sich mehr als eins davon ({', '.join(v.differ)}). Woran es liegt, lässt sich so nicht sagen.") if len(v.differ) > 1 else tr(f"Unterschied: {v.differ[0]}.") if v.differ else "")).strip()
+        slow = tempo.drift(a.tempo.years)
+        out = [tempo.said(m) for m in a.tempo.marks[:4]] or ([tr(f"Es wird nach und nach langsamer: Ab {slow[0]} dauert ein Jahr mehr als anderthalbmal so lange wie in der schnellsten Zeit, am Ende {num(slow[1])}-mal so lange.")] if slow else []) or ([tr("Kein Jahr fällt deutlich aus der Reihe.")] if a.tempo.years else [])
         if a.tempo.levels and a.tempo.years:
             out.append(tr("Gestrichelt: vermutete Spielgeschwindigkeiten."))
         if (y := [x[1] for x in a.spikes.get("year", [])]) and max(y) >= 3:

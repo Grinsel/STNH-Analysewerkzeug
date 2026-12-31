@@ -17386,5 +17386,17 @@
  "Beide Werte liegen genau auf einer Stufe, vermutlich wurde nur die Geschwindigkeit geändert.": {
   "en": "Both values are exactly on a level, probably only the speed was changed.",
   "fi": "Molemmat arvot ovat täsmälleen tasolla, luultavasti vain nopeutta muutettiin."
+ },
+ "Es wird nach und nach langsamer: Ab {} dauert ein Jahr mehr als anderthalbmal so lange wie in der schnellsten Zeit, am Ende {}-mal so lange.": {
+  "en": "It gets slower bit by bit: from {} on, a year takes more than one and a half times as long as in the fastest time, at the end {} times as long.",
+  "fi": "Peli hidastuu vähitellen: vuodesta {} alkaen vuosi kestää yli puolitoista kertaa niin kauan kuin nopeimpana aikana, lopussa {} kertaa niin kauan."
+ },
+ "In den letzten zehn davon sind es {} % mehr.": {
+  "en": "In the last ten of them it is {} % more.",
+  "fi": "Niistä viimeisten kymmenen aikana {} % enemmän."
+ },
+ "In den letzten zehn davon sind es {} % weniger.": {
+  "en": "In the last ten of them it is {} % less.",
+  "fi": "Niistä viimeisten kymmenen aikana {} % vähemmän."
  }
 }

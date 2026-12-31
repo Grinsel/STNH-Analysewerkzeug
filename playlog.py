@@ -182,6 +182,8 @@ def told(g: Story) -> str:
     for p in runs[1:]:
         if p.trip:
             out.append(tr(f"Abstecher nach {show(p.start)}"))
+        elif runs[runs.index(p) - 1].trip:                   # wieder da, wo es vor dem Abstecher war
+            out.append(tr(f"weiter bis {show(p.end)}"))
         elif p.why == GAP:
             out.append(tr(f"Lücke, dann {show(p.start)} bis {show(p.end)}"))
         elif p.why == BACK:
