@@ -404,6 +404,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G315 | MCP-Zugang: Links bleiben ganz, das Protokoll nennt nur echte Fehler | 1.309.1 |
 | G316 | Fehlender Mod- oder Spielordner wird nicht mehr zu einem Punkt | 1.309.2 |
 | G317 | „Status ändern“ im Rechtsklick-Menü von „Meldungen“: ein Klick, gleich ins Berichte-Repo, bei allen anderen mit 🌐 zu sehen (Wunsch von Grinsel) | 1.310.0 |
+| G318 | „Mod: …“ nur noch auf dem Text anklickbar | 1.310.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -139,7 +139,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.310.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.310.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1191,7 +1191,7 @@ class App(tk.Tk):
         self.lbl_mod = ttk.Label(top, cursor="hand2")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
         self.lbl_mod.bind("<Button-1>", lambda e: self.show_settings("folders"))
         self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
-        self.lbl_mod.pack(side="left", fill="x", expand=True)
+        self.lbl_mod.pack(side="left")                       # nur so breit wie sein Text: Daneben tut ein Klick nichts
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
         self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", style="Stop.TButton", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
@@ -2187,7 +2187,7 @@ class App(tk.Tk):
             self.btn_cancel.pack_forget()
             self.btn_side.pack_forget()
             self.progress.pack_forget()
-            self.lbl_mod.pack(side="left", fill="x", expand=True)
+            self.lbl_mod.pack(side="left")                       # nur so breit wie sein Text: Daneben tut ein Klick nichts
         if msg:
             self.var_info.set(msg)
 
