@@ -88,12 +88,18 @@ class Book:
         return list(best.values())
 
 
+def local(model: str) -> bool:
+    """Ein Modell auf dem eigenen PC. Seit Version 1.287 sucht nur noch Claude nach Verdachtsfällen, seitdem sagen seine alten Funde nichts mehr über MIDAS."""
+    return model not in (OWN, CERTAIN) and model not in {a.name for a in ais.table().values()}
+
+
 @dataclass
 class Rate:
     yes: int = 0
     no: int = 0
     unclear: int = 0
     left: int = 0                                # wartet auf ein Urteil
+    old: int = 0                                 # Urteile zu Funden einer lokalen KI, sie zählen in keiner Quote
 
     @property
     def judged(self) -> int:
@@ -104,7 +110,9 @@ class Rate:
         return f"{100 * self.yes / self.judged:.0f} %" if self.judged >= ENOUGH else ""
 
     def text(self, model: str) -> str:
-        who = "Ohne KI gefundene Verdachtsfälle" if model == OWN else model if model in {a.name for a in ais.table().values()} else f"Lokale KI, {model or '?'}"
+        if local(model):
+            return f"Lokale KI, {model or '?'}: Nach Verdachtsfällen sucht sie nicht mehr. {self.old} frühere Urteile bleiben gespeichert, zählen aber nicht mit."
+        who = "Ohne KI gefundene Verdachtsfälle" if model == OWN else model
         return (f"{who}: {self.yes} von {self.judged} geprüften Funden bestätigt" + (f" ({self.percent})" if self.percent else "") + f", {self.no} widerlegt"
                 + (f", {self.unclear} unklar" if self.unclear else "") + ".")
 
@@ -120,7 +128,8 @@ def rates(book: Book, edition: str, area: str, now: list[Find]) -> dict[tuple[st
     known = set()
     for r in book.valid(edition, area):
         known.add((r.get("kind"), r.get("cause"), r.get("mark", "")))
-        count(str(r.get("model") or ""), str(r.get("kind")), {YES: "yes", NO: "no", OPEN: "unclear"}[r["says"]])
+        model = str(r.get("model") or "")
+        count(model, str(r.get("kind")), "old" if local(model) else {YES: "yes", NO: "no", OPEN: "unclear"}[r["says"]])
     for f in now:
         if (f.kind, f.cause, f.mark) not in known:
             count(f.model, f.kind, "left")

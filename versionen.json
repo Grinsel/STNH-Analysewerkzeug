@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.307.1",
+  "datum": "31.12.2026",
+  "de": [
+   "MIDAS: Alte Funde der lokalen KI zählen nicht mehr in der Trefferquote, denn nach Verdachtsfällen sucht nur noch Claude. Deine Urteile dazu bleiben gespeichert."
+  ],
+  "en": [
+   "MIDAS: old findings of the local AI no longer count in the hit rate, because only Claude still searches for suspects. Your verdicts on them stay saved."
+  ],
+  "fi": [
+   "MIDAS: paikallisen tekoälyn vanhat löydöt eivät enää laske osumatarkkuuteen, koska vain Claude etsii epäilyjä. Arviosi niistä säilyvät tallessa."
+  ]
+ },
+ {
   "version": "1.307.0",
   "datum": "31.12.2026",
   "de": [

@@ -32,13 +32,22 @@ class Rules(unittest.TestCase):
 
     def test_the_numbers_from_the_civics(self):
         for n in range(21):
-            self.book.add(F(f"c{n}", "Text" if n % 2 else "Wirkung"), v.CLAUDE, v.YES if n < 13 else v.NO, "x")
-        got = v.rates(v.Book(self.file), "beta", "civics", [F(f"c{n}") for n in range(20, 31)] + [F("t", model=v.OWN)])
-        self.assertEqual(got["qwen", ""].text("qwen"), "Lokale KI, qwen: 13 von 21 geprüften Funden bestätigt (62 %), 8 widerlegt.")
-        self.assertEqual(got["qwen", ""].left, 11)
-        self.assertEqual(sum(r.judged for (m, kind), r in got.items() if m == "qwen" and kind), 21)
+            self.book.add(F(f"c{n}", "Text" if n % 2 else "Wirkung", model="Claude"), v.CLAUDE, v.YES if n < 13 else v.NO, "x")
+        got = v.rates(v.Book(self.file), "beta", "civics", [F(f"c{n}", model="Claude") for n in range(20, 31)] + [F("t", model=v.OWN)])
+        self.assertEqual(got["Claude", ""].text("Claude"), "Claude: 13 von 21 geprüften Funden bestätigt (62 %), 8 widerlegt.")
+        self.assertEqual(got["Claude", ""].left, 11)
+        self.assertEqual(sum(r.judged for (m, kind), r in got.items() if m == "Claude" and kind), 21)
         self.assertEqual((got[v.OWN, ""].judged, got[v.OWN, ""].left), (0, 1))                 # ohne KI zählt eigens
         self.assertEqual(v.rates(self.book, "public", "civics", []), {})
+
+    def test_old_finds_of_a_local_ai_do_not_count(self):
+        for n in range(30):
+            self.book.add(F(f"a{n}", model="qwen3.8:27b"), v.CLAUDE, v.NO, "x")
+        self.book.add(F("b", model="Claude"), v.CLAUDE, v.YES, "x")
+        got = v.rates(v.Book(self.file), "beta", "civics", [])
+        self.assertEqual((got["qwen3.8:27b", ""].judged, got["qwen3.8:27b", ""].old, got["Claude", ""].judged), (0, 30, 1))
+        self.assertIn("30 frühere Urteile", got["qwen3.8:27b", ""].text("qwen3.8:27b"))
+        self.assertEqual(len(v.Book(self.file).rows), 31)                                      # gelöscht wird keins
 
     def test_percent_only_with_enough(self):
         self.assertEqual((v.Rate(10, 9).percent, v.Rate(10, 10).percent, v.Rate(10, 9, 5).percent), ("", "50 %", ""))      # „unklar“ zählt für keine Seite
@@ -163,7 +172,7 @@ class InMidas(test_sweep.InTheTool):
             self.wait()
         doubt = [i for i, g in win.rows.items() if g.level == sweep.MAYBE and not g.own]
         self.assertGreater(len(doubt), 1)
-        self.assertIn("0 von 0 geprüften", win.var_rate.get())
+        self.assertIn(" 0 frühere Urteile", win.var_rate.get())                                 # Funde einer lokalen KI
         win.tree.selection_set(doubt[0])
         app.update()
         box = sweep.Judge(win)
@@ -171,7 +180,7 @@ class InMidas(test_sweep.InTheTool):
         box.var.set("widerlegt")
         box.why.set("steht so im Grundspiel")
         box.save()
-        self.assertIn("0 von 1 geprüften Funden bestätigt, 1 widerlegt", win.var_rate.get())
+        self.assertIn(" 1 frühere Urteile", win.var_rate.get())
         win.tree.selection_set(doubt[0])
         app.update()
         self.assertEqual(str(win.btn_make.cget("state")), "disabled")                          # Widerlegtes wird kein Entwurf
@@ -186,9 +195,9 @@ class InMidas(test_sweep.InTheTool):
         cases.write_fields(case.file, status="abgelehnt")
         app.refresh_cases()
         win.regroup()
-        self.assertIn("0 von 2", win.var_rate.get())                                           # die Entwickler gelten vor Claude
+        self.assertIn(" 2 frühere Urteile", win.var_rate.get())                                           # die Entwickler gelten vor Claude
         win.load()
-        self.assertIn("0 von 2", win.var_rate.get())
+        self.assertIn(" 2 frühere Urteile", win.var_rate.get())
         sweep.Rates(win).destroy()
 
 

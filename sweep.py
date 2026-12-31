@@ -1213,10 +1213,11 @@ class Rates(tk.Toplevel):
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
         app._wrapped(ttk.Label(f, text="Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. "
-                                       "Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.", style="Muted.TLabel")).pack(fill="x", pady=(0, 8))
+                                       "Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude. Frühere Funde einer lokalen KI zählen nicht mit.", style="Muted.TLabel")).pack(fill="x", pady=(0, 8))
         ttk.Button(f, text="Schließen", command=self.destroy).pack(side="bottom", anchor="e", pady=(10, 0))
         self.tree = app._tree(f, [("model", "Modell", 190, False), ("kind", "Art", 190, True), ("yes", "bestätigt", 80, False), ("no", "widerlegt", 80, False), ("unclear", "unklar", 70, False), ("left", "ohne Urteil", 90, False), ("rate", "Quote", 70, False)], name="rates")
         got = win.rates() | verdicts.stages(win.book, win.edition, win.area_id)
+        got = {k: r for k, r in got.items() if not r.old and not (verdicts.local(k[0]) and k[0] not in cards.LOCAL.values())}
         for (model, kind), r in sorted(got.items(), key=lambda x: (x[0][0] == verdicts.OWN, x[0][0], x[0][1] != "", x[0][1])):
             self.tree.insert("", "end", values=(tr(model) if model == verdicts.OWN or model in cards.LOCAL.values() else model or "?", tr(kind) if kind else tr("alle zusammen"), r.yes, r.no, r.unclear, r.left, r.percent or "–"))
         self.bind("<Escape>", lambda e: self.destroy())

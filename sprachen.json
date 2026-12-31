@@ -9759,10 +9759,6 @@
   "en": "Why? One sentence is enough.",
   "fi": "Miksi? Yksi lause riittää."
  },
- "Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude.": {
-  "en": "The rate says how many findings are right. How many bugs the AI misses is only shown by the benchmarks. A verdict by Claude, a test in the game or an answer from the developers counts as checked. If they disagree, the developers come before the test and the test before Claude.",
-  "fi": "Osuus kertoo, kuinka moni löydös pitää paikkansa. Vain vertailutestit kertovat, kuinka monta virhettä tekoäly jättää huomaamatta. Tarkistetuksi lasketaan Clauden arvio, testi pelissä tai kehittäjien vastaus. Jos ne ovat ristiriidassa, kehittäjät menevät testin edelle ja testi Clauden edelle."
- },
  "Quote": {
   "en": "Rate",
   "fi": "Osuus"
@@ -11346,14 +11342,6 @@
  "ohne Urteil": {
   "en": "no verdict",
   "fi": "ei arviota"
- },
- "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
-  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted.",
-  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu."
- },
- "Lokale KI, {}: {} von {} geprüften Funden bestätigt, {} widerlegt, {} unklar.": {
-  "en": "Local AI, {}: {} of {} checked findings confirmed, {} refuted, {} unclear.",
-  "fi": "Paikallinen tekoäly, {}: {}/{} tarkistetuista löydöistä vahvistettu, {} kumottu, {} epäselvää."
  },
  "Ohne KI gefundene Verdachtsfälle: {} von {} geprüften Funden bestätigt, {} widerlegt.": {
   "en": "Suspicions found without AI: {} of {} checked findings confirmed, {} refuted.",
@@ -17470,5 +17458,13 @@
  "Stellt den Bericht im Berichte-Repo wieder auf „Offen“.": {
   "en": "Sets the report in the report repo back to “Open”.",
   "fi": "Palauttaa raportin tilaksi raporttirepossa ”Avoin”."
+ },
+ "Die Quote sagt, wie viele Funde stimmen. Wie viele Fehler die KI übersieht, sagen nur die Benchmarks. Als geprüft zählt ein Urteil von Claude, ein Test im Spiel oder eine Antwort der Entwickler. Widersprechen sie sich, gelten die Entwickler vor dem Test und der Test vor Claude. Frühere Funde einer lokalen KI zählen nicht mit.": {
+  "en": "The rate says how many findings are right. How many bugs the AI misses is only shown by the benchmarks. A verdict by Claude, a test in the game or an answer from the developers counts as checked. If they disagree, the developers come before the test and the test before Claude. Earlier findings of a local AI do not count.",
+  "fi": "Osuus kertoo, kuinka moni löydös pitää paikkansa. Vain vertailutestit kertovat, kuinka monta virhettä tekoäly jättää huomaamatta. Tarkistetuksi lasketaan Clauden arvio, testi pelissä tai kehittäjien vastaus. Jos ne ovat ristiriidassa, kehittäjät menevät testin edelle ja testi Clauden edelle. Paikallisen tekoälyn aiemmat löydöt eivät laske mukaan."
+ },
+ "Lokale KI, {}: Nach Verdachtsfällen sucht sie nicht mehr. {} frühere Urteile bleiben gespeichert, zählen aber nicht mit.": {
+  "en": "Local AI, {}: it no longer searches for suspects. {} earlier verdicts stay saved but do not count.",
+  "fi": "Paikallinen tekoäly, {}: se ei enää etsi epäilyjä. {} aiempaa arviota säilyy tallessa, mutta ei laske mukaan."
  }
 }
