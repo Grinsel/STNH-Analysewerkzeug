@@ -214,6 +214,12 @@ class Wrap(Calm):
             return min(want, 2 * self.least)
         return want
 
+    def natural(self) -> int:
+        """So breit ist die Reihe, wenn alles nebeneinander steht."""
+        pad = [int(str(x)) for x in self.row.tk.splitlist(self.row.cget("padding"))] or [0]
+        sides_ = pad[0] + (pad[2] if len(pad) > 2 else pad[0])
+        return sides_ + sum(w.winfo_reqwidth() + sum(self._pads(i)) for w, i in self.items or [(w, w.pack_info()) for w in self.row.pack_slaves()])
+
     def pack_again(self) -> None:
         """Zurück zur gewöhnlichen Reihe, z. B. bevor sich ihr Inhalt ändert."""
         items, self.items = self.items, []

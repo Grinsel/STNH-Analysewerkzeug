@@ -22,8 +22,10 @@ from tkinter import ttk
 import bars
 import brand
 import faces
+import flow
 import touch
 import glance
+import tips
 
 # --------------------------------------------------------------------------
 # Farben und Formen
@@ -475,14 +477,24 @@ STARS = ((.03, .2, 1), (.075, .9, 1), (.197, .22, 1), (.237, .1, 1), (.316, .07,
          (.61, .74, 1), (.652, .7, 2), (.71, .12, 1), (.722, .28, 1), (.781, .5, 2), (.828, .67, 1), (.85, .6, 1), (.877, .07, 2), (.935, .1, 1), (.972, .8, 1))
 
 
+BIG, SMALL = ("Segoe UI", 14, "bold"), ("Segoe UI", 9)      # die Schriften im Kopf
+
+
 class Header(tk.Canvas):
-    """Name, Mod-Version und Spielversion auf Nachtblau. Nur bei „Eckig“ und „Rund“."""
-    HIGH = 40
+    """Name, Mod-Version und Spielversion auf Nachtblau, daneben der Mod-Ordner, rechts die Bedienelemente. Nur bei „Eckig“ und „Rund“."""
+    HIGH, LEAST = 40, 190                        # LEAST: so viel Platz bekommt der Mod-Ordner wenigstens, ehe er umbricht
 
     def __init__(self, app):
         super().__init__(app, highlightthickness=0, borderwidth=0, bg=SKY[0], height=round(self.HIGH * app.scale))
-        self.app, self.line, self.row, self.left = app, "", None, 0      # left: Hier endet der Name, daneben beginnen die Bedienelemente
-        self.bind("<Configure>", lambda e: (self.draw(), self.place_row()))
+        self.app, self.line, self.row = app, "", None
+        self.left = self.end = 0                             # Hier endet der Name, und hier beginnen die Bedienelemente. Dazwischen liegt der Himmel
+        self.busy = False                                    # solange etwas läuft, reicht die Zeile mit „Abbrechen“ bis an den Namen
+        self._job, self._drawn, self._known, self._tall = None, None, set(), 0
+        self.bind("<Configure>", lambda e: self.place_row())
+        self.tag_bind("mod", "<Button-1>", lambda e: app.show_settings("folders"))      # nur der Text, daneben tut ein Klick nichts
+        self.tag_bind("mod", "<Enter>", lambda e: self.configure(cursor="hand2"))
+        self.tag_bind("mod", "<Leave>", lambda e: self.configure(cursor=""))
+        tips.ItemTip(self, "mod", lambda: app.tip_mod.text)
 
     def ink(self, warn: bool = False) -> str:
         """Schriftfarbe für das, was auf dem Kopf liegt. Auf dem Nachtblau ist sie in jeder Farbe dieselbe."""
@@ -491,32 +503,77 @@ class Header(tk.Canvas):
     def hold(self, row: tk.Misc):
         """Die Bedienelemente rechts vom Namen. „Klassisch“ hat keinen Kopf, dort sind sie eine gewöhnliche Zeile."""
         self.row = row
+        self.seat()
         if self.app.look.modern:
             row.pack_forget()
             if not self.find_withtag("row"):
                 self.create_window(0, 0, window=row, anchor="nw", tags="row")
-                row.bind("<Configure>", lambda e: self.after_idle(self.place_row), add="+")
+                row.bind("<Configure>", self.later, add="+")
             self.place_row()
         else:
             self.delete("row")
             others = [w for w in self.app.pack_slaves() if w is not row]
             row.pack(side="top", fill="x", **({"before": others[0]} if others else {}))
 
+    def seat(self, busy: bool | None = None):
+        """Der Mod-Ordner: auf dem Kopf gezeichnet, damit Verlauf und Sterne um ihn herum zu sehen sind. Bei „Klassisch“ ein Feld in der Zeile."""
+        self.busy = self.busy if busy is None else busy
+        w = self.app.lbl_mod
+        want = not self.busy and not self.app.look.modern
+        if want != bool(w.winfo_manager()):
+            flow.free(self.app.top_row)
+            w.pack(side="left") if want else w.pack_forget()      # nur so breit wie sein Text
+        self.place_row()
+
+    def later(self, _=None):
+        if self._job is None:
+            self._job = self.after_idle(self.place_row)
+
     def place_row(self):
-        if self.row is None or not self.winfo_exists() or not self.find_withtag("row"):
+        self._job = None
+        if not self.winfo_exists() or not self.app.look.modern:
             return
         s, wide = self.app.scale, self.winfo_width()
-        high = max(round(self.HIGH * s), self.row.winfo_reqheight())
-        self.coords("row", self.left, 0)
-        self.itemconfigure("row", width=max(1, wide - self.left), height=high)
+        self._measure()
+        self.end, high = wide, round(self.HIGH * s)
+        text = "" if self.busy or self.row is None else str(self.app.lbl_mod.cget("text"))
+        if self.row is not None and self.find_withtag("row"):
+            for w in self.row.winfo_children():              # andere Sprache oder Rolle: Die Knöpfe werden breiter oder schmaler
+                if w not in self._known:
+                    self._known.add(w)
+                    w.bind("<Configure>", self.later, add="+")
+            need = min(self._wide(text), round(self.LEAST * s)) + round(12 * s) if text else 0
+            room = wide - self.left - need
+            self.end = self.left if self.busy else wide - max(1, min(room, self.row.wrap.natural()))
+            high = max(high, self.row.winfo_reqheight())
+            self.coords("row", self.end, 0)
+            self.itemconfigure("row", width=max(1, wide - self.end))
+        ink = str(self.app.lbl_mod.cget("foreground")) if text else ""
+        if (now := (wide, high, self.left, self.end, text, ink, self.line, s)) != self._drawn:
+            self._drawn = now
+            self.draw()
+        if text and (box := self.bbox("mod")):               # eine lange Warnung bricht um
+            high = max(high, box[3] - box[1] + round(4 * s))
+        if self.find_withtag("row"):
+            self.itemconfigure("row", height=high)
         if self.winfo_pixels(self.cget("height")) != high:
-            self.configure(height=high)
+            self.configure(height=high)                      # das meldet sich wieder als <Configure>
+        elif self.winfo_height() != self._tall:
+            self.draw()
+
+    def _wide(self, text: str) -> int:
+        return max(faces.wide(self, SMALL, x) for x in text.split("\n"))
+
+    def _measure(self):
+        """Wo der Name beginnt und wo er endet."""
+        s = self.app.scale
+        self._img = brand.small(self.app, brand.chosen(self.app.cfg), round(32 * s))
+        self._name = round(12 * s) + (self._img.width() if self._img else 0)
+        self.left = self._name + max(faces.wide(self, BIG, brand.DOTTED), faces.wide(self, SMALL, self.line)) + round(12 * s)
 
     def show(self, line: str = ""):
         """An die oberste Stelle, oder weg."""
-        if line and line != self.line:
-            self.line = line
-            self.draw()
+        self.line = line or self.line
         on = self.app.look.modern
         if on and not self.winfo_manager():
             others = self.app.pack_slaves()
@@ -525,28 +582,34 @@ class Header(tk.Canvas):
             self.pack_forget()
         if self.row is not None:                             # nach einem Wechsel der Form liegt er auf dem Kopf oder ist wieder eine eigene Zeile
             self.hold(self.row)
+        else:
+            self.place_row()
 
     def draw(self):
         s, wide, high = self.app.scale, self.winfo_width(), self.winfo_height()
+        self._tall = high
+        self._measure()
+        self.configure(cursor="")
         for i in self.find_all():
             if "row" not in self.gettags(i):
                 self.delete(i)
-        left = round(12 * s)
-        img = brand.small(self.app, brand.chosen(self.app.cfg), round(32 * s))
-        if img:
-            left = round(12 * s) + img.width()
-        big, small = ("Segoe UI", 14, "bold"), ("Segoe UI", 9)
-        self.left = left + max(faces.wide(self, big, brand.DOTTED), faces.wide(self, small, self.line)) + round(12 * s)
-        end = self.left if self.row is not None else wide    # hinter den Bedienelementen ist die Fläche einfarbig, bis dorthin läuft der Verlauf
+        end = self.end if self.row is not None else wide     # hinter den Bedienelementen ist die Fläche einfarbig, sonst sähe man die Ecken der Knöpfe
         a, b, n = rgb(SKY[0]), rgb(SKY[1]), 96
         for k in range(n):
             self.create_rectangle(end * k // n, 0, end * (k + 1) // n + 1, high, outline="", fill="#%02x%02x%02x" % mix(a, b, k / (n - 1)))
         self.create_rectangle(end, 0, wide, high, outline="", fill=SKY[1])
-        for x, y, size in STARS:
+        if self._img:
+            self.create_image(round(6 * s), high // 2, image=self._img, anchor="w")
+        self.create_text(self._name, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=BIG)
+        self.create_text(self._name, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=SMALL)
+        box = None
+        if self.row is not None and not self.busy:
+            self.create_text(self.left, high // 2, text=self.app.lbl_mod.cget("text"), anchor="w", fill=str(self.app.lbl_mod.cget("foreground")) or self.ink(), font=SMALL,
+                             width=max(1, end - self.left - round(8 * s)), tags="mod")
+            box = self.bbox("mod")
+        gap = round(3 * s)
+        for x, y, size in STARS:                             # verteilt über das freie Stück zwischen Name und Bedienelementen, nie hinter Schrift
             r = max(1, round(size * s * .6))
-            if x * wide < end:                               # sonst drängten sie sich alle hinter dem Namen
-                self.create_oval(x * wide, y * high, x * wide + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
-        if img:
-            self.create_image(round(6 * s), high // 2, image=img, anchor="w")
-        self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=big)
-        self.create_text(left, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=small)
+            x, y = self.left + x * (end - self.left), y * high
+            if x + r < end and not (box and box[0] - gap < x + r and x < box[2] + gap and box[1] - gap < y + r and y < box[3] + gap):
+                self.create_oval(x, y, x + r, y + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4", tags="star")

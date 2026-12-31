@@ -144,7 +144,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.319.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.319.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1194,7 +1194,6 @@ class App(tk.Tk):
         self.lbl_mod = ttk.Label(top, cursor="hand2", style="Sky.TLabel")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
         self.lbl_mod.bind("<Button-1>", lambda e: self.show_settings("folders"))
         self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
-        self.lbl_mod.pack(side="left")                       # nur so breit wie sein Text: Daneben tut ein Klick nichts
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
         self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", style="Stop.TButton", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
@@ -2128,10 +2127,12 @@ class App(tk.Tk):
             hint = self.misfit()
             self.lbl_mod.configure(text="\n".join([tr("Öffentliche Fassung")] + ([tr(hint)] if hint else [])),
                                    foreground=self.header.ink(bool(hint)))
+            self.header.place_row()
             return
         self.tip_mod.text = path
         self.lbl_mod.configure(text=f"Mod: {Path(path).name}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
                                foreground=self.header.ink(not ok))
+        self.header.place_row()
 
     # ======================================================================
     # Hintergrundarbeit
@@ -2304,7 +2305,7 @@ class App(tk.Tk):
             self._cancel = False
             flow.free(self.top_row)
             if hasattr(self, "main"):
-                self.lbl_mod.pack_forget()                   # der Platz links gehört dann „Abbrechen“
+                self.header.seat(busy=True)                  # der Platz links gehört dann „Abbrechen“
                 self.btn_cancel.pack(side="left")
                 if side:
                     self.btn_side.pack(side="left", padx=(int(6 * self.scale), 0))
@@ -2318,7 +2319,7 @@ class App(tk.Tk):
             self.btn_cancel.pack_forget()
             self.btn_side.pack_forget()
             self.progress.pack_forget()
-            self.lbl_mod.pack(side="left")                       # nur so breit wie sein Text: Daneben tut ein Klick nichts
+            self.header.seat(busy=False)
         if msg:
             self.var_info.set(msg)
 

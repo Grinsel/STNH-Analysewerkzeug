@@ -77,10 +77,61 @@ class InTheTool(AppCase):
             app.set_theme(form=form)
             for _ in range(6):
                 app.update()
-            for w in (app.ent_find, app.btn_role, app.gears[0], app.lbl_mod):
+            if form == look.CLASSIC:
+                self.assertTrue(app.lbl_mod.winfo_ismapped())
+            else:
+                self.assertFalse(app.lbl_mod.winfo_ismapped())                                  # er ist auf dem Kopf gezeichnet
+                self.assertEqual(app.header.itemcget("mod", "text"), app.lbl_mod.cget("text"))
+                self.assertLessEqual(app.header.bbox("mod")[2], app.header.end)
+            for w in (app.ent_find, app.btn_role, app.gears[0]):
                 self.assertTrue(w.winfo_ismapped(), (form, w))
                 self.assertLessEqual(w.winfo_rootx() + w.winfo_width(), app.winfo_rootx() + app.winfo_width() + 1, (form, w))
             self.assertLess(app.area_bar.winfo_y(), 80 * app.scale, form)
+
+    def test_stars_and_gradient_reach_the_search(self):
+        app, h = self.app, self.app.header
+        app.set_mode("experte")
+        app.set_theme("starnight", look.ROUND)
+        app.deiconify()
+        app.var_mod.set(self.mods["beta"])
+        for size in ("1500x860", "1000x680"):
+            app.geometry(size)
+            for _ in range(8):
+                app.update()
+            free = [h.left, h.end]
+            self.assertGreater(free[1] - free[0], 100 * app.scale, size)
+            self.assertAlmostEqual(app.ent_find.winfo_rootx() - h.winfo_rootx(), h.end, delta=30 * app.scale)
+            stars, text = [h.bbox(i) for i in h.find_withtag("star")], h.bbox("mod")
+            self.assertGreaterEqual(len(stars), 8, size)
+            self.assertTrue(all(free[0] - 2 <= x0 and x1 <= free[1] + 2 for x0, _, x1, _ in stars), (size, stars))
+            self.assertFalse([b for b in stars if b[0] < text[2] and b[2] > text[0] and b[1] < text[3] and b[3] > text[1]], size)       # nie hinter Schrift
+            shades = {h.itemcget(i, "fill") for i in h.find_all() if h.type(i) == "rectangle" and free[0] < h.coords(i)[0] < free[1]}
+            self.assertGreater(len(shades), 20, size)
+
+    def test_only_the_name_of_the_mod_is_a_link(self):
+        app, h = self.app, self.app.header
+        app.set_theme("starnight", look.ROUND)
+        app.deiconify()
+        for _ in range(8):
+            app.update()
+        x0, y0, x1, y1 = h.bbox("mod")
+        with mock.patch.object(app, "show_settings") as opened:
+            for x, want in ((min(x1 + 25, h.end - 3), 0), ((x0 + x1) // 2, 1)):
+                h.event_generate("<Motion>", x=x, y=(y0 + y1) // 2)
+                h.event_generate("<Button-1>", x=x, y=(y0 + y1) // 2)
+                app.update()
+                self.assertEqual(opened.call_count, want, x)
+
+    def test_while_something_runs_the_stop_button_takes_the_place(self):
+        app, h = self.app, self.app.header
+        app.set_theme("starnight", look.ROUND)
+        app.deiconify()
+        app._set_busy(True, "Läuft")
+        app.update()
+        self.assertFalse(h.find_withtag("mod"))
+        app._set_busy(False)
+        app.update()
+        self.assertTrue(h.find_withtag("mod"))
 
     def test_role_and_level(self):
         app = self.app

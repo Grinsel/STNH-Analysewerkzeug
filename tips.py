@@ -112,6 +112,23 @@ class CellTip(HeadTip):
             self._wait()
 
 
+class ItemTip(HeadTip):
+    """Erklärung zu etwas Gezeichnetem auf einer Zeichenfläche. text() -> Hinweis oder leer"""
+
+    def __init__(self, canvas: tk.Canvas, tag: str, text):
+        self.widget, self.of, self.text, self.win, self._job = canvas, text, "", None, None
+        canvas.tag_bind(tag, "<Enter>", self._over, add="+")
+        for ev in ("<Leave>", "<ButtonPress>"):
+            canvas.tag_bind(tag, ev, self.hide, add="+")
+        for ev in ("<Leave>", "<Destroy>", "<Unmap>"):
+            canvas.bind(ev, self.hide, add="+")
+
+    def _over(self, _=None):
+        self.text = self.of()
+        if self.text:
+            self._wait()
+
+
 def tip(widget, text: str):
     """Erklärung anhängen. Gibt den Knopf zurück, damit .pack() oder .grid() gleich folgen kann."""
     if isinstance(getattr(widget, "_tip", None), Tip):

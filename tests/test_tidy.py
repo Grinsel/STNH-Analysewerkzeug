@@ -462,7 +462,7 @@ class InTheTool(AppCase):
             app._set_busy(False)
             app.update()
             self.assertFalse(app.btn_cancel.winfo_ismapped())
-            self.assertTrue(app.lbl_mod.winfo_ismapped())
+            self.assertTrue(app.lbl_mod.winfo_ismapped() or app.header.find_withtag("mod"))
 
     def test_bar_for_selected_rows_does_not_move_the_table(self):
         app, page = self.app, self.app.cases_page

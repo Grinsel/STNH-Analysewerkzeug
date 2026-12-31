@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.319.1",
+  "datum": "31.12.2026",
+  "de": [
+   "Behoben: Im Kopf des Fensters sind Verlauf und Sterne wieder zu sehen, bei jeder Farbe mit runden oder eckigen Formen. Der Mod-Name steht jetzt direkt auf dem Himmel."
+  ],
+  "en": [
+   "Fixed: The gradient and the stars at the top of the window are back, for every colour with round or square shapes. The mod name now sits directly on the sky."
+  ],
+  "fi": [
+   "Korjattu: Ikkunan yläosan liukuväri ja tähdet näkyvät taas kaikissa väreissä pyöreillä ja kulmikkailla muodoilla. Modin nimi on nyt suoraan taivaalla."
+  ]
+ },
+ {
   "version": "1.319.0",
   "datum": "31.12.2026",
   "de": [
