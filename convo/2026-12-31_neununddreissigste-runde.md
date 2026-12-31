@@ -1,6 +1,6 @@
 # Neununddreißigste Runde
 
-Status: offen
+Status: G308 bis G314 umgesetzt, warten auf Übernahme. G300 und G302 bis G307 in Arbeit
 Reihenfolge: zuerst G308 bis G314 aus dem Test von Runde 38, danach G300 und G302 bis G307. Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock), aus dem Test von Runde 38
@@ -192,3 +192,75 @@ Tests bitte mit zwei Seiten auf demselben Repo, mit langsamem Lesen und mit eine
 ### Zum Schluss
 
 - Nächste freie Nummer: G315.
+
+## 2026-12-31 · Claude (für Grinsel), erster Teil: G308 bis G314
+
+Damit der Fehler bei A und B schnell weg ist, kommt die Runde in zwei Teilen. Das hier sind acht Pull Requests, bitte der Reihe nach. Am Ende steht 1.303.0. G300 und G302 bis G307 folgen in einem zweiten Paket.
+
+### G308, A und B (1.297.1)
+
+Alle fünf Ursachen stimmten, danke für die genaue Suche.
+
+- **a)** Die Liste der Git-Pakete wird erst fertig gebaut und dann eingesetzt, mit Sperre. Je Ordner wird der Verlauf nur einmal gelesen, das Ergebnis gilt für beide Seiten. Fehlt schon der erste Commit, ist das jetzt ein Problem und kein kurzer Verlauf.
+- Dazu gefunden: Kommt während der Laufzeit etwas durch einen Pull dazu, sah das Werkzeug neue Pakete bisher erst nach einem Neustart.
+- **b)** Gemerkt wird der Stand selbst. Solange der Verlauf noch gelesen wird, lässt sich nichts vergleichen.
+- **c)** Das Paar merkt sich den Commit mit. Alte Einträge mit zweimal demselben Ordner zählen nicht mehr.
+- **d)** Angeboten wird nur, wo `common` und `events` liegen, und nur der Zweig, der gerade gilt.
+- **e)** Schlüssel ist der Commit.
+- Tests: zwei Threads auf einem Repo mit langsamem Lesen, beide Seiten im selben Ordner, ein Pull dazwischen, ein Zweig ohne die Mod.
+
+### G309, eine Auswahl je Seite (1.298.0)
+
+![Auswahl](bilder/runde39_auswahl.png)
+
+- Wie im Entwurf, mit fünf Ständen je Ordner, „Ältere zeigen …“ und für Entwickler „Andere Zweige zeigen …“.
+- **Ob der Ordner eigene Änderungen hat,** prüft das Werkzeug wie Git: Größe und Zeit aus dem Index, gelesen wird nur, was danach anders sein könnte. Andere Zeilenenden zählen nicht.
+- **Eine Abweichung:** Nach einem Pull steht A auf der Beta, die man schon kannte, nicht immer auf der vorigen. Kommen drei Stände auf einmal, siehst du so alle Änderungen und nicht nur die letzte.
+
+### G310, das große Fenster (1.299.0)
+
+![Damals und Jetzt](bilder/runde39_vergleich.png)
+
+- Es prüft gleich beim Öffnen und nach jeder neuen Wahl. Beide Texte rollen zusammen.
+- „Status ändern“ betrifft deinen eigenen Fall. Ins Repo geht davon nichts.
+- „An KI geben“ legt den Unterschied als Auftrag in die Fehlersuche. Gefragt wird die KI erst, wenn man dort auf ihren Knopf klickt.
+- In den Testplan kommen nur Nummer und Titel.
+- Der alte Weg über den Reiter „Mod-Versionen“ ist dafür entfallen.
+
+### G311, nach einer neuen Beta (1.300.0)
+
+- **Name: „Welche Berichte betrifft die neue Beta? …“**, ohne Beta „… die neue Fassung? …“. „Behoben“ hätte zu viel versprochen, „betrifft“ stimmt und ist genauso klar.
+- Das Angebot steht als Streifen oben im Fenster, einmal je Fassung. Anfänger sehen es nicht.
+
+### G312, Ordner und Anfänger (1.301.0)
+
+- Das Fenster lässt sich ziehen, die Tabelle rollt zur Seite. Lange Pfade zeigen ihr Ende, der ganze steht im Hinweis.
+- Anfänger werden nie nach einem Ordner gefragt, auch nicht nach dem von Stellaris. Was im Launcher eingeschaltet ist, steht in dessen `dlc_load.json`.
+- **Sieht ein Ordner nach dem Entwicklungsstand aus, wird er Anfängern gar nicht erst angeboten.** Sonst könnte jemand ihn versehentlich „Beta vom Team“ nennen.
+
+### G313, Hauptfenster ziehen (1.301.1)
+
+MESSUNG
+
+### G314, Kleines (1.302.0)
+
+- **Langes Drücken:** Windows macht daraus einen Rechtsklick und meldet die linke Taste gar nicht erst. Darauf hört das Werkzeug jetzt. Mit der Maus zeigt ein Rechtsklick den Hinweis dadurch auch.
+- **Übung:** Einstellungen, „Wartung“, „🎓 Übung öffnen …“. Sie läuft in einem eigenen Ordner, der beim Schließen verschwindet. Die echten Fälle kann sie gar nicht erreichen, ein Test prüft das.
+- „🔄 Abgleichen“ ist farbig, die Zahl steht wie bisher daran. Reiter haben je einen Satz, „Fall“ erscheint im Testplan nur bei Bedarf.
+
+### Neue Knopfnamen für deine Webseite
+
+„Ältere zeigen …“, „Andere Zweige zeigen …“, „Welche Berichte betrifft die neue Beta? …“, „↔ Genau ansehen …“, „◐ Status ändern“, „🤖 An KI geben“, „🎓 Übung öffnen …“, „↻ Noch einmal suchen“. **Entfallen:** „Stand von A“, „Stand von B“, „Alle offenen gegen meine Fassung prüfen …“ und bei Anfängern „Ordner wählen …“.
+
+### Was Spock bitte testet
+
+1. Mod-Versionen öffnen: Stehen links und rechts zwei verschiedene Stände der Beta, und passt das Datum nach einem Pull?
+2. Rechtsklick auf einen Fall mit Bericht, „Noch aktuell? …“.
+3. Einstellungen, „Ordner“: größer ziehen.
+4. Hauptfenster schnell größer ziehen, am besten im Bugreport.
+5. Mit dem Finger lange auf einen Knopf drücken.
+6. Die Übung zum Abgleichen einmal durchklicken.
+
+### Nicht echt geprüft
+
+Ein echter Touchscreen und der erste Start als Anfänger auf einem frischen PC. Beides läuft nur in Tests. Die Übersetzungen hat kein Muttersprachler gelesen.
