@@ -138,6 +138,9 @@ class Watch:
 
     def look(self):
         app = self.app
+        if not (app.cfg.get(OPTION, True) or app.cfg.get(gamelogs.OPTION, True)):
+            self.start = 0.0
+            return
         on, now = self.running(), time.time()
         if on and not self.start:
             self.start = self.began(now)
