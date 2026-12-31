@@ -53,7 +53,7 @@ class Hold(ttk.Frame):
         if e.widget is not self or (e.width, e.height) == self._size:
             return
         now = time.monotonic()
-        self._quick = self._quick + 1 if now - self._stirred < self.REST + self._cost else 0
+        self._quick = self._quick + 1 if now - max(self._stirred, self._done) < self.REST else 0      # die Zeit, die das Ordnen selbst braucht, ist keine Ruhe
         self._stirred, self._size = now, (e.width, e.height)
         if self._job is not None:
             self.after_cancel(self._job)
@@ -69,8 +69,11 @@ class Hold(ttk.Frame):
         self.inner.place_configure(relwidth=0, relheight=0, width=self._size[0], height=self._size[1])
         self._done = start
 
-        def measured():
+        def measured(rounds: int = 6):
+            """Der Inhalt ordnet sich in mehreren Durchgängen, jeder meldet sich erst nach dem davor."""
             self._cost, self._done = min(1.0, time.monotonic() - start), time.monotonic()
+            if rounds:
+                self.after_idle(measured, rounds - 1)
         self.after_idle(measured)
 
 
