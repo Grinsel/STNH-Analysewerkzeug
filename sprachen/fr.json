@@ -4423,5 +4423,17 @@
  "B braucht {} % weniger Zeit je Jahr.": "B met {} % de temps en moins par année.",
  "Achtung: Auch gegen {} vom {} ist B langsamer, um {} %.": "Attention : B est aussi plus lent que {} du {}, de {} %.",
  "Vergleicht zwei Fassungen der Mod mit demselben Spielstand. Gemessen wird aus dem Log, abwechselnd und je Fassung zwei- bis dreimal.": "Compare deux éditions du mod avec la même sauvegarde. La mesure se fait à partir du log, en alternance et deux à trois fois par édition.",
- "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Règle dans le launcher et ici dans l’outil l’édition indiquée en haut, et charge la sauvegarde."
+ "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Règle dans le launcher et ici dans l’outil l’édition indiquée en haut, et charge la sauvegarde.",
+ "🏷 Status ändern": "🏷 Changer le statut",
+ "🌐 Geht sofort öffentlich ins Berichte-Repo": "🌐 Publié aussitôt dans le dépôt des rapports",
+ "Gilt nur bei dir": "Ne vaut que chez toi",
+ "Gilt nur bei dir, im Berichte-Repo steht dazu nichts": "Ne vaut que chez toi, le dépôt des rapports n’a rien à ce sujet",
+ "Gilt nur bei dir, der Bericht ist im Berichte-Repo gelöscht": "Ne vaut que chez toi, le rapport est supprimé dans le dépôt des rapports",
+ "Gilt nur bei dir, der Bericht ist von jemand anderem": "Ne vaut que chez toi, le rapport est de quelqu’un d’autre",
+ "Gilt nur bei dir, im Berichte-Repo ist es ein Vorschlag": "Ne vaut que chez toi, dans le dépôt des rapports c’est une suggestion",
+ "Bericht Nr. {} steht jetzt auch im Berichte-Repo auf „{}“.": "Le rapport n° {} est maintenant aussi sur « {} » dans le dépôt des rapports.",
+ "Schreibe den Status in den Bericht Nr. {} …": "Écriture du statut dans le rapport n° {} …",
+ "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Remet le rapport sur « {} » ici et dans le dépôt des rapports. Cela aussi y est visible.",
+ "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ « {} » ne vaut que chez toi. On ne sait pas si c’est arrivé dans le rapport n° {}, regarde là-bas.",
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ « {} » ne vaut que chez toi, rien n’a changé dans le rapport n° {}."
 }

@@ -65,12 +65,13 @@ def fill(app, m: tk.Menu, sel: list[cs.Case]) -> None:
     m.add_command(label=tr(PUBLIC if "" in why else next(iter(why)) if len(why) == 1 else "Gilt nur bei dir"), state="disabled")
 
 
-def send(account, no: int, status: str) -> bool:
-    """False: Dort steht er schon so. Entscheidend ist, was jetzt bei GitHub steht, nicht der Stand vom letzten Abgleich."""
+def send(account, no: int, status: str, always: bool = False) -> bool:
+    """False: Dort steht er schon so. Entscheidend ist, was jetzt bei GitHub steht, nicht der Stand vom letzten Abgleich.
+    always: Eben ging schon ein Status hinaus. Das Repo braucht etwas, bis er gilt, so lange steht dort noch der alte."""
     if not account.trusted():
-        raise online.NotThere(f"Nur wer im Berichte-Repo Rechte hat, darf dort einen Status ändern. „{account.login}“ hat sie nicht. Spock kann sie geben.")
+        raise online.NotThere(f"Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort einen Status ändern. „{account.login}“ hat sie nicht. Spock kann sie geben.")
     names = [n[8:].lower() for n in seenmark.names(account.ask(f"{signin.API}/issues/{int(no)}")) if n.lower().startswith("status: ")]
-    if len(names) == 1 and names[0] == reposync.SHOWN[status].lower():
+    if not always and len(names) == 1 and names[0] == reposync.SHOWN[status].lower():
         return False
     account.comment(no, f"Status: {reposync.SHOWN[status]}")
     return True
@@ -92,12 +93,13 @@ def change(app, status: str, sel: list[cs.Case], account=None, undo: bool = True
         return
     c, no = goes[0]
     was, theirs = next(s for x, s in before if x is c), str(_row(app, no).get("status") or "")
+    again = calm(app, c.id)
     app.repo.decide(c.id, status, theirs, reposync.UNSURE)    # endet das Werkzeug jetzt, weiß es das beim nächsten Mal
     app.var_info.set(f"Schreibe den Status in den Bericht Nr. {no} …")
 
     def work():
         try:
-            new = send(account, no, status)
+            new = send(account, no, status, again)
         except online.NotThere as exc:
             app.q.put(("callback", lambda exc=exc: failed(app, c, no, status, exc)))
             return

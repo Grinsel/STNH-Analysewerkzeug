@@ -4423,5 +4423,17 @@
  "B braucht {} % weniger Zeit je Jahr.": "B требует на {} % меньше времени на год.",
  "Achtung: Auch gegen {} vom {} ist B langsamer, um {} %.": "Внимание: B медленнее также по сравнению с {} от {}, на {} %.",
  "Vergleicht zwei Fassungen der Mod mit demselben Spielstand. Gemessen wird aus dem Log, abwechselnd und je Fassung zwei- bis dreimal.": "Сравнивает два издания мода на одном и том же сохранении. Замер берётся из лога, по очереди и по два-три раза на издание.",
- "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Выбери в лаунчере и здесь в программе издание, указанное выше, и загрузи сохранение."
+ "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Выбери в лаунчере и здесь в программе издание, указанное выше, и загрузи сохранение.",
+ "🏷 Status ändern": "🏷 Изменить статус",
+ "🌐 Geht sofort öffentlich ins Berichte-Repo": "🌐 Сразу публично попадёт в репозиторий отчётов",
+ "Gilt nur bei dir": "Действует только у тебя",
+ "Gilt nur bei dir, im Berichte-Repo steht dazu nichts": "Действует только у тебя, в репозитории отчётов об этом ничего нет",
+ "Gilt nur bei dir, der Bericht ist im Berichte-Repo gelöscht": "Действует только у тебя, отчёт в репозитории отчётов удалён",
+ "Gilt nur bei dir, der Bericht ist von jemand anderem": "Действует только у тебя, отчёт написал кто-то другой",
+ "Gilt nur bei dir, im Berichte-Repo ist es ein Vorschlag": "Действует только у тебя, в репозитории отчётов это предложение",
+ "Bericht Nr. {} steht jetzt auch im Berichte-Repo auf „{}“.": "Отчёт № {} теперь и в репозитории отчётов имеет статус «{}».",
+ "Schreibe den Status in den Bericht Nr. {} …": "Записываю статус в отчёт № {} …",
+ "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Возвращает отчёту статус «{}» здесь и в репозитории отчётов. Это там тоже видно.",
+ "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ «{}» действует только у тебя. Неясно, дошло ли это до отчёта № {}, посмотри там.",
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ «{}» действует только у тебя, в отчёте № {} ничего не изменилось."
 }

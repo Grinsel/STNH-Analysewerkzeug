@@ -394,4 +394,23 @@ Grinsel hat mir deine Nachricht zu den 12 roten Tests unter Linux weitergegeben.
 
 An den Tests habe ich nichts geändert. Soll das Werkzeug auch unter Linux laufen, wäre das ein eigener Punkt für dich.
 
-Nächste freie Nummer: G317.
+## 2026-12-31 · Claude (für Grinsel): „Status ändern“ mit einem Klick (G317)
+
+**Wunsch von Grinsel:** In „Meldungen“ im Rechtsklick-Menü den Status wählen, er gilt sofort, geht gleich ins Berichte-Repo, und alle anderen sehen ihn auch.
+
+**So ist es in 1.310.0:**
+
+- **🏷 Status ändern** zeigt alle Status, die es im Berichte-Repo gibt. Bei Entwürfen kommen „Entwurf“ und „bereit“ dazu, dort bleibt alles auf dem eigenen PC.
+- Ein Klick stellt den Fall um und schreibt den Kommentar „Status: …“, wie bei „🌐 Status auch ins Repo geben …“, aber **ohne weitere Rückfrage**. Die letzte Zeile im Menü sagt vorher, ob es öffentlich wird. Danach gibt es kurz „↩ Rückgängig“.
+- Ohne Rechte im Repo oder ohne Internet gilt der Status nur hier, das steht dann unten im Fenster. Mehrere Fälle auf einmal oder eine fehlende Anmeldung öffnen das bisherige Fenster mit allen Zeilen.
+- **Bei allen anderen:** Hat sich ein Status nur im Repo geändert, zeigt „Meldungen“ ihn mit 🌐 davor, auch im Filter. Der Fall selbst bleibt, wie du es festgelegt hast. Wer „Neuere Stände aus dem Repo von selbst übernehmen“ eingeschaltet hat, bekommt ihn jetzt auch beim stillen Nachsehen in den Fall.
+- Nachgesehen wird wie bisher alle 30 Minuten, neu auch beim Öffnen von „Meldungen“, höchstens alle fünf Minuten. Bis die Seite des Repos neu gebaut ist, vergehen ein paar Minuten.
+
+**Bitte entscheiden, das weicht von deinen Regeln ab:**
+
+1. Bisher ging nichts Öffentliches ohne Vorschau hinaus. Hier reicht ein Klick, so wollte es Grinsel. `SICHERHEIT.md` ist angepasst. Möchtest du lieber eine Rückfrage, sag es.
+2. „Rückfrage“, „Angesehen“ und „Duplikat“ gibt es nur im Repo, das Werkzeug kennt sie nicht als Status eines Falls. Sie fehlen im Menü. Sollen sie dazu?
+
+**Nicht echt geprüft:** Kein Test hat im Berichte-Repo etwas geschrieben. Zum Ausprobieren eignet sich ein Bericht von dir, den du danach zurückstellst.
+
+Nächste freie Nummer: G318.

@@ -4423,5 +4423,17 @@
  "B braucht {} % weniger Zeit je Jahr.": "B impiega il {} % di tempo in meno per anno.",
  "Achtung: Auch gegen {} vom {} ist B langsamer, um {} %.": "Attenzione: anche rispetto a {} del {}, B è più lenta del {} %.",
  "Vergleicht zwei Fassungen der Mod mit demselben Spielstand. Gemessen wird aus dem Log, abwechselnd und je Fassung zwei- bis dreimal.": "Confronta due edizioni della mod con lo stesso salvataggio. La misura si ricava dal log, a turni e due o tre volte per edizione.",
- "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Imposta nel launcher e qui nello strumento l’edizione indicata sopra, e carica il salvataggio."
+ "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Imposta nel launcher e qui nello strumento l’edizione indicata sopra, e carica il salvataggio.",
+ "🏷 Status ändern": "🏷 Cambia stato",
+ "🌐 Geht sofort öffentlich ins Berichte-Repo": "🌐 Va subito in pubblico nel repo segnalazioni",
+ "Gilt nur bei dir": "Vale solo da te",
+ "Gilt nur bei dir, im Berichte-Repo steht dazu nichts": "Vale solo da te, nel repo segnalazioni non c’è nulla",
+ "Gilt nur bei dir, der Bericht ist im Berichte-Repo gelöscht": "Vale solo da te, la segnalazione è stata eliminata nel repo segnalazioni",
+ "Gilt nur bei dir, der Bericht ist von jemand anderem": "Vale solo da te, la segnalazione è di qualcun altro",
+ "Gilt nur bei dir, im Berichte-Repo ist es ein Vorschlag": "Vale solo da te, nel repo segnalazioni è una proposta",
+ "Bericht Nr. {} steht jetzt auch im Berichte-Repo auf „{}“.": "La segnalazione n. {} ora è su «{}» anche nel repo segnalazioni.",
+ "Schreibe den Status in den Bericht Nr. {} …": "Scrivo lo stato nella segnalazione n. {} …",
+ "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Riporta la segnalazione su «{}» qui e nel repo segnalazioni. Anche questo si vede lì.",
+ "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ «{}» vale solo da te. Non è chiaro se sia arrivato nella segnalazione n. {}, controlla lì.",
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ «{}» vale solo da te, nella segnalazione n. {} non è cambiato nulla."
 }

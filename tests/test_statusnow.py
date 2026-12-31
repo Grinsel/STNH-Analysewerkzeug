@@ -47,6 +47,9 @@ class Rules(unittest.TestCase):
         self.assertEqual(g.sent, [(2, "Status: To be Fixed")])
         g = GitHub("status: to be fixed")
         self.assertFalse(sn.send(g, 2, "angenommen"))                            # steht dort schon so
+        self.assertEqual(g.sent, [])
+        self.assertTrue(sn.send(g, 2, "angenommen", always=True))                # eben ging ein anderer hinaus, der dort noch nicht gilt
+        g.sent.clear()
         with self.assertRaises(online.NotThere):
             sn.send(GitHub(may=False), 2, "angenommen")
         self.assertEqual(g.sent, [])
@@ -77,6 +80,7 @@ class InTheTool(AppCase):
 
     def look(self, *rows):
         """Wie beim stillen Nachsehen alle 30 Minuten."""
+        self.app.refresh_cases()
         rs._quietly(self.app, list(rows), "")
 
     def case(self, i):
