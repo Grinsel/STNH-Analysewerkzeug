@@ -303,6 +303,7 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
 - **Poistettu reposta** ilmestyy, kun jotakin raporttiasi ei siellä enää ole. Valitse kullekin tapaukselle **Irrota raportista**, **Ilmoita uudelleen …**, **Jätä ennalleen** tai **🗑 Tapaus roskakoriin …**. Mikään ei muutu itsestään, eikä poistettuihin raportteihin enää lähetetä mitään. Irrottamisen jälkeen työkalu kysyy, siirretäänkö myös tapaus roskakoriin.
 - Sen jälkeen Ilmoitukset-välilehden sarakkeet **Repon nro** ja **Keneltä** näyttävät, mitä repossa on. Nimi pysyy tässä luettelossa, eikä se mene mihinkään tapaukseen, pakettiin tai tekoälylle lähtevään kyselyyn. Jos repo tuntee jo tapahtuman, se lukee vikaraportissa liikennevalon alla.
 - Käynnistyksessä ja sen jälkeen 30 minuutin välein työkalu katsoo itse, vain lukien. Painikkeessa näkyy silloin luku. Kohdassa **⚙ Asetukset** → **Viestit** poistat sen käytöstä (**Etsi uusia raportteja käynnistettäessä**) tai muutat väliä (**Katso sen jälkeen uudelleen, väli**). Tapauksiisi tulee jotain vasta, kun napsautat.
+- Kehittäjille: kun avaat raportin, joka on vielä ”Avoin”, sen tila raporttirepossa voi muuttua itsestään muotoon ”Nähty”, kaikkien nähtävissä. Ensimmäisellä kerralla työkalu kysyy. Sen jälkeen tarjolla on joka kerta **↩ Kumoa**, ja kohdassa **⚙ Asetukset** → **Viestit** on kytkin. 👀 näyttää kohdassa ”Viestit” ja vertailussa, minkä joku tiimistä on jo nähnyt.
 
 ### Onko raportti vielä ajan tasalla?
 
@@ -374,6 +375,12 @@ Jos työkalu on käynnissä pelaamisen ajan, se näyttää Stellariksen sulkemis
 - **→ Luo luonnos** tekee siitä tapauksen Ilmoitukset-välilehdelle. Avoin tapaus pysyy ennallaan.
 
 Kytke pois: valintaruutu **Näytä pelaamisen jälkeen** ikkunassa tai **Yhteenveto pelaamisen jälkeen** kohdassa **⚙ Asetukset**. Aloittelijan tilassa yhteenvetoa ei näytetä. Työkalu ei muuta peliä, se vain katsoo, onko peli käynnissä.
+
+### Pelin lokit ja pelit
+
+Stellaris tyhjentää `game.log`- ja `error.log`-tiedostot joka käynnistyksessä. Pelaamisen jälkeen työkalu tallentaa molemmat pakattuina kansioon `spiellogs`, yksi kansio peliä kohden. Jos se ei ollut käynnissä, se hoitaa asian seuraavassa käynnistyksessä. Kohdassa **⚙ Asetukset** → **Pelin lokit** kytket tämän pois, tai valinnalla **Tallenna lokit myös taustalla** päälle myös työkalun ollessa suljettu. Siellä luet sisään myös vanhojen skriptien varmuuskopiot. Lokit jäävät koneellesi, koska niissä on muiden pelaajien nimiä. **🎮 Pelit …** Lokivirheet-välilehdellä näyttää jokaisesta pelistä, mitä vuosia pelasit milloin. Jos latasit vanhemman tallennuksen, hylätyt vuodet ovat katkoviivalla, eikä niitä lasketa mihinkään. Jos se oli vain lyhyt vilkaisu vanhaan tilanteeseen, työkalu kysyy, mikä on voimassa.
+
+Sen alla näkyy, montako sekuntia pelivuosi kesti ja mistä alkaen se kestää kauemmin. Se on vihje, ei syy: tauot ja muuttunut nopeus eivät näy lokissa. Kaksi peliä voi asettaa rinnakkain. Aikajanan pisteet ovat tapauksia, jotka loit pelatessasi, ja `error.log`-tiedoston viesteissä on pelin päiväys. **📊 Avaa loki-analysaattorissa** avaa pelin selaimessa: talous, sodat, sijoitukset ja kartta. Tämän osan on tehnyt Grinsel, eikä se tarvitse internetiä. Väestö ja valtakunnat ovat mukana vain, jos kirjaus on pelissä päällä: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Asetukset
 

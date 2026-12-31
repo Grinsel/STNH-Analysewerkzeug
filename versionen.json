@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.309.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Anleitungen und alle neuen Texte in zehn Sprachen: Spiel-Logs und Partien, Leistung, Messlauf, „Angesehen“ und der neue Bereich in MIDAS."
+  ],
+  "en": [
+   "Guides and all new texts in ten languages: game logs and games, performance, test run, “Seen” and the new area in MIDAS."
+  ],
+  "fi": [
+   "Ohjeet ja kaikki uudet tekstit kymmenellä kielellä: pelin lokit ja pelit, suorituskyky, mittausajo, ”Nähty” ja MIDASin uusi alue."
+  ]
+ },
+ {
   "version": "1.308.0",
   "datum": "31.12.2026",
   "de": [

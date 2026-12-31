@@ -390,6 +390,7 @@ Scheda **🧩 Eventi e flag**. **▶ Controllare** legge tutti gli script della 
 - Tutti gli elementi di governo senza le origini (circa 300).
 - I seggi del consiglio che non appartengono a nessun elemento di governo (circa 40).
 - Le armi (circa 1.430): valori di combattimento, nomi e icone mancanti, riferimenti a vuoto e livelli più deboli del precedente.
+- Le prestazioni: script che girano ogni mese o ogni anno e scorrono molti elementi, eventi senza `is_triggered_only`, controlli costosi prima di quelli economici e scritture nel log. Per ogni rilevamento ci sono la fonte e un peso presunto. È sempre solo un sospetto: se costa davvero tempo lo mostra soltanto una misurazione.
 - Le tradizioni (circa 570), più categorie e vantaggi di ascensione con tutte le varianti per impero: testi, tooltip vuoti, effetto mancante e riferimenti a vuoto.
 - Le origini (circa 75, più 112 imperi predefiniti): se esistono sistema di partenza, bandiera iniziale, tratti e i doni all’avvio. Quelle disattivate vengono solo contate.
 - Inoltre riferimenti nei testi, edifici e lavori, nomi dei lavori, costi senza effetto e cronologia nel salvataggio.
@@ -430,7 +431,7 @@ Singoli ambiti:
 
 - **☁ Far ricontrollare a Claude**: seleziona le righe con «sospetto» e clicca. Prima è indicato quante richieste saranno (fino a cinque righe per richiesta). Claude guarda da sé nei file, il verdetto è nella colonna «Giudizio», il motivo in basso. Ciò che è confutato diventa grigio. Se la quota è esaurita, il resto resta selezionato e si può continuare dopo. Il controllo completo non interpella mai Claude da sé. Accanto ai due pulsanti, **Altra IA** affida questo giro a un’altra, la tua impostazione resta.
 - **Giudizio:** questa colonna non è mai vuota: «certo», «confermato», «confutato» o «non chiaro» con la fonte (sviluppatore, prova nel gioco, Claude). Se non ce n’è ancora uno, c’è scritto dove si trova la scheda: «trovato dallo strumento» o «IA locale: sì». Un verdetto viene dall’IA locale solo se la scegli tu in **Altra IA**. A destra accanto alla percentuale di successo c’è quanti casi sospetti aspettano ancora. Un clic li mostra proprio quelli.
-- Percentuale di successo: sotto lo stato c’è quanti riscontri controllati dell’IA locale erano giusti, per esempio «13 su 21». **Percentuale di successo …** lo mostra per modello e tipo di domanda. La percentuale compare solo da 20 riscontri controllati. Quanti errori l’IA non vede lo dicono solo i benchmark.
+- Percentuale di successo: sotto lo stato vedi quanti rilevamenti controllati erano giusti, per esempio «13 su 21». **Percentuale di successo …** lo mostra per fonte e tipo di domanda. La percentuale compare solo da 20 rilevamenti controllati. I precedenti rilevamenti di un’IA locale non contano più, i tuoi giudizi su di essi restano salvati. Quanti errori sfuggono all’IA lo dicono solo i benchmark.
 - **Pietre di paragone …** (a destra accanto alla percentuale di successo) controlla se le regole ritrovano gli errori noti, senza IA. Per ogni regola c’è: ritrovati, non visti, risolti qui (l’errore non esiste più in questa edizione), falsi positivi, nuovi e confermati, ancora senza giudizio. Gli errori noti erano anche i modelli per le regole. Più importante che ritrovare tutto sono quindi pochi falsi positivi e riscontri che nessuno conosceva ancora.
 - **✎ Inserire giudizio …** serve per riscontri controllati fuori da MIDAS o per cambiare un verdetto. Anche un riscontro certo si può archiviare così come «non è un bug», per esempio un tratto di supporto. Poi manca nelle proposte e torna solo se la voce cambia. I verdetti restano, anche se la voce viene ricontrollata dopo.
 - Ciò che non è confermato non esce: un caso nato da un sospetto porta la targhetta «Non confermato». Copiare per Discord, segnalare al repo delle segnalazioni e lo stato «pronto» sono bloccati finché Claude non conferma il riscontro o non l’hai visto nel gioco. **Segnalare comunque …** si può dopo una conferma, allora è scritto in cima alla segnalazione. I casi che hai creato tu non sono mai bloccati.
@@ -442,6 +443,10 @@ Singoli ambiti:
 - **Come un caso collettivo …** mette tutti i riscontri selezionati in un unico caso, una riga per riscontro con file e riga, in tedesco nella descrizione e in inglese nella segnalazione. Il titolo lo puoi cambiare. Puoi anche aggiungerli a un caso esistente: ciò che c’è già non viene ripetuto. Se il caso è già segnalato, poi è pronta un’integrazione in inglese (➕, vedi [integrazione](fortgeschritten.md#integrazione)). Ogni riscontro del caso collettivo risulta poi noto nel controllo completo.
 
 Modificare e segnalare casi continua a funzionare mentre gira MIDAS, vedi la [sezione 2](#2-la-finestra-a-questo-livello).
+
+### Prova di misura: un’edizione è più lenta?
+
+**⏱ Prova di misura …** in «Partite» confronta due edizioni della mod con lo stesso salvataggio. Scegli A e B, poi **▶ Ricominciare**. La finestra dice a quale edizione tocca: carica, velocità massima, lascia passare un anno intero, chiudi. Dopo due o tre prove per edizione indica se B impiega di più o se la differenza è solo l’oscillazione. Il gioco stesso misura in modo ancora più preciso: nella sua console `script_profiler` attiva la misurazione, lo stesso comando una seconda volta scrive il risultato. Lo strumento lo salva con la partita. Se nella cartella del gioco c’è un file estraneo che accelera il gioco, è indicato nella finestra e nella segnalazione.
 
 ## 12. Confrontare versioni di Stellaris
 

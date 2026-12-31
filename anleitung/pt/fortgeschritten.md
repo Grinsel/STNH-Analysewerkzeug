@@ -303,6 +303,7 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 - **Excluído do repositório** aparece quando um dos seus relatórios não existe mais lá. Para cada caso escolha **Desvincular do relatório**, **Relatar de novo …**, **Deixar assim** ou **🗑 Caso para a lixeira …**. Nada muda sozinho, e nada mais é enviado a relatórios excluídos. Depois de soltar, a ferramenta pergunta se o caso também deve ir para a lixeira.
 - Depois, em “Relatórios”, as colunas **Nº no repo** e **De** mostram o que está lá. O nome fica nessa lista, não entra em nenhum caso, pacote ou consulta a uma IA. Se o repo já conhecer um evento, isso aparece no relatório de bug, abaixo do semáforo.
 - Ao iniciar e depois a cada 30 minutos a ferramenta olha sozinha, só para ler. O botão mostra então um número. Em **⚙ Configurações** → **Relatórios** você desliga isso (**Procurar novos relatórios ao iniciar**) ou muda o intervalo (**Depois olhar de novo a cada**). Nada entra nos seus casos até você clicar.
+- Para desenvolvedores: se você abrir um relatório que ainda está em “Aberto”, ele pode passar sozinho para “Visto” no repo de relatórios, visível para todos. Na primeira vez a ferramenta pergunta. Depois, **↩ Desfazer** aparece todas as vezes, e em **⚙ Configurações** → **Relatórios** há um interruptor. 👀 mostra em “Relatórios” e na comparação o que alguém da equipe já viu.
 
 ### Um relatório ainda está atual?
 
@@ -374,6 +375,12 @@ Se a ferramenta estiver aberta enquanto você joga, ela mostra um resumo curto d
 - **→ Criar rascunho** transforma isso em um caso em “Relatórios”. O caso aberto fica como está.
 
 Para desligar: desmarque **Mostrar depois de jogar** na janela ou **Resumo pós-jogo** em **⚙ Configurações**. No modo iniciante, ele não aparece. A ferramenta não muda nada no jogo, só verifica se ele está em execução.
+
+### Logs do jogo e partidas
+
+O Stellaris esvazia `game.log` e `error.log` a cada início. Depois do jogo, a ferramenta guarda os dois compactados na pasta `spiellogs`, uma pasta por partida. Se ela não estava rodando, faz isso no próximo início. Em **⚙ Configurações** → **Logs do jogo** você desliga isso, ou com **Guardar os logs também em segundo plano** liga mesmo com a ferramenta fechada. Lá você também importa os backups dos scripts antigos. Os logs ficam no seu PC, porque contêm nomes de outros jogadores. **🎮 Partidas …** na aba Erros do log mostra, para cada partida, quais anos você jogou e quando. Se você carregou um save mais antigo, os anos descartados aparecem tracejados e não contam em lugar nenhum. Se foi só uma olhada rápida em um estado antigo, a ferramenta pergunta o que vale.
+
+Embaixo aparece quantos segundos um ano no jogo levou e a partir de quando passa a demorar mais. É uma pista, não uma causa: pausas e outra velocidade não estão no log. Duas partidas podem ser colocadas lado a lado. Os pontos na linha do tempo são casos que você criou enquanto jogava, e as mensagens do `error.log` trazem a data do jogo. **📊 Abrir no analisador de logs** abre a partida no navegador, com economia, guerras, classificações e mapa. Essa parte é de Grinsel e não precisa de internet. População e impérios só aparecem se o registro estiver ligado no jogo: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Configurações
 

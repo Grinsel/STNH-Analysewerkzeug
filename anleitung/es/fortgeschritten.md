@@ -303,6 +303,7 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 - **Borrado del repo** aparece cuando uno de tus informes ya no existe allí. Elige para cada caso **Desvincular del informe**, **Informar de nuevo …**, **Dejar como está** o **🗑 Caso a la papelera …**. Nada cambia solo, y a los informes borrados ya no se envía nada. Después de separarlo, la herramienta pregunta si el caso también debe ir a la papelera.
 - Después, en «Informes», las columnas **N.º repo** y **De** muestran lo que hay allí. El nombre se queda en esa lista; no va a ningún caso, paquete ni consulta a una IA. Si el repo ya conoce un evento, el informe de error lo indica debajo del semáforo.
 - Al iniciar y después cada 30 minutos la herramienta mira por sí sola, solo para leer. Entonces el botón muestra un número. En **⚙ Ajustes** → **Mensajes** lo desactivas (**Buscar informes nuevos al iniciar**) o cambias el intervalo (**Después volver a mirar cada**). A tus casos no llega nada hasta que haces clic.
+- Para desarrolladores: si abres un informe que sigue en «Abierto», puede pasar solo a «Visto» en el repo de informes, visible para todos. La primera vez, la herramienta pregunta. Después, **↩ Deshacer** se ofrece cada vez, y hay un interruptor en **⚙ Ajustes** → **Mensajes**. 👀 muestra en «Informes» y al comparar lo que alguien del equipo ya ha visto.
 
 ### ¿Sigue vigente un informe?
 
@@ -374,6 +375,12 @@ Si la herramienta está abierta mientras juegas, al salir de Stellaris muestra u
 - **→ Crear borrador** lo convierte en un caso en «Informes». El caso abierto queda como está.
 
 Para desactivarlo: la casilla **Mostrar tras jugar** en la ventana o **Resumen tras jugar** en **⚙ Ajustes**. En el nivel Principiante no aparece. La herramienta no cambia nada en el juego, solo mira si está en marcha.
+
+### Registros del juego y partidas
+
+Stellaris vacía `game.log` y `error.log` en cada inicio. Después de jugar, la herramienta guarda ambos comprimidos en la carpeta `spiellogs`, una carpeta por partida. Si no estaba en marcha, lo hace en el siguiente inicio. En **⚙ Ajustes** → **Registros del juego** puedes desactivarlo, o con **Guardar los registros también en segundo plano** activarlo también con la herramienta cerrada. Allí también importas las copias de seguridad de los scripts antiguos. Los registros se quedan en tu PC, porque contienen nombres de otros jugadores. **🎮 Partidas …** en la pestaña Errores del registro muestra para cada partida qué años jugaste y cuándo. Si cargaste una partida guardada anterior, los años descartados aparecen en línea discontinua y no cuentan en ningún sitio. Si fue solo un vistazo breve a un estado antiguo, la herramienta pregunta cuál vale.
+
+Debajo ves cuántos segundos tardó un año de juego y a partir de cuándo tarda más. Es una pista, no una causa: las pausas y otra velocidad no figuran en el registro. Se pueden poner dos partidas una al lado de otra. Los puntos de la línea de tiempo son casos que creaste mientras jugabas, y los mensajes de `error.log` llevan la fecha del juego. **📊 Abrir en el analizador de registros** abre la partida en el navegador, con economía, guerras, clasificaciones y mapa. Esta parte es de Grinsel y no necesita Internet. La población y los imperios solo aparecen si el registro está activado en el juego: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Ajustes
 

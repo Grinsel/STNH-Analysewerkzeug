@@ -303,6 +303,7 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 - **Im Repo gelöscht** erscheint, wenn es einen deiner Berichte dort nicht mehr gibt. Wähle je Fall **Vom Bericht lösen**, **Neu melden …**, **So lassen** oder **🗑 Fall in den Papierkorb …**. Von selbst ändert sich nichts, und an gelöschte Berichte geht nichts mehr hinaus. Nach dem Lösen fragt das Werkzeug, ob auch der Fall in den Papierkorb soll.
 - Danach zeigen in „Meldungen“ die Spalten **Repo-Nr.** und **Von**, was dort steht. Der Name bleibt in dieser Liste, er kommt in keinen Fall, kein Paket und keine Anfrage an eine KI. Kennt das Repo ein Event schon, steht das im Bugreport unter der Ampel.
 - Beim Start und danach alle 30 Minuten sieht das Werkzeug von selbst nach, nur lesend. Dann steht am Knopf eine Zahl. Unter **⚙ Einstellungen** → **Meldungen** schaltest du das ab (**Beim Start nach neuen Meldungen sehen**) oder änderst den Abstand (**Danach wieder nachsehen, alle**). In deine Fälle kommt erst etwas, wenn du klickst.
+- Für Entwickler: Öffnest du einen Bericht, der noch auf „Offen“ steht, kann er im Berichte-Repo von selbst auf „Angesehen“ stehen, für alle zu sehen. Beim ersten Mal fragt das Werkzeug. Danach steht jedes Mal **↩ Rückgängig** da, und unter **⚙ Einstellungen** → **Meldungen** gibt es einen Schalter. 👀 zeigt in „Meldungen“ und beim Abgleichen, was schon jemand aus dem Team angesehen hat.
 
 ### Ist ein Bericht noch aktuell?
 
@@ -374,6 +375,12 @@ Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellar
 - **→ Entwurf anlegen** macht daraus einen Fall in „Meldungen“. Der offene Fall bleibt, wie er ist.
 
 Abschalten: Haken **Nach dem Spielen zeigen** im Fenster oder **Übersicht nach dem Spielen** unter **⚙ Einstellungen**. Im Anfänger-Modus erscheint sie nicht. Am Spiel ändert das Werkzeug nichts, es sieht nur nach, ob es läuft.
+
+### Spiel-Logs und Partien
+
+Stellaris leert `game.log` und `error.log` bei jedem Start. Das Werkzeug sichert beide nach dem Spielen gepackt im Ordner `spiellogs`, je Partie ein Ordner. Lief es nicht, holt es das beim nächsten Start nach. Unter **⚙ Einstellungen** → **Spiel-Logs** schaltest du das ab, oder mit **Logs auch im Hintergrund sichern** auch bei geschlossenem Werkzeug an. Dort liest du auch die Sicherungen der alten Skripte ein. Die Logs bleiben auf deinem PC, denn darin stehen Namen von Mitspielern. **🎮 Partien …** im Reiter Log-Fehler zeigt je Partie, welche Jahre du wann gespielt hast. Hast du einen älteren Spielstand geladen, sind die verworfenen Jahre gestrichelt und zählen nirgends mit. War es nur ein kurzer Blick in einen alten Stand, fragt das Werkzeug, was gilt.
+
+Darunter steht, wie viele Sekunden ein Spieljahr gebraucht hat und ab wann es länger dauert. Das ist ein Hinweis, keine Ursache: Pausen und eine andere Geschwindigkeit stehen nicht im Log. Zwei Partien lassen sich nebeneinanderlegen. Punkte auf der Zeitleiste sind Fälle, die du beim Spielen angelegt hast, und zu den Meldungen aus dem `error.log` steht das Spieldatum. **📊 Im Log-Analyzer öffnen** öffnet die Partie im Browser, mit Wirtschaft, Kriegen, Ranglisten und Karte. Dieser Teil stammt von Grinsel und braucht kein Internet. Bevölkerung und Reiche stehen nur dabei, wenn das Mitschreiben im Spiel an ist: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Einstellungen
 

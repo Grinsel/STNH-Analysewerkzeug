@@ -303,6 +303,7 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
 - **Deleted in the repo** appears when one of your reports no longer exists there. For each case choose **Detach from the report**, **Report again …**, **Leave as is** or **🗑 Case to the recycle bin …**. Nothing changes by itself, and nothing is sent to deleted reports any more. After detaching, the tool asks whether the case should go to the recycle bin, too.
 - Afterwards, in “Reports”, the columns **Repo no.** and **From** show what is there. The name stays in this list and doesn't go into any case, package or request to an AI. If the repo already knows an event, the bug report says so below the traffic light.
 - At the start and every 30 minutes after that the tool looks by itself, read-only. The button then shows a number. Under **⚙ Settings** → **Messages** you switch this off (**Look for new reports at startup**) or change the interval (**Then look again every**). Nothing gets into your cases until you click.
+- For developers: if you open a report that is still “Open”, it can be set to “Seen” in the report repo by itself, visible to everyone. The first time, the tool asks. After that **↩ Undo** is offered every time, and there is a switch under **⚙ Settings** → **Messages**. 👀 shows in “Messages” and when comparing what someone from the team has already seen.
 
 ### Is a report still up to date?
 
@@ -374,6 +375,12 @@ If the tool runs alongside while you play, it shows a short overview after you q
 - **→ Create draft** turns it into a case in “Reports”. The open case stays as it is.
 
 To switch it off: the tick **Show after playing** in the window or **Overview after playing** under **⚙ Settings**. It doesn't appear in Beginner mode. The tool changes nothing in the game, it only checks whether it is running.
+
+### Game logs and games
+
+Stellaris empties `game.log` and `error.log` at every start. After playing, the tool saves both compressed in the folder `spiellogs`, one folder per game. If it was not running, it catches up at the next start. Under **⚙ Settings** → **Game logs** you switch this off, or on with **Save logs in the background too** even while the tool is closed. There you also read in the backups of the old scripts. The logs stay on your PC because they contain names of other players. **🎮 Games …** in the log errors tab shows for each game which years you played when. If you loaded an older save, the discarded years are dashed and count nowhere. If it was only a quick look at an old state, the tool asks what counts.
+
+Below it you see how many seconds a game year took and from when on it takes longer. That is a hint, not a cause: pauses and a different speed are not in the log. Two games can be put side by side. Dots on the timeline are cases you created while playing, and the messages from `error.log` show the game date. **📊 Open in the log analyzer** opens the game in the browser, with economy, wars, rankings and map. This part is by Grinsel and needs no internet. Population and empires are only included if logging is switched on in the game: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Settings
 

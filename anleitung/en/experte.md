@@ -390,6 +390,7 @@ Tab **🧩 Events & flags**. **▶ Check** reads all scripts of the mod and the 
 - All civics without origins (about 300).
 - The council positions that don't belong to any civic (about 40).
 - The weapons (about 1,430): missing combat values, names and icons, dangling references and tiers weaker than their predecessor.
+- Performance: scripts that run every month or every year and go through a lot, events without `is_triggered_only`, expensive checks before cheap ones, and output to the log. Every finding shows the source and an assumed weight. It is always only a suspicion, whether it really costs time only a measurement shows.
 - Traditions (about 570), plus categories and ascension perks with all variants per empire: texts, empty tooltips, missing effects and dangling references.
 - Origins (about 75, plus 112 preset empires): whether the start system, start flag, traits and starting gifts exist. Disabled ones are only counted.
 - Also References in texts, Buildings and jobs, Names of jobs, Costs without effect and Save game timeline.
@@ -430,7 +431,7 @@ Individual areas:
 
 - **☁ Let Claude double-check**: select lines with “suspicion” and click. Beforehand it says how many requests this will be (up to five lines per request). Claude looks in the files itself, the verdict is in the “Verdict” column, the reason below. Refuted ones turn grey. If the quota is empty, the rest stays selected and can be resumed later. The full check never asks Claude by itself. Next to both buttons, **Other AI** lets another one do this run, your setting stays.
 - **Verdict:** this column is never empty: “certain”, “confirmed”, “refuted” or “unclear” with the source after it (developer, test in the game, Claude). If there is none yet, it shows where the card currently is: “found by the tool” or “local AI: yes”. A verdict only comes from the local AI if you choose it for that yourself under **Other AI**. To the right of the hit rate is the number of suspected cases still waiting. A click on it shows exactly those.
-- Hit rate: below the state is how many checked finds of the local AI were right, for example “13 of 21”. **Hit rate …** shows this per model and type of question. A percentage only appears from 20 checked finds on. How many bugs the AI misses is only told by the benchmarks.
+- Hit rate: below the state you see how many checked findings were right, for example “13 of 21”. **Hit rate …** shows this per source and kind of question. Percent only appears from 20 checked findings on. Earlier findings of a local AI no longer count, your verdicts on them stay saved. Only the benchmarks say how many bugs the AI misses.
 - **Touchstones …** (to the right of the hit rate) checks without AI whether the rules find the known bugs again. For each rule it shows: found again, missed, fixed here (the bug no longer exists in this version), false hits, new and confirmed, still without verdict. The known bugs were also the templates for the rules. So few false hits and finds nobody knew about yet are more important than finding everything again.
 - **✎ Enter verdict …** is for finds that were checked outside MIDAS, or to change a verdict. A certain find can also be filed as “not a bug” this way, for example a helper trait. It is then missing from the suggestions and only comes back if the entry changes. Verdicts remain, even if the entry is checked again later.
 - Unconfirmed things don't go out: a case from a suspicion carries the label “Unconfirmed”. Copying for Discord, reporting to the report repo and the status “ready” are locked until Claude confirms the find or you have seen it in the game. **Report anyway …** works after a confirmation, and then this is noted at the very top of the report. Cases you have created yourself are never locked.
@@ -442,6 +443,10 @@ Individual areas:
 - **As one collective case …** puts all selected finds into a single case, one line per find with file and line number, in German in the description and in English in the report. You can change the title. You can also attach them to an existing case: what is already there isn't added twice. If the case has already been reported, an English follow-up is then ready (➕, see [follow-up](fortgeschritten.md#follow-up)). Every find in the collective case then counts as known in the full check.
 
 You can keep editing and reporting cases while MIDAS is running, see [section 2](#2-the-window-at-this-level).
+
+### Test run: is one version slower?
+
+**⏱ Test run …** in “Games” compares two versions of the mod with the same save. Choose A and B, then **▶ Start over**. The window says which version is next: load, fastest speed, let a whole year pass, quit. After two to three runs per version it says whether B takes longer or whether the difference is only the variation. The game itself measures even more precisely: in its console, `script_profiler` switches the measurement on, the same command again writes the result. The tool saves it with the game. If there is a third-party file in the game folder that speeds up the game, the window and the report say so.
 
 ## 12. Compare Stellaris versions
 

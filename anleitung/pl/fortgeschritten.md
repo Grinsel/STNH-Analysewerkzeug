@@ -303,6 +303,7 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
 - **Usunięte z repozytorium** pojawia się, gdy któregoś z twoich zgłoszeń już tam nie ma. Dla każdego przypadku wybierz **Odłącz od zgłoszenia**, **Zgłoś ponownie …**, **Zostaw bez zmian** albo **🗑 Przypadek do kosza …**. Nic nie zmienia się samo, a do usuniętych zgłoszeń nic już nie jest wysyłane. Po odłączeniu narzędzie pyta, czy sprawa też ma trafić do kosza.
 - Potem w „Zgłoszenia” kolumny **Nr repo** i **Od** pokazują, co tam jest. Nazwa zostaje w tej liście, nie trafia do żadnej sprawy, paczki ani zapytania do AI. Jeśli repo zna już jakieś wydarzenie, widać to w zgłoszeniu błędu pod sygnalizatorem.
 - Przy starcie, a potem co 30 minut narzędzie samo zagląda, tylko do odczytu. Na przycisku pojawia się wtedy liczba. W **⚙ Ustawienia** → **Komunikaty** to wyłączysz (**Szukaj nowych zgłoszeń przy starcie**) albo zmienisz odstęp (**Potem sprawdzaj ponownie co**). Do twoich przypadków nic nie trafia, dopóki nie klikniesz.
+- Dla deweloperów: gdy otworzysz zgłoszenie, które ma jeszcze status „Otwarte”, może ono samo dostać w repo zgłoszeń status „Przejrzane”, widoczny dla wszystkich. Za pierwszym razem narzędzie pyta. Potem za każdym razem jest tam **↩ Cofnij**, a w **⚙ Ustawienia** → **Komunikaty** jest przełącznik. 👀 pokazuje w „Zgłoszenia” i przy porównywaniu, co już ktoś z zespołu przejrzał.
 
 ### Czy zgłoszenie jest nadal aktualne?
 
@@ -374,6 +375,12 @@ Jeśli narzędzie działa obok podczas gry, po zamknięciu Stellaris pokazuje kr
 - **→ Utwórz szkic** robi z tego sprawę w „Zgłoszenia”. Otwarta sprawa zostaje bez zmian.
 
 Wyłączanie: pole **Pokazuj po graniu** w oknie albo **Przegląd po graniu** w **⚙ Ustawienia**. W trybie dla początkujących się nie pojawia. Narzędzie nic nie zmienia w grze, sprawdza tylko, czy działa.
+
+### Logi gry i rozgrywki
+
+Stellaris czyści `game.log` i `error.log` przy każdym uruchomieniu. Po graniu narzędzie zabezpiecza oba spakowane w folderze `spiellogs`, po jednym folderze na rozgrywkę. Jeśli nie było uruchomione, nadrobi to przy następnym starcie. W **⚙ Ustawienia** → **Logi gry** możesz to wyłączyć, a opcją **Zabezpieczaj logi także w tle** włączyć także przy zamkniętym narzędziu. Tam też wczytasz kopie zapasowe starych skryptów. Logi zostają na twoim PC, bo są w nich nazwy innych graczy. **🎮 Rozgrywki …** na karcie Błędy z logów pokazuje dla każdej rozgrywki, które lata i kiedy były przez ciebie grane. Jeśli wczytasz starszy zapis, odrzucone lata są narysowane linią przerywaną i nigdzie się nie liczą. Jeśli było to tylko krótkie zajrzenie do starego zapisu, narzędzie pyta, co obowiązuje.
+
+Niżej widać, ile sekund zajął rok w grze i od kiedy trwa dłużej. To wskazówka, a nie przyczyna: pauz i innej prędkości nie ma w logu. Dwie rozgrywki można położyć obok siebie. Punkty na osi czasu to sprawy założone przez ciebie podczas gry, a przy komunikatach z `error.log` stoi data w grze. **📊 Otwórz w analizatorze logów** otwiera rozgrywkę w przeglądarce, z gospodarką, wojnami, rankingami i mapą. Ta część jest autorstwa Grinsela i nie potrzebuje Internetu. Populacja i imperia są tam tylko wtedy, gdy w grze włączone jest zapisywanie: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Ustawienia
 

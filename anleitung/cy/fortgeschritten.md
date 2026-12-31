@@ -303,6 +303,7 @@ Mae **🔄 Cymharu** (ar frig “Adroddiadau”) yn cymharu dy achosion â'r rep
 - Mae **Wedi'i ddileu o'r repo** yn ymddangos pan nad yw un o'th adroddiadau yno mwyach. Dewisa ar gyfer pob achos **Datgysylltu o'r adroddiad**, **Adrodd eto …**, **Gadael fel y mae** neu **🗑 Achos i'r bin …**. Does dim yn newid ohono'i hun, ac nid oes dim yn cael ei anfon at adroddiadau a ddilëwyd mwyach. Ar ôl datgysylltu, mae'r offeryn yn gofyn a ddylai'r achos fynd i'r bin hefyd.
 - Wedyn, yn “Adroddiadau”, mae'r colofnau **Rhif repo** ac **Oddi wrth** yn dangos beth sydd yno. Mae'r enw yn aros yn y rhestr hon, nid yw'n mynd i unrhyw achos, pecyn na chais i AI. Os yw'r repo eisoes yn adnabod digwyddiad, mae hynny yn yr adroddiad nam o dan y golau traffig.
 - Wrth gychwyn ac wedyn bob 30 munud mae'r offeryn yn edrych ohono'i hun, gan ddarllen yn unig. Mae rhif ar y botwm wedyn. O dan **⚙ Gosodiadau** → **Negeseuon** gelli di ddiffodd hyn (**Chwilio am adroddiadau newydd wrth gychwyn**) neu newid yr amser (**Wedyn edrych eto bob**). Does dim yn mynd i'th achosion nes i ti glicio.
+- Ar gyfer datblygwyr: os byddi di'n agor adroddiad sy'n dal “Ar agor”, gall gael ei osod i “Wedi'i weld” yn y repo adroddiadau ohono'i hun, yn weladwy i bawb. Y tro cyntaf, mae'r offeryn yn gofyn. Wedyn mae **↩ Dadwneud** yno bob tro, ac mae switsh o dan **⚙ Gosodiadau** → **Negeseuon**. Mae 👀 yn dangos yn “Adroddiadau” ac wrth gymharu beth mae rhywun o'r tîm eisoes wedi'i weld.
 
 ### Ydy adroddiad yn dal yn gyfredol?
 
@@ -374,6 +375,12 @@ Os yw'r offeryn yn rhedeg wrth i ti chwarae, mae'n dangos trosolwg byr ar ôl i 
 - Mae **→ Creu drafft** yn ei droi'n achos yn “Adroddiadau”. Mae'r achos agored yn aros fel y mae.
 
 Diffodd: y tic **Dangos ar ôl chwarae** yn y ffenestr, neu **Trosolwg ar ôl chwarae** o dan **⚙ Gosodiadau**. Yn y modd dechreuwr nid yw'n ymddangos. Nid yw'r offeryn yn newid dim yn y gêm, mae ond yn edrych a yw'n rhedeg.
+
+### Logiau'r gêm a gemau
+
+Mae Stellaris yn gwagio `game.log` ac `error.log` bob tro mae'n cychwyn. Ar ôl chwarae, mae'r offeryn yn cadw'r ddau wedi'u cywasgu yn y ffolder `spiellogs`, un ffolder i bob gêm. Os nad oedd yn rhedeg, mae'n dal i fyny y tro nesaf mae'n cychwyn. O dan **⚙ Gosodiadau** → **Logiau'r gêm** gelli di ddiffodd hyn, neu gyda **Cadw'r logiau yn y cefndir hefyd** ei droi ymlaen hyd yn oed pan fydd yr offeryn ar gau. Yno hefyd gelli di ddarllen copïau wrth gefn yr hen sgriptiau i mewn. Mae'r logiau'n aros ar dy gyfrifiadur, gan fod enwau chwaraewyr eraill ynddyn nhw. Mae **🎮 Gemau …** yn y tab gwallau log yn dangos ar gyfer pob gêm pa flynyddoedd chwaraeaist ti a phryd. Os llwythaist ti ffeil gadw hŷn, dangosir y blynyddoedd a waredwyd â llinell doredig ac nid ydyn nhw'n cyfrif yn unman. Os mai dim ond cipolwg byr ar hen gyflwr oedd e, mae'r offeryn yn gofyn beth sy'n cyfrif.
+
+Oddi tano gwelir sawl eiliad gymerodd blwyddyn yn y gêm ac o ba bryd mae'n cymryd mwy o amser. Awgrym yw hynny, nid achos: nid yw seibiau na chyflymder gwahanol yn y log. Gellir gosod dwy gêm ochr yn ochr. Mae'r dotiau ar y llinell amser yn achosion a greaist ti wrth chwarae, a dangosir y dyddiad yn y gêm gyda'r negeseuon o `error.log`. Mae **📊 Agor yn y dadansoddwr logiau** yn agor y gêm yn y porwr, gydag economi, rhyfeloedd, tablau safleoedd a map. Grinsel biau'r rhan hon ac nid oes angen y rhyngrwyd arni. Dim ond os yw'r cofnodi wedi'i droi ymlaen yn y gêm y mae'r boblogaeth ac ymerodraethau wedi'u cynnwys: Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Gosodiadau
 

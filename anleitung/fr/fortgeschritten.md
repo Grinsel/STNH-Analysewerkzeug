@@ -303,6 +303,7 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
 - **Supprimé du dépôt** apparaît quand l’un de tes rapports n’y existe plus. Pour chaque cas, choisis **Détacher du rapport**, **Signaler à nouveau …**, **Laisser tel quel** ou **🗑 Mettre le cas à la corbeille …**. Rien ne change tout seul, et plus rien n’est envoyé aux rapports supprimés. Après le détachement, l’outil demande si le cas doit aussi aller à la corbeille.
 - Ensuite, dans « Rapports », les colonnes **N° dépôt** et **De** montrent ce qui s’y trouve. Le nom reste dans cette liste, il n’entre dans aucun cas, aucun paquet et aucune requête à une IA. Si le dépôt connaît déjà un événement, c’est indiqué dans le rapport de bug sous le feu tricolore.
 - Au démarrage puis toutes les 30 minutes, l’outil regarde de lui-même, en lecture seule. Un nombre apparaît alors sur le bouton. Sous **⚙ Réglages** → **Messages**, tu le désactives (**Chercher les nouveaux rapports au démarrage**) ou tu changes l’intervalle (**Puis regarder à nouveau, toutes les**). Rien n’entre dans tes cas tant que tu ne cliques pas.
+- Pour les développeurs : si tu ouvres un rapport encore « Ouvert », il peut passer tout seul à « Vu » dans le dépôt des rapports, visible par tous. La première fois, l’outil demande. Ensuite, **↩ Annuler l’action** est proposé à chaque fois, et il y a un interrupteur sous **⚙ Réglages** → **Messages**. 👀 montre dans « Rapports » et lors de la comparaison ce que quelqu’un de l’équipe a déjà consulté.
 
 ### Un rapport est-il toujours d’actualité ?
 
@@ -374,6 +375,12 @@ Si l’outil tourne en parallèle pendant que tu joues, il affiche une courte vu
 - **→ Créer un brouillon** en fait un cas dans « Rapports ». Le cas ouvert reste tel quel.
 
 Pour désactiver : la case **Afficher après la partie** dans la fenêtre ou **Vue d’ensemble après la partie** dans **⚙ Réglages**. En mode débutant, elle n’apparaît pas. L’outil ne modifie rien dans le jeu, il regarde seulement s’il tourne.
+
+### Logs du jeu et parties
+
+Stellaris vide `game.log` et `error.log` à chaque démarrage. Après le jeu, l’outil sauvegarde les deux, compressés, dans le dossier `spiellogs`, un dossier par partie. S’il ne tournait pas, il le fait au démarrage suivant. Sous **⚙ Réglages** → **Logs du jeu**, tu peux le désactiver, ou avec **Sauvegarder les logs aussi en arrière-plan** l’activer même quand l’outil est fermé. C’est là aussi que tu importes les sauvegardes des anciens scripts. Les logs restent sur ton PC, car ils contiennent les noms d’autres joueurs. **🎮 Parties …** dans l’onglet Erreurs du log montre pour chaque partie quelles années tu as jouées et quand. Si tu as chargé une sauvegarde plus ancienne, les années écartées sont en pointillés et ne comptent nulle part. Si ce n’était qu’un bref coup d’œil à un ancien état, l’outil demande lequel compte.
+
+En dessous, tu vois combien de secondes une année de jeu a pris et à partir de quand elle dure plus longtemps. C’est une indication, pas une cause : les pauses et une autre vitesse ne figurent pas dans le log. On peut placer deux parties côte à côte. Les points sur la frise chronologique sont des cas que tu as créés en jouant, et les messages de `error.log` portent la date du jeu. **📊 Ouvrir dans l’analyseur de log** ouvre la partie dans le navigateur, avec l’économie, les guerres, les classements et la carte. Cette partie est de Grinsel et n’a pas besoin d’Internet. La population et les empires n’y figurent que si l’enregistrement est activé dans le jeu : Contacts → Adv Diplomacy → Advanced country data logging options.
 
 ## 14. Réglages
 

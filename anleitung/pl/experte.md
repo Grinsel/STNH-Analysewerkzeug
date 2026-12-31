@@ -390,6 +390,7 @@ Karta **🧩 Wydarzenia i flagi**. **▶ Sprawdź** czyta wszystkie skrypty moda
 - Wszystkie elementy ustrojowe bez pochodzeń (około 300).
 - Stanowiska w radzie, które nie należą do żadnego elementu ustrojowego (około 40).
 - Broń (około 1430): brakujące wartości bojowe, nazwy i ikony, martwe odwołania i poziomy słabsze niż poprzednie.
+- Wydajność: skrypty, które działają co miesiąc lub co rok i przechodzą przy tym przez dużo rzeczy, wydarzenia bez `is_triggered_only`, drogie sprawdzenia przed tanimi oraz zapisy do logu. Przy każdym znalezisku jest źródło i przypuszczalna waga. To zawsze tylko podejrzenie, czy naprawdę kosztuje czas, pokaże dopiero pomiar.
 - Tradycje (około 570), do tego kategorie i atuty wyniesienia ze wszystkimi wariantami dla każdego imperium: teksty, puste dymki, brak działania i martwe odwołania.
 - Pochodzenia (około 75, do tego 112 gotowych imperiów): czy istnieją układ startowy, flaga startowa, cechy i dary na start. Wyłączone są tylko liczone.
 - Do tego odwołania w tekstach, budynki i zawody, nazwy zawodów, koszty bez działania i oś czasu w zapisie.
@@ -430,7 +431,7 @@ Poszczególne obszary:
 
 - **☁ Niech Claude sprawdzi**: zaznacz wiersze z „podejrzenie” i kliknij. Przedtem widać, ile to będzie zapytań (do pięciu wierszy na zapytanie). Claude sam sprawdza w plikach, werdykt jest w kolumnie „Werdykt”, uzasadnienie na dole. Obalone robią się szare. Gdy limit się wyczerpie, reszta zostaje zaznaczona i można ją dokończyć później. Sam z siebie pełny przegląd nigdy nie pyta Claude. Obok obu przycisków **Inna AI** oddaje ten przebieg innej, twoje ustawienie zostaje.
 - **Werdykt:** ta kolumna nigdy nie jest pusta: „pewne”, „potwierdzone”, „obalone” albo „niejasne” ze źródłem za tym (deweloper, test w grze, Claude). Jeśli go jeszcze nie ma, widać, gdzie karta teraz jest: „znalezione przez narzędzie” albo „lokalna AI: tak”. Werdykt pochodzi od lokalnej AI tylko wtedy, gdy wybierzesz ją do tego w **Inna AI**. Po prawej obok trafności widać, ile podejrzeń jeszcze czeka. Kliknięcie pokazuje dokładnie je.
-- Trafność: pod stanem widać, ile sprawdzonych znalezisk lokalnej AI się zgadzało, na przykład „13 z 21”. **Trafność …** pokazuje to dla każdego modelu i rodzaju pytania. Procent pojawia się dopiero od 20 sprawdzonych znalezisk. Ile błędów AI przeocza, mówią tylko benchmarki.
+- Trafność: pod stanem widać, ile sprawdzonych znalezisk było trafnych, na przykład „13 z 21”. **Trafność …** pokazuje to według źródła i rodzaju pytania. Procent pojawia się dopiero od 20 sprawdzonych znalezisk. Wcześniejsze znaleziska lokalnej AI już się nie liczą, twoje werdykty o nich zostają zapisane. Ile błędów AI przeocza, mówią tylko benchmarki.
 - **Sprawdziany …** (po prawej obok trafności) sprawdza bez AI, czy reguły znajdują znane błędy. Dla każdej reguły widać: znalezione ponownie, przeoczone, tu naprawione (błędu już nie ma w tej wersji), fałszywe trafienia, nowe i potwierdzone, jeszcze bez werdyktu. Znane błędy były też wzorami dla reguł. Ważniejsze niż znalezienie wszystkiego jest więc mało fałszywych trafień i znaleziska, których jeszcze nikt nie znał.
 - **✎ Wpisz werdykt …** jest dla znalezisk sprawdzonych poza MIDAS albo do zmiany werdyktu. Także pewne znalezisko można w ten sposób odłożyć jako „to nie błąd”, na przykład cechę pomocniczą. Potem brakuje go w propozycjach i wraca dopiero, gdy wpis się zmieni. Werdykty zostają, nawet jeśli wpis zostanie później sprawdzony od nowa.
 - Niepotwierdzone nie wychodzi na zewnątrz: sprawa z podejrzenia ma etykietę „Niepotwierdzone”. Kopiowanie na Discorda, zgłoszenie do repozytorium zgłoszeń i status „gotowe” są zablokowane, dopóki znaleziska nie potwierdzi Claude albo nie zobaczysz go w grze. **Zgłoś mimo to …** działa po dodatkowym pytaniu, a wtedy informacja o tym stoi na samej górze zgłoszenia. Sprawy założone przez ciebie nigdy nie są blokowane.
@@ -442,6 +443,10 @@ Poszczególne obszary:
 - **Jako jedną sprawę zbiorczą …** wkłada wszystkie zaznaczone znaleziska do jednej sprawy, po jednym wierszu z plikiem i numerem wiersza, po niemiecku w opisie i po angielsku w zgłoszeniu. Tytuł możesz zmienić. Możesz je też dołączyć do istniejącej sprawy: to, co już tam jest, nie trafi drugi raz. Jeśli sprawa jest już zgłoszona, potem czeka gotowe angielskie uzupełnienie (➕, zobacz [Uzupełnienie](fortgeschritten.md#uzupełnienie)). Każde znalezisko w sprawie zbiorczej uchodzi potem w pełnym przeglądzie za znane.
 
 Edytowanie i zgłaszanie spraw działa dalej, gdy działa MIDAS, zobacz [rozdział 2](#2-okno-na-tym-poziomie).
+
+### Przebieg pomiarowy: czy któraś wersja jest wolniejsza?
+
+**⏱ Przebieg pomiarowy …** w „Rozgrywki” porównuje dwie wersje moda na tym samym zapisie. Wybierz A i B, potem **▶ Zacznij od nowa**. Okno mówi, która wersja jest teraz: wczytaj, ustaw najszybszą prędkość, pozwól minąć całemu rokowi, zamknij. Po dwóch do trzech przebiegach na wersję widać, czy B potrzebuje więcej czasu, czy różnica to tylko wahania. Jeszcze dokładniej mierzy sama gra: w jej konsoli `script_profiler` włącza pomiar, a to samo polecenie wpisane jeszcze raz zapisuje wynik. Narzędzie zabezpiecza go razem z rozgrywką. Jeśli w folderze gry leży obcy plik, który przyspiesza grę, informują o tym okno i zgłoszenie.
 
 ## 12. Porównywanie wersji Stellaris
 
