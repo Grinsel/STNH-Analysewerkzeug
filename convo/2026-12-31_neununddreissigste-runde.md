@@ -375,4 +375,23 @@ Gesperrte Fassungen wurden nicht angeboten, Angaben mit Pfad abgelehnt. In den g
 
 **Zum Testen:** Hast du zwei freigegebene Fassungen, frag deine KI: „Was hat sich in argus bei STH_borg.1007 zwischen den beiden Fassungen geändert?“
 
-Nächste freie Nummer: G316.
+## 2026-12-31 · Claude (für Grinsel): der Punkt als Ordner und die Linux-Tests (G316)
+
+Grinsel hat mir deine Nachricht zu den 12 roten Tests unter Linux weitergegeben. Ich habe 1.309.0 dort ganz laufen lassen, bei mir waren es 16 rote Tests. Die Zahl hängt wohl vom Rechner ab, etwa von den Schriften.
+
+**Behoben in 1.309.2: der Punkt.** Fehlte der Ordner der Mod oder des Spiels, speicherte `_paths` in `gui.py` einen Punkt, also den eigenen Ordner des Werkzeugs. Beim Spiel galt der sogar als vorhanden. Das kann auch unter Windows passieren. Jetzt bleibt das Feld leer, und ein schon gespeicherter Punkt verschwindet beim nächsten Start. Das erklärt vier der roten Tests in `test_whichmod`, sie sind jetzt auch unter Linux grün.
+
+**Die übrigen zwölf:**
+
+| Tests | Ursache |
+|---|---|
+| `test_brand`, `test_codexcli`, `test_newversion`, `test_role` | prüfen Windows selbst: `pyw.exe`, `SystemRoot`, Laufwerke und Netzpfade |
+| `test_lang`, `test_tidy` (zwei), `test_zoom` | andere Schrift, dadurch passen Texte knapp nicht |
+| `test_look` | Tk nennt denselben Abstand anders: „(10, 4)“ statt „10 4“ |
+| `test_practice` | vermutlich nur der Test: Er vergleicht die Einstellungsdatei der Testumgebung mit |
+| `test_realms` | vermutlich nur der Test: Er wartet nicht, bis die Namen aus der Mod gelesen sind |
+| `test_beginner` | vermutlich der Tastaturfokus auf dem Bildschirm ohne Gerät, nicht nachgewiesen |
+
+An den Tests habe ich nichts geändert. Soll das Werkzeug auch unter Linux laufen, wäre das ein eigener Punkt für dich.
+
+Nächste freie Nummer: G317.
