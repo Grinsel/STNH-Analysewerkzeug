@@ -216,7 +216,7 @@ Jeśli kilka szkiców ma tę samą przyczynę, zaznacz je i kliknij **⧉ Scal �
 ### Archiwum i usuwanie
 
 - Kliknięcie prawym przyciskiem w „Zgłoszenia”: przenieś sprawy do archiwum lub usuń je, także kilka naraz. Usunięte sprawy trafiają razem z folderem sprawy do Kosza Windows. Przedtem pojawia się pytanie z wszystkimi tytułami, przy zgłoszonych sprawach z ostrzeżeniem. Dziennik debugowania i foldery zgłoszeń błędów zostają.
-- **🗄** w szukaniu błędów przenosi sprawy do archiwum (`faelle\_archiv`): Tak = wybrana sprawa, Nie = wszystkie oprócz bieżącej.
+- **Więcej**, **🗄 Przenieś do archiwum …** w szukaniu błędów przenosi sprawy do archiwum (`faelle\_archiv`): Tak = wybrana sprawa, Nie = wszystkie oprócz bieżącej.
 - **🗑** w szukaniu błędów odrzuca otwartą sprawę: po pytaniu trafia do Kosza, przy zgłoszonych sprawach z ostrzeżeniem. Jeśli nigdy jej nie zapisano, czyszczone są tylko pola.
 
 ### Gdzie leżą sprawy

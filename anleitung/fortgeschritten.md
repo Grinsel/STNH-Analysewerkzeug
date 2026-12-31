@@ -216,7 +216,7 @@ Haben mehrere Entwürfe dieselbe Ursache, markieren und **⧉ Zusammenlegen …*
 ### Archiv und Löschen
 
 - Rechtsklick in „Meldungen“: Fälle ins Archiv verschieben oder löschen, auch mehrere auf einmal. Gelöschte Fälle liegen samt Fallordner im Windows-Papierkorb. Vorher kommt eine Rückfrage mit allen Titeln, bei gemeldeten Fällen mit Warnung. Debug-Protokoll und Bugreport-Ordner bleiben.
-- **🗄** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
+- **Mehr**, **🗄 Ins Archiv verschieben …** in der Fehlersuche verschiebt Fälle ins Archiv (`faelle\_archiv`): Ja = gewählter Fall, Nein = alle außer dem aktuellen.
 - **🗑** in der Fehlersuche verwirft den offenen Fall: nach einer Rückfrage in den Papierkorb, bei gemeldeten Fällen mit Warnung. War er noch nie gespeichert, werden nur die Felder geleert.
 
 ### Wo die Fälle liegen

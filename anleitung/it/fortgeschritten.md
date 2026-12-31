@@ -216,7 +216,7 @@ Se più bozze hanno la stessa causa, selezionale e clicca su **⧉ Unire …** (
 ### Archivio ed eliminazione
 
 - Clic destro in «Segnalazioni»: sposta i casi nell’archivio o eliminali, anche più di uno insieme. I casi eliminati finiscono, con la loro cartella, nel cestino di Windows. Prima ti viene chiesta conferma con tutti i titoli, per i casi segnalati con un avvertimento. Il log di debug e la cartella della segnalazione bug restano.
-- **🗄** in Caccia ai bug sposta i casi nell’archivio (`faelle\_archiv`): Sì = caso scelto, No = tutti tranne quello attuale.
+- **Altro**, **🗄 Sposta nell’archivio …** in Caccia ai bug sposta i casi nell’archivio (`faelle\_archiv`): Sì = caso scelto, No = tutti tranne quello attuale.
 - **🗑** in Caccia ai bug scarta il caso aperto: dopo una conferma nel cestino, per i casi segnalati con un avvertimento. Se non è mai stato salvato, vengono solo svuotati i campi.
 
 ### Dove sono i casi

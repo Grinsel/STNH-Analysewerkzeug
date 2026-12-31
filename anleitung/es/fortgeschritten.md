@@ -216,7 +216,7 @@ Si varios borradores tienen la misma causa, selecciónalos y haz clic en **⧉ U
 ### Archivar y eliminar
 
 - Clic derecho en «Informes»: mover casos al archivo o eliminarlos, también varios a la vez. Los casos eliminados van a la papelera de reciclaje de Windows junto con su carpeta. Antes sale una confirmación con todos los títulos y, si están informados, con advertencia. El registro de depuración y la carpeta del informe de error se conservan.
-- **🗄** en la caza de errores mueve casos al archivo (`faelle\_archiv`): Sí = el caso elegido, No = todos menos el actual.
+- **Más**, **🗄 Mover al archivo …** en la caza de errores mueve casos al archivo (`faelle\_archiv`): Sí = el caso elegido, No = todos menos el actual.
 - **🗑** en la caza de errores descarta el caso abierto: tras una confirmación, va a la papelera y, si está informado, con advertencia. Si nunca se había guardado, solo se vacían los campos.
 
 ### Dónde están los casos

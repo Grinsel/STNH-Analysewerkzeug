@@ -34,6 +34,7 @@ class Bars(AppCase):
         app = self.app
         app.geometry("1000x660+0+0")
         app.deiconify()
+        app.show_step(2)
         app.update()
         seen, wide = 0, round(bars.WIDE * app.scale)
         for form in (look.ROUND, look.CLASSIC):

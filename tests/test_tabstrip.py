@@ -138,8 +138,9 @@ class InTheTool(AppCase):
             app.main.select(page)                                                # wie überall im Werkzeug
             self.settle()
             self.assertEqual(strip.book.select(), areas.of(key).key)
-            self.assertIn(key, app.strip.shown())
-            self.assertEqual("selected" in app.strip.labels[key].state(), True)
+            self.assertEqual((app.strip.winfo_ismapped(), app.case_bar.winfo_ismapped()), (len(areas.of(key).items) > 1 and areas.of(key).key != "case", areas.of(key).key == "case"))
+            if app.strip.winfo_ismapped():
+                self.assertEqual("selected" in app.strip.labels[key].state(), True)
         app.main.select(app.page_rep)
         self.settle()
         strip.book.select("cases")

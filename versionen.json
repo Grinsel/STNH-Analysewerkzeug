@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.320.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Die Arbeit an einem Fall ist jetzt ein Weg mit drei Schritten: Beschreiben, Suchen, Bericht. Jeder Schritt zeigt nur, was er braucht.",
+   "Links steht immer, was der Fall schon hat: Beschreibung, Bilder, Spielstände, Fundstellen, Analyse, Angaben und Status. Ein Klick führt hin.",
+   "Oben steht in einem Satz, was als Nächstes kommt, mit einem Knopf dafür. Seltenes steckt unter „Mehr“, Modell und Gegenprüfung sind zugeklappt."
+  ],
+  "en": [
+   "Working on a case is now one path with three steps: Describe, Search, Report. Each step only shows what it needs.",
+   "On the left you always see what the case already has: description, pictures, savegames, matches, analysis, details and status. A click takes you there.",
+   "At the top, one sentence says what comes next, with a button for it. Rare things are under “More”, the model and the cross-check are folded away."
+  ],
+  "fi": [
+   "Tapauksen käsittely on nyt yksi polku, jossa on kolme vaihetta: Kuvaile, Hae, Raportti. Jokainen vaihe näyttää vain sen, mitä se tarvitsee.",
+   "Vasemmalla näkyy aina, mitä tapauksessa jo on: kuvaus, kuvat, tallennukset, löydöt, analyysi, tiedot ja tila. Napsautus vie paikalle.",
+   "Ylhäällä yksi lause kertoo, mitä seuraavaksi tehdään, ja siinä on painike. Harvoin tarvittava on kohdassa ”Lisää”, malli ja ristiintarkistus on piilotettu."
+  ]
+ },
+ {
   "version": "1.319.2",
   "datum": "31.12.2026",
   "de": [

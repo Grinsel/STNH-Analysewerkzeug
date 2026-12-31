@@ -63,7 +63,7 @@ class InTheTool(AppCase):
         got = self.lines()
         self.assertRegex(got, r"Haken +game.log-Auszug = aus  \[.*Bugreport")
         self.assertRegex(got, r"Auswahl +Status = Entwurf  \[.*Meldungen")
-        self.assertRegex(got, r"Knopf +＋ Neuer Fall  \[.*Fehlersuche")
+        self.assertRegex(got, r"Knopf +＋ Neuer Fall")
 
     def test_new_button_is_there_by_itself(self):
         pressed = []

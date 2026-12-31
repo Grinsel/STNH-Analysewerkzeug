@@ -216,7 +216,7 @@ If several drafts have the same cause, select them and click **⧉ Merge …** (
 ### Archive and deleting
 
 - Right-click in “Reports”: move cases to the archive or delete them, several at once too. Deleted cases, including their case folders, go to the Windows Recycle Bin. First you are asked to confirm, with all titles listed, and with a warning for reported cases. The debug log and bug report folders stay.
-- **🗄** in bug hunting moves cases to the archive (`faelle\_archiv`): Yes = selected case, No = all except the current one.
+- **More**, **🗄 Move to the archive …** in bug hunting moves cases to the archive (`faelle\_archiv`): Yes = selected case, No = all except the current one.
 - **🗑** in bug hunting discards the open case: after a confirmation it goes to the Recycle Bin, with a warning for reported cases. If it has never been saved, only the fields are cleared.
 
 ### Where the cases are kept

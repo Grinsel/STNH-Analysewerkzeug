@@ -423,10 +423,6 @@
   "en": "📋 Copy",
   "fi": "📋 Kopioi"
  },
- "Gespeicherte Fälle:": {
-  "en": "Saved cases:",
-  "fi": "Tallennetut tapaukset:"
- },
  "＋ Neuer Fall": {
   "en": "＋ New case",
   "fi": "＋ Uusi tapaus"
@@ -3930,26 +3926,6 @@
  "Nichts Neues seit der vorigen Mod-Version. „Nur neue“ blendet {} Einträge aus.": {
   "en": "Nothing new since the previous mod version. “New only” is hiding {} entries.",
   "fi": "Ei mitään uutta edelliseen modiversioon verrattuna. ”Vain uudet” piilottaa {} kohtaa."
- },
- "1. Beschreiben": {
-  "en": "1. Describe",
-  "fi": "1. Kuvaile"
- },
- "2. Bilder und Spielstände (optional)": {
-  "en": "2. Images and saves (optional)",
-  "fi": "2. Kuvat ja tallennukset (valinnainen)"
- },
- "3. Im Mod suchen": {
-  "en": "3. Search the mod",
-  "fi": "3. Hae modista"
- },
- "4. Analysieren (optional)": {
-  "en": "4. Analyse (optional)",
-  "fi": "4. Analysoi (valinnainen)"
- },
- "5. Bugreport (Reiter oben)": {
-  "en": "5. Bug report (tab above)",
-  "fi": "5. Vikaraportti (välilehti ylhäällä)"
  },
  "← als Nächstes": {
   "en": "← next",
@@ -10175,10 +10151,6 @@
   "en": "1. In the troubleshooting tab open “📋 Copy prompt” and choose “for the browser”.\n2. Paste it into ChatGPT in the browser and drag images of the bug into the input field.\n3. Copy the whole answer and bring it into the case with “📥 Paste AI answer …”.",
   "fi": "1. Avaa vianetsinnässä kehotteen kopiointi ja valitse selain.\n2. Liitä se ChatGPT:hen selaimessa ja vedä virheen kuvat syöttökenttään.\n3. Kopioi koko vastaus ja tuo se tapaukseen toiminnolla ”📥 Liitä tekoälyn vastaus …”."
  },
- "6. Antwort der Entwickler": {
-  "en": "6. Answer from the developers",
-  "fi": "6. Kehittäjien vastaus"
- },
  "nach dem Melden": {
   "en": "after reporting",
   "fi": "ilmoittamisen jälkeen"
@@ -12570,14 +12542,6 @@
  "Bitte auf Englisch schreiben oder selbst übersetzen, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben.": {
   "en": "Please write in English or translate it yourself, the forum is in English. Texts from the game in quotation marks may stay.",
   "fi": "Kirjoita englanniksi tai käännä itse, foorumi on englanninkielinen. Pelin tekstit lainausmerkeissä saavat jäädä."
- },
- "4. Bugreport (Reiter oben)": {
-  "en": "4. Bug report (tab above)",
-  "fi": "4. Vikaraportti (välilehti ylhäällä)"
- },
- "5. Antwort der Entwickler": {
-  "en": "5. Answer from the developers",
-  "fi": "5. Kehittäjien vastaus"
  },
  "„Fortgeschritten“ ist jetzt einfacher und kommt ganz ohne KI aus. Nach „Experte“ umgezogen sind die Analyse mit lokaler KI, Claude und Gemini, das Übersetzen, die Reiter Lokalisierung, Events & Flags, Texte & Vorschau, MIDAS und die Benchmarks.\n\nDeine Fälle und Analysen sind alle noch da.\n\nZu „Experte“ wechseln?": {
   "en": "“Advanced” is now simpler and works entirely without AI. Moved to “Expert”: the analysis with local AI, Claude and Gemini, translating, the tabs Localisation, Events & Flags, Texts & Preview, MIDAS and the benchmarks.\n\nAll your cases and analyses are still there.\n\nSwitch to “Expert”?",
@@ -15499,10 +15463,6 @@
   "en": "Show or hide the hints.",
   "fi": "Näytä tai piilota vihjeet."
  },
- "Offenen Fall verwerfen (Papierkorb).": {
-  "en": "Discard the open case (recycle bin).",
-  "fi": "Hylkää avoin tapaus (roskakori)."
- },
  "Nächstes Bild.": {
   "en": "Next image.",
   "fi": "Seuraava kuva."
@@ -15514,10 +15474,6 @@
  "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur.": {
   "en": "Via Codex, with your ChatGPT account. Looks into mod and base game itself, only reads.",
   "fi": "Codexin kautta ChatGPT-tililläsi. Katsoo itse modia ja peruspeliä, vain lukee."
- },
- "Fälle ins Archiv verschieben.": {
-  "en": "Move cases to the archive.",
-  "fi": "Siirrä tapauksia arkistoon."
  },
  "Lokale KI und Claude neu suchen.": {
   "en": "Look for the local AI and Claude again.",
@@ -18230,5 +18186,133 @@
  "fehler hintergrund ablauf": {
   "en": "error background trace",
   "fi": "virhe tausta kulku"
+ },
+ "Beschreiben": {
+  "en": "Describe",
+  "fi": "Kuvaile"
+ },
+ "Bilder und Spielstände (optional)": {
+  "en": "Images and saves (optional)",
+  "fi": "Kuvat ja tallennukset (valinnainen)"
+ },
+ "Im Mod suchen": {
+  "en": "Search the mod",
+  "fi": "Hae modista"
+ },
+ "Analysieren (optional)": {
+  "en": "Analyse (optional)",
+  "fi": "Analysoi (valinnainen)"
+ },
+ "Suchen": {
+  "en": "Search",
+  "fi": "Hae"
+ },
+ "Angaben": {
+  "en": "Details",
+  "fi": "Tiedot"
+ },
+ "Prüfer": {
+  "en": "Reviewer",
+  "fi": "Tarkastaja"
+ },
+ "Mehr": {
+  "en": "More",
+  "fi": "Lisää"
+ },
+ "Zur Analyse": {
+  "en": "To the analysis",
+  "fi": "Analyysiin"
+ },
+ "Fundstellen ansehen": {
+  "en": "View the matches",
+  "fi": "Katso löydöt"
+ },
+ "Weiter zum Bericht": {
+  "en": "Continue to the report",
+  "fi": "Jatka raporttiin"
+ },
+ "es fehlt noch etwas": {
+  "en": "something is still missing",
+  "fi": "jotain puuttuu vielä"
+ },
+ "besser wäre mehr": {
+  "en": "more would be better",
+  "fi": "enemmän olisi parempi"
+ },
+ "vollständig": {
+  "en": "complete",
+  "fi": "täydellinen"
+ },
+ "ohne Gegenprüfung": {
+  "en": "without a cross-check",
+  "fi": "ilman ristiintarkistusta"
+ },
+ "Was stimmt nicht? Dazu Bilder und Spielstände.": {
+  "en": "What is wrong? With pictures and savegames.",
+  "fi": "Mikä on vialla? Lisäksi kuvat ja tallennukset."
+ },
+ "Die Stelle in der Mod finden und bei Bedarf analysieren.": {
+  "en": "Find the place in the mod and analyse it if needed.",
+  "fi": "Etsi kohta modista ja analysoi tarvittaessa."
+ },
+ "Angaben ergänzen, ansehen und melden.": {
+  "en": "Add the details, check it and report.",
+  "fi": "Täydennä tiedot, tarkista ja ilmoita."
+ },
+ "Als Nächstes: Beschreibe, was nicht stimmt.": {
+  "en": "Next: Describe what is wrong.",
+  "fi": "Seuraavaksi: Kuvaile, mikä on vialla."
+ },
+ "Als Nächstes: Im Mod nach der Stelle suchen.": {
+  "en": "Next: Search the mod for the place.",
+  "fi": "Seuraavaksi: Etsi kohta modista."
+ },
+ "Als Nächstes: Das Thema gleich analysieren.": {
+  "en": "Next: Analyse the topic right away.",
+  "fi": "Seuraavaksi: Analysoi aihe heti."
+ },
+ "Als Nächstes: Die Fundstellen ansehen.": {
+  "en": "Next: View the matches.",
+  "fi": "Seuraavaksi: Katso löydöt."
+ },
+ "Als Nächstes: Fundstellen ansehen, wenn nötig analysieren. Danach kommt der Bericht.": {
+  "en": "Next: View the matches, analyse if needed. Then comes the report.",
+  "fi": "Seuraavaksi: Katso löydöt, analysoi tarvittaessa. Sitten tulee raportti."
+ },
+ "Als Nächstes: Den Bericht ausfüllen und melden.": {
+  "en": "Next: Fill in the report and send it.",
+  "fi": "Seuraavaksi: Täytä raportti ja ilmoita."
+ },
+ "Als Nächstes: Angaben ergänzen. Rechts steht, was fehlt.": {
+  "en": "Next: Add the details. What is missing is on the right.",
+  "fi": "Seuraavaksi: Täydennä tiedot. Oikealla näkyy, mitä puuttuu."
+ },
+ "Als Nächstes: Den Bericht noch einmal ansehen und melden.": {
+  "en": "Next: Look over the report once more and send it.",
+  "fi": "Seuraavaksi: Katso raportti vielä kerran läpi ja ilmoita."
+ },
+ "Einen Vorschlag daraus machen, Hinweistexte, Debug-Ordner, Archiv und Verwerfen.": {
+  "en": "Turn it into a suggestion, hint texts, debug folder, archive and discard.",
+  "fi": "Tee siitä ehdotus, vihjetekstit, debug-kansio, arkisto ja hylkääminen."
+ },
+ "Den gewählten Fall öffnen.": {
+  "en": "Open the selected case.",
+  "fi": "Avaa valittu tapaus."
+ },
+ "Welcher gespeicherte Fall soll geöffnet werden?": {
+  "en": "Which saved case should be opened?",
+  "fi": "Mikä tallennettu tapaus avataan?"
+ },
+ "Modell, Benchmarks und Gegenprüfung zeigen oder ausblenden.": {
+  "en": "Show or hide the model, benchmarks and cross-check.",
+  "fi": "Näytä tai piilota malli, vertailutestit ja ristiintarkistus."
+ },
+ "ⓘ Hinweistexte zeigen oder ausblenden": {
+  "en": "ⓘ Show or hide hint texts",
+  "fi": "ⓘ Näytä tai piilota vihjetekstit"
+ },
+ "🗄 Ins Archiv verschieben …": {
+  "en": "🗄 Move to the archive …",
+  "fi": "🗄 Siirrä arkistoon …"
  }
 }

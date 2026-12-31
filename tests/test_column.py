@@ -151,15 +151,17 @@ class Layout(AppCase):
 
     def test_folding_by_hand_wins(self):
         app = self.app
-        self.size(1536, 820)
-        self.assertFalse(app._hints_shown())
-        app._fold("hints")
-        self.assertTrue(app._hints_shown())
-        self.assertEqual(app.cfg["bug_fold"], {"hints": True})
-        self.wait(0.2)
-        self.assertTrue(app._hints_shown())                                                   # bleibt offen, dafür wird gerollt
-        app._fold("hints")
-        self.assertEqual((app._hints_shown(), app.cfg["bug_fold"]), (False, {}))
+        for step in (1, 2):
+            app.show_step(step)
+            self.size(1536, 820)
+            self.wait(1)
+            was = app._hints_shown()                                                          # was von selbst gilt
+            app._fold("hints")
+            self.assertEqual((app._hints_shown(), app.cfg["bug_fold"]), (not was, {"hints": not was}))
+            self.wait(0.2)
+            self.assertEqual(app._hints_shown(), not was)
+            app._fold("hints")
+            self.assertEqual((app._hints_shown(), app.cfg["bug_fold"]), (was, {}))
 
     def test_big_window_for_the_task(self):
         app = self.app

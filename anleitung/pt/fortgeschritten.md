@@ -216,7 +216,7 @@ Se vários rascunhos tiverem a mesma causa, selecione-os e clique em **⧉ Unir 
 ### Arquivo e exclusão
 
 - Botão direito em “Relatórios”: mova casos para o arquivo ou exclua, também vários de uma vez. Casos excluídos vão, com a pasta do caso, para a lixeira do Windows. Antes, vem uma pergunta com todos os títulos; nos casos relatados, com alerta. O log de depuração e a pasta do relatório de bug ficam.
-- **🗄** na caça a bugs move casos para o arquivo (`faelle\_archiv`): Sim = caso selecionado, Não = todos menos o atual.
+- **Mais**, **🗄 Mover para o arquivo …** na caça a bugs move casos para o arquivo (`faelle\_archiv`): Sim = caso selecionado, Não = todos menos o atual.
 - **🗑** na caça a bugs descarta o caso aberto: depois de uma confirmação, vai para a lixeira; nos casos relatados, com alerta. Se ele nunca foi salvo, só os campos são esvaziados.
 
 ### Onde ficam os casos

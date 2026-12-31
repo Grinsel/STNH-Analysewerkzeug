@@ -145,7 +145,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.319.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.320.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -634,7 +634,6 @@ class App(tk.Tk):
         self.var_new_game = tk.BooleanVar(self, value=False)                 # Haken „Braucht ein neues Spiel“ (newgame.py)
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
-        self._made_shown = ""
         self.key_owner = None                                                # Beitrag, zu dem die Taste F8 gerade gehört
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
@@ -1557,7 +1556,7 @@ class App(tk.Tk):
 
         self.column = column.Column(left, self.scale, self.cfg.get("bug_column"), self._column_drawn)
         first, extras, second, third = self.column.parts     # Beschreibung | Bilder und Spielstände | Suche und Auftrag | Treffer
-        self.case_bar = caseview.Bar(self, (("💡 Aus diesem Fall …", lambda: digest.to_suggestion(self)), ("💡 Kein Fehler? Neuer Vorschlag", self.new_suggestion), None,
+        self.case_bar = caseview.Bar(self, ((lambda: "↗ Vorschlag dazu öffnen" if suggest.find(self.SUGGESTIONS, self._to_suggestion) else "💡 Aus diesem Fall …", lambda: digest.to_suggestion(self)), ("💡 Kein Fehler? Neuer Vorschlag", self.new_suggestion), None,
                                             ("ⓘ Hinweistexte zeigen oder ausblenden", lambda: self._fold("hints")), ("📂 Debug", self.open_debug), None,
                                             ("🗄 Ins Archiv verschieben …", self.archive_case), ("🗑 Verwerfen", self.discard_case)))
         self.cmb_cases = self.case_bar.cmb
@@ -4216,10 +4215,6 @@ class App(tk.Tk):
 
     def _show_ai_line(self):
         if self.expert:
-            made = "↗ Vorschlag dazu öffnen" if suggest.find(self.SUGGESTIONS, self._to_suggestion) else "💡 Aus diesem Fall …"
-            if self._made_shown != made:
-                self._made_shown = made
-                self.btn_to_suggestion.configure(text=made)
             line = self.ai_line()
             if line != self.var_ai.get():
                 self.var_ai.set(line)

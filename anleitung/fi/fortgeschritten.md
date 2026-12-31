@@ -216,7 +216,7 @@ Jos usealla luonnoksella on sama syy, valitse ne ja napsauta **⧉ Yhdistä …*
 ### Arkisto ja poistaminen
 
 - Napsautus hiiren oikealla Ilmoitukset-välilehdellä: siirrä tapauksia arkistoon tai poista ne, myös useita kerralla. Poistetut tapaukset menevät tapauskansioineen Windowsin roskakoriin. Ensin kysytään vahvistus, jossa näkyvät kaikki otsikot, ja ilmoitettujen kohdalla varoitus. Debug-loki ja vikaraporttikansiot säilyvät.
-- **🗄** vianetsinnässä siirtää tapauksia arkistoon (`faelle\_archiv`): Kyllä = valittu tapaus, Ei = kaikki paitsi nykyinen.
+- **Lisää**, **🗄 Siirrä arkistoon …** vianetsinnässä siirtää tapauksia arkistoon (`faelle\_archiv`): Kyllä = valittu tapaus, Ei = kaikki paitsi nykyinen.
 - **🗑** vianetsinnässä hylkää avoimen tapauksen: vahvistuksen jälkeen roskakoriin, ilmoitetuissa tapauksissa varoituksen kanssa. Jos sitä ei ole koskaan tallennettu, vain kentät tyhjennetään.
 
 ### Missä tapaukset ovat

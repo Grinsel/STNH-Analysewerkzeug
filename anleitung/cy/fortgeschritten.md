@@ -216,7 +216,7 @@ Os oes gan sawl drafft yr un rheswm, marcia nhw a chlicia **⧉ Cyfuno …** (he
 ### Archif a dileu
 
 - Clic de yn “Adroddiadau”: symud achosion i'r archif neu eu dileu, sawl un ar unwaith hefyd. Mae achosion a ddilëwyd yn mynd i fin ailgylchu Windows ynghyd â ffolder yr achos. Cyn hynny daw cwestiwn gyda phob teitl, a rhybudd ar gyfer achosion a adroddwyd. Mae'r log dadfygio a'r ffolderi adroddiadau nam yn aros.
-- Mae **🗄** yn Hela namau yn symud achosion i'r archif (`faelle\_archiv`): Ie = yr achos a ddewiswyd, Na = pob un ond yr un presennol.
+- Mae **Mwy**, **🗄 Symud i'r archif …** yn Hela namau yn symud achosion i'r archif (`faelle\_archiv`): Ie = yr achos a ddewiswyd, Na = pob un ond yr un presennol.
 - Mae **🗑** yn Hela namau yn gwaredu'r achos agored: i'r bin ailgylchu ar ôl cwestiwn, gyda rhybudd ar gyfer achosion a adroddwyd. Os nad oedd erioed wedi'i gadw, dim ond gwagio'r meysydd mae'n ei wneud.
 
 ### Ble mae'r achosion

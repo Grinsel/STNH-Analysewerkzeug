@@ -68,7 +68,7 @@ def advice(app, n: int) -> tuple[str, str, Callable | None]:
     if n == 3:
         return "Als Nächstes: Im Mod nach der Stelle suchen.", "" if at == SEARCH else "🔎  Im Mod suchen", app.search_now
     if n == 4 and not app._bug_ctx_text:
-        return "Als Nächstes: Das Thema gleich mit Claude analysieren.", "" if at == SEARCH else "Zur Analyse", lambda: app.show_step(SEARCH)
+        return "Als Nächstes: Das Thema gleich analysieren.", "" if at == SEARCH else "Zur Analyse", lambda: app.show_step(SEARCH)
     if n == 4 and at == WRITE:
         return "Als Nächstes: Die Fundstellen ansehen.", "Fundstellen ansehen", lambda: app.show_step(SEARCH)
     if n in (4, 5) and at != REPORT:
@@ -168,12 +168,12 @@ def go(app, key: str) -> None:
 
 
 class Bar(ttk.Frame):
-    """parts: was unter „Mehr“ steht, (Name, Befehl), None = Trennlinie"""
+    """parts: was unter „Mehr“ steht, (Name oder Funktion dafür, Befehl), None = Trennlinie"""
 
     def __init__(self, app, parts: tuple):
         super().__init__(app)
         self.app, self.parts, self._shown, self.go, near = app, parts, None, None, round(4 * app.scale)
-        self.btn_more = ttk.Menubutton(self, text="Mehr")
+        self.btn_more = tip(ttk.Menubutton(self, text="Mehr"), "Einen Vorschlag daraus machen, Hinweistexte, Debug-Ordner, Archiv und Verwerfen.")
         self.btn_more.log_name = "Mehr zum Fall"
         self.btn_more.menu = tables.new_menu(self.btn_more)
         self.btn_more.menu.configure(postcommand=self.fill)
@@ -183,7 +183,7 @@ class Bar(ttk.Frame):
         self.btn_new.pack(side="right", padx=near)
         self.btn_load = tip(ttk.Button(self, text="Laden", command=app.load_case), "Den gewählten Fall öffnen.")
         self.btn_load.pack(side="right")
-        self.cmb = tip(ttk.Combobox(self, state="readonly", width=24), "Gespeicherte Fälle")
+        self.cmb = tip(ttk.Combobox(self, state="readonly", width=24), "Welcher gespeicherte Fall soll geöffnet werden?")
         self.cmb.pack(side="right", padx=near)
         self.btn = ttk.Button(self, style="Accent.TButton", command=lambda: self.go and self.go())
         self.btn.log_name = "Nächster Schritt"
@@ -196,7 +196,7 @@ class Bar(ttk.Frame):
         m.delete(0, "end")
         m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"])
         for x in self.parts:
-            m.add_separator() if x is None else m.add_command(label=tr(x[0]), command=x[1])
+            m.add_separator() if x is None else m.add_command(label=tr(x[0]() if callable(x[0]) else x[0]), command=x[1])
 
     def show(self, n: int):
         said, name, self.go = advice(self.app, n)

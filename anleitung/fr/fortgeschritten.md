@@ -216,7 +216,7 @@ Si plusieurs brouillons ont la même cause, sélectionne-les et clique sur **⧉
 ### Archives et suppression
 
 - Clic droit dans « Rapports » : déplacer des cas vers les archives ou les supprimer, aussi plusieurs à la fois. Les cas supprimés vont avec leur dossier dans la corbeille de Windows. Une confirmation avec tous les titres précède, avec un avertissement pour les cas signalés. Le journal de débogage et le dossier du rapport de bug restent.
-- **🗄** dans la chasse aux bugs déplace des cas vers les archives (`faelle\_archiv`) : Oui = le cas choisi, Non = tous sauf l’actuel.
+- **Plus**, **🗄 Déplacer vers les archives …** dans la chasse aux bugs déplace des cas vers les archives (`faelle\_archiv`) : Oui = le cas choisi, Non = tous sauf l’actuel.
 - **🗑** dans la chasse aux bugs abandonne le cas ouvert : après confirmation, à la corbeille, avec un avertissement pour les cas signalés. S’il n’a jamais été enregistré, seuls les champs sont vidés.
 
 ### Où sont les cas
