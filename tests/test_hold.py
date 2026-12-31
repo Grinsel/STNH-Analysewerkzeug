@@ -29,7 +29,7 @@ class Drag(AppCase):
                 app.geometry(f"{1100 + n * 8}x{700 + n * 4}")
                 app.update()
             self.rest()
-            self.assertLess(h.laid - before, 30)
+            self.assertLess(h.laid - before, 16)
             self.assertEqual((app.main.winfo_width(), app.main.winfo_height()), (h.winfo_width(), h.winfo_height()))
             app.geometry("1100x700")
             self.rest()
