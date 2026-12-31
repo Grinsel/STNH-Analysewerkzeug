@@ -414,6 +414,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G326 | Der Kopf wird genutzt: Suche nach Funktionen und Fällen, Rolle mit Stufe, Hilfe, Einstellungen | 1.317.0 |
 | G324 | Startseite „Was möchtest du tun?“ mit Karten je Rolle | 1.318.0 |
 | G329 | MIDAS mit eigener Karte auf der Startseite und eigenem Punkt unter „Mod prüfen“ | 1.318.0 |
+| G330 | Regel für die Stufen: überall dieselben Orte, Hinweis mit Weg, wo etwas fehlt | 1.319.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

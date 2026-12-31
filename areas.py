@@ -47,6 +47,7 @@ AREAS = (
     Area("versions", "🔄 Versionen", "Was hat sich zwischen zwei Fassungen der Mod oder von Stellaris geändert?", (Item("news"), Item("vanilla", "🌌 Stellaris", "Vergleicht zwei Fassungen des Grundspiels.", expert=True, window=True))),
 )
 TASKS = "✅ Aufgaben"                             # so heißt „Meldungen“ bei Entwicklern
+EASY = ("start", "case", "cases")                # Anfänger: dieselben Orte, nur weniger davon
 DEV_ORDER = ("start", "cases", "check", "versions", "test", "case")
 
 
@@ -71,6 +72,8 @@ class Areas:
 
     def now(self) -> Area:
         """Der offene Bereich."""
+        if self.app.mode == "anfaenger":
+            return next(a for a in AREAS if a.key == self.app.easy_at())
         key = self.keys.get(str(self.app.main.select()), "")
         area = of(key) or AREAS[1]
         self.last[area.key] = key                            # beim Zurückkommen ist wieder dieselbe Seite offen
@@ -91,7 +94,7 @@ class Areas:
 
     def tab(self, key: str, what: str) -> str:
         a = next(x for x in AREAS if x.key == key)
-        return ("normal" if self.inside(a) else "hidden") if what == "state" else tr(self.german(key))
+        return ("normal" if self.inside(a) and (self.app.mode != "anfaenger" or key in EASY) else "hidden") if what == "state" else tr(self.german(key))
 
     def german(self, key: str) -> str:
         a = next(x for x in AREAS if x.key == key)
@@ -103,6 +106,9 @@ class Areas:
     def select(self, key: str = "") -> str:
         if not key:
             return self.now().key
+        if self.app.mode == "anfaenger":
+            self.app.show_easy(key)
+            return key
         a = next(x for x in AREAS if x.key == key)
         there = [i.key for i in self.inside(a) if not i.window]
         want = self.last.get(key) if self.last.get(key) in there else there[0] if there else ""

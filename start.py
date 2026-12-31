@@ -58,7 +58,9 @@ LINES = 3                                        # so viele Zeilen je Spalte unt
 
 
 def chosen(cfg: dict, expert: bool = True) -> list[str]:
-    """Ohne „Experte“ fehlen Karten, die dort nirgends hinführten."""
+    """Ohne „Experte“ fehlen Karten, die dort nirgends hinführten. Anfänger haben immer dieselben drei."""
+    if cfg.get("mode") == "anfaenger":
+        return list(USUAL[role.PLAYER])
     who, own = role.of(cfg), cfg.get(KEY)
     got = own.get(who) if isinstance(own, dict) else None
     keys = [k for k in got if k in CARDS] if isinstance(got, list) else list(USUAL[who])
@@ -101,7 +103,7 @@ def going_on(app) -> list[tuple[str, str, Callable]]:
     now = app.case_id(create=False)
     drafts = [c for c in reversed(app.known_cases) if not c.kind and not c.archived and c.status in cs.UNSENT and not c.auto]
     for c in sorted(drafts, key=lambda c: c.id != now)[:LINES - len(out)]:
-        out.append((c.title or "–", "Offener Fall" if c.id == now else f"Entwurf vom {c.day}", lambda c=c: app.go_to("bug") if c.id == app.case_id(create=False) else app.open_case_file(c.file)))
+        out.append((c.title or "–", "Offener Fall" if c.id == now else f"Entwurf vom {c.day}", lambda c=c: app.go_to("bug") if c.id == app.case_id(create=False) else (app.open_case_file(c.file), app.mode == "anfaenger" and app.show_easy("case"))))
     return out
 
 
@@ -148,7 +150,7 @@ class Page:
         head.pack(fill="x")
         self.lbl = ttk.Label(head, style="Title.TLabel")
         self.lbl.pack(side="left")
-        tip(ttk.Button(head, text="Anpassen …", style="Small.TButton", command=lambda: Adjust(app)), "Karten ein- und ausblenden und umsortieren.").pack(side="right", anchor="s")
+        self.btn = tip(ttk.Button(head, text="Anpassen …", style="Small.TButton", command=lambda: Adjust(app)), "Karten ein- und ausblenden und umsortieren.")
         self.grid = ttk.Frame(body)
         self.grid.pack(fill="x", pady=(round(10 * app.scale), 0))
         self.low = ttk.Frame(body)
@@ -179,6 +181,7 @@ class Page:
     def fill(self):
         app = self.app
         self.lbl.configure(text="Woran arbeitest du?" if role.of(app.cfg) == role.DEV else "Was möchtest du tun?")
+        self.btn.pack(side="right", anchor="s") if app.mode != "anfaenger" else self.btn.pack_forget()
         for w in (*self.grid.winfo_children(), *self.low.winfo_children()):
             w.destroy()
         self.cards = {}

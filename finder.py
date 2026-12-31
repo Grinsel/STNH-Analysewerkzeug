@@ -21,6 +21,9 @@ MOST = 10
 CASE = "case:"
 
 
+NOT_YET = ("log", "plan", "plays", "news", "sync", "log_")      # erst ab „Fortgeschritten“
+
+
 @dataclass
 class Spot:
     key: str
@@ -97,5 +100,8 @@ def go(app, key: str) -> None:
         return
     if s.expert and not app.expert:
         app.var_info.set(f"„{tr(s.name)}“ gibt es nur in „Experte“. Die Stufe stellst du oben rechts um.")
+        return
+    if app.mode == "anfaenger" and s.key in NOT_YET:
+        app.var_info.set(app.LATER)
         return
     s.go()

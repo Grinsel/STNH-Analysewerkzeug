@@ -54,8 +54,6 @@ class BeginnerPage(ttk.Frame):
         head.pack(fill="x")
         ttk.Label(head, text="Fehler melden", style="Title.TLabel").pack(side="left")
         ttk.Button(head, text="Mehr Funktionen …", command=lambda: app.set_mode("fortgeschritten")).pack(side="right")
-        app.gear(head).pack(side="right", padx=(0, 6))
-        app.help_button(head).pack(side="right", padx=(0, 6))
         self.btn_list = ttk.Button(head, text="📋 Meine Meldungen", command=self.show_list)
         self.btn_list.pack(side="right", padx=(0, 6))
         self.btn_newer = ttk.Button(head, style="SmallNew.TButton", command=lambda: newversion.show(app))      # nur mit einer neuen Version

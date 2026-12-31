@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.319.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Klare Regel für die Stufen: Alle haben dieselben Orte, es ist nur mehr oder weniger zu sehen. Auch Anfänger haben jetzt oben Start, Fall und Meldungen, dazu Suche, Rolle, Anleitung und Einstellungen.",
+   "Beim Öffnen steht die Startseite da, in jeder Stufe."
+  ],
+  "en": [
+   "A clear rule for the levels: all have the same places, you just see more or less. Beginners now also have Start, Case and Reports at the top, plus search, role, guide and settings.",
+   "When you open the tool, you see the start page, at every level."
+  ],
+  "fi": [
+   "Selvä sääntö tasoille: kaikilla on samat paikat, näkyvissä on vain enemmän tai vähemmän. Myös aloittelijoilla on nyt ylhäällä Alku, Tapaus ja Ilmoitukset sekä haku, rooli, ohje ja asetukset.",
+   "Avattaessa näkyy aloitussivu, joka tasolla."
+  ]
+ },
+ {
   "version": "1.318.0",
   "datum": "31.12.2026",
   "de": [

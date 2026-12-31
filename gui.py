@@ -144,7 +144,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.318.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.319.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -828,8 +828,11 @@ class App(tk.Tk):
             return
         if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
             self.show_offer()
-            self.beginner.pack(fill="both", expand=True)
-            self.beginner.enter()
+            self.header.show(self._header_line())
+            self.header.hold(self.top_row)
+            self.btn_role.configure(text=self._role_text())
+            self.area_bar.pack(fill="x", padx=10)
+            self.show_easy("case")
             return
         self.show_offer()
         self.header.show(self._header_line())
@@ -862,6 +865,7 @@ class App(tk.Tk):
         self.cfg["choose_level"] = False
         self.cards.destroy()
         self.set_mode(mode)
+        self.go_to("start")
         modpanel.at_start(self)
 
     def _ai_tabs(self):
@@ -1320,12 +1324,42 @@ class App(tk.Tk):
             self._spots = finder.spots(self)
         return self._spots
 
+    LATER = "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um."
+
+    def easy_at(self) -> str:
+        """Wo ist ein Anfänger gerade?"""
+        return "start" if self.hold.winfo_manager() else "cases" if self.beginner.listed else "case"
+
+    def show_easy(self, key: str):
+        """Die drei Orte für Anfänger: Start, der geführte Bericht und die eigenen Meldungen."""
+        b, fresh = self.beginner, not self.beginner.winfo_manager()
+        if key == "start":
+            if b.winfo_manager():
+                b.keep_typed()
+                b.pack_forget()
+            self.keep_case()
+            self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+            if self.start_page.shown():
+                self._tab_changed()
+            else:
+                self.main.select(self.page_start)
+        else:
+            self.hold.pack_forget()
+            if fresh:
+                b.pack(fill="both", expand=True)
+                b.enter()
+            if key == "cases" and not b.listed:
+                b.show_list()
+            elif key == "case" and b.listed:
+                b.go(b.step)
+        self.area_bar.later()
+
     def go_to(self, key: str):
         """Eine Seite oder ein Fenster der Bereiche (areas.py), auch von der Suche und der Startseite aus."""
-        if self.mode == "anfaenger" and key in ("bug", "rep"):
-            return self.beginner.enter()
-        if self.mode == "anfaenger" and key == "cases":
-            return self.beginner.show_list()
+        if self.mode == "anfaenger":
+            if key in ("start", "bug", "rep", "cases"):
+                return self.show_easy("case" if key in ("bug", "rep") else key)
+            return self.var_info.set(self.LATER)
         item = self.strip.book.items[key]
         return self.open_item(key) if item.window else self.main.select(self.areas.pages[key])
 
@@ -5797,7 +5831,8 @@ def main():
             app.after(1500, lambda: level.moved(app))
         if app.mode != "anfaenger":
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
-        app.main.select(app.page_start)
+        if not app.cfg.get("choose_level"):
+            app.go_to("start")
         app.clock = autosync.Clock(app)
         app.clock.start()
         if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start

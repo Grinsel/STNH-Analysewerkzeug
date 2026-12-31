@@ -64,6 +64,32 @@ class InTheTool(AppCase):
                 start.Card(p.grid, app, k, "", lambda k=k: start.CARDS[k].go(app)).press()
         self.assertEqual(go.call_count + cases.call_count + guide.call_count + idea.call_count, len(start.CARDS))
 
+    def test_beginners_have_the_same_places(self):
+        app = self.app
+        app.cfg["role"] = "tester"
+        app.set_mode("anfaenger")
+        app.deiconify()
+        app.update()
+        self.assertEqual((app.area_bar.shown(), app.area_bar.book.select()), (["start", "case", "cases"], "case"))
+        self.assertTrue(app.beginner.winfo_ismapped() and app.ent_find.winfo_ismapped() and app.gears[0].winfo_ismapped())
+        app.beginner.txt.insert("1.0", "Angefangener Text")
+        for key in ("start", "cases", "case"):
+            app.area_bar.book.select(key)
+            app.update()
+            self.assertEqual(app.area_bar.book.select(), key)
+            self.assertEqual((bool(app.hold.winfo_ismapped()), app.beginner.listed), (key == "start", key == "cases") if key != "start" else (True, app.beginner.listed))
+        self.assertIn("Angefangener Text", app.beginner.txt.get("1.0", "end"))       # unterwegs geht nichts verloren
+        self.assertEqual(list(app.start_page.cards), list(start.USUAL["player"]))
+        app.start_page.cards["mine"].press()
+        app.update()
+        self.assertEqual(app.area_bar.book.select(), "cases")
+        app.go_to("log")
+        self.assertIn("Fortgeschritten", app.var_info.get())
+        self.assertEqual(app.mode, "anfaenger")
+        app.set_mode("fortgeschritten")
+        app.update()
+        self.assertFalse(app.beginner.winfo_ismapped())
+
     def test_midas_with_one_click(self):
         p = self.open()
         with mock.patch("sweep.show") as show:

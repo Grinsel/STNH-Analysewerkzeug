@@ -18222,5 +18222,9 @@
  "  🏠 Start  ": {
   "en": "  🏠 Start  ",
   "fi": "  🏠 Alku  "
+ },
+ "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um.": {
+  "en": "This is available from the level “Advanced”. You change the level at the top right.",
+  "fi": "Tämä on käytössä tasosta ”Edistynyt” alkaen. Tason vaihdat oikealta ylhäältä."
  }
 }
