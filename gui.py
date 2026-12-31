@@ -1359,7 +1359,7 @@ class App(tk.Tk):
         """Die zweite Zeile steht nur da, wenn es im Bereich mehr als eines gibt."""
         on = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.strip.book.needed()
         if on and not self.strip.winfo_manager():
-            self.strip.pack(fill="x", padx=10, pady=(int(4 * self.scale), 0), after=self.area_bar)
+            self.strip.pack(fill="x", padx=10, pady=(int(4 * self.scale) if self.look.modern else 0, 0), after=self.area_bar)
         elif not on:
             self.strip.pack_forget()
         self.area_bar.later()

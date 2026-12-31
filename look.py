@@ -394,6 +394,10 @@ class Look:
         s.configure("Sky.TFrame", background=sky)
         for name in ("TLabel", "TButton", "TMenubutton", "TEntry"):      # die Ecken zeigen, was dahinter liegt
             s.configure(f"Sky.{name}", background=sky if self.modern or name == "TLabel" else p["button"])
+        if not self.modern:                                  # im kleinsten Fenster zählt jeder Bildpunkt: drei Zeilen über dem Inhalt
+            for name in ("TButton", "TMenubutton"):
+                s.configure(f"Sky.{name}", padding=(10, 1))
+            s.configure("Strip.TLabel", padding=(12, 1))
         s.configure("Area.TLabel", background=p["head"], foreground=p["muted"], font=("Segoe UI", 11, "bold"), padding=(12, 3), bordercolor=p["border"], relief="flat")      # die Bereiche, eine Stufe größer als das, was darin liegt
         s.map("Area.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         s.configure("TPanedwindow", background=p["bg"])
