@@ -41,6 +41,14 @@ class Measure(unittest.TestCase):
         self.assertEqual((m.year, m.speed), (2206, False))
         self.assertGreater(t.years[-1].over, .5)
 
+    def test_slowly_but_surely(self):
+        t = tempo.measure(story(*[23 * 1.004 ** n for n in range(300)]))
+        self.assertEqual(t.marks, [])
+        year, k = tempo.drift(t.years)
+        self.assertEqual((year, round(k, 1)), (2208, 3.0))
+        self.assertIsNone(tempo.drift(tempo.measure(story(*[23] * 200)).years))
+        self.assertIsNone(tempo.drift(tempo.measure(story(*[60] * 60, *[23] * 60)).years))      # wird schneller
+
     def test_pauses_do_not_count(self):
         t = tempo.measure(story(*[23] * 14, 1800, *[23] * 21))
         self.assertEqual({round(y.sec) for y in t.years}, {276})
@@ -78,6 +86,10 @@ class Two(unittest.TestCase):
         a, b = tempo.measure(story(*[20] * 60)), tempo.measure(story(*[28] * 96))
         v = tempo.versus(a, b, {"Mod": "aaaa1111", "Karte": "3000"}, {"Mod": "bbbb2222", "Karte": "3000"})
         self.assertEqual((len(v.rows), round(v.factor, 2), v.differ), (5, 1.4, ["Mod"]))
+
+    def test_a_difference_that_comes_late(self):
+        v = tempo.versus(tempo.measure(story(*[20] * 360)), tempo.measure(story(*[20] * 240, *[40] * 120)))
+        self.assertEqual((round(v.factor, 1), round(v.late, 1)), (1.0, 2.0))
 
     def test_english_and_without_names(self):
         t = tempo.measure(story(*[23] * 72, *[37] * 60))

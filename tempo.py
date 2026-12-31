@@ -118,6 +118,18 @@ def marks(years: list[Year]) -> list[Mark]:
     return out
 
 
+def drift(years: list[Year]) -> tuple[int, float] | None:
+    """(Jahr, Faktor am Ende), wenn es nach und nach langsamer wird: ab wann es dauerhaft mehr als SLOWER-mal so lange dauert wie in der schnellsten Zeit."""
+    if len(years) < 8:
+        return None
+    runs = [statistics.median(y.sec for y in years[n:n + 5]) for n in range(len(years) - 4)]
+    low, end = min(runs), runs[-1]
+    if end < low * SLOWER or runs.index(low) == len(runs) - 1:
+        return None
+    n = next(n for n in range(len(years)) if all(y.sec >= low * SLOWER for y in years[n:n + 5]))
+    return years[n].year, end / low
+
+
 def said(m: Mark) -> str:
     much = tr("doppelt so lange") if abs(m.factor - 2) <= .2 else tr(f"{m.factor:.1f}-mal so lange").replace(".", ",", 1)
     return tr(f"Ab {m.year} dauert ein Jahr {much}.") + (" " + tr("Beide Werte liegen genau auf einer Stufe, vermutlich wurde nur die Geschwindigkeit geändert.") if m.speed else "")
@@ -174,6 +186,7 @@ class Versus:
     """Zwei Partien über dieselben Spieljahre."""
     rows: list[tuple[int, float, float]]         # (Jahr, Sekunden links, rechts)
     factor: float                                # rechts gegen links, 1.4 = 40 Prozent länger
+    late: float                                  # dasselbe für die letzten zehn gemeinsamen Jahre
     differ: list[str]                            # was sich außerdem unterscheidet
 
 
@@ -181,7 +194,8 @@ def versus(a: Tempo, b: Tempo, facts_a: dict[str, str] | None = None, facts_b: d
     x, y = {r.year: r for r in a.years}, {r.year: r for r in b.years}
     rows = [(n, x[n].sec, y[n].sec) for n in sorted(x.keys() & y.keys())]
     fa, fb = facts_a or {}, facts_b or {}
-    return Versus(rows, statistics.median(r / l for _, l, r in rows) if rows else 0.0, [k for k in fa if k in fb and fa[k] and fb[k] and fa[k] != fb[k]])
+    mid = lambda part: statistics.median(r / l for _, l, r in part) if part else 0.0
+    return Versus(rows, mid(rows), mid(rows[-10:]), [k for k in fa if k in fb and fa[k] and fb[k] and fa[k] != fb[k]])
 
 
 def english(title: str, t: Tempo, facts: dict[str, str]) -> str:
@@ -191,6 +205,8 @@ def english(title: str, t: Tempo, facts: dict[str, str]) -> str:
     ys = t.years
     out = [f"**{title}**", ", ".join(f"{k}: {v}" for k, v in facts.items() if v), f"Years {ys[0].year}-{ys[-1].year}, median seconds per game year: " + ", ".join(f"{y.year}: {y.sec:.0f}" for y in ys[::max(1, len(ys) // 12)])]
     out += [f"- From {m.year} on, a year takes {m.factor:.1f}x as long" + (" (looks like a changed game speed)" if m.speed else "") for m in t.marks]
+    if not t.marks and (d := drift(ys)):
+        out.append(f"- Gets slower gradually, by {d[0]} a year takes over {SLOWER:g}x, at the end {d[1]:.1f}x as long as in the fastest years")
     if t.levels:
         out.append("Assumed game speeds (seconds per month): " + ", ".join(f"{x:.0f}" for x in t.levels))
     out.append("Calculated from game.log only. Pauses and speed changes cannot be seen there, long stops are left out. This shows where it got slower, not why.")
