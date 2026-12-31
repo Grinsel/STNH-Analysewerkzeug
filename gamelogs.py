@@ -62,6 +62,7 @@ class Session:
     kind: str
     start: float
     size: int
+    mod: str = ""                                # Mod-Version, die dabei eingestellt war, wenn das Werkzeug lief
     also: list[str] = field(default_factory=list)      # in derselben Sitzung wurden auch diese Partien gespielt
 
 
@@ -96,7 +97,7 @@ class Store:
         except (OSError, ValueError):
             d = {}
         d = d if isinstance(d, dict) else {}
-        return {k: d[k] if isinstance(d.get(k), dict) else {} for k in ("seen", "also")}
+        return {k: d[k] if isinstance(d.get(k), dict) else {} for k in ("seen", "also", "mod")}
 
     def _write(self, d: dict) -> None:
         self.folder.mkdir(parents=True, exist_ok=True)
@@ -129,7 +130,7 @@ class Store:
                 mark.unlink()
 
     # ---------- Sichern ----------
-    def put(self, src: Path, kind: str, save_root: Path, end: float | None = None) -> Path | None:
+    def put(self, src: Path, kind: str, save_root: Path, end: float | None = None, mod: str = "") -> Path | None:
         """Eine Kopie anlegen. None: schon da, leer oder nicht lesbar. end: Ende der Sitzung, sonst die Zeit der Datei."""
         try:
             end = end or src.stat().st_mtime
@@ -159,15 +160,17 @@ class Store:
         os.utime(out, (end, end))
         rel = out.relative_to(self.folder).as_posix()
         d["seen"][r.digest] = {"file": rel, "end": int(r.end)}
+        if mod:
+            d["mod"][rel] = mod
         if len(played) > 1:
             d["also"][rel] = [safe(p) for p in played[1:]]
         self._write(d)
         return out
 
-    def keep(self, log_dir: Path, save_root: Path) -> list[Path]:
+    def keep(self, log_dir: Path, save_root: Path, mod: str = "") -> list[Path]:
         """game.log und error.log der letzten Sitzung. Nur aufrufen, wenn Stellaris nicht läuft."""
         with self._alone():
-            return [p for kind in KINDS if (p := self.put(Path(log_dir) / f"{kind}.log", kind, Path(save_root)))]
+            return [p for kind in KINDS if (p := self.put(Path(log_dir) / f"{kind}.log", kind, Path(save_root), mod=mod))]
 
     def old(self, log_dir: Path) -> list[Path]:
         """Sicherungen der früheren Skripte, die noch nicht hier sind, nach dem Namen und der Zeit beurteilt."""
@@ -193,12 +196,14 @@ class Store:
     # ---------- Ansehen ----------
     def sessions(self) -> list[Session]:
         """Neueste zuerst."""
-        also, out = self._load()["also"], []
+        d, out = self._load(), []
+        also, mods = d["also"], d["mod"]
         if self.folder.is_dir():
             for f in self.folder.glob("*/*.log.gz"):
                 if m := NAME.fullmatch(f.name):
                     try:
-                        out.append(Session(f, f.parent.name, m[6], time.mktime((*map(int, m.groups()[:5]), 0, 0, 0, -1)), f.stat().st_size, [x for x in also.get(f.relative_to(self.folder).as_posix(), []) if isinstance(x, str)]))
+                        rel = f.relative_to(self.folder).as_posix()
+                        out.append(Session(f, f.parent.name, m[6], time.mktime((*map(int, m.groups()[:5]), 0, 0, 0, -1)), f.stat().st_size, str(mods.get(rel) or ""), [x for x in also.get(rel, []) if isinstance(x, str)]))
                     except (OSError, ValueError, OverflowError):
                         continue
         return sorted(out, key=lambda s: (-s.start, s.kind))
@@ -234,8 +239,9 @@ class Store:
             for x in d["seen"].values():
                 if isinstance(x, dict) and x.get("file") == old:
                     x["file"] = rel
-            if old in d["also"]:
-                d["also"][rel] = d["also"].pop(old)
+            for part in ("also", "mod"):
+                if old in d[part]:
+                    d[part][rel] = d[part].pop(old)
         self._write(d)
 
 

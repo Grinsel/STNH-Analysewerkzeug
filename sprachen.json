@@ -17138,5 +17138,253 @@
  "Stellaris leert game.log und error.log bei jedem Start. Das Werkzeug legt sie nach dem Spielen gepackt in den Ordner „spiellogs“, je Partie ein Ordner. Sie bleiben auf deinem PC, denn darin stehen Namen von Mitspielern.": {
   "en": "Stellaris empties game.log and error.log at every start. After playing, the tool puts them compressed into the folder “spiellogs”, one folder per game. They stay on your PC because they contain names of other players.",
   "fi": "Stellaris tyhjentää game.log- ja error.log-tiedostot joka käynnistyksessä. Pelaamisen jälkeen työkalu laittaa ne pakattuina kansioon ”spiellogs”, yksi kansio peliä kohden. Ne jäävät koneellesi, koska niissä on muiden pelaajien nimiä."
+ },
+ "Deine gesicherten Partien: was wann gespielt wurde, und ab wann das Spiel langsamer wurde.": {
+  "en": "Your saved games: what was played when, and from when on the game got slower.",
+  "fi": "Tallennetut pelisi: mitä pelattiin milloin ja mistä alkaen peli hidastui."
+ },
+ "Abstecher nach {}": {
+  "en": "detour to {}",
+  "fi": "poikkeama vuoteen {}"
+ },
+ "Lücke, dann {} bis {}": {
+  "en": "gap, then {} to {}",
+  "fi": "aukko, sitten {}–{}"
+ },
+ "zurück auf {}, weiter bis {}": {
+  "en": "back to {}, on to {}",
+  "fi": "takaisin {}, eteenpäin {} asti"
+ },
+ "weiter bis {}": {
+  "en": "on to {}",
+  "fi": "eteenpäin {} asti"
+ },
+ "In diesen Logs stehen keine Zahlen zu Bevölkerung und Reichen. STNH schreibt sie nur mit, wenn es im Spiel eingeschaltet ist: Contacts → Adv Diplomacy → Advanced country data logging options.": {
+  "en": "These logs contain no numbers on population and empires. STNH only logs them if it is switched on in the game: Contacts → Adv Diplomacy → Advanced country data logging options.",
+  "fi": "Näissä lokeissa ei ole lukuja väestöstä ja valtakunnista. STNH kirjaa ne vain, jos se on kytketty päälle pelissä: Contacts → Adv Diplomacy → Advanced country data logging options."
+ },
+ "Sekunden je Spieljahr": {
+  "en": "Seconds per game year",
+  "fi": "Sekuntia pelivuotta kohti"
+ },
+ "Bevölkerung": {
+  "en": "Population",
+  "fi": "Väestö"
+ },
+ "Planeten": {
+  "en": "Planets",
+  "fi": "Planeetat"
+ },
+ "Reiche": {
+  "en": "Empires",
+  "fi": "Valtakunnat"
+ },
+ "Partien": {
+  "en": "Games",
+  "fi": "Pelit"
+ },
+ "🎮 Partien …": {
+  "en": "🎮 Games …",
+  "fi": "🎮 Pelit …"
+ },
+ "Kopiert eine kurze Zusammenfassung für die Entwickler. Namen von Spielern stehen nicht darin.": {
+  "en": "Copies a short summary for the developers. It contains no names of players.",
+  "fi": "Kopioi lyhyen yhteenvedon kehittäjille. Siinä ei ole pelaajien nimiä."
+ },
+ "Beginnt einen neuen Fall mit diesen Zahlen. Gesendet wird nichts.": {
+  "en": "Starts a new case with these numbers. Nothing is sent.",
+  "fi": "Aloittaa uuden tapauksen näillä luvuilla. Mitään ei lähetetä."
+ },
+ "Legt die Logs ohne Spielstand in den Ordner einer Partie.": {
+  "en": "Puts the logs without a save into the folder of a game.",
+  "fi": "Siirtää lokit ilman tallennusta jonkin pelin kansioon."
+ },
+ "Was die Kurve zeigt, je Spieljahr ein Wert.": {
+  "en": "What the curve shows, one value per game year.",
+  "fi": "Mitä käyrä näyttää, yksi arvo pelivuotta kohti."
+ },
+ "Legt eine zweite Partie daneben, über dieselben Spieljahre.": {
+  "en": "Puts a second game next to it, over the same game years.",
+  "fi": "Asettaa toisen pelin rinnalle samoilta pelivuosilta."
+ },
+ "Zuordnen": {
+  "en": "Assign",
+  "fi": "Liitä"
+ },
+ "Zuordnen …": {
+  "en": "Assign …",
+  "fi": "Liitä …"
+ },
+ "Zu welcher Partie gehören diese Logs? Name des Ordners:": {
+  "en": "Which game do these logs belong to? Name of the folder:",
+  "fi": "Mihin peliin nämä lokit kuuluvat? Kansion nimi:"
+ },
+ "Zahlen je Jahr": {
+  "en": "Numbers per year",
+  "fi": "Luvut vuosittain"
+ },
+ "Was schreibt am meisten ins Log?": {
+  "en": "What writes most to the log?",
+  "fi": "Mikä kirjoittaa lokiin eniten?"
+ },
+ "Lese die Logs …": {
+  "en": "Reading the logs …",
+  "fi": "Luetaan lokeja …"
+ },
+ "📋 Kurz auf Englisch": {
+  "en": "📋 Short in English",
+  "fi": "📋 Lyhyesti englanniksi"
+ },
+ "⚙ Spiel-Logs …": {
+  "en": "⚙ Game logs …",
+  "fi": "⚙ Pelin lokit …"
+ },
+ "Ob und wo gesichert wird, wie viel Platz es braucht, und alte Sicherungen einlesen.": {
+  "en": "Whether and where logs are saved, how much space they need, and reading in old backups.",
+  "fi": "Tallennetaanko ja minne, paljonko tilaa kuluu, ja vanhojen varmuuskopioiden sisäänluku."
+ },
+ "Zuletzt": {
+  "en": "Last",
+  "fi": "Viimeksi"
+ },
+ "Die Jahre danach zählen dann nicht mehr mit.": {
+  "en": "The years after it no longer count then.",
+  "fi": "Sen jälkeiset vuodet eivät silloin enää laske mukaan."
+ },
+ "Die Partie geht dort weiter, wo sie vorher war.": {
+  "en": "The game continues where it was before.",
+  "fi": "Peli jatkuu siitä, missä se oli aiemmin."
+ },
+ "Sekunden": {
+  "en": "Seconds",
+  "fi": "Sekunnit"
+ },
+ "Über der Stufe": {
+  "en": "Above the level",
+  "fi": "Tason yli"
+ },
+ "Stillstand": {
+  "en": "Standstill",
+  "fi": "Pysähdys"
+ },
+ "Zeilen": {
+  "en": "Lines",
+  "fi": "Rivit"
+ },
+ "vor allem Zeile": {
+  "en": "mostly line",
+  "fi": "enimmäkseen rivi"
+ },
+ "Noch keine Partie gesichert.": {
+  "en": "No game saved yet.",
+  "fi": "Yhtään peliä ei ole vielä tallennettu."
+ },
+ "Spiel einmal mit offenem Werkzeug. Nach dem Beenden von Stellaris steht die Partie hier. Alte Sicherungen liest du unter „⚙ Spiel-Logs …“ ein.": {
+  "en": "Play once with the tool open. After you quit Stellaris, the game is listed here. You read in old backups under “⚙ Game logs …”.",
+  "fi": "Pelaa kerran työkalu auki. Kun suljet Stellariksen, peli näkyy tässä. Vanhat varmuuskopiot luet sisään kohdassa ”⚙ Pelin lokit …”."
+ },
+ "In diesen Logs steht nichts aus einer Partie.": {
+  "en": "These logs contain nothing from a game.",
+  "fi": "Näissä lokeissa ei ole mitään pelistä."
+ },
+ "Zuletzt wurde kurz der Stand {} geladen. Geht die Partie dort weiter, oder war es nur ein Blick?": {
+  "en": "Last, the state {} was loaded briefly. Does the game continue there, or was it just a look?",
+  "fi": "Viimeksi ladattiin hetkeksi tilanne {}. Jatkuuko peli siitä, vai oliko se vain vilkaisu?"
+ },
+ "Diese beiden Partien haben keine Spieljahre gemeinsam.": {
+  "en": "These two games have no game years in common.",
+  "fi": "Näillä kahdella pelillä ei ole yhteisiä pelivuosia."
+ },
+ "Gestrichelt: vermutete Spielgeschwindigkeiten.": {
+  "en": "Dashed: assumed game speeds.",
+  "fi": "Katkoviiva: oletetut pelinopeudet."
+ },
+ "Am 1. Januar stand das Log bis zu {} Sekunden.": {
+  "en": "On 1 January the log stood still for up to {} seconds.",
+  "fi": "Tammikuun 1. päivänä loki seisoi jopa {} sekuntia."
+ },
+ "Dafür steht zu wenig im Log.": {
+  "en": "There is too little in the log for this.",
+  "fi": "Lokissa on tähän liian vähän."
+ },
+ "Vergleichen mit:": {
+  "en": "Compare with:",
+  "fi": "Vertaa:"
+ },
+ "Kein Jahr fällt deutlich aus der Reihe.": {
+  "en": "No year stands out clearly.",
+  "fi": "Mikään vuosi ei erotu selvästi."
+ },
+ "Der ältere Stand gilt": {
+  "en": "The older state counts",
+  "fi": "Vanhempi tilanne on voimassa"
+ },
+ "Es war nur ein Blick": {
+  "en": "It was just a look",
+  "fi": "Se oli vain vilkaisu"
+ },
+ "Viele Zeilen heißen nicht, dass das Skript viel Rechenzeit braucht. Es ist nur ein Hinweis, wo man nachsehen kann.": {
+  "en": "Many lines do not mean that the script needs much computing time. It is only a hint where to look.",
+  "fi": "Monta riviä ei tarkoita, että skripti vie paljon laskenta-aikaa. Se on vain vihje siitä, mistä voi katsoa."
+ },
+ "{} gemeinsame Jahre: Kein Unterschied zu „{}“, der ins Gewicht fällt.": {
+  "en": "{} years in common: no difference to “{}” that matters.",
+  "fi": "{} yhteistä vuotta: ei merkittävää eroa peliin ”{}”."
+ },
+ "{} gemeinsame Jahre: „{}“ braucht {} % länger.": {
+  "en": "{} years in common: “{}” takes {} % longer.",
+  "fi": "{} yhteistä vuotta: ”{}” kestää {} % kauemmin."
+ },
+ "{} gemeinsame Jahre: „{}“ braucht {} % weniger Zeit.": {
+  "en": "{} years in common: “{}” takes {} % less time.",
+  "fi": "{} yhteistä vuotta: ”{}” kestää {} % vähemmän aikaa."
+ },
+ "Achtung: Es unterscheidet sich mehr als eins davon ({}). Woran es liegt, lässt sich so nicht sagen.": {
+  "en": "Note: more than one of these differs ({}). That way you cannot tell what causes it.",
+  "fi": "Huomaa: näistä eroaa useampi kuin yksi ({}). Syytä ei voi näin päätellä."
+ },
+ "Unterschied: {}.": {
+  "en": "Difference: {}.",
+  "fi": "Ero: {}."
+ },
+ "Abstecher in einen alten Spielstand": {
+  "en": "detour into an old save",
+  "fi": "poikkeama vanhaan tallennukseen"
+ },
+ "gilt": {
+  "en": "counts",
+  "fi": "voimassa"
+ },
+ "verworfen": {
+  "en": "discarded",
+  "fi": "hylätty"
+ },
+ "In denselben Logs stecken noch {} andere Partien.": {
+  "en": "The same logs contain {} other games.",
+  "fi": "Samoissa lokeissa on vielä {} muuta peliä."
+ },
+ "{} Stunden gespielt": {
+  "en": "{} hours played",
+  "fi": "{} tuntia pelattu"
+ },
+ "Aus dem Log ist nicht zu sehen, ob jemand die Geschwindigkeit geändert oder kurz pausiert hat. Darum zählt der mittlere Wert, und lange Stillstände sind herausgerechnet. Eine Ursache folgt daraus nie.": {
+  "en": "The log does not show whether someone changed the speed or paused briefly. That is why the median counts, and long standstills are left out. A cause never follows from this.",
+  "fi": "Lokista ei näe, onko joku muuttanut nopeutta tai pitänyt lyhyen tauon. Siksi käytetään mediaania, ja pitkät pysähdykset on jätetty pois. Syytä tästä ei koskaan voi päätellä."
+ },
+ "doppelt so lange": {
+  "en": "twice as long",
+  "fi": "kaksi kertaa niin kauan"
+ },
+ "{}-mal so lange": {
+  "en": "{} times as long",
+  "fi": "{} kertaa niin kauan"
+ },
+ "Ab {} dauert ein Jahr {}.": {
+  "en": "From {} on, a year takes {}.",
+  "fi": "Vuodesta {} alkaen vuosi kestää {}."
+ },
+ "Beide Werte liegen genau auf einer Stufe, vermutlich wurde nur die Geschwindigkeit geändert.": {
+  "en": "Both values are exactly on a level, probably only the speed was changed.",
+  "fi": "Molemmat arvot ovat täsmälleen tasolla, luultavasti vain nopeutta muutettiin."
  }
 }

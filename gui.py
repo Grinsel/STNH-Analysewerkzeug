@@ -94,6 +94,7 @@ import outlets
 import pages
 import pasted as paste_box
 import places
+import playwin
 import proof
 import proposals
 import precheck
@@ -136,7 +137,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.304.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.305.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -4452,6 +4453,13 @@ class App(tk.Tk):
     # ---------- Fälle speichern / laden ----------
     CASES = APP_DIR / "faelle"
     SUGGESTIONS = APP_DIR / "vorschlaege"
+
+    def show_plays(self):
+        """Gesicherte Partien, höchstens ein Fenster."""
+        if win := next((w for w in self.winfo_children() if isinstance(w, playwin.Window)), None):
+            win.lift()
+            return win
+        return playwin.Window(self)
 
     def show_testplan(self):
         """Eigenes Fenster mit den Punkten, die in diesem Durchgang zu prüfen sind."""

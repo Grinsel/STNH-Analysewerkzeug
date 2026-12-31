@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.305.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neu bei „Log-Fehler“: „🎮 Partien …“. Je gesicherter Partie siehst du, welche Jahre du wann gespielt hast. Lädst du einen älteren Spielstand, sind die verworfenen Jahre gekennzeichnet und zählen nirgends mit.",
+   "Dort steht auch, wie viele Sekunden ein Spieljahr gebraucht hat, ab wann es länger dauert, und was am meisten ins Log schreibt. Zwei Partien lassen sich nebeneinanderlegen."
+  ],
+  "en": [
+   "New at “Log errors”: “🎮 Games …”. For each saved game you see which years you played when. If you load an older save, the discarded years are marked and count nowhere.",
+   "It also shows how many seconds a game year took, from when on it takes longer, and what writes most to the log. Two games can be put side by side."
+  ],
+  "fi": [
+   "Uutta kohdassa ”Lokivirheet”: ”🎮 Pelit …”. Näet jokaisesta tallennetusta pelistä, mitä vuosia pelasit milloin. Jos lataat vanhemman tallennuksen, hylätyt vuodet on merkitty, eikä niitä lasketa mihinkään.",
+   "Siellä näkyy myös, montako sekuntia pelivuosi kesti, mistä alkaen se kestää kauemmin ja mikä kirjoittaa lokiin eniten. Kaksi peliä voi asettaa rinnakkain."
+  ]
+ },
+ {
   "version": "1.304.0",
   "datum": "31.12.2026",
   "de": [

@@ -395,6 +395,8 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G313 | Hauptfenster beim Größerziehen: Der Inhalt ordnet sich erst, wenn die Maus ruht | 1.301.1 |
 | G314 | Abgleichen hervorgehoben und zum Üben, Hinweise an den Reitern, langes Drücken, Spalte „Fall“ nur bei Bedarf | 1.302.0 |
 | G302 | Spiel-Logs von selbst sichern, je Partie ein Ordner, auf Wunsch auch bei geschlossenem Werkzeug | 1.304.0 |
+| G303 | Partien im Log erkennen: Rücksprünge, Abstecher, Lücken, neues Spiel | 1.305.0 |
+| G304 | Leistung aus dem game.log: Sekunden je Spieljahr, Vergleich zweier Partien | 1.305.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

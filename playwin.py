@@ -1,0 +1,466 @@
+"""
+„Partien“: links jede gesicherte Partie, rechts ihre Zeitleiste und wie lange ein Spieljahr gebraucht hat (playlog.py, tempo.py). Ohne KI, nur lesend.
+
+  Facts   alles, was aus den Logs einer Partie zu lesen ist, einmal gerechnet und gemerkt
+  Chart   eine Linie je Partie über den Spieljahren, höchstens zwei. Die Zahlen stehen auch als Tabelle da
+  Lane    die Zeitleiste: was gilt, was verworfen ist, was ein Abstecher war
+  Window  das Fenster
+"""
+from __future__ import annotations
+
+import re
+import threading
+import time
+import tkinter as tk
+from dataclasses import dataclass, field
+from pathlib import Path
+from tkinter import simpledialog, ttk
+
+import faces
+import flow
+import gamelogs
+import logpanel
+import places
+import playlog
+import tables
+import tempo
+from lang import num, tr
+from tips import Tip, tip
+
+CHOICE = "play_choice"                           # Einstellung: Stück -> gilt es, oder war es nur ein Blick?
+SEC, POPS, PLANETS, EMPIRES = "Sekunden je Spieljahr", "Bevölkerung", "Planeten", "Reiche"
+KEYS = {POPS: "pops", PLANETS: "planets", EMPIRES: "empires"}
+MAP = re.compile(rb"file: common/solar_system_initializers/STH_map_flags\.txt line: \d+\. (sth_\w+?)_map\b")
+LOGGING = "In diesen Logs stehen keine Zahlen zu Bevölkerung und Reichen. STNH schreibt sie nur mit, wenn es im Spiel eingeschaltet ist: Contacts → Adv Diplomacy → Advanced country data logging options."
+
+
+@dataclass
+class Facts:
+    story: playlog.Story
+    tempo: tempo.Tempo
+    counts: dict[int, dict[str, float]] = field(default_factory=dict)
+    writers: list[tuple[str, int, int]] = field(default_factory=list)
+    spikes: dict[str, list] = field(default_factory=dict)
+    more: int = 0                                # so viele andere Partien stecken in denselben Logs
+    map: str = ""
+    mod: str = ""
+
+    def series(self, what: str) -> list[tuple[int, float]]:
+        return [(y.year, y.sec) for y in self.tempo.years] if what == SEC else [(y, r[KEYS[what]]) for y, r in sorted(self.counts.items()) if r[KEYS[what]]]
+
+    @property
+    def about(self) -> dict[str, str]:
+        """Was beim Vergleichen gleich sein sollte."""
+        return {"Mod": self.mod, "Stellaris": self.story.version, "Map": self.map}
+
+
+def gather(sessions: list[gamelogs.Session], chosen: dict[str, bool]) -> Facts | None:
+    """Alle game.log einer Partie zusammen. None: Es ließ sich nichts daraus lesen."""
+    kept: dict[Path, bytes] = {}
+
+    def load(f: Path) -> bytes:
+        kept[f] = gamelogs.data(f)
+        return kept[f]
+    logs = [s for s in sessions if s.kind == "game"]
+    got = [g for g in playlog.story([(s.file, s.start) for s in logs], chosen, load) if g.pieces]
+    if not got:
+        return None
+    main = max(got, key=lambda g: sum(p.until - p.at for p in g.pieces))
+    out = Facts(main, tempo.measure(main), more=len(got) - 1, mod=next((s.mod for s in logs if s.mod), ""))
+    files, every = {p.log for p in main.pieces}, []
+    for s in sorted(logs, key=lambda s: s.start):
+        if s.file.name not in files:
+            continue
+        data = kept[s.file]
+        good = [(p.start // 360, p.end // 360) for p in main.valid if p.log == s.file.name]
+        out.counts |= {y: r for y, r in tempo.counts(data).items() if any(a <= y <= b for a, b in good)}
+        every.append(data)
+        if m := MAP.search(data):
+            out.map = out.map or m[1].decode()
+    whole = b"".join(every)
+    out.writers, out.spikes = tempo.writers(whole), tempo.spikes(whole)
+    return out
+
+
+def ticks(top: float, most: int = 4) -> list[float]:
+    """Glatte Werte von null bis über top."""
+    step = 10 ** len(str(int(top)))
+    for d in (50, 20, 10, 5, 4, 2, 1):
+        if top / (step / d) <= most:
+            step /= d
+            break
+    return [n * step for n in range(int(top / step) + 2)]
+
+
+class Chart(tk.Canvas):
+    """rows: [(Name, [(Jahr, Wert)])]. Die zweite Linie ist zusätzlich gestrichelt, Farbe allein unterscheidet sie nie."""
+
+    def __init__(self, parent, app, high: int):
+        super().__init__(parent, highlightthickness=0, borderwidth=0, height=high)
+        self.app, self.rows, self.levels, self.marks, self.unit, self.at = app, [], [], [], "", None
+        self.bind("<Configure>", lambda e: self.draw())
+        self.bind("<Motion>", self._over)
+        self.bind("<Leave>", lambda e: self.delete("hover"))
+
+    def show(self, rows, levels=(), marks=(), unit: str = ""):
+        self.rows, self.levels, self.marks, self.unit = [r for r in rows if r[1]], list(levels), list(marks), unit
+        self.draw()
+
+    def draw(self):
+        p, s, w, h = self.app.pal, self.app.scale, self.winfo_width(), self.winfo_height()
+        self.delete("all")
+        self.configure(bg=p["field"])
+        self.at = None
+        small = ("Segoe UI", 9)
+        if w < 80 or h < 60:
+            return
+        if not self.rows:
+            self.create_text(w // 2, h // 2, text=tr("Dafür steht zu wenig im Log."), fill=p["muted"], font=("Segoe UI", 10), width=w - 40)
+            return
+        years = [y for _, r in self.rows for y, _ in r]
+        a, b, top = min(years), max(years), max(v for _, r in self.rows for _, v in r)
+        steps = ticks(top or 1)
+        left = int(14 * s) + max(faces.wide(self, small, f"{int(v)}") for v in steps)
+        right, over, low = int(16 * s), int((30 if len(self.rows) > 1 else 12) * s), h - int(24 * s)
+        x = lambda y: left + (y - a) * (w - left - right) / max(1, b - a)
+        y_ = lambda v: low - v * (low - over) / steps[-1]
+        for v in steps:
+            self.create_line(left, y_(v), w - right, y_(v), fill=p["border"])
+            self.create_text(left - int(6 * s), y_(v), text=f"{int(v)}", anchor="e", fill=p["muted"], font=small)
+        room = max(1, int((w - left - right) / (46 * s)))
+        every = next((n for n in (1, 2, 5, 10, 20, 50, 100) if (b - a) / n <= room), 200)
+        for y in range(a - a % -every, b + 1, every):
+            self.create_text(x(y), low + int(12 * s), text=str(y), fill=p["muted"], font=small)
+        for v in self.levels:                                # Stufen: vermutete Spielgeschwindigkeiten
+            if v <= steps[-1]:
+                self.create_line(left, y_(v), w - right, y_(v), fill=p["muted"], dash=(2, 4))
+        for m in self.marks:
+            self.create_line(x(m.year), over, x(m.year), low, fill=p["muted"], dash=(6, 3))
+        for n, (name, r) in enumerate(self.rows[:2]):
+            color, pts = p["warn" if n else "accent"], [c for y, v in r for c in (x(y), y_(v))]
+            if len(r) > 1:
+                self.create_line(*pts, fill=color, width=max(2, round(2 * s)), joinstyle="round", capstyle="round", **({"dash": (8, 4)} if n else {}))
+            q = max(3, round((4 if len(r) < 2 else 2.5) * s))
+            for k in range(0, len(pts), 2):
+                if len(r) < 40 or k == len(pts) - 2:
+                    self.create_oval(pts[k] - q, pts[k + 1] - q, pts[k] + q, pts[k + 1] + q, fill=color, outline=p["field"])
+        if len(self.rows) > 1:                               # bei einer Linie sagt es die Überschrift
+            at = left
+            for n, (name, _) in enumerate(self.rows[:2]):
+                self.create_line(at, over // 2, at + int(24 * s), over // 2, fill=p["warn" if n else "accent"], width=max(2, round(2 * s)), **({"dash": (8, 4)} if n else {}))
+                text = name if len(name) <= 34 else name[:33] + "…"
+                self.create_text(at + int(30 * s), over // 2, text=text, anchor="w", fill=p["fg"], font=small)
+                at += int(56 * s) + faces.wide(self, small, text)
+        self.at = (a, b, left, w - right, over, low)
+
+    def _over(self, e):
+        """Senkrechte Linie am nächsten Jahr und die Werte dazu."""
+        self.delete("hover")
+        if not self.at:
+            return
+        a, b, left, right, over, low = self.at
+        y = max(a, min(b, a + round((e.x - left) * (b - a) / max(1, right - left))))
+        got = [(name, v) for name, r in self.rows for yy, v in r if yy == y]
+        if not got:
+            return
+        p, s = self.app.pal, self.app.scale
+        x = left + (y - a) * (right - left) / max(1, b - a)
+        self.create_line(x, over, x, low, fill=p["fg"], tags="hover")
+        text = f"{y}: " + "  ·  ".join(f"{num(v, 0)} {self.unit}".strip() for _, v in got)
+        wide, high = faces.wide(self, ("Segoe UI", 9), text) + int(12 * s), int(20 * s)
+        at = min(max(left, x + int(8 * s)), right - wide)
+        self.create_rectangle(at, over, at + wide, over + high, fill=p["bg"], outline=p["border"], tags="hover")
+        self.create_text(at + int(6 * s), over + high // 2, text=text, anchor="w", fill=p["fg"], font=("Segoe UI", 9), tags="hover")
+
+
+class Lane(tk.Canvas):
+    """Jeder Ast eine Zeile tiefer, damit nichts übereinander liegt."""
+
+    def __init__(self, parent, app):
+        super().__init__(parent, highlightthickness=0, borderwidth=0, height=int(70 * app.scale))
+        self.app, self.pieces, self.spots = app, [], []
+        self.bind("<Configure>", lambda e: self.draw())
+        self._tip = Tip(self, "")
+        self.bind("<Motion>", self._over, add="+")
+
+    def show(self, pieces: list[playlog.Piece]):
+        self.pieces = pieces
+        self.draw()
+
+    def rows(self) -> list[list[playlog.Piece]]:
+        out: list[list[playlog.Piece]] = []
+        for p in self.pieces:
+            if out and p.start > out[-1][-1].end - 1 and (p.valid or not out[-1][-1].valid or p.start == out[-1][-1].end + 1) and p.why != playlog.BACK:
+                out[-1].append(p)
+            else:
+                out.append([p])
+        return out[-6:]                                      # mehr Zeilen braucht niemand auf einmal, die neuesten zählen
+
+    def draw(self):
+        p, s, w = self.app.pal, self.app.scale, self.winfo_width()
+        self.delete("all")
+        self.configure(bg=p["bg"])
+        self.spots = []
+        if not self.pieces or w < 80:
+            return
+        rows, bar, step = self.rows(), int(14 * s), int(19 * s)
+        shown = [x for r in rows for x in r]
+        a, b = min(x.start for x in shown), max(x.end for x in shown)
+        high = len(rows) * step + int(20 * s)
+        if int(self.cget("height")) != high:
+            self.configure(height=high)
+        x = lambda d: int(4 * s) + (d - a) * (w - int(8 * s)) / max(1, b - a)
+        for n, r in enumerate(rows):
+            for q in r:
+                left, right, y = x(q.start), max(x(q.end), x(q.start) + 3), n * step
+                self.create_rectangle(left, y, right, y + bar, fill=p["accent"] if q.valid else p["field"], outline=p["accent"] if q.valid else p["muted"], dash=() if q.valid else (3, 2))
+                self.spots.append((left, y, right, y + bar, q))
+        for d, anchor in ((a, "w"), (b, "e")):
+            self.create_text(x(d), high - int(9 * s), text=playlog.date(d), anchor=anchor, fill=p["muted"], font=("Segoe UI", 9))
+
+    def _over(self, e):
+        q = next((q for a, b, c, d, q in self.spots if a - 2 <= e.x <= c + 2 and b <= e.y <= d), None)
+        text = "" if not q else f"{playlog.date(q.start)} – {playlog.date(q.end)}, " + tr("gilt" if q.valid else "Abstecher in einen alten Spielstand" if q.trip else "verworfen") + time.strftime(". %d.%m.%Y %H:%M", time.localtime(q.at))
+        if text != self._tip.text:
+            self._tip.hide()
+            self._tip.text = text
+            if text:
+                self._tip._wait()
+
+
+class Window(tk.Toplevel):
+    def __init__(self, app):
+        super().__init__(app)
+        self.app, self.store = app, gamelogs.Store(app.app_dir / gamelogs.FOLDER)
+        self.kept: dict[tuple, Facts | None] = {}
+        self.want = 0
+        self.sessions: dict[str, list[gamelogs.Session]] = {}
+        s = app.scale
+        self.title("Partien")
+        places.remember(app, self, "play", (int(1180 * s), int(760 * s)))
+        self.minsize(int(720 * s), int(520 * s))
+        f = ttk.Frame(self, padding=14)
+        f.pack(fill="both", expand=True)
+        low = ttk.Frame(f)
+        low.pack(side="bottom", fill="x", pady=(10, 0))
+        ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right")
+        self.btn_english = tip(ttk.Button(low, text="📋 Kurz auf Englisch", command=self.copy), "Kopiert eine kurze Zusammenfassung für die Entwickler. Namen von Spielern stehen nicht darin.")
+        self.btn_english.pack(side="left")
+        self.btn_case = tip(ttk.Button(low, text="→ Fall anlegen", command=self.to_case), "Beginnt einen neuen Fall mit diesen Zahlen. Gesendet wird nichts.")
+        self.btn_case.pack(side="left", padx=6)
+        self.bar = ttk.Frame(low)                            # hier kommt der Log-Analyzer dazu
+        self.bar.pack(side="left")
+        self.lbl_low = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
+        self.lbl_low.pack(side="left", fill="x", expand=True, padx=8)
+        left = ttk.Frame(f)
+        left.pack(side="left", fill="y", padx=(0, 12))
+        bar = ttk.Frame(left)
+        bar.pack(side="bottom", fill="x", pady=(6, 0))
+        tip(ttk.Button(bar, text="⚙ Spiel-Logs …", style="Small.TButton", command=lambda: app.show_settings("logs")), "Ob und wo gesichert wird, wie viel Platz es braucht, und alte Sicherungen einlesen.").pack(side="left")
+        self.btn_name = tip(ttk.Button(bar, text="Zuordnen …", style="Small.TButton", command=self.assign), "Legt die Logs ohne Spielstand in den Ordner einer Partie.")
+        self.btn_name.pack(side="left", padx=6)
+        self.tree = app._tree(left, (("name", "Partie", 190, True), ("last", "Zuletzt", 95, False), ("size", "Größe", 80, False)), name="plays", wide=False)
+        self.tree.configure(selectmode="browse")
+        self.tree.log_ids = True                             # Namen von Partien gehören nicht ins Protokoll
+        self.tree.bind("<<TreeviewSelect>>", lambda e: self.pick())
+        self.roll = flow.Scroll(f, s, (0, 0, int(16 * s), 0))
+        self.roll.pack(side="left", fill="both", expand=True)
+        r = self.right = self.roll.body
+        self.lbl_name = app._wrapped(ttk.Label(r, style="Title.TLabel"))
+        self.lbl_name.pack(fill="x")
+        self.lbl_told = app._wrapped(ttk.Label(r))
+        self.lbl_told.pack(fill="x", pady=(2, 6))
+        self.lane = Lane(r, app)
+        self.lane.pack(fill="x")
+        self.row_ask = ttk.Frame(r)
+        self.lbl_ask = app._wrapped(ttk.Label(self.row_ask))
+        self.lbl_ask.pack(fill="x")
+        ways = ttk.Frame(self.row_ask)
+        ways.pack(anchor="w", pady=(4, 0))
+        tip(ttk.Button(ways, text="Der ältere Stand gilt", command=lambda: self.decide(True)), "Die Jahre danach zählen dann nicht mehr mit.").pack(side="left")
+        tip(ttk.Button(ways, text="Es war nur ein Blick", command=lambda: self.decide(False)), "Die Partie geht dort weiter, wo sie vorher war.").pack(side="left", padx=6)
+        head = self.head = ttk.Frame(r)
+        head.pack(fill="x", pady=(10, 4))
+        ttk.Label(head, text="Zeigen:").pack(side="left")
+        self.what = tip(ttk.Combobox(head, state="readonly", width=24, values=[tr(x) for x in (SEC, *KEYS)]), "Was die Kurve zeigt, je Spieljahr ein Wert.")
+        self.what.current(0)
+        self.what.pack(side="left", padx=(4, 14))
+        ttk.Label(head, text="Vergleichen mit:").pack(side="left")
+        self.other = tip(ttk.Combobox(head, state="readonly", width=30), "Legt eine zweite Partie daneben, über dieselben Spieljahre.")
+        self.other.log_value = lambda: f"Nr. {self.other.current()}"
+        self.other.pack(side="left", padx=4)
+        for c in (self.what, self.other):
+            c.bind("<<ComboboxSelected>>", lambda e: self.pick())
+        flow.Wrap(head, s)
+        self.chart = Chart(r, app, int(240 * s))
+        self.chart.pack(fill="x")
+        self.lbl_marks = app._wrapped(ttk.Label(r))
+        self.lbl_marks.pack(fill="x", pady=(6, 0))
+        app._wrapped(ttk.Label(r, text=tempo.LIMITS, style="Muted.TLabel")).pack(fill="x", pady=(4, 8))
+        self.years = app._tree(self._part(r, "Zahlen je Jahr"), (("year", "Jahr", 70, False), ("sec", "Sekunden", 95, False), ("over", "Über der Stufe", 130, False), ("still", "Stillstand", 110, False), ("pops", POPS, 110, False), ("planets", PLANETS, 95, False), ("empires", EMPIRES, 85, False)), name="play-years")
+        self.years.configure(height=6)
+        self.writers = app._tree(self._part(r, "Was schreibt am meisten ins Log?"), (("file", "Datei", 380, True), ("n", "Zeilen", 100, False), ("at", "vor allem Zeile", 130, False)), name="play-writers")
+        self.writers.configure(height=6)
+        app._wrapped(ttk.Label(r, text="Viele Zeilen heißen nicht, dass das Skript viel Rechenzeit braucht. Es ist nur ein Hinweis, wo man nachsehen kann.", style="Muted.TLabel")).pack(fill="x", pady=(4, 0))
+        self.bind("<Escape>", lambda e: self.destroy())
+        self.bind("<<ThemeChanged>>", lambda e: e.widget is self and self.pick(), add="+")
+        app.apply_theme()
+        self.fill()
+
+    @staticmethod
+    def _part(parent, title: str) -> ttk.Frame:
+        ttk.Label(parent, text=title, style="Head.TLabel").pack(anchor="w", pady=(8, 2))
+        box = ttk.Frame(parent)
+        box.pack(fill="x")
+        return box
+
+    # ---------- Laden ----------
+    def fill(self):
+        chosen = self.name
+        self.sessions = {}
+        for x in self.store.sessions():
+            self.sessions.setdefault(x.game, []).append(x)
+        t = self.tree
+        t.delete(*t.get_children())
+        self.names = list(self.sessions)
+        for n, name in enumerate(self.names):
+            rows = self.sessions[name]
+            t.insert("", "end", iid=str(n), values=(tr(name) if name == gamelogs.NONE else name, time.strftime("%d.%m.%Y", time.localtime(rows[0].start)), logpanel.show_size(sum(x.size for x in rows))))
+        self.other.configure(values=[tr("nichts"), *self.names])
+        self.other.current(0)
+        if self.names:
+            t.selection_set(str(self.names.index(chosen) if chosen in self.names else 0))
+        else:
+            self.lbl_name.configure(text="Noch keine Partie gesichert.")
+            self.lbl_told.configure(text="Spiel einmal mit offenem Werkzeug. Nach dem Beenden von Stellaris steht die Partie hier. Alte Sicherungen liest du unter „⚙ Spiel-Logs …“ ein.")
+        self.look(None)
+
+    @property
+    def name(self) -> str:
+        n = next(iter(self.tree.selection()), "")
+        return self.names[int(n)] if n and int(n) < len(self.names) else ""
+
+    @property
+    def chosen(self) -> dict[str, bool]:
+        got = self.app.cfg.get(CHOICE)
+        return {k: v for k, v in got.items() if isinstance(v, bool)} if isinstance(got, dict) else {}
+
+    def key(self, name: str) -> tuple:
+        return name, tuple((s.file.name, s.size) for s in self.sessions[name]), tuple(sorted(self.chosen.items()))
+
+    def pick(self):
+        """Rechnen, wenn es noch nicht geschehen ist, neben dem Fenster."""
+        if not self.name:
+            return
+        n = self.other.current()
+        names = [self.name, *([self.names[n - 1]] if n > 0 and self.names[n - 1] != self.name else [])]
+        self.want += 1
+        want, app, chosen = self.want, self.app, self.chosen
+        todo = [(self.key(x), self.sessions[x]) for x in names if self.key(x) not in self.kept]
+        if not todo:
+            self.show([self.kept[self.key(x)] for x in names], names)
+            return
+        self.lbl_told.configure(text="Lese die Logs …")
+
+        def work():
+            got = {}
+            for key, rows in todo:
+                try:
+                    got[key] = gather(rows, chosen)
+                except (OSError, EOFError, ValueError):      # unvollständig oder gerade gelöscht
+                    got[key] = None
+            app.q.put(("callback", lambda: self.winfo_exists() and (self.kept.update(got), want == self.want and self.show([self.kept[self.key(x)] for x in names], names))))
+        threading.Thread(target=work, daemon=True).start()
+
+    # ---------- Zeigen ----------
+    def show(self, facts: list[Facts | None], names: list[str]):
+        a, b = facts[0], facts[1] if len(facts) > 1 else None
+        self.lbl_name.configure(text=tr(names[0]) if names[0] == gamelogs.NONE else names[0])
+        self.look(a)
+        if not a:
+            self.lbl_told.configure(text="In diesen Logs steht nichts aus einer Partie.")
+            self.lane.show([])
+            self.chart.show([])
+            return
+        hours = sum(p.until - p.at for p in a.story.pieces) / 3600
+        self.lbl_told.configure(text="\n".join(x for x in (playlog.told(a.story) + ".", " · ".join(x for x in (a.story.version, a.mod and f"Mod {a.mod}", a.map, tr(f"{num(hours)} Stunden gespielt")) if x),
+                                                           tr(f"In denselben Logs stecken noch {a.more} andere Partien.") if a.more else "") if x))
+        self.lane.show(a.story.pieces)
+        if a.story.ask:
+            q = next((p for p in a.story.pieces if p.key == a.story.ask), a.story.pieces[-1])
+            self.lbl_ask.configure(text=f"Zuletzt wurde kurz der Stand {playlog.date(q.start)} geladen. Geht die Partie dort weiter, oder war es nur ein Blick?")
+            self.row_ask.pack(fill="x", pady=(4, 0), before=self.head)
+        else:
+            self.row_ask.pack_forget()
+        what = (SEC, *KEYS)[max(0, self.what.current())]
+        self.chart.show([(n, f.series(what)) for n, f in zip(names, facts) if f], [x * 12 for x in a.tempo.levels] if what == SEC else [], a.tempo.marks if what == SEC and not b else [], "s" if what == SEC else "")
+        self.lbl_marks.configure(text=self.told(a, b, names, what))
+        self.table(a)
+
+    def told(self, a: Facts, b: Facts | None, names: list[str], what: str) -> str:
+        if what != SEC:
+            return "" if a.counts else tr(LOGGING)
+        if b:
+            v = tempo.versus(a.tempo, b.tempo, a.about, b.about)
+            if not v.rows:
+                return tr("Diese beiden Partien haben keine Spieljahre gemeinsam.")
+            k = round((v.factor - 1) * 100)
+            n, other = len(v.rows), names[1]
+            return " ".join((tr(f"{n} gemeinsame Jahre: Kein Unterschied zu „{other}“, der ins Gewicht fällt.") if abs(k) <= 5 else tr(f"{n} gemeinsame Jahre: „{other}“ braucht {k} % länger.") if k > 0 else tr(f"{n} gemeinsame Jahre: „{other}“ braucht {-k} % weniger Zeit."),
+                             tr(f"Achtung: Es unterscheidet sich mehr als eins davon ({', '.join(v.differ)}). Woran es liegt, lässt sich so nicht sagen.") if len(v.differ) > 1 else tr(f"Unterschied: {v.differ[0]}.") if v.differ else ""))
+        out = [tempo.said(m) for m in a.tempo.marks[:4]] or ([tr("Kein Jahr fällt deutlich aus der Reihe.")] if a.tempo.years else [])
+        if a.tempo.levels and a.tempo.years:
+            out.append(tr("Gestrichelt: vermutete Spielgeschwindigkeiten."))
+        if (y := [x[1] for x in a.spikes.get("year", [])]) and max(y) >= 3:
+            out.append(tr(f"Am 1. Januar stand das Log bis zu {max(y)} Sekunden."))
+        return " ".join(out)
+
+    def table(self, a: Facts):
+        t, w = self.years, self.writers
+        t.delete(*t.get_children())
+        by = {y.year: y for y in a.tempo.years}
+        for n in sorted(by.keys() | a.counts.keys()):
+            y, c = by.get(n), a.counts.get(n, {})
+            t.insert("", "end", iid=str(n), values=(n, num(y.sec, 0) if y else "", f"{round(y.over * 100)} %" if y and y.level else "", f"{round(y.still / 60)} min" if y and y.still >= 60 else "", *(num(c[k], 0) if c.get(k) else "" for k in ("pops", "planets", "empires"))))
+        w.delete(*w.get_children())
+        for n, (f, lines, at) in enumerate(a.writers):
+            w.insert("", "end", iid=str(n), values=(f, num(lines, 0), at))
+
+    def look(self, a: Facts | None):
+        on = "normal" if a and a.tempo.years else "disabled"
+        for b in (self.btn_english, self.btn_case):
+            b.configure(state=on)
+        self.btn_name.configure(state="normal" if self.name == gamelogs.NONE else "disabled")
+
+    # ---------- Bedienen ----------
+    def decide(self, holds: bool):
+        a = self.kept.get(self.key(self.name))
+        if a and a.story.ask:
+            self.app.set_option(CHOICE, self.chosen | {a.story.ask: holds})
+            self.pick()
+
+    def assign(self):
+        name = simpledialog.askstring("Zuordnen", "Zu welcher Partie gehören diese Logs? Name des Ordners:", parent=self)
+        if name and name.strip():
+            self.store.move(self.sessions[gamelogs.NONE], name.strip())
+            self.fill()
+
+    def english(self) -> str:
+        a = self.kept.get(self.key(self.name))
+        return tempo.english("Performance from game.log", a.tempo, a.about) if a else ""
+
+    def copy(self):
+        if text := self.english():
+            self.app.copy_str(text)
+            self.lbl_low.configure(text="Kopiert.")
+
+    def to_case(self):
+        app = self.app
+        if app.locked:
+            app.hindered()
+            return
+        text = self.english()
+        app.new_case()
+        app._set_text(app.txt_desc, text)
+        app.main.select(app.page_bug)
+        app.lift()

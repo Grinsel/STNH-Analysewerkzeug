@@ -110,11 +110,12 @@ def keep_logs(app, late: bool = False, running=None) -> None:
     """Logs der letzten Partie sichern, im Hintergrund. late: beim eigenen Start nachholen, solange Stellaris sie noch nicht geleert hat."""
     if not app.cfg.get(gamelogs.OPTION, True) or not app.cfg.get("log_dir") or late and (running or (lambda: winhelp.running("stellaris.exe")))():
         return
+    mod = "" if late else rp.mod_hash(app.version)           # später kann längst eine andere Fassung da sein
     log_dir, saves, store, limit = Path(app.cfg["log_dir"]), app.save_root, gamelogs.Store(app.app_dir / gamelogs.FOLDER), app.cfg.get(gamelogs.LIMIT)
 
     def work():
         try:
-            got, size = store.keep(log_dir, saves), store.size()
+            got, size = store.keep(log_dir, saves, mod), store.size()
         except OSError as exc:
             app.q.put(("info", f"Die Spiel-Logs ließen sich nicht sichern: {exc}"))
             return
