@@ -295,9 +295,7 @@ class Settings(tk.Toplevel):
         self.lbl_link.pack(side="left", anchor="w")
 
     def _choose_role(self, n: int):
-        self.app.cfg["role"] = list(role.ROLES)[n]
-        self.app.save_cfg()
-        self.app.role_changed()
+        self.app.set_role(list(role.ROLES)[n])
         self._fit()
 
     def _page_folders(self, page):
@@ -352,6 +350,7 @@ class Settings(tk.Toplevel):
         row = ttk.Frame(page)
         row.pack(fill="x", pady=(6, 0))
         ttk.Button(row, text="🧭 Experte einrichten …", command=self._expert).pack(side="left", padx=(0, 6))
+        tip(ttk.Button(row, text="📊 Benchmarks", command=self.app.show_bench), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.").pack(side="left", padx=(0, 6))
         ttk.Button(row, text="ChatGPT: So geht es", command=lambda: messagebox.showinfo("ChatGPT: So geht es", self.HOW, parent=self)).pack(side="left")
         ttk.Separator(page).pack(fill="x", pady=(8, 8))
         self._ways()

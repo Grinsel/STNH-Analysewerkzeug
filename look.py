@@ -378,6 +378,9 @@ class Look:
         s.configure("Bare.TNotebook", tabmargins=0)
         s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 4), bordercolor=p["border"], relief="flat")
         s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
+        sky = SKY[1] if self.modern else p["bg"]
+        s.configure("Sky.TFrame", background=sky)
+        s.configure("Sky.TLabel", background=sky)
         s.configure("Area.TLabel", background=p["head"], foreground=p["muted"], font=("Segoe UI", 11, "bold"), padding=(14, 6), bordercolor=p["border"], relief="flat")      # die Bereiche, eine Stufe größer als das, was darin liegt
         s.map("Area.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         s.configure("TPanedwindow", background=p["bg"])
@@ -459,8 +462,36 @@ class Header(tk.Canvas):
 
     def __init__(self, app):
         super().__init__(app, highlightthickness=0, borderwidth=0, bg=SKY[0], height=round(self.HIGH * app.scale))
-        self.app, self.line = app, ""
-        self.bind("<Configure>", lambda e: self.draw())
+        self.app, self.line, self.row, self.left = app, "", None, 0      # left: Hier endet der Name, daneben beginnen die Bedienelemente
+        self.bind("<Configure>", lambda e: (self.draw(), self.place_row()))
+
+    def ink(self, warn: bool = False) -> str:
+        """Schriftfarbe für das, was auf dem Kopf liegt. Auf dem Nachtblau ist sie in jeder Farbe dieselbe."""
+        return (CALL if warn else "#c9d6f5") if self.app.look.modern else self.app.pal["warn" if warn else "muted"]
+
+    def hold(self, row: tk.Misc):
+        """Die Bedienelemente rechts vom Namen. „Klassisch“ hat keinen Kopf, dort sind sie eine gewöhnliche Zeile."""
+        self.row = row
+        if self.app.look.modern:
+            row.pack_forget()
+            if not self.find_withtag("row"):
+                self.create_window(0, 0, window=row, anchor="nw", tags="row")
+                row.bind("<Configure>", lambda e: self.after_idle(self.place_row), add="+")
+            self.place_row()
+        else:
+            self.delete("row")
+            others = [w for w in self.app.pack_slaves() if w is not row]
+            row.pack(side="top", fill="x", **({"before": others[0]} if others else {}))
+
+    def place_row(self):
+        if self.row is None or not self.winfo_exists() or not self.find_withtag("row"):
+            return
+        s, wide = self.app.scale, self.winfo_width()
+        high = max(round(self.HIGH * s), self.row.winfo_reqheight())
+        self.coords("row", self.left, 0)
+        self.itemconfigure("row", width=max(1, wide - self.left), height=high)
+        if int(float(str(self.cget("height")))) != high:
+            self.configure(height=high)
 
     def show(self, line: str = ""):
         """An die oberste Stelle, oder weg."""
@@ -476,7 +507,9 @@ class Header(tk.Canvas):
 
     def draw(self):
         s, wide, high = self.app.scale, self.winfo_width(), self.winfo_height()
-        self.delete("all")
+        for i in self.find_all():
+            if "row" not in self.gettags(i):
+                self.delete(i)
         a, b, n = rgb(SKY[0]), rgb(SKY[1]), 96
         for k in range(n):
             self.create_rectangle(wide * k // n, 0, wide * (k + 1) // n + 1, high, outline="", fill="#%02x%02x%02x" % mix(a, b, k / (n - 1)))
@@ -487,5 +520,9 @@ class Header(tk.Canvas):
         if img := brand.small(self.app, brand.chosen(self.app.cfg), round(32 * s)):
             self.create_image(round(6 * s), high // 2, image=img, anchor="w")
             left = round(12 * s) + img.width()
-        self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=("Segoe UI", 14, "bold"))
-        self.create_text(left, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=("Segoe UI", 9))
+        name = self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=("Segoe UI", 14, "bold"))
+        end = self.create_text(left, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=("Segoe UI", 9))
+        at = max(self.bbox(x)[2] for x in (name, end) if self.bbox(x)) + round(10 * s)
+        if self.row is not None:                             # hinter den Bedienelementen ist die Fläche einfarbig, dort endet der Verlauf
+            self.create_rectangle(at, 0, wide, high, outline="", fill=SKY[1])
+        self.left = at

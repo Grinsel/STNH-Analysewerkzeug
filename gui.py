@@ -65,6 +65,7 @@ import devtalk
 import depspage
 import errorlog
 import faces
+import finder
 import flow
 import followup
 import ingame
@@ -116,6 +117,7 @@ import similar
 import standfolder
 import steps
 import suggest
+import suggestbox
 import stages
 import sweep
 import tabkey
@@ -141,7 +143,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.316.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.317.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -829,7 +831,8 @@ class App(tk.Tk):
             self.beginner.enter()
             return
         self.show_offer()
-        self.top_row.pack(fill="x")
+        self.header.show(self._header_line())
+        self.header.hold(self.top_row)
         self.log_row.pack(side="bottom", fill="x")
         self.area_bar.pack(fill="x", padx=10)
         self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
@@ -846,7 +849,7 @@ class App(tk.Tk):
         self.report_page.show_level()
         self.cases_page.show_level()
         self._show_edition()
-        self.cmb_mode.set(tr(MODES[mode]))
+        self.btn_role.configure(text=self._role_text())
         self.report_page.preview()
         if self.expert and not getattr(self, "_engines_asked", False):      # sonst wird Ollama weder gesucht noch gestartet
             self._engines_asked = True
@@ -867,9 +870,6 @@ class App(tk.Tk):
             want = "normal" if self.expert or bool(self._last_bug_analysis or self.txt_bug_ai.get("1.0", "2.0").strip()) else "hidden"
             if str(self.bug_nb.tab(page, "state")) != want:
                 self.bug_nb.tab(page, state=want)
-
-    def _mode_chosen(self):
-        self.set_mode(list(MODES)[self.cmb_mode.current()])
 
     @property
     def REVIEWERS(self) -> tuple[str, ...]:                  # noqa: N802
@@ -963,8 +963,7 @@ class App(tk.Tk):
         self.audit_page.fill()
         self.cases_page.relabel()
         self.cases_page.fill()
-        self.cmb_mode.configure(values=[tr(x) for x in MODES.values()])
-        self.cmb_mode.set(tr(MODES[self.mode]))
+        self.btn_role.configure(text=self._role_text())
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.fill()
         self.deps_page.fill()
@@ -1083,6 +1082,8 @@ class App(tk.Tk):
     def role_changed(self):
         self.header.show(self._header_line())
         self._show_mod()
+        self.btn_role.configure(text=self._role_text())
+        self.area_bar.later()                                # Entwickler haben eine andere Reihenfolge
 
     @classmethod
     def _widgets(cls, w):
@@ -1158,42 +1159,32 @@ class App(tk.Tk):
     # Layout
     # ======================================================================
     def _build(self):
-        # Eine einzige Reihe. Was gerade läuft, steht links, die Statuszeile ganz unten
-        top = self.top_row = ttk.Frame(self, padding=(10, 8, 10, 6))
-        top.pack(fill="x")
-        near, far = int(4 * self.scale), int(12 * self.scale)
+        # Der Kopf: links Mod und Fassung oder was gerade läuft, rechts Suche, Rolle, Hilfe und Einstellungen. Bei „Eckig“ und „Rund“ liegt er auf dem Nachtblau (look.Header)
+        top = self.top_row = ttk.Frame(self, padding=(10, 8, 10, 6), style="Sky.TFrame")
+        near = int(4 * self.scale)
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
         self._flags = {code: lang.flag(self, code, int(14 * self.scale)) for code in lang.LANGS}   # Referenz halten
         self._settings = self._testplan = self._devtalk = None
         self.gears: list[ttk.Button] = []
         self.newer = ""                                      # neuere Version, von der das Paket weiß (newversion.tell)
-        self.btn_version = tip(ttk.Button(top, text=VERSION, style="Small.TButton", command=lambda: newversion.show(self) if self.newer else self.show_versions()), "Was ist neu?")
-        self.btn_version.pack(side="right", padx=(near, 0))
-        self.gear(top).pack(side="right")
-        ttk.Button(top, text="✅ Testplan", command=self.show_testplan).pack(side="right", padx=near)
-        self.cmb_mode = ttk.Combobox(top, state="readonly", width=14, values=[tr(x) for x in MODES.values()])
-        self.cmb_mode.bind("<<ComboboxSelected>>", lambda e: self._mode_chosen())
-        self.cmb_mode.pack(side="right")
-        ttk.Label(top, text="Stufe:").pack(side="right", padx=(far, near))
         self.shelf = level.Shelf()                           # was es nur in „Experte“ gibt
         self.outlets = level.Shelf()                         # was es nur mit Discord gibt
-        bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.")
-        bench_.pack(side="right")
-        again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen.")
-        again.pack(side="right", padx=near)
-        self.cmb_model = ttk.Combobox(top, width=20, values=[self.cfg["ollama_model"]])
-        self.cmb_model.set(self.cfg["ollama_model"])
-        self.cmb_model.pack(side="right")
-        tip(self.cmb_model, "Lokales Modell.")
-        self.cmb_model.bind("<Button-1>", self._model_clicked, add="+")
-        name = ttk.Label(top, text="Modell:")
-        name.pack(side="right", padx=(far, near))
-        for w in (bench_, self.cmb_model, name):
-            w.gate = lambda: ais.used(self, ais.LOCAL)
-        again.gate = lambda: bool(ais.order(self))
-        self.shelf.add(bench_, again, self.cmb_model, name)
-        self.lbl_mod = ttk.Label(top, cursor="hand2")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
+        self.gear(top).pack(side="right")
+        self.help_button(top).pack(side="right", padx=near)
+        self.btn_role = tip(ttk.Menubutton(top), "Wer du bist und wie viel du siehst. Die Orte bleiben in jeder Stufe dieselben.")
+        self.btn_role.log_name = "Rolle und Stufe"
+        self.btn_role.menu = tables.new_menu(self.btn_role)
+        self.btn_role.menu.configure(postcommand=self._fill_role)
+        self.btn_role.configure(menu=self.btn_role.menu)
+        self.btn_role.pack(side="right")
+        self.var_find = tk.StringVar()
+        self.ent_find = ttk.Entry(top, textvariable=self.var_find, width=20)
+        self.ent_find.log_name = "Suche oben"
+        self.ent_find.pack(side="right", padx=near)
+        fieldgrid.hint(self.ent_find, self.var_find, "🔍 Suchen")
+        self.find_box = suggestbox.Box(self, self.ent_find, lambda text: finder.find(self, text), lambda key: finder.go(self, key), least=2)
+        self.lbl_mod = ttk.Label(top, cursor="hand2", style="Sky.TLabel")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
         self.lbl_mod.bind("<Button-1>", lambda e: self.show_settings("folders"))
         self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
         self.lbl_mod.pack(side="left")                       # nur so breit wie sein Text: Daneben tut ein Klick nichts
@@ -1218,10 +1209,11 @@ class App(tk.Tk):
         self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.trace(self)),
                              "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.")
         self.btn_trace.pack(side="right")
+        self.btn_version = tip(ttk.Button(logf, text=VERSION, style="Small.TButton", command=lambda: newversion.show(self) if self.newer else self.show_versions()), "Was ist neu?")
+        self.btn_version.pack(side="right", padx=(6, 0))
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
             "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
-        self.help_button(logf, style="Small.TButton").pack(side="right", padx=(6, 0))      # oben ist im kleinsten Fenster kein Platz mehr
-        tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=lambda: logwin.show(self, "log")),
+        tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=self.show_log),
             "Alle Meldungen seit dem Start.").pack(side="right", padx=6)
         self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
         for a in reversed(list(ais.table().values())):
@@ -1290,6 +1282,65 @@ class App(tk.Tk):
         self.strip = tabstrip.Strip(self, areas.Inside(self.areas))      # was im offenen Bereich liegt
         self.main.bind("<<NotebookTabChanged>>", lambda e: self.show_inside(), add="+")
         self.show_inside()
+
+    def _model_row(self, parent):
+        """Modell und Benchmarks dort, wo die lokale KI gebraucht wird. Dazu stehen beide unter ⚙ Einstellungen, „KI“."""
+        row = self.model_row = ttk.Frame(parent)
+        row.pack(fill="x", pady=(0, 4))
+        name = ttk.Label(row, text="Modell:")
+        name.pack(side="left")
+        self.cmb_model = ttk.Combobox(row, width=20, values=[self.cfg["ollama_model"]])
+        self.cmb_model.set(self.cfg["ollama_model"])
+        self.cmb_model.pack(side="left", padx=int(4 * self.scale))
+        tip(self.cmb_model, "Lokales Modell.")
+        self.cmb_model.bind("<Button-1>", self._model_clicked, add="+")
+        again = tip(ttk.Button(row, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen.")
+        again.pack(side="left")
+        bench_ = tip(ttk.Button(row, text="📊 Benchmarks", command=self.show_bench), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.")
+        bench_.pack(side="left", padx=int(4 * self.scale))
+        for w in (row, bench_, self.cmb_model, name):
+            w.gate = lambda: ais.used(self, ais.LOCAL)
+        again.gate = lambda: bool(ais.order(self))
+        self.shelf.add(row, bench_, again, self.cmb_model, name)
+
+    def show_bench(self):
+        return benchpage.show(self)
+
+    def show_log(self):
+        return logwin.show(self, "log")
+
+    @property
+    def spots(self) -> list[finder.Spot]:
+        if not getattr(self, "_spots", None):
+            self._spots = finder.spots(self)
+        return self._spots
+
+    def go_to(self, key: str):
+        """Eine Seite oder ein Fenster der Bereiche (areas.py), auch von der Suche und der Startseite aus."""
+        if self.mode == "anfaenger" and key in ("bug", "rep"):
+            return self.beginner.enter()
+        if self.mode == "anfaenger" and key == "cases":
+            return self.beginner.show_list()
+        item = self.strip.book.items[key]
+        return self.open_item(key) if item.window else self.main.select(self.areas.pages[key])
+
+    def _role_text(self) -> str:
+        return f"👤 {tr(role.ROLES[role.of(self.cfg)])} · {tr(MODES[self.mode])}"
+
+    def _fill_role(self):
+        m = self.btn_role.menu
+        m.delete(0, "end")
+        m.now = tk.StringVar(m, self.mode), tk.StringVar(m, role.of(self.cfg))
+        for key, name in MODES.items():
+            m.add_radiobutton(label=tr(name), value=key, variable=m.now[0], command=lambda key=key: self.set_mode(key))
+        m.add_separator()
+        for key, name in role.ROLES.items():
+            m.add_radiobutton(label=tr(name), value=key, variable=m.now[1], command=lambda key=key: self.set_role(key))
+
+    def set_role(self, key: str):
+        self.cfg["role"] = key
+        self.save_cfg()
+        self.role_changed()
 
     def show_inside(self):
         """Die zweite Zeile steht nur da, wenn es im Bereich mehr als eines gibt."""
@@ -1582,6 +1633,7 @@ class App(tk.Tk):
             right, self.analyse_bug,
             {"für Claude Code": lambda: self.analyse_bug("copy"), "für den Browser (ChatGPT, Gemini und andere)": lambda: self.analyse_bug("browser")}, self._more_ai)
         self.btn_bug_local.why = lambda: self.ONLY_CLAUDE if self.var_complex.get() and ais.local(self.btn_bug_local.needs) else ""
+        self._model_row(right)
         rev = ttk.Frame(right)
         rev.pack(fill="x", pady=(0, 6))
         self.var_review = tk.BooleanVar(value=bool(self.cfg.get("review", True)))
@@ -2028,11 +2080,11 @@ class App(tk.Tk):
         if ok and locate.edition(path) == locate.PUBLIC:     # für Beta-Tester bleibt die Zeile, wie sie war
             hint = self.misfit()
             self.lbl_mod.configure(text="\n".join([tr("Öffentliche Fassung") + me] + ([tr(hint)] if hint else [])),
-                                   foreground=self.pal["warn" if hint else "muted"])
+                                   foreground=self.header.ink(bool(hint)))
             return
         self.tip_mod.text = path
         self.lbl_mod.configure(text=f"Mod: {Path(path).name}{me}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
-                               foreground=self.pal["muted" if ok else "warn"])
+                               foreground=self.header.ink(not ok))
 
     # ======================================================================
     # Hintergrundarbeit
