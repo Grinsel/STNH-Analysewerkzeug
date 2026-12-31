@@ -1284,7 +1284,6 @@ class App(tk.Tk):
         self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases, "start": self.page_start,
                                                                "news": self.page_news}.items()})
         self.area_bar = tabstrip.Strip(self, self.areas, style="Area.TLabel")
-        self.area_bar.pack(fill="x", padx=10, before=self.hold)
         self.strip = tabstrip.Strip(self, areas.Inside(self.areas))      # was im offenen Bereich liegt
         self.main.bind("<<NotebookTabChanged>>", lambda e: self.show_inside(), add="+")
         self.show_inside()
