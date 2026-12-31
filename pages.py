@@ -1539,7 +1539,11 @@ class ReportPage(stepkeys.StepKeys):
         self.btn_step.configure(text=(f"⏳ {wait} s Sperre im Forum – dann " + txt[2:]) if wait else txt,
                                 state="disabled" if wait else "normal")
         if 1 < self.btn_step.master.winfo_width() < self.btn_step.winfo_reqwidth():      # im schmalen Fenster ohne den Zusatz in Klammern
-            self.btn_step.configure(text=re.sub(r"\s*\([^()]*\)", "", str(self.btn_step.cget("text"))))
+            text = re.sub(r"\s*\([^()]*\)", "", str(self.btn_step.cget("text")))
+            self.btn_step.configure(text=text)
+            while len(text) > 12 and self.btn_step.winfo_reqwidth() > self.btn_step.master.winfo_width():
+                text = text[:-2].rstrip()
+                self.btn_step.configure(text=text + " …")
 
     def reset_steps(self):
         self._step = 0

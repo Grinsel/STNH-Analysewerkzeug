@@ -1758,6 +1758,7 @@ class App(tk.Tk):
         self._pan, self._right, self._split = pan, right, .5
         kept = pan.panes_kept
         kept.want, kept.moved, kept.usual = lambda room: [int(room * self._split)] if len(pan.panes()) > 1 else [], self._split_moved, lambda: setattr(self, "_split", .5)
+        right.bind("<Configure>", lambda e: e.widget is right and kept.soon(), add="+")      # ttk verteilt nach dem Einhängen noch einmal selbst
         self.bug_step = 0
         self.see_step(caseview.WRITE)
 
@@ -1801,7 +1802,7 @@ class App(tk.Tk):
     def _tell_ai(self):
         """Auf dem zugeklappten Knopf steht, womit analysiert wird."""
         model = self.cmb_model.get() if ais.used(self, ais.LOCAL) else ""
-        text = f"{'▾' if self.cfg.get('ai_set_open') is True else '▸'} {tr('Einstellungen')}: " + " · ".join(x for x in (model, f"{tr('Prüfer')} {tr(self.reviewer())}" if self.var_review.get() else tr("ohne Gegenprüfung")) if x)
+        text = f"{'▾' if self.cfg.get('ai_set_open') is True else '▸'} {tr('Einstellungen')}: " + " · ".join(x for x in (model, f"{tr('Prüfer:')} {tr(self.reviewer())}" if self.var_review.get() else tr("ohne Gegenprüfung")) if x)
         if text != self.btn_ai_set.cget("text"):
             self.btn_ai_set.configure(text=text)
 
