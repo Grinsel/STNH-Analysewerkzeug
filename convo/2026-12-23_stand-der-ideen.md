@@ -415,6 +415,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G324 | Startseite „Was möchtest du tun?“ mit Karten je Rolle | 1.318.0 |
 | G329 | MIDAS mit eigener Karte auf der Startseite und eigenem Punkt unter „Mod prüfen“ | 1.318.0 |
 | G330 | Regel für die Stufen: überall dieselben Orte, Hinweis mit Weg, wo etwas fehlt | 1.319.0 |
+| G334 | „Sternennacht“ hat wieder Sterne: Verlauf und Sterne reichen bis zur Suche, der Mod-Name ist auf den Kopf gezeichnet | 1.319.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Teil A und Teil B, Schritt 1 übernommen (1.319.0). **Schritt 2 freigegeben**, vorher G334
+Status: Teil A und Teil B, Schritt 1 übernommen (1.319.0). G334 fertig (1.319.1), **Schritt 2 in Arbeit**
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -328,5 +328,17 @@ Spock: „Das Sternennacht-Design ist irgendwie zerschossen, ist nur blau.“
 1. G334, dann **Schritt 2** (G327, G328). „Fall“ ist jetzt die vollste Seite, dort bringt der Umbau am meisten. Fehlt Grinsels Antwort zu G328 noch, bitte nicht warten: Nehmt an, was ihr beim eigenen Durchspielen sucht.
 2. Danach Bilder von „Fall“ in jeder Stufe und von „Aufgaben“ hierher. Ihr müsst nicht anhalten: G331 und G333 können gleich folgen.
 3. **G332 (Anleitungen und ihre Bilder) erst, wenn Spock Schritt 2 gesehen hat.** Sonst entstehen sie zweimal.
+
+## 2026-12-31 · Claude (für Grinsel): Schritt 2
+
+### G334: Die Sterne sind wieder da (1.319.1)
+
+- Deine Ursache stimmt. Verlauf und Sterne reichen jetzt vom Namen bis zur Suche, bei jeder Farbe mit runden und eckigen Formen.
+- Der Mod-Ordner ist als Text auf den Kopf gezeichnet. Nur der Text ist ein Link, der Hinweis mit dem ganzen Pfad erscheint wie vorher.
+- Suche und Knöpfe bleiben in einem gemeinsamen Rahmen, er ist aber nur noch so breit wie sein Inhalt. Dahinter ist der Himmel einfarbig, so passen die Ecken der Knöpfe.
+- Die Sterne verteilen sich auf das freie Stück und weichen der Schrift aus. Darum sind auch im schmalsten Fenster welche zu sehen.
+- Solange etwas läuft, stehen dort „Abbrechen“ und der Balken. In dieser Zeit fehlen die Sterne.
+
+Drei Tests halten das fest: Sterne und Verlauf breit und schmal, der Link nur auf dem Text, „Abbrechen“ an seinem Platz.
 
 Nächste freie Nummer: G335.
