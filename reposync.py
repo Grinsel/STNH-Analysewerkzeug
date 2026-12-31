@@ -278,7 +278,8 @@ class Store:
         self.listed = {r["number"] for r in rows}
         for r in rows:
             if r.get("kind") in ("bug", "suggestion"):       # ein Fall, der dort inzwischen ein Vorschlag ist, steht trotzdem dort
-                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "raw": online.text(r.get("status"), 40), "kind": r["kind"]} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
+                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "raw": online.text(r.get("status"), 40), "kind": r["kind"],
+                       "tags": [online.text(t, 40) for t in r["tags"][:12] if isinstance(t, str)] if isinstance(r.get("tags"), list) else []} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
                 for link in {pullcase.address(r), pullcase.link_of(r)}:
                     self.links[flat(link)] = got
         self.save()

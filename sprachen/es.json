@@ -4130,7 +4130,6 @@
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Copia la entrada al portapapeles. Tienes que pegarla tú.",
  "Danach die KI neu starten und zum Beispiel fragen: „Lies meinen neuesten Fall in argus.“ Ausschalten geht jederzeit mit dem Schalter in den Einstellungen, es wirkt sofort.": "Después reinicia la IA y pregunta, por ejemplo: «Lee mi caso más reciente en argus.» Puedes desactivarlo en cualquier momento con el interruptor de los ajustes, se aplica al instante.",
  "Claude Code und Codex dürfen hier nachsehen (Versuch)": "Claude Code y Codex pueden consultar aquí (ensayo)",
- "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Cinco consultas, solo lectura. Solo vale en el nivel «Experto».",
  "📋 Eintrag zeigen …": "📋 Mostrar entrada …",
  "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.": "Muestra lo que tienes que introducir en Claude Code o Codex. La herramienta no cambia nada allí por sí misma.",
  "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": "Esto parece el estado de desarrollo. ¿Es correcta la indicación? No es público, de él no deben salir informes.",
@@ -4624,5 +4623,6 @@
  "Versuch: Entwickler als eigene Stufe": "Prueba: Desarrollador como nivel propio",
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Desarrollador» aparece entonces entre los niveles del menú superior. Es la misma vista que el rol, solo otro camino.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Muestra también informes en los que ya no hay nada que hacer en el código.",
- "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Para asumir, preguntar y cerrar, inicia sesión en GitHub."
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Para asumir, preguntar y cerrar, inicia sesión en GitHub.",
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Siete consultas, solo lectura. Solo vale en el nivel «Experto»."
 }

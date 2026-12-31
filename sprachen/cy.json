@@ -4130,7 +4130,6 @@
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Yn rhoi'r cofnod ar y clipfwrdd. Rhaid i ti ei ludo dy hun.",
  "Danach die KI neu starten und zum Beispiel fragen: „Lies meinen neuesten Fall in argus.“ Ausschalten geht jederzeit mit dem Schalter in den Einstellungen, es wirkt sofort.": "Wedyn ailgychwynna'r AI a gofyn, er enghraifft: “Darllen fy achos diweddaraf yn argus.” Gelli di ei ddiffodd unrhyw bryd gyda'r switsh yn y gosodiadau, ac mae'n dod i rym ar unwaith.",
  "Claude Code und Codex dürfen hier nachsehen (Versuch)": "Caiff Claude Code a Codex edrych ar bethau yma (arbrawf)",
- "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Pum ymholiad, darllen yn unig. Dim ond ar lefel “Arbenigwr” mae hyn yn berthnasol.",
  "📋 Eintrag zeigen …": "📋 Dangos y cofnod …",
  "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.": "Yn dangos beth sydd rhaid i ti ei gofnodi yn Claude Code neu Codex. Dydy'r offeryn ddim yn newid dim yno ei hun.",
  "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": "Mae hyn yn edrych fel y cyflwr datblygu. Ydy'r cofnod yn gywir? Dydy e ddim yn gyhoeddus, ac ni ddylai adroddiadau ddod ohono.",
@@ -4624,5 +4623,6 @@
  "Versuch: Entwickler als eigene Stufe": "Arbrawf: Datblygwr fel lefel ei hun",
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "Bydd “Datblygwr” wedyn gyda'r lefelau yn y ddewislen uchod. Yr un olwg â'r rôl yw hi, dim ond ffordd arall yno.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Yn dangos hefyd adroddiadau lle nad oes mwy i'w wneud yn y cod.",
- "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "I gymryd, holi a chau adroddiadau, mewngofnoda i GitHub."
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "I gymryd, holi a chau adroddiadau, mewngofnoda i GitHub.",
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Saith ymholiad, darllen yn unig. Dim ond ar lefel “Arbenigwr” mae hyn yn berthnasol."
 }

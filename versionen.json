@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.323.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Zugang für Claude Code und Codex: Berichte lassen sich jetzt auch nach Bereich und mit englischem Status suchen, zum Beispiel alle offenen zu Events.",
+   "Neu dort: Was wartet auf mich, und die Funde aus MIDAS mit Regel und Stelle. Alles weiter nur lesend."
+  ],
+  "en": [
+   "Access for Claude Code and Codex: reports can now also be searched by area and with English status names, for example all unsolved ones about events.",
+   "New there: what is waiting for me, and the findings of MIDAS with rule and place. Still read-only."
+  ],
+  "fi": [
+   "Claude Coden ja Codexin pääsy: raportteja voi nyt hakea myös alueen ja englanninkielisen tilan mukaan, esimerkiksi kaikki avoimet eventeistä.",
+   "Uutta siellä: mikä odottaa minua, sekä MIDASin löydökset sääntöineen ja kohtineen. Edelleen vain luku."
+  ]
+ },
+ {
   "version": "1.322.0",
   "datum": "31.12.2026",
   "de": [

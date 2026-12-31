@@ -4130,7 +4130,6 @@
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Mette la voce negli appunti. Devi incollarla tu.",
  "Danach die KI neu starten und zum Beispiel fragen: „Lies meinen neuesten Fall in argus.“ Ausschalten geht jederzeit mit dem Schalter in den Einstellungen, es wirkt sofort.": "Poi riavvia l’IA e chiedi per esempio: «Leggi il mio ultimo caso in argus.» Puoi disattivarlo quando vuoi con l’interruttore nelle impostazioni, ha effetto subito.",
  "Claude Code und Codex dürfen hier nachsehen (Versuch)": "Claude Code e Codex possono consultare qui (esperimento)",
- "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Cinque interrogazioni, in sola lettura. Vale solo nel livello «Esperto».",
  "📋 Eintrag zeigen …": "📋 Mostra la voce …",
  "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.": "Mostra che cosa devi inserire in Claude Code o Codex. Lo strumento lì non modifica nulla da solo.",
  "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": "Sembra lo stato di sviluppo. L’indicazione è giusta? Non è pubblico, da lì non devono nascere segnalazioni.",
@@ -4624,5 +4623,6 @@
  "Versuch: Entwickler als eigene Stufe": "Prova: Sviluppatore come livello a sé",
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Sviluppatore» compare allora tra i livelli nel menu in alto. È la stessa vista del ruolo, solo un’altra strada.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Mostra anche le segnalazioni per cui nel codice non c’è più nulla da fare.",
- "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Per prendere in carico, chiedere e chiudere, accedi a GitHub."
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Per prendere in carico, chiedere e chiudere, accedi a GitHub.",
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sette interrogazioni, in sola lettura. Vale solo nel livello «Esperto»."
 }

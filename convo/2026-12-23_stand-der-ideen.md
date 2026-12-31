@@ -420,6 +420,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G335 | „Debug-Verlauf“ steht in „Problem melden“ | 1.319.2 |
 | G327 | „Aufgaben“ für Entwickler: offene Berichte der Reihe nach, mit „Übernehme ich“ und „Nächster“, dazu der Versuch mit der eigenen Stufe | 1.321.0 |
 | G331 | Eine Farbregel für alles, ein Test findet rote Stellen, die ihr widersprechen | 1.322.0 |
+| G333 | MCP-Zugang: Bereich und englische Status in der Suche, „Was wartet auf mich?“, Funde aus MIDAS | 1.323.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

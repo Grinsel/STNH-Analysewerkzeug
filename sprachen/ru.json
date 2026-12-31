@@ -4130,7 +4130,6 @@
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Помещает запись в буфер обмена. Вставить её нужно самостоятельно.",
  "Danach die KI neu starten und zum Beispiel fragen: „Lies meinen neuesten Fall in argus.“ Ausschalten geht jederzeit mit dem Schalter in den Einstellungen, es wirkt sofort.": "Затем перезапусти ИИ и спроси, например: «Прочитай мой самый новый случай в argus.» Выключить можно в любой момент переключателем в настройках, это действует сразу.",
  "Claude Code und Codex dürfen hier nachsehen (Versuch)": "Claude Code и Codex могут здесь смотреть (проба)",
- "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Пять запросов, только чтение. Действует только на ступени «Эксперт».",
  "📋 Eintrag zeigen …": "📋 Показать запись …",
  "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.": "Показывает, что нужно внести в Claude Code или Codex. Сама программа там ничего не меняет.",
  "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": "Это похоже на состояние разработки. Указано верно? Оно не публичное, отчёты из него возникать не должны.",
@@ -4624,5 +4623,6 @@
  "Versuch: Entwickler als eigene Stufe": "Опыт: «Разработчик» как отдельный уровень",
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Разработчик» тогда стоит среди уровней в верхнем меню. Это тот же вид, что и у роли, просто другой путь.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Показывает и отчёты, по которым в коде больше нечего делать.",
- "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Чтобы брать отчёты, спрашивать и закрывать, войди в GitHub."
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Чтобы брать отчёты, спрашивать и закрывать, войди в GitHub.",
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Семь запросов, только чтение. Действует только на ступени «Эксперт»."
 }

@@ -358,7 +358,7 @@ class Settings(tk.Toplevel):
         self.var_more = self._switch(page, "Mehr für die KI nachschlagen und nachprüfen", "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.", "look_more")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
         self.var_costs_gpt = self._switch(page, "Vor jeder Anfrage an ChatGPT fragen", "Gilt für den Weg über Codex. Jede Anfrage zählt auf das Kontingent deines ChatGPT-Kontos.", costs.OPTIONS[ais.CHATGPT])
-        self.var_mcp = self._switch(page, "Claude Code und Codex dürfen hier nachsehen (Versuch)", "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.", mcpserver.ON, False)
+        self.var_mcp = self._switch(page, "Claude Code und Codex dürfen hier nachsehen (Versuch)", "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.", mcpserver.ON, False)
         self.btn_mcp = tip(ttk.Button(page, text="📋 Eintrag zeigen …", style="Small.TButton", command=lambda: mcpwin.Window(self.app, self)), "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.")
         self.btn_mcp.pack(anchor="e", pady=(0, 8))
         ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))

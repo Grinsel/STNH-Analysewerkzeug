@@ -16523,10 +16523,6 @@
   "en": "Claude Code and Codex may look things up here (trial)",
   "fi": "Claude Code ja Codex saavat katsoa tietoja täältä (kokeilu)"
  },
- "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": {
-  "en": "Five queries, read-only. Only applies at the level “Expert”.",
-  "fi": "Viisi kyselyä, vain luku. Koskee vain tasoa ”Asiantuntija”."
- },
  "📋 Eintrag zeigen …": {
   "en": "📋 Show entry …",
   "fi": "📋 Näytä merkintä …"
@@ -18502,5 +18498,9 @@
  "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": {
   "en": "To take, ask and close reports, please sign in to GitHub.",
   "fi": "Kirjaudu GitHubiin, jotta voit ottaa raportteja, kysyä ja sulkea niitä."
+ },
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": {
+  "en": "Seven queries, read-only. Only applies at the level “Expert”.",
+  "fi": "Seitsemän kyselyä, vain luku. Koskee vain tasoa ”Asiantuntija”."
  }
 }

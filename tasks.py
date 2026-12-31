@@ -33,13 +33,10 @@ import statusnow
 import statuspush
 from lang import tr
 from online import text
+from tasklist import CRASH, KINDS, OPEN, OTHER, TAKEN, area
 from tips import tip
 
 fetch = reposync.fetch
-OPEN = ("open", "seen", "confirmed", "question", "to be fixed")      # so heißt es im Berichte-Repo. Danach ist die Arbeit im Code getan
-TAKEN = ("to be fixed", "fixed in dev")
-CRASH, OTHER = "Crash", "To be Categorized"
-KINDS = (CRASH, "Event", "Economy", "UI (Interface)", "Localization (Text)", "Generation (Map)", "3D (Models)", "2D (Icons)")
 ALL, FREE, MINE = "alle", "frei", "meine"
 WORKING = "I am working on this."
 OLD = 30 * 60                                    # Sekunden: Danach lädt die Seite beim Öffnen neu
@@ -51,11 +48,6 @@ PLACE = re.compile(r"(?<![\w/])((?:common|events|interface|localisation|gfx|map|
 # --------------------------------------------------------------------------
 # Aus der Liste ablesen
 # --------------------------------------------------------------------------
-
-def area(r: dict) -> str:
-    there = [t for t in r.get("tags") if isinstance(t, str)] if isinstance(r.get("tags"), list) else []
-    return next((k for k in KINDS if k in there), OTHER)
-
 
 def weight(r: dict) -> int:
     """Eine Schwere trägt im Berichte-Repo niemand ein. Ein Absturz geht vor, danach zählt, wie viele ihn auch haben."""

@@ -82,9 +82,7 @@ def many(n: int, one: str, more: str) -> str:
 
 def waiting(app) -> list[tuple[str, str, Callable]]:
     """(Überschrift, Satz, wohin)"""
-    mine, out = [c for c in app.known_cases if not c.kind and not c.archived], []
-    again = [c for c in mine if c.status in (cs.RETEST, "in Entwicklung behoben")]
-    asked = [c for c in mine if c.asked or c.status == cs.ASKS]
+    out, (asked, again) = [], cs.waiting(app.known_cases)
     if asked:
         out.append((many(len(asked), "1 Rückfrage", "{} Rückfragen"), asked[0].title, lambda: app.open_case_file(asked[0].file) if len(asked) == 1 else app.show_cases("title", (devtalk.ASKED,)) if any(c.asked for c in asked) else app.show_cases("status", (cs.ASKS,))))
     if again:

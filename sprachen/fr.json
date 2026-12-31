@@ -4130,7 +4130,6 @@
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Copie l’entrée dans le presse-papiers. C’est à toi de la coller.",
  "Danach die KI neu starten und zum Beispiel fragen: „Lies meinen neuesten Fall in argus.“ Ausschalten geht jederzeit mit dem Schalter in den Einstellungen, es wirkt sofort.": "Redémarre ensuite l’IA et demande par exemple : « Lis mon cas le plus récent dans argus. » Tu peux désactiver cela à tout moment avec l’interrupteur dans les réglages, l’effet est immédiat.",
  "Claude Code und Codex dürfen hier nachsehen (Versuch)": "Claude Code et Codex peuvent consulter ici (essai)",
- "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Cinq requêtes, en lecture seule. Valable seulement au niveau « Expert ».",
  "📋 Eintrag zeigen …": "📋 Afficher l’entrée …",
  "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.": "Montre ce que tu dois saisir dans Claude Code ou Codex. L’outil n’y modifie rien lui-même.",
  "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": "Cela ressemble à l’état de développement. L’indication est-elle juste ? Il n’est pas public, aucun rapport ne doit en être tiré.",
@@ -4624,5 +4623,6 @@
  "Versuch: Entwickler als eigene Stufe": "Essai : Développeur comme niveau à part",
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "« Développeur » figure alors parmi les niveaux dans le menu du haut. C’est la même vue que le rôle, juste un autre chemin.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Montre aussi les rapports qui ne demandent plus de travail dans le code.",
- "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Pour prendre en charge, demander et clore, connecte-toi à GitHub."
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Pour prendre en charge, demander et clore, connecte-toi à GitHub.",
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sept requêtes, en lecture seule. Valable seulement au niveau « Expert »."
 }

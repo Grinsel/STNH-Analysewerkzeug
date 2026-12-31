@@ -4130,7 +4130,6 @@
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Coloca a entrada na área de transferência. Colar é com você.",
  "Danach die KI neu starten und zum Beispiel fragen: „Lies meinen neuesten Fall in argus.“ Ausschalten geht jederzeit mit dem Schalter in den Einstellungen, es wirkt sofort.": "Depois reinicie a IA e pergunte, por exemplo: “Leia meu caso mais recente no argus.” Dá para desligar quando quiser no interruptor das configurações, e vale na hora.",
  "Claude Code und Codex dürfen hier nachsehen (Versuch)": "Claude Code e Codex podem consultar aqui (experimento)",
- "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Cinco consultas, só leitura. Vale só no nível “Especialista”.",
  "📋 Eintrag zeigen …": "📋 Mostrar a entrada …",
  "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.": "Mostra o que você precisa colocar no Claude Code ou no Codex. A ferramenta não muda nada lá por conta própria.",
  "Das sieht nach dem Entwicklungsstand aus. Stimmt die Angabe? Er ist nicht öffentlich, aus ihm sollen keine Berichte entstehen.": "Isso parece o estado de desenvolvimento. A indicação está certa? Ele não é público, dele não devem sair relatórios.",
@@ -4624,5 +4623,6 @@
  "Versuch: Entwickler als eigene Stufe": "Teste: Desenvolvedor como nível próprio",
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "“Desenvolvedor” aparece então entre os níveis no menu de cima. É a mesma visão do papel, só outro caminho.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Mostra também relatórios em que não há mais nada a fazer no código.",
- "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Para assumir, perguntar e encerrar, entre no GitHub."
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Para assumir, perguntar e encerrar, entre no GitHub.",
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sete consultas, só leitura. Vale só no nível “Especialista”."
 }
