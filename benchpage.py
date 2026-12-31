@@ -77,7 +77,7 @@ class Window(tk.Toplevel):
         self.btn_start.pack(side="left")
         self.btn_go = ttk.Button(row, text="⏵ Fortsetzen", command=self.go_on, state="disabled")
         self.btn_go.pack(side="left", padx=6)
-        self.btn_stop = ttk.Button(row, text="⏹ Nach dieser Aufgabe anhalten", style="Stop.TButton", command=self.halt, state="disabled")
+        self.btn_stop = ttk.Button(row, text="⏹ Nach dieser Aufgabe anhalten", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left")
         self.btn_rules = tip(ttk.Button(row, text="📐 Regeln messen …", command=lambda: rulelab.show(self)), "Woran scheitert die lokale KI bei deinen gelösten Fällen, und hilft eine neue Regel?")
         self.btn_rules.pack(side="left", padx=6)

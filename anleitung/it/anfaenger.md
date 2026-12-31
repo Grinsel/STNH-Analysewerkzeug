@@ -55,7 +55,7 @@ Lo strumento cerca l’evento, l’ultimo salvataggio, le versioni e `error.log`
 
 ### Passo 3: Controllare la segnalazione
 
-Aggiungi impero, anno e mappa, se mancano. In basso c’è il post, sopra un semaforo. Rosso: manca qualcosa di necessario, oppure c’è ancora del testo in tedesco. Giallo: manca qualcosa di utile. Verde: pronto. Se manca la versione della mod, compare un campo apposito. È indicata nel menu principale del gioco. Con **◀ Indietro** puoi modificare. Lo strumento non controlla cosa si vede nella tua immagine.
+Aggiungi impero, anno e mappa, se mancano. In basso c’è il post, sopra un semaforo. Arancione: manca qualcosa di necessario, oppure c’è ancora del testo in tedesco. Grigio: manca qualcosa di utile. Verde: pronto. Se manca la versione della mod, compare un campo apposito. È indicata nel menu principale del gioco. Con **◀ Indietro** puoi modificare. Lo strumento non controlla cosa si vede nella tua immagine.
 
 ![Passo 3 con semaforo verde: impero, anno e mappa sono compilati, sotto il post finito in inglese](../en/bilder/anfaenger_4.png)
 

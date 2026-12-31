@@ -87,7 +87,7 @@ class Window(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, text="Übernehmen", style="Accent.TButton", command=self.take)
         self.btn.pack(side="right")
-        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.close).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", command=self.close).pack(side="right", padx=8)
         ttk.Label(low, text="Danach gegenprüfen:").pack(side="left", padx=(0, 6))
         self.cmb = ttk.Combobox(low, state="readonly", width=10, values=[tr(x) for x in self.review])
         self.cmb.current(0)

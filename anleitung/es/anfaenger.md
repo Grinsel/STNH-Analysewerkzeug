@@ -55,7 +55,7 @@ La herramienta busca el evento, la partida guardada más reciente, las versiones
 
 ### Paso 3: Revisar el informe
 
-Completa el imperio, el año y el mapa si faltan. Abajo está la publicación y, encima, un semáforo. Rojo: falta algo necesario o todavía hay texto en alemán. Amarillo: falta algo útil. Verde: listo. Si falta la versión del mod, aparece un campo para ella. Está en el menú principal del juego. Con **◀ Atrás** haces cambios. La herramienta no comprueba lo que se ve en tu imagen.
+Completa el imperio, el año y el mapa si faltan. Abajo está la publicación y, encima, un semáforo. Naranja: falta algo necesario o todavía hay texto en alemán. Gris: falta algo útil. Verde: listo. Si falta la versión del mod, aparece un campo para ella. Está en el menú principal del juego. Con **◀ Atrás** haces cambios. La herramienta no comprueba lo que se ve en tu imagen.
 
 ![Paso 3 con el semáforo en verde: imperio, año y mapa están rellenados; debajo, la publicación terminada en inglés](../en/bilder/anfaenger_4.png)
 

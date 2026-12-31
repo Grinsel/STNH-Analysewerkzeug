@@ -169,7 +169,7 @@ class Take(tk.Toplevel):
         app._wrapped(ttk.Label(f, text="Markiert ist, was übernommen wird (Strg oder Umschalt + Klick ändert die Auswahl). Oben steht, was zuerst zu testen ist.")).pack(fill="x", pady=(0, 8))
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
-        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right")
+        ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right")
         self.btn = ttk.Button(low, style="Accent.TButton", command=self.save)
         self.btn.pack(side="right", padx=8)
         self.txt = app._textbox(f, height=6, mono=False)

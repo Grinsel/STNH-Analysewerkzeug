@@ -1268,7 +1268,7 @@ class ReportPage(stepkeys.StepKeys):
                                    self.crash_need() == "must" and not gamecrash.attached(self.files) and not self.var_no_crash.get(), self.app.expert)
         if there:
             notes, light = [*notes, f"Das Berichte-Repo kennt dazu schon Nr. {there['no']}: {there['title'][:80]} ({pullcase.REPO}/issues/{there['no']})"], "gelb" if light == "grün" else light
-        head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
+        head, colour = {"rot": ("● Noch nicht melden", "warn"), "gelb": ("● Kann raus, besser wäre mehr", "muted"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
         self.light = light                              # für die Leiste links
         self.lbl_light.configure(text=head, foreground=p[colour])

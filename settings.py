@@ -775,7 +775,7 @@ class Settings(tk.Toplevel):
                 mark.configure(text="–", foreground="")
                 continue
             fine = fine and ok
-            mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "bad"])
+            mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "warn"])
         at = self.keys.index(self.now)
         self.nav.delete(0, "end")
         for key, name in ((k, PAGES[k]) for k in self.keys):

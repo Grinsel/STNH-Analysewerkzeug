@@ -131,8 +131,8 @@ Reiter **📝 Bugreport**. Links stehen die Felder in vier Blöcken: „Fall“,
 4. **Tags** sind die Schlagwörter im Forum. Das Werkzeug schlägt passende aus Fehlerart, Event, „Was / Wo“, Ursache und den gefundenen Dateien vor. Erkennt es kein Thema, steht dort nur „Bug“. Mit **🏷 Ändern …** wählst du selbst, deine Wahl bleibt. **Fertig** übernimmt, was angekreuzt ist, auch den unveränderten Vorschlag. Esc schließt nur. Discord erlaubt fünf je Beitrag, „Open“ zählt mit.
 5. Hänge an, was hilft: Spielstände, Screenshots, `error.log` und den **game.log-Auszug** (Zeilen mit der Event-ID, automatisch). Bilder aus der Fehlersuche kommen beim Öffnen des Reiters von selbst dazu, auch später angehängte. Änderst du die Liste hier selbst, bleibt sie so, weitere holst du dann mit **Aus Fehlersuche**. ✕ nimmt ein Bild nur aus dem Bericht, in der Fehlersuche bleibt es.
 6. Sieh auf die Ampel rechts über dem Beitrag. Sie sperrt nichts.
-   - Rot: Es fehlt etwas Nötiges (Titel, Problem, Mod-Version, bei „Crash“ der Absturzbericht), oder es steht noch deutscher Text da.
-   - Gelb: Spielstand, Screenshot, Schritte zum Nachstellen oder Kurzfassung fehlen, oder es gibt schon einen Fall dazu.
+   - Orange: Es fehlt etwas Nötiges (Titel, Problem, Mod-Version, bei „Crash“ der Absturzbericht), oder es steht noch deutscher Text da.
+   - Grau: Spielstand, Screenshot, Schritte zum Nachstellen oder Kurzfassung fehlen, oder es gibt schon einen Fall dazu.
    - Grün: fertig.
 
 ### Absturz
@@ -406,6 +406,16 @@ Darunter steht, wie viele Sekunden ein Spieljahr gebraucht hat und ab wann es l�
 - Tabellen: Ein Klick auf eine Überschrift sortiert, das kleine **▾** daran filtert. Rechtsklick auf eine Überschrift hat Spalten und Breiten, Rechtsklick auf eine Zeile das Kopieren. Alles Weitere steht unter [Tabellen im Einzelnen](experte.md#tabellen-im-einzelnen).
 - Suche in Texten: Strg + F in jedem Textfeld, z. B. in den Fundstellen. Eingabe springt weiter, Umschalt + Eingabe zurück, Esc schließt. Ein markiertes Wort wird gleich übernommen.
 - Zweiter Monitor: Alle Fenster öffnen sich dort wieder, wo du sie zuletzt hattest. **⧉** (rechts neben den Reitern „Fundstellen“ … und über der Vorschau des Bugreports) zeigt den Text im eigenen Fenster. Er läuft dort mit, und das Fenster bleibt stehen, wenn das Werkzeug verkleinert ist. Ändern lässt er sich dort nicht.
+
+### Was die Farben bedeuten
+
+Überall dieselbe Regel. Ein Wort oder Zeichen steht immer dabei.
+
+- Rot: kaputt, oder es lässt sich nicht mehr rückgängig machen.
+- Orange: Hier musst du etwas tun. Auch der wichtigste Knopf ist orange.
+- Grün: fertig.
+- Blau: anklickbar oder ausgewählt.
+- Grau: nur zur Information.
 
 ## 16. Protokoll und Probleme mit dem Werkzeug
 

@@ -131,8 +131,8 @@ Aba **📝 Relatório de bug**. À esquerda estão os campos em quatro blocos: �
 4. **Tags** são as etiquetas no fórum. A ferramenta sugere as adequadas a partir do tipo de bug, evento, “O quê / onde”, causa e arquivos encontrados. Se ela não reconhecer nenhum tema, fica só “Bug”. Com **🏷 Alterar …** você escolhe, e a sua escolha fica. **Concluído** aceita o que está marcado, mesmo a sugestão sem mudanças. Esc só fecha. O Discord permite cinco por postagem, e “Open” conta.
 5. Anexe o que ajuda: saves, capturas de tela, `error.log` e o **Trecho do game.log** (linhas com o ID do evento, automático). As imagens da caça a bugs entram sozinhas quando você abre a aba, também as anexadas depois. Se você mudar a lista aqui, ela fica assim; para pegar mais, use **Da caça a bugs**. ✕ tira uma imagem só do relatório; na caça a bugs ela continua.
 6. Olhe o semáforo à direita, acima da postagem. Ele não bloqueia nada.
-   - Vermelho: falta algo necessário (título, problema, versão do mod; em “Crash”, o relatório de falha), ou ainda há texto em alemão.
-   - Amarelo: faltam save, captura de tela, passos para reproduzir ou o resumo, ou já existe um caso sobre isso.
+   - Laranja: falta algo necessário (título, problema, versão do mod; em “Crash”, o relatório de falha), ou ainda há texto em alemão.
+   - Cinza: faltam save, captura de tela, passos para reproduzir ou o resumo, ou já existe um caso sobre isso.
    - Verde: pronto.
 
 ### Travamento
@@ -406,6 +406,16 @@ Embaixo aparece quantos segundos um ano no jogo levou e a partir de quando passa
 - Tabelas: um clique em um título de coluna ordena, e o pequeno **▾** ao lado filtra. O botão direito em um título tem colunas e larguras, e o botão direito em uma linha tem a opção de copiar. O resto está em [as tabelas em detalhes](experte.md#as-tabelas-em-detalhes).
 - Busca em textos: Ctrl + F em qualquer campo de texto, por ex. nas ocorrências. Enter avança, Shift + Enter volta, Esc fecha. Uma palavra selecionada já entra na busca.
 - Segundo monitor: todas as janelas abrem de novo onde você as deixou. **⧉** (à direita das abas “Ocorrências” … e acima da prévia do relatório de bug) mostra o texto em uma janela própria. Ele é atualizado ali, e a janela continua aberta quando a ferramenta é minimizada. Não dá para editar o texto ali.
+
+### O que significam as cores
+
+A mesma regra em todo lugar. Há sempre uma palavra ou um sinal.
+
+- Vermelho: quebrado, ou não dá mais para desfazer.
+- Laranja: aqui você precisa fazer algo. O botão mais importante também é laranja.
+- Verde: pronto.
+- Azul: clicável ou selecionado.
+- Cinza: só informação.
 
 ## 16. Log e problemas com a ferramenta
 

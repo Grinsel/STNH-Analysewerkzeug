@@ -419,6 +419,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G328 | Der Fall als ein Weg mit drei Schritten, links was er schon hat, oben der nächste Schritt | 1.320.0 |
 | G335 | „Debug-Verlauf“ steht in „Problem melden“ | 1.319.2 |
 | G327 | „Aufgaben“ für Entwickler: offene Berichte der Reihe nach, mit „Übernehme ich“ und „Nächster“, dazu der Versuch mit der eigenen Stufe | 1.321.0 |
+| G331 | Eine Farbregel für alles, ein Test findet rote Stellen, die ihr widersprechen | 1.322.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

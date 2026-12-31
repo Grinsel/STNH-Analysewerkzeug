@@ -131,8 +131,8 @@ Scheda **📝 Segnalazione bug**. A sinistra ci sono i campi in quattro blocchi:
 4. I **Tag** sono le parole chiave nel forum. Lo strumento propone quelli adatti in base al tipo di bug, all’evento, a «Cosa / dove», alla causa e ai file trovati. Se non riconosce un tema, c’è solo «Bug». Con **🏷 Cambiare …** scegli tu, la tua scelta resta. **Fatto** prende ciò che è spuntato, anche il suggerimento non modificato. Esc chiude soltanto. Discord ne permette cinque per post, «Open» conta.
 5. Allega ciò che aiuta: salvataggi, screenshot, `error.log` e l’**Estratto di game.log** (le righe con l’ID evento, automatico). Le immagini di Caccia ai bug arrivano da sole quando apri la scheda, anche quelle allegate dopo. Se cambi tu l’elenco qui, resta così, e le altre le prendi con **Da Caccia ai bug**. ✕ toglie un’immagine solo dalla segnalazione, in Caccia ai bug resta.
 6. Guarda il semaforo a destra sopra il post. Non blocca nulla.
-   - Rosso: manca qualcosa di necessario (titolo, problema, versione mod, con «Crash» il rapporto di crash), oppure c’è ancora del testo in tedesco.
-   - Giallo: mancano salvataggio, screenshot, passi per riprodurre o sintesi, oppure esiste già un caso su questo.
+   - Arancione: manca qualcosa di necessario (titolo, problema, versione mod, con «Crash» il rapporto di crash), oppure c’è ancora del testo in tedesco.
+   - Grigio: mancano salvataggio, screenshot, passi per riprodurre o sintesi, oppure esiste già un caso su questo.
    - Verde: pronto.
 
 ### Crash
@@ -406,6 +406,16 @@ Sotto vedi quanti secondi ha richiesto un anno di gioco e da quando ci vuole di 
 - Tabelle: un clic su un’intestazione ordina, il piccolo **▾** accanto filtra. Con il clic destro su un’intestazione trovi colonne e larghezze, con il clic destro su una riga la copia. Tutto il resto è in [Tabelle nel dettaglio](experte.md#tabelle-nel-dettaglio).
 - Ricerca nei testi: Ctrl + F in ogni campo di testo, per es. nei riscontri. Invio passa al successivo, Shift + Invio torna indietro, Esc chiude. Una parola selezionata viene usata subito.
 - Secondo monitor: tutte le finestre si riaprono dove le avevi lasciate. **⧉** (a destra delle schede «Riscontri» … e sopra l’anteprima della segnalazione bug) mostra il testo in una finestra propria. Lì si aggiorna insieme, e la finestra resta anche quando lo strumento è ridotto a icona. Lì il testo non si può modificare.
+
+### Che cosa significano i colori
+
+La stessa regola ovunque. C’è sempre una parola o un segno.
+
+- Rosso: rotto, oppure non si può annullare.
+- Arancione: qui devi fare qualcosa. Anche il pulsante più importante è arancione.
+- Verde: pronto.
+- Blu: cliccabile o selezionato.
+- Grigio: solo informazione.
 
 ## 16. Log e problemi con lo strumento
 

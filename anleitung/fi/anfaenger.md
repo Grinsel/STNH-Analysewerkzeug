@@ -55,7 +55,7 @@ Työkalu etsii tapahtuman, uusimman tallennuksen, versiot ja tiedoston `error.lo
 
 ### Vaihe 3: Tarkista raportti
 
-Täydennä imperiumi, vuosi ja kartta, jos ne puuttuvat. Alhaalla näkyy viesti ja sen yläpuolella liikennevalo. Punainen: jotain tarpeellista puuttuu, tai mukana on vielä saksankielistä tekstiä. Keltainen: jotain hyödyllistä puuttuu. Vihreä: valmis. Jos modin versio puuttuu, sille ilmestyy kenttä. Versio näkyy pelin päävalikossa. **◀ Takaisin** vie muuttamaan tietoja. Työkalu ei tarkista, mitä kuvassasi näkyy.
+Täydennä imperiumi, vuosi ja kartta, jos ne puuttuvat. Alhaalla näkyy viesti ja sen yläpuolella liikennevalo. Oranssi: jotain tarpeellista puuttuu, tai mukana on vielä saksankielistä tekstiä. Harmaa: jotain hyödyllistä puuttuu. Vihreä: valmis. Jos modin versio puuttuu, sille ilmestyy kenttä. Versio näkyy pelin päävalikossa. **◀ Takaisin** vie muuttamaan tietoja. Työkalu ei tarkista, mitä kuvassasi näkyy.
 
 ![Vaihe 3, liikennevalo vihreä: imperiumi, vuosi ja kartta on täytetty, niiden alla valmis englanninkielinen viesti](../en/bilder/anfaenger_4.png)
 

@@ -131,8 +131,8 @@ Tab **📝 Bug report**. On the left are the fields in four blocks: “Case”, 
 4. **Tags** are the labels in the forum. The tool suggests suitable ones based on the kind of bug, the event, “What / where”, the cause and the files found. If it recognises no topic, only “Bug” is shown. With **🏷 Change …** you choose them yourself, and your choice stays. **Done** applies whatever is ticked, including an unchanged suggestion. Esc only closes. Discord allows five per post, and “Open” counts too.
 5. Attach whatever helps: saves, screenshots, `error.log` and the **game.log excerpt** (lines with the event ID, automatic). Pictures from bug hunting are added by themselves when you open the tab, including ones attached later. If you change the list here yourself, it stays that way, and you fetch further ones with **From bug hunting**. ✕ only removes a picture from the report; it stays in bug hunting.
 6. Look at the traffic light at the top right above the post. It blocks nothing.
-   - Red: something necessary is missing (title, problem, mod version, the crash report for “Crash”), or there is still German text.
-   - Yellow: save, screenshot, steps to reproduce or summary are missing, or there is already a case about it.
+   - Orange: something necessary is missing (title, problem, mod version, the crash report for “Crash”), or there is still German text.
+   - Grey: save, screenshot, steps to reproduce or summary are missing, or there is already a case about it.
    - Green: done.
 
 ### Crash
@@ -406,6 +406,16 @@ Below it you see how many seconds a game year took and from when on it takes lon
 - Tables: clicking a heading sorts, and the small **▾** on it filters. Right-clicking a heading offers columns and widths, right-clicking a line offers copying. Everything else is under [tables in detail](experte.md#tables-in-detail).
 - Searching in texts: Ctrl + F in any text box, e.g. in the matches. Enter jumps to the next one, Shift + Enter back, Esc closes. A highlighted word is taken over straight away.
 - Second monitor: all windows open again where you last had them. **⧉** (to the right of the “Matches” … tabs and above the bug report preview) shows the text in its own window. It stays up to date there, and the window remains visible when the tool is minimised. You can't edit the text there.
+
+### What the colours mean
+
+The same rule everywhere. There is always a word or a sign with it.
+
+- Red: broken, or it cannot be undone.
+- Orange: you need to do something here. The most important button is orange too.
+- Green: done.
+- Blue: clickable or selected.
+- Grey: for information only.
 
 ## 16. Log and problems with the tool
 

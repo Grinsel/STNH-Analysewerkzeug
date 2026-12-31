@@ -131,8 +131,8 @@ Tab **📝 Adroddiad nam**. Ar y chwith mae'r meysydd mewn pedwar bloc: “Achos
 4. **Tagiau** yw'r geiriau allweddol yn y fforwm. Mae'r offeryn yn awgrymu rhai addas o'r math o nam, y digwyddiad, “Beth / ble”, y rheswm a'r ffeiliau a ganfuwyd. Os nad yw'n adnabod pwnc, dim ond “Bug” sydd yno. Gyda **🏷 Newid …** ti sy'n dewis, ac mae dy ddewis yn aros. Mae **Wedi gorffen** yn cymryd yr hyn sydd wedi'i dicio, hyd yn oed yr awgrym heb ei newid. Dim ond cau mae Esc. Mae Discord yn caniatáu pump i bob postiad, ac mae “Open” yn cyfrif.
 5. Atoda'r hyn sy'n helpu: ffeiliau cadw, sgrinluniau, `error.log` a'r **dyfyniad game.log** (llinellau gydag ID y digwyddiad, yn awtomatig). Mae delweddau o Hela namau'n dod ohonynt eu hunain wrth agor y tab, hyd yn oed rhai a atodwyd yn nes ymlaen. Os wyt ti'n newid y rhestr yma dy hun, mae'n aros felly, ac wedyn nôl mwy gyda **O Hela namau**. Dim ond o'r adroddiad mae ✕ yn tynnu delwedd, mae'n aros yn Hela namau.
 6. Edrycha ar y golau traffig ar y dde uwchben y postiad. Nid yw'n cloi dim.
-   - Coch: mae rhywbeth angenrheidiol ar goll (teitl, problem, fersiwn y mod, gyda “Crash” yr adroddiad chwalu), neu mae testun Almaeneg yno o hyd.
-   - Melyn: mae ffeil gadw, sgrinlun, camau i atgynhyrchu neu grynodeb ar goll, neu mae achos am hyn eisoes.
+   - Oren: mae rhywbeth angenrheidiol ar goll (teitl, problem, fersiwn y mod, gyda “Crash” yr adroddiad chwalu), neu mae testun Almaeneg yno o hyd.
+   - Llwyd: mae ffeil gadw, sgrinlun, camau i atgynhyrchu neu grynodeb ar goll, neu mae achos am hyn eisoes.
    - Gwyrdd: yn barod.
 
 ### Chwalfa
@@ -406,6 +406,16 @@ Mae **Iaith** o dan ⚙ Gosodiadau, adran Cyffredinol. Mae Almaeneg, Saesneg a F
 - Tablau: mae clic ar bennawd yn trefnu, ac mae'r **▾** bach arno yn hidlo. Mae clic de ar bennawd yn rhoi colofnau a lledau, a chlic de ar linell yn rhoi copïo. Mae popeth arall o dan [Tablau yn fanwl](experte.md#tablau-yn-fanwl).
 - Chwilio mewn testunau: Ctrl + F ym mhob maes testun, e.e. yn y lleoedd a ganfuwyd. Mae Enter yn neidio ymlaen, Shift + Enter yn ôl, ac mae Esc yn cau. Caiff gair a farciwyd ei gymryd yn syth.
 - Ail fonitor: mae pob ffenestr yn agor eto lle'r oedd gen ti hi ddiwethaf. Mae **⧉** (ar y dde wrth y tabiau “Lleoedd a ganfuwyd” … ac uwchben rhagolwg yr adroddiad nam) yn dangos y testun yn ei ffenestr ei hun. Mae'n diweddaru yno, ac mae'r ffenestr yn aros pan fydd yr offeryn wedi'i leihau. Ni ellir ei newid yno.
+
+### Beth yw ystyr y lliwiau
+
+Yr un rheol ym mhobman. Mae gair neu arwydd yno bob amser.
+
+- Coch: wedi torri, neu ni ellir ei ddadwneud.
+- Oren: mae rhaid i ti wneud rhywbeth yma. Mae'r botwm pwysicaf yn oren hefyd.
+- Gwyrdd: yn barod.
+- Glas: gellir clicio arno, neu wedi'i ddewis.
+- Llwyd: er gwybodaeth yn unig.
 
 ## 16. Logiau a phroblemau gyda'r offeryn
 

@@ -146,7 +146,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.321.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.322.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -903,7 +903,7 @@ class App(tk.Tk):
         for engine in self.badges:                           # Schlüssel eingetragen oder gelöscht
             if ais.online(engine) and self.engines_known:
                 on = ais.there(self, engine)
-                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden", self.pal["ok" if on else "bad"])
+                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden", self.pal["ok" if on else "warn"])
         self.shelf.show(self.expert)
         for engine, b in self.btn_cloud.items():
             shown = any(b in g for g in self.ai_row.groups)
@@ -1016,7 +1016,7 @@ class App(tk.Tk):
         t = tk.Text(win, wrap="word", font=("Segoe UI", 10), relief="flat", padx=16, pady=12, borderwidth=0,
                     bg=p["field"], fg=p["fg"], highlightthickness=0)
         bars.upright(t)
-        t.tag_configure("head", font=("Segoe UI", 12, "bold"), foreground=p["accent"], spacing1=12, spacing3=4)
+        t.tag_configure("head", font=("Segoe UI", 12, "bold"), foreground=p["fg"], spacing1=12, spacing3=4)
         t.tag_configure("item", lmargin1=int(8 * self.scale), lmargin2=int(24 * self.scale), spacing3=3)
         for v in data:
             here = "   ◀ " + tr("installiert") if v["version"] == VERSION else ""
@@ -1049,7 +1049,7 @@ class App(tk.Tk):
             t.configure(bg=p["field"], fg=p["fg"], insertbackground=p["fg"], selectbackground=p["sel"],
                         selectforeground=p["selfg"], highlightthickness=0)
             t.tag_configure("hit", background=p["hit"])
-            t.tag_configure("head", foreground=p["accent"])
+            t.tag_configure("head", foreground=p["fg"])
         trees = [self.tree, self.bug_tree, self.deps_page.tree] + ([self.testmod_page.tree] if hasattr(self, "testmod_page") else []) + \
             ([self.news_page.tree] if hasattr(self, "news_page") else []) + \
             ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else []) + \
@@ -1060,16 +1060,14 @@ class App(tk.Tk):
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.panel.paint()
             t = self._testplan.tree
-            for tag, colour in (("head", "accent"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
+            for tag, colour in (("head", "fg"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
                 t.tag_configure(tag, foreground=p[colour])
         tables.paint()
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
-            tree.tag_configure("Text", foreground=p["accent"])
-            tree.tag_configure("Skript", foreground=p["fg"])
-            tree.tag_configure("Event", foreground=p["warn"])
-            tree.tag_configure("Objekt", foreground=p["warn"])
+            for kind in ("Text", "Skript", "Event", "Objekt"):      # welche Art es ist, steht in der Spalte
+                tree.tag_configure(kind, foreground=p["fg"])
             tree.tag_configure("Log", foreground=p["bad"])
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
@@ -5245,7 +5243,7 @@ class App(tk.Tk):
         for engine in self.badges:
             if not ais.local(engine):
                 on = has_claude if engine == ais.CLAUDE else ais.there(self, engine)
-                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", p["ok"] if on else p["bad"] if known else p["muted"])
+                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", p["ok"] if on else p["warn"] if known else p["muted"])
         for b in (*self.ai_parts, *self.ai_menus):
             b.show()
         if self._codex_shown != self.codex_state:            # nur dann: Das hier läuft auch bei jedem neuen Fenster, und cloud_changed setzt den Prüfer neu
@@ -5303,9 +5301,9 @@ class App(tk.Tk):
         elif engine == "paste":
             badge.configure(text=f"📥 {self._pasted_by}", foreground=p["muted"])
         elif ais.online(engine):
-            badge.configure(text=f"☁ {self.engine_name(engine)} · {cloud.model(cloud.PROVIDERS[engine], self.cfg).id}", foreground=p["warn"])
+            badge.configure(text=f"☁ {self.engine_name(engine)} · {cloud.model(cloud.PROVIDERS[engine], self.cfg).id}", foreground=p["muted"])
         else:
-            badge.configure(text="☁ Claude Code", foreground=p["warn"])
+            badge.configure(text="☁ Claude Code", foreground=p["muted"])
         self.ai_target, self.ai_done = target, done
         of_case = target is self.txt_bug_ai             # sonst eine Frage ohne Fall, z. B. aus dem Reiter „Lokalisierung“
         self._apart, self._reads = apart, reads

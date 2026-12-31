@@ -131,8 +131,8 @@ Pestaña **📝 Informe de error**. A la izquierda están los campos en cuatro b
 4. Las **Etiquetas** son las palabras clave del foro. La herramienta sugiere las adecuadas a partir del tipo de error, el evento, «Qué / dónde», la causa y los archivos encontrados. Si no reconoce ningún tema, solo pone «Bug». Con **🏷 Cambiar …** eliges tú, y tu elección se mantiene. **Listo** aplica lo marcado, también la sugerencia sin cambios. Esc solo cierra. Discord permite cinco por publicación, contando «Open».
 5. Adjunta lo que ayude: partidas, capturas, `error.log` y el **Extracto de game.log** (líneas con el ID de evento, automático). Las imágenes de la caza de errores se añaden solas al abrir la pestaña, también las que adjuntes después. Si cambias aquí la lista a mano, se queda así y las demás las traes con **De caza de errores**. ✕ quita una imagen solo del informe; en la caza de errores se conserva.
 6. Mira el semáforo a la derecha, encima de la publicación. No bloquea nada.
-   - Rojo: falta algo necesario (título, problema, versión del mod y, con «Crash», el informe de fallo) o todavía hay texto en alemán.
-   - Amarillo: falta la partida, la captura, los pasos para reproducirlo o el resumen, o ya hay un caso sobre esto.
+   - Naranja: falta algo necesario (título, problema, versión del mod y, con «Crash», el informe de fallo) o todavía hay texto en alemán.
+   - Gris: falta la partida, la captura, los pasos para reproducirlo o el resumen, o ya hay un caso sobre esto.
    - Verde: listo.
 
 ### Cierre del juego
@@ -406,6 +406,16 @@ Debajo ves cuántos segundos tardó un año de juego y a partir de cuándo tarda
 - Tablas: un clic en un encabezado ordena y el pequeño **▾** de al lado filtra. El clic derecho en un encabezado tiene las columnas y los anchos; el clic derecho en una línea, las opciones de copiar. Todo lo demás está en [las tablas en detalle](experte.md#las-tablas-en-detalle).
 - Buscar en textos: Ctrl + F en cualquier cuadro de texto, p. ej. en las coincidencias. Enter salta al siguiente, Shift + Enter al anterior y Esc cierra. Una palabra seleccionada se toma directamente.
 - Segundo monitor: todas las ventanas se vuelven a abrir donde las dejaste. **⧉** (a la derecha de las pestañas «Coincidencias» … y encima de la vista previa del informe de error) muestra el texto en una ventana propia. Allí se actualiza a la vez, y la ventana se queda aunque la herramienta esté minimizada. Allí no se puede cambiar.
+
+### Qué significan los colores
+
+La misma regla en todas partes. Siempre hay una palabra o un signo.
+
+- Rojo: roto, o no se puede deshacer.
+- Naranja: aquí tienes que hacer algo. El botón más importante también es naranja.
+- Verde: listo.
+- Azul: se puede hacer clic o está seleccionado.
+- Gris: solo información.
 
 ## 16. Registro y problemas con la herramienta
 

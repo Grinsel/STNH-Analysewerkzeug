@@ -426,7 +426,7 @@ class Window(tk.Toplevel):
             return
         hits = [(n, m.start(), m.end()) for n, line in enumerate(self.text.split("\n"), 1) for m in rx.finditer(line)]
         if not hits:
-            self.tell("Kein Treffer.", "bad")
+            self.tell("Kein Treffer.", "warn")
             return
         t = self.txt
         at = t.index("sel.first" if t.tag_ranges("sel") else "insert").split(".")

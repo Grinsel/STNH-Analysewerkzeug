@@ -212,7 +212,7 @@ class InTheTool(AppCase):
         self.assertTrue(all(b.cget("text")[0] in "●○" and len(b.cget("text")) > 5 for b in app.badges.values()))      # Zeichen und Name stehen immer da, nie nur eine Farbe
         self.assertIn("nicht verbunden", app.badge_tips["chatgpt"].text)
         self.assertEqual(said, {"ollama": "● Ollama bereit", "claude": "● Claude: bereit", "chatgpt": "○ ChatGPT: nicht verbunden", "gemini": "● Gemini: bereit"})
-        self.assertEqual([str(app.badges[e].cget("foreground")) for e in ("chatgpt", "claude")], [app.pal["bad"], app.pal["ok"]])
+        self.assertEqual([str(app.badges[e].cget("foreground")) for e in ("chatgpt", "claude")], [app.pal["warn"], app.pal["ok"]])
         self.choose("claude", off=("ollama", "chatgpt"))
         app.update()
         self.assertEqual([e for e, b in app.badges.items() if b.winfo_ismapped()], ["gemini", "claude"])      # Abgewählte stehen nicht da

@@ -252,7 +252,7 @@ class Window(tk.Toplevel):
         row.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(row, text="Zusammenlegen", style="Accent.TButton", command=self.go)
         self.btn.pack(side="right")
-        ttk.Button(row, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(row, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
         self.var_info = tk.StringVar(self)
         app._wrapped(ttk.Label(row, textvariable=self.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True)
         ttk.Label(f, text="So sieht er danach aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))

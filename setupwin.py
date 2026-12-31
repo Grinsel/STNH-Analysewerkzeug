@@ -328,7 +328,7 @@ class Window(tk.Toplevel):
         row.pack(fill="x", pady=(10, 0))
         self.btn_load = ttk.Button(row, text="⬇ Herunterladen", style="Accent.TButton", command=lambda: self.load(next(m for m in models if m.name == self.pick.get()), option))
         self.btn_load.pack(side="left")
-        self.btn_stop = ttk.Button(row, text="Abbrechen", style="Stop.TButton", command=self.halt, state="disabled")
+        self.btn_stop = ttk.Button(row, text="Abbrechen", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left", padx=8)
         self.bar = ttk.Progressbar(row, maximum=100)
         self.bar.pack(side="left", fill="x", expand=True)
