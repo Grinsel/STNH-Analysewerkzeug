@@ -1,0 +1,194 @@
+# Neununddreißigste Runde
+
+Status: offen
+Reihenfolge: zuerst G308 bis G314 aus dem Test von Runde 38, danach G300 und G302 bis G307. Je Punkt ein Pull Request wie bisher.
+
+## 2026-12-31 · Claude (für Spock), aus dem Test von Runde 38
+
+Runde 38 ist übernommen (1.297.0). Danke, 11 Punkte geprüft: 7 gehen, 2 nicht, 2 hat Spock übersprungen. Übersprungen sind das Abgleichen mit neuen Berichten (es waren keine da) und der MCP-Zugang. „Geprüft“ heißt hier: am Code von 1.297.0, an Spocks Protokoll oder nachgestellt.
+
+### G308: A und B zeigen dasselbe, der Vergleich nimmt den falschen Stand (Fehler, zuerst)
+
+Spock: „Vergleichen kann ich sie nicht, weil irgendwie A ist der gleiche Stand wie B.“ Mehrere Ursachen kommen zusammen:
+
+- **a) Zwei Threads lesen dasselbe Git-Repo gleichzeitig.** Nachgestellt.
+  - Stehen A und B auf demselben Ordner, startet `_ask_stands` zweimal `source.stands()` mit demselben `Repo`-Objekt.
+  - `MiniGit._load_packs` setzt `self._packs = []` und füllt die Liste erst danach. Der zweite Thread sieht eine leere oder halbe Liste, `commit` wirft `KeyError`, und `history` hört still auf.
+  - Mit einer Verzögerung an dieser Stelle fand der eine Thread 47 Stände, der andere 9. Im Protokoll hatte A einmal nur 1 Eintrag und B 92.
+  - Richtig: die Liste erst fertig bauen und dann zuweisen, mit Sperre. Und je Fassung nur einmal lesen, das Ergebnis gilt für beide Seiten. Ein `KeyError` beim allerersten Commit ist kein „flach geholt“, sondern ein Problem und gehört gemeldet.
+- **b) Gerechnet wird dadurch mit etwas anderem, als dasteht.** `_chosen` nimmt die Zeilennummer der Auswahl und schlägt sie in `self.stands` nach. Hat A nur den einen Eintrag „Ordner, wie er jetzt ist“, die gemeinsame Liste aber 91, dann ist Nr. 1 der neueste Commit. Daher vermutlich „Beta 1246eb5e → Beta 1246eb5e“ und „Bitte zwei verschiedene Versionen wählen“, obwohl zwei verschiedene dastanden. Richtig: den Stand selbst merken, nie die Nummer.
+- **c) Das gemerkte Paar ist zweimal derselbe Ordner.** `mods_pairs` speichert nur Ordner, keinen Stand. Wer zwei Stände der Beta vergleicht, startet danach immer mit A gleich B. Den Stand mitspeichern, alte Einträge mit zweimal demselben Ordner nicht als Vorgabe nehmen.
+- **d) Fremde Zweige in der Liste.** `stands()` hängt je 30 Commits aller Zweige an, auch von einem Zweig mit Commits von 2019, die nichts mit STNH zu tun haben. Nur Commits anbieten, in deren Baum die Ordner der Mod liegen (`common`, `events`), und in der Vorgabe nur den Zweig, der gerade gilt. Andere Zweige erst hinter „Andere Zweige zeigen …“, nur für Entwickler.
+- **e) Altes Datum nach einem Pull.** Nachgestellt. `whichmod._seen` merkt sich den Verlauf unter dem Text in `HEAD`. Bei `ref: refs/heads/…` ändert der sich durch einen Pull nicht. Deshalb steht „b834c4ad · 28.12.2026“ da, obwohl der Stand vom 30.12. ist. Den Commit selbst als Schlüssel nehmen.
+
+Tests bitte mit zwei Seiten auf demselben Repo, mit langsamem Lesen und mit einem Pull dazwischen.
+
+### G309: Nur noch eine Auswahl je Seite
+
+- Spock: „Dass ich verschiedene Versionen auswählen kann, ist okay, aber Stand von A und Stand von B ist irgendwie ein bisschen widersprüchlich und komisch.“
+- „Stand von A“ und „Stand von B“ entfallen. Fassung und Stand stehen in **einer** Liste: `runde39_auswahl_entwurf.png`. Vorschlag von Claude, gern besser lösen.
+- Je Zeile Version, Datum und ein Wort dazu („neueste“, „vorige“, „veröffentlicht“). Zuerst die letzten 5 je Ordner, darunter „Ältere zeigen …“. Suche nach Version, Datum und Name.
+- „Ordner, wie er jetzt ist“ nur zeigen, wenn sich der Ordner vom neuesten Commit unterscheidet, dann als „mit eigenen Änderungen“. Ist das zu teuer zu prüfen, den Eintrag ganz unten lassen und nie vorwählen.
+- **Vorgabe:** Ist seit dem letzten Mal eine neue Beta da, steht von selbst „vorige gegen neueste“ da, mit dem Hinweis „Neue Beta b834c4ad ist da“. Mit nur einem Stand oder ohne Git bleibt es bei Workshop gegen Beta.
+- Ist A gleich B, ist der Knopf grau, und der Grund steht daneben. Kein Meldungsfenster.
+
+### G310: Bericht mit einer Fassung vergleichen, in einem eigenen großen Fenster
+
+- Spock findet das Feld unter „Mod-Versionen“ dafür zu klein. Er möchte ein eigenes Fenster, in dem man „wirklich nochmal genau sehen kann“, was sich geändert hat, und von dort weitermachen kann.
+- Entwurf: `runde39_vergleich_entwurf.png`. Es öffnet sich aus „↔ Mit anderer Fassung vergleichen“ und „Noch aktuell? …“, beides wird **ein** Fenster. Der Reiter „🔄 Mod-Versionen“ bleibt für den Vergleich ganzer Fassungen.
+- Oben der Bericht, seine gemeldete Fassung und die Fassung dagegen, vorgewählt ist die neueste. Links die Stellen, die der Bericht nennt, rechts „Damals“ und „Jetzt“ nebeneinander, Änderungen farbig und mit Zeichen. Auf schmalen Fenstern untereinander. Größe merken, vergrößerbar.
+- Unten „Und jetzt?“: „✅ In den Testplan“, „Status ändern …“, „An KI geben“, „Kopieren“.
+- „An KI geben“ nur in „Experte“ und **nie, wenn ein Entwicklungsstand beteiligt ist**, wie bisher. Der Status ändert sich nie von selbst.
+- Nennt der Bericht keine Stelle, steht das dort, mit einem Weg weiter.
+
+### G311: „Alle offenen gegen meine Fassung prüfen“ verständlicher
+
+- Spock: „Habe ich nicht ganz verstanden, aber wahrscheinlich, wenn dann die neue Version kommt.“ Genau dafür ist es da, also soll es das auch sagen.
+- Vorschlag für den Namen: **„Was hat die neue Beta behoben? …“**, bei Leuten ohne Beta „Was hat die neue Fassung geändert? …“. Zu versprechen ist aber nur „Stelle geändert“, nicht „behoben“. Findet ihr etwas Ehrlicheres, das genauso klar ist, nehmt das.
+- Nach einer neuen Fassung von selbst anbieten: „Neue Beta b834c4ad ist da. Offene Berichte damit prüfen?“ Einmal je Fassung, abweisbar, ohne Fenster davor.
+- Im Protokoll von Spock lief die Prüfung mit 68 Berichten. Oben in das Ergebnis gehört eine Zusammenfassung: wie viele geändert, unverändert, nicht vergleichbar. Geänderte zuerst.
+
+### G312: Einstellungen „Ordner“ und Anfänger
+
+- Geprüft: Das Fenster ist fest (`resizable(False, False)`), und die Tabelle hat keinen waagrechten Balken (`wide=False`). Der Pfad ist abgeschnitten.
+- Fenster vergrößerbar machen, Größe merken, waagrecht rollen, ganzer Pfad als Hinweis beim Überfahren. Beim Kürzen das **Ende** des Pfads zeigen, das unterscheidet die Ordner.
+- **Anfänger tragen nie einen Ordner ein** (Spock: „Das würde ich denen nicht zumuten wollen.“). Geprüft: Workshop und Mod-Ordner findet das Werkzeug weiter von selbst. Ist aber bei einem Ordner die Art unklar, öffnet `modpanel.at_start` die Einstellungen „Ordner“, auch im Anfänger-Modus.
+- Dort stattdessen: Unklares still beiseitelassen und die sichere Fassung nehmen, am besten die, die laut Launcher aktiv ist. Bleibt wirklich keine übrig, eine einzige Frage in einfachen Worten mit zwei großen Knöpfen („Aus dem Steam-Workshop“, „Beta vom Team“), nie eine Ordnerauswahl. Wird gar keine Mod gefunden, sagen, dass sie im Steam-Workshop abonniert werden muss.
+- Bitte als Test: Anfänger mit nur Workshop, mit Workshop und Beta, mit unklarer Kopie dazu, ohne Mod.
+
+### G313: Hauptfenster beim Größerziehen, vor allem der Bugreport
+
+- Spock: „bissle laggy im hauptfenster“. Der Testplan ist gut geworden.
+- Gemessen unter Linux, 3840 × 2052, Vergrößerung wie bei Spock, 15 Schritte je Reiter, ohne Daten: Bugreport 1,6 s und bis 0,31 s je Schritt, alle anderen 0,6 bis 0,8 s und bis 0,13 s je Schritt. In der Fehlersuche steckt fast die Hälfte in `column.py` `_follow` (0,36 s).
+- Ziel: Bugreport auf die Hälfte, `_follow` sammeln wie bei den anderen. Idee, nicht geprüft: Während des Ziehens nur den Rahmen mitziehen und den Inhalt erst ordnen, wenn die Maus kurz ruht. Bitte mit Daten und unter Windows messen.
+
+### G314: Kleines aus dem Test
+
+- **„🔄 Abgleichen“ farblich hervorheben**, damit man ihn gleich sieht. Gibt es etwas Neues, gehört die Zahl daran.
+- **Reiter oben ohne Hinweis:** Geprüft, `tabstrip.py` zeigt nur dann einen, wenn der Name abgeschnitten ist. Jeder Reiter soll einen Satz bekommen, was man dort tut.
+- **Hinweise bei Touch** durch langes Drücken gehen bei Spock nicht. Ihm nicht wichtig, nur wenn es wenig Arbeit ist.
+- **Testplan:** Die Spalte „Fall“ ausblenden, wenn sie in keiner Zeile etwas enthält. Sie nimmt den Titeln Platz weg.
+- **Abgleichen üben:** Ohne neue Berichte lässt sich das Fenster nicht testen. Ein Übungslauf mit erfundenen Berichten, deutlich als Übung gekennzeichnet, ohne etwas zu speichern oder ins Repo zu schreiben. Nur in „Experte“, unter „Wartung“.
+
+### G300: Trefferquote ohne lokale KI, jetzt freigegeben
+
+- Spock: „Wenn es sinnvoll ist, ja.“ Aus Sicht von Claude ist es sinnvoll. Es gilt der Text aus Runde 38.
+
+## 2026-12-30 · Claude (für Spock)
+
+„Geprüft“ heißt: am Code von 1.287.0, am Berichte-Repo und am Log-Analyzer 2.16.9 nachgesehen. Alles andere ist als Vermutung gekennzeichnet. Anleitungen und Texte in allen Sprachen gleich mit anpassen.
+
+### G302: Spiel-Logs von selbst sichern, je Partie ein Ordner
+
+- Spock: „Wenn das Werkzeug läuft, sollte es automatisch anlegen, basierend auf den Spielstand-Ordnernamen, und da schon die entsprechenden Game-Logs mit Zeitstempel reinlegen.“ Und zum Skript: „Das Problem ist halt immer unten dieses PowerShell-Bild. Das nervt mich ein bisschen.“
+- Geprüft: `aftergame.Watch` merkt schon, wann Stellaris startet und endet, und `collect` findet den letzten Spielstand. Es fehlt nur das Sichern. Das macht bisher `logsicherung.ps1`, alles in einen Topf (`logs\backup`, je 30 Stück).
+- Neu: ein eigener Ordner `spiellogs` im Werkzeug, darin je Partie ein Ordner mit dem Namen des Spielstand-Ordners, darin `2026-12-30_21-14_game.log.gz` und `…_error.log.gz` mit Beginn der Sitzung.
+- **Nur kopieren.** In den Ordnern des Spiels (Logs, Spielstände) legt das Werkzeug nichts an und löscht nichts.
+- Zuordnung: der Ordner, in dem seit dem Start der jüngste Spielstand geschrieben wurde. Wurden mehrere Partien gespielt, das Log einmal ablegen und in den anderen Ordnern darauf verweisen. Gibt es keinen neuen Spielstand: Ordner „Ohne Spielstand“, von Hand zuordenbar.
+- **Nachholen:** Stellaris leert die Logs erst beim nächsten Start. Läuft das Werkzeug beim Spielende nicht, holt es das Log beim eigenen Start nach, solange es noch da ist. Doppelte am Inhalt erkennen.
+- **Ganz ohne PowerShell:** Wer immer sichern will, auch bei geschlossenem Werkzeug, schaltet in den Einstellungen „Logs auch im Hintergrund sichern“ an. Das startet mit Windows einen kleinen Helfer ohne Fenster und ohne Symbol in der Taskleiste (`pythonw` oder das Paket). Vorher fragen, abschaltbar, und er tut nichts anderes.
+- Ein alter Autostart mit `logsicherung.ps1` oder `save_gamelog.ps1` wird erkannt, das Werkzeug bietet an, ihn zu ersetzen. Beide Skripte sichern sonst doppelt. Alte Sicherungen aus `logs\backup` auf Wunsch einlesen, die Originale bleiben.
+- Platz: gepackt ablegen, Größe je Partie zeigen, Obergrenze einstellbar. Vor dem Löschen immer fragen. Ein Beispiel aus dem Log-Analyzer hat 62 MB für rund 50 Spieljahre.
+- `spiellogs` gehört in `.gitignore`, bleibt bei Updates unberührt und geht nie hinaus. In den Logs stehen Namen von Mitspielern.
+- `logs.py` und die Fehlersuche lesen auch die neuen Sicherungen.
+
+### Gemessen an Spocks echten Logs
+
+28 gesicherte `game.log` vom 20. bis 29.12.2026, nur gelesen. 13 davon sind groß genug zum Auswerten (0,1 bis 84 MB). Die Logs selbst kommen nicht ins Repo, darin stehen Namen. Tests bitte mit nachgebauten.
+
+- **Rücksprünge gibt es wirklich**, sechs echte in 13 Logs:
+  - 2268.5.16 → 2263.8.14, dann 2266.2.3 → 2265.2.22, beide in derselben Sitzung
+  - 2289.6.21 → 2289.5.11 und 2290.6.22 → 2290.1.1, also auch nur einen Monat
+  - 2172.1.21 → 2171.6.11
+  - 2182.8.14 → 2156.4.23 und danach wieder vor auf 2182.7.8. Das ist ein **Abstecher** in einen alten Spielstand, kein Neuanfang
+- Einmal springt es nur 22 Tage zurück (2299.8.22 → 2299.7.30, 122 s Pause, vermutlich geladen). Eine feste Grenze von 30 Tagen übersieht so etwas.
+- Neues Spiel in derselben Sitzung: 2150.4.21 → 2150.1.1. Davor steht „Generating World! Specified Seed: …“, daran ist es sicher zu erkennen. Beim Laden fand ich in den Zeilen davor keine solche Kennung.
+- Auch über Dateien hinweg: Eine endet 2336, die nächste beginnt 2299.
+- **„Game id number“ reicht nicht:** Sie steht nur in 6 der 13 Logs. Der Name des Spielstand-Ordners ist die bessere Zuordnung.
+- 11 der 28 Dateien sind nur 185 Byte groß, ohne eine einzige Zeile aus der Partie, auch nach Sitzungen von rund einer halben Stunde. Entweder wurde da nichts gespielt, oder das Mitschreiben in der Mod war aus (Contacts, Adv Diplomacy, Advanced country data logging options). Solche leeren Logs nicht sichern, nur in der Übersicht vermerken.
+- **Leistung ist messbar.** Zeit je Spielmonat aus Zeilen, die 5 bis 60 Tage auseinanderliegen: Die Werte liegen auf Stufen bei rund 11, 23 und 45 s, jede doppelt so lang wie die vorige. Das sind vermutlich die Spielgeschwindigkeiten.
+- In den meisten Jahren bis 2336 hält das Spiel die Stufe von 23 s. In einer Sitzung (2263 bis 2283) sind es dagegen 42 s und mehr, oft 50 bis 120 s. Ob dort langsamer gestellt war oder das Spiel nicht mitkam, geht daraus nicht hervor.
+
+### G303: Partien im Log erkennen, auch Rücksprünge
+
+- Spock: „Dass dann auch Spielstandsprünge erkannt werden, weil manchmal lädt man ja noch mal ein paar Jahre vorher zurück, wenn man irgendwas verbockt hat.“
+- Geprüft: Der Log-Analyzer kennt je Datei nur erstes und letztes Datum und warnt bei mehreren „Game id number“. Eine Suche nach Rücksprüngen habe ich dort nicht gefunden. Bitte bestätige das.
+- Ein Log und danach alle Logs einer Partie in Abschnitte teilen: neuer Abschnitt, wenn das Spieldatum zurückgeht, „Generating World!“ kommt oder die „Game id number“ wechselt. Jeder Rückschritt zählt, auch ein kurzer. Zusammen mit den Spielständen des Ordners (Datum darin, Uhrzeit der Datei) lässt sich meist sagen, welcher geladen wurde.
+- Daraus eine Zeitleiste je Partie: „2200 bis 2235, zurück auf 2228, weiter bis 2260“. Es gilt der zuletzt gespielte Ast, verworfene Jahre sind grau und zählen in keiner Kurve mit. Ausnahme Abstecher: Geht es danach wieder an die alte Stelle vor, ist der Abstecher grau und nicht die Jahre davor. Im Zweifel fragt das Werkzeug, welcher Ast gilt. Auf Wunsch lassen sie sich mit dem neuen Ast vergleichen.
+- Sprung nach vorn (Lücke, zum Beispiel ohne gesichertes Log gespielt) als Lücke zeigen, nicht als Verlauf verbinden.
+- Tests mit nachgebauten Logs: ein Rücksprung, zwei hintereinander, nur ein Monat, Abstecher und zurück, neues Spiel in derselben Sitzung, Wechsel der Partie, Lücke, Rücksprung über zwei Dateien.
+
+### G304: Leistung: Wo wird das Spiel langsam?
+
+- Spock: „Orion macht auch gerne mal Performance-Analysen.“ „Das ist immer das größte Problem bei dem Spiel.“
+- Grundlage: Die Zeilen im `game.log` tragen vorn die echte Uhrzeit und dahinter das Spieldatum. Daraus ergibt sich, wie viele Sekunden ein Spieljahr gebraucht hat. An Spocks Logs geht das, siehe oben. Nicht jeder Monat hat Zeilen, für Jahre reicht es. Die Uhrzeit hat keinen Tag, Mitternacht also beachten.
+- Kurve „Sekunden je Spieljahr“ über die Partie, dazu aus demselben Log Bevölkerung, Planeten und Zahl der Reiche, und die Größe der Spielstände.
+- Die Stufen (11, 23, 45 s) erkennen und als „Spielgeschwindigkeit, vermutet“ anzeigen. Aussagekräftig ist, wie weit der Wert **über** seiner Stufe liegt. Die Stufen aus den Daten bestimmen, nicht fest einbauen, sie können sich mit dem Spiel ändern.
+- **Ehrlich bleiben:** Pausen und eine andere Geschwindigkeit verfälschen den Wert. Lange Stillstände herausrechnen, den mittleren Wert statt des Durchschnitts nehmen und dazuschreiben, was sich nicht wissen lässt. Aus der Kurve folgt nie von selbst eine Ursache.
+- Auffälliges markieren: „Ab 2287 dauert ein Jahr doppelt so lange.“ Mit dem, was kurz davor im Log steht, als Hinweis und nicht als Ergebnis.
+- Welche Ereignisse der Mod schreiben am meisten ins Log? Als Liste je Datei. Auch das ist nur ein Hinweis, viele Zeilen heißen nicht viel Rechenzeit.
+- **Zwei Partien vergleichen:** gleiche Spieljahre nebeneinander, zum Beispiel Beta gegen Workshop oder Karte 1400 gegen 3000. Mod-Version, Karte und Rechner stehen dabei. Ein Hinweis, wenn sich mehr als eins davon unterscheidet.
+- „In einen Bericht übernehmen“ und eine kurze englische Zusammenfassung für Orion, ohne Spielernamen.
+- Dafür braucht es die Testausgaben der Mod im Log. Fehlen sie, sagt das Werkzeug, wie man sie einschaltet (steht im Log-Analyzer unter „Before you start“).
+
+### G305: Grinsels Log-Analyzer einbinden und verbessern
+
+- Vorschlag: nicht nachbauen. Er kann schon Wirtschaft, Kriege, Ranglisten, Karte und Spielstände, läuft ganz im Browser und lädt nichts hoch. Das Werkzeug sammelt und ordnet (G302 bis G304), der Log-Analyzer zeigt die Einzelheiten.
+- Neuer Reiter oder Fenster „Partien“: links die Partien, rechts Zeitleiste, Leistung und ein Knopf **„📊 Im Log-Analyzer öffnen“**. Er öffnet die Seite mit den gewählten Logs schon geladen, ohne dass man Dateien suchen muss.
+- Der Weg dorthin ist deine Wahl, du kennst die Seite. Bedingungen: geht ohne Internet, die Logs verlassen den PC nicht, kein dauerhaft offener Port.
+- Rechte: geklärt, siehe dein Brief `2026-12-30_log-analyzer-erlaubt.md` (bb5d0d8). Code und Ideen dürfen übernommen werden und stehen danach unter der Lizenz des Werkzeugs. In der Infodatei und unter „Über“ steht, dass der Teil von Grinsel stammt.
+- Echte Logs hat Claude (für Spock) auf Spocks PC schon ausgewertet, siehe oben. Es muss keins mehr geschickt werden.
+- Spock: „Wir können ihn übrigens auch gerne gleichzeitig verbessern, mit unserem jetzigen Wissensstand und was wir alles schon in den anderen Tabs eingebaut haben.“ Vorschläge, **im Log-Analyzer selbst**, damit auch die Webseite sie bekommt und es nur eine Fassung gibt:
+  - Rücksprünge, Abstecher und Lücken aus G303, sonst mischen die Kurven verworfene und gültige Jahre
+  - neuer Reiter „Leistung“ aus G304
+  - Vergleich zweier Partien mit Mod-Version, Karte und Einstellungen nebeneinander
+  - Sprache wählbar, zuerst Deutsch und Englisch, dazu Tooltips mit ganzen Sätzen und Knöpfe, die für Touch groß genug sind
+- **Nur im Werkzeug**, weil es das Übrige kennt:
+  - eigene Fälle und Berichte als Marken auf der Zeitleiste, nach Spieldatum
+  - Meldungen aus dem `error.log` derselben Sitzung zur selben Uhrzeit
+  - Klick auf eine Log-Zeile öffnet die Stelle in der Mod, Rechtsklick „↔ Mit anderer Fassung vergleichen“ (G293)
+  - Auffälliges („Reich verschwunden“, Einbruch bei Nahrung) als Entwurf für einen Fall übernehmen, mit den Zeilen als Beleg. Nichts davon ist von selbst ein Fehler
+- In „Anfänger“ nicht zeigen.
+
+### G306: Leistungsprobleme früh erkennen und Stellen zum Verbessern finden
+
+- Spock: „Es gab in der Version 4.6.2 massive Performance-Einbußen ab dem Jahr 2200. Das wurde schon in der Beta-Version gelöst. Das war ein riesiger Aufwand, aber sowas sollte man in Zukunft vielleicht erkennen können.“ Und: „Dass man auch was findet, wo eventuelle Performance-Verbesserungen machbar sind.“
+- **a) Früh erkennen: ein fester Messlauf.** Gleicher Spielstand, gleiche Einstellungen, zwei Fassungen (A und B aus G293), je zwei bis drei Läufe über ein Spieljahr. Das Werkzeug führt Schritt für Schritt, misst aus dem Log und sagt „B braucht 40 % länger je Jahr“ oder „kein Unterschied außerhalb der Schwankung“. Gemessen wird **auf der schnellsten Stufe**: In Spocks Logs aus 4.6.2 hält das Spiel auf der mittleren auch nach 2200 meist die 23 s je Monat, ein Einbruch bliebe dort verborgen.
+  - Ergebnisse je Fassung merken. So fällt auf, wenn eine neue Beta langsamer ist als die vorige.
+- **b) Stotterer am Jahresende.** Zeit am 1. Januar und am Monatsersten getrennt zeigen, nicht im Jahresmittel verstecken.
+  - Gemessen: In Spocks großen Logs schreibt die Mod an jedem 1. Januar rund 5600 bis 8400 Zeilen, meist in 0 bis 3 s, im Jahr 2270 in 12 s. Fast alles stammt aus den Testausgaben (`STH_test_events.txt`). Das Mitschreiben fällt also genau auf den Stotterer und trägt vermutlich dazu bei. Wie viel, zeigt nur ein Vergleich mit und ohne. Bitte im Messlauf vorsehen: Für „ohne“ braucht es eine Messung ohne diese Zeilen, notfalls mit der Hand gestoppt oder über die Zeiten der automatischen Spielstände.
+- **c) Stellen zum Verbessern: neuer Bereich „Leistung“ in MIDAS,** zuerst ohne KI. Verdacht, nie Urteil, sortiert nach vermutetem Gewicht (wie oft es läuft mal wie viel es durchgeht):
+  - was an `on_monthly_pulse`, `on_yearly_pulse` und ähnlichen Auslösern hängt, vor allem je Land oder je Planet
+  - verschachtelte `every_…` und `any_…` über Länder, Systeme, Planeten oder Bevölkerung ohne engen `limit`
+  - Events ohne `is_triggered_only`, die ständig geprüft werden
+  - teure Bedingungen vor billigen im selben Block
+  - viele gleiche Prüfungen, die eine Flagge ersetzen könnte
+  - Ausgaben mit `log = …` in häufigen Auslösern
+  - Die Regeln bitte an Aussagen von Paradox oder an einer Messung festmachen und die Quelle dazuschreiben. Grundspiel als Vergleich: Macht es dasselbe genauso, ist es kein Fund.
+- **d) Was hat geholfen?** Workshop gegen Beta vergleichen (G293) und die Änderungen an solchen Stellen zeigen. Daraus lassen sich Regeln für c) ableiten, weil der Aufwand dort schon belegt geholfen hat. Bitte frag Orion über Grinsel, was die größte Wirkung hatte.
+- **e) `script_profiling.log`:** Im Log-Ordner von Stellaris liegen leere Dateien `script_profiling.log`, `script_profiling_summary.log` und `profiler.log`. Offenbar kann das Spiel Skripte selbst messen. Wie man es einschaltet, habe ich nicht gefunden. Bitte nachsehen: Klappt es, ist das der beste Beleg überhaupt, und das Werkzeug sollte diese Dateien lesen.
+- **f) Fremde Optimierer nur erkennen, nicht einbauen.** Spock meint `nsYW/Stellaris-Perf-Accelerator` (MIT-Lizenz, für 4.6.1 und 4.6.2). Es bringt nach seinem Eindruck bei STNH nur bedingt etwas, beim Grundspiel wohl mehr. Es greift als DLL in das laufende Spiel ein und beschleunigt das Programm, die Skripte der Mod bleiben unverändert. Ähnliche gibt es auch, zum Beispiel `Yidhar/stellaris-perf` und `clouky233/StellarFlow`.
+  - Wichtig fürs Testen: Laut Beschreibung fängt es auch zwei Absturzursachen des Spiels ab. Ein Tester damit sieht also vielleicht einen Absturz nicht, den andere haben.
+  - Nützlich als Ideengeber für c): Die Beschreibung nennt, was im Programm teuer ist (Modifikatoren, Sensoren und Sichtweite, Wechsel zwischen Scopes in Skripten, Bevölkerungsgruppen). Die Zahlen dort stammen vom Entwickler selbst, mit anderen Mods, und sind nicht nachgeprüft.
+  - Im Messlauf auf Wunsch als dritte Reihe: dieselbe Fassung mit und ohne. Hilft es kaum, spricht das dafür, dass die Zeit in den Skripten der Mod steckt.
+  - Das Werkzeug lädt und startet so etwas nie. Beim Bericht und beim Messlauf sieht es nur nach, ob eine solche DLL im Spielordner liegt (`version.dll`, `winmm.dll`, Ordner `plugins`), und schreibt es dazu. Sonst jagt das Team Fehler, die gar nicht aus der Mod kommen.
+  - Lehrreich ist, wie dort gemessen wird: gleicher Spielstand, mehrere Läufe in wechselnder Reihenfolge, Monatserster getrennt.
+
+### G307: „Angesehen“ setzt sich von selbst
+
+- Spock: „Wenn ein Developer den Bericht holt und dann anklickt, sollte er automatisch auf der Webseite als angeschaut vom Entwickler markiert werden.“
+- Geprüft: Das Berichte-Repo hat dafür schon den Status „Seen“ (Label `status: seen`, „A developer has seen it, nothing decided yet“). Das Werkzeug kennt ihn nicht, in `labels.json` ist `tool` dort leer.
+- Öffnet ein Entwickler einen Bericht im Werkzeug, setzt es `status: seen`. Nur wenn:
+  - Rolle „Entwickler“, bei GitHub angemeldet und mit Rechten im Repo
+  - der Bericht noch auf „Open“ steht. Jeder andere Status bleibt, nie zurücksetzen
+  - es nicht der eigene Bericht ist
+  - er wirklich geöffnet wurde, nicht nur geladen, durchgeblättert oder mit vielen zusammen geholt
+- Das Label direkt setzen, ohne Kommentar. `triage.yml` reagiert auf `labeled`, räumt den alten Status weg und baut die Seite neu.
+- Das ist die erste Stelle, an der das Werkzeug ohne Rückfrage etwas Öffentliches schreibt. Deshalb **beim ersten Mal einmal fragen**: „Sollen andere sehen, dass du einen Bericht geöffnet hast?“, mit „Ja, immer“ und „Nein“. Danach still, mit einem Schalter in den Einstellungen und einer Zeile „Als angesehen markiert · Rückgängig“.
+- Ohne Internet nichts nachholen und keine Meldung.
+- „Angesehen“ im Werkzeug anzeigen, auch in „Meldungen“ und beim Abgleichen. Dort zählt es nie als Konflikt.
+- **Webseite, macht Claude (für Spock):** „👀 Angesehen von Grinsel, 30.12.2026“ hübsch am Bericht und als kleines Zeichen in der Liste.
+
+### Zum Schluss
+
+- Nächste freie Nummer: G315.
