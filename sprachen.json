@@ -17698,5 +17698,53 @@
  "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": {
   "en": "Set the version given above in the launcher and here in the tool, and load the save.",
   "fi": "Valitse yllä mainittu versio käynnistimessä ja täällä työkalussa, ja lataa tallennus."
+ },
+ "🏷 Status ändern": {
+  "en": "🏷 Change status",
+  "fi": "🏷 Muuta tila"
+ },
+ "🌐 Geht sofort öffentlich ins Berichte-Repo": {
+  "en": "🌐 Goes public in the report repo at once",
+  "fi": "🌐 Menee heti julkisesti raporttirepoon"
+ },
+ "Gilt nur bei dir": {
+  "en": "Counts only on your side",
+  "fi": "Koskee vain sinua"
+ },
+ "Gilt nur bei dir, im Berichte-Repo steht dazu nichts": {
+  "en": "Counts only on your side, the report repo has nothing about it",
+  "fi": "Koskee vain sinua, raporttirepossa ei ole tästä mitään"
+ },
+ "Gilt nur bei dir, der Bericht ist im Berichte-Repo gelöscht": {
+  "en": "Counts only on your side, the report is deleted in the report repo",
+  "fi": "Koskee vain sinua, raportti on poistettu raporttireposta"
+ },
+ "Gilt nur bei dir, der Bericht ist von jemand anderem": {
+  "en": "Counts only on your side, the report is by somebody else",
+  "fi": "Koskee vain sinua, raportti on jonkun muun"
+ },
+ "Gilt nur bei dir, im Berichte-Repo ist es ein Vorschlag": {
+  "en": "Counts only on your side, in the report repo it is a suggestion",
+  "fi": "Koskee vain sinua, raporttirepossa se on ehdotus"
+ },
+ "Bericht Nr. {} steht jetzt auch im Berichte-Repo auf „{}“.": {
+  "en": "Report no. {} is now “{}” in the report repo too.",
+  "fi": "Raportin nro {} tila on nyt myös raporttirepossa ”{}”."
+ },
+ "Schreibe den Status in den Bericht Nr. {} …": {
+  "en": "Writing the status to report no. {} …",
+  "fi": "Kirjoitetaan tila raporttiin nro {} …"
+ },
+ "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": {
+  "en": "Sets the report back to “{}” here and in the report repo. That is visible there too.",
+  "fi": "Palauttaa raportin tilaksi täällä ja raporttirepossa ”{}”. Sekin näkyy siellä."
+ },
+ "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": {
+  "en": "⚠ “{}” counts only on your side. It is unclear whether it reached report no. {}, please look there.",
+  "fi": "⚠ ”{}” koskee vain sinua. On epäselvää, tuliko se perille raporttiin nro {}, katso sieltä."
+ },
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": {
+  "en": "⚠ “{}” counts only on your side, nothing changed in report no. {}.",
+  "fi": "⚠ ”{}” koskee vain sinua, raportissa nro {} ei muuttunut mitään."
  }
 }

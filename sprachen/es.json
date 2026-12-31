@@ -4423,5 +4423,17 @@
  "B braucht {} % weniger Zeit je Jahr.": "B tarda un {} % menos por año.",
  "Achtung: Auch gegen {} vom {} ist B langsamer, um {} %.": "Atención: B también es más lento que {} del {}, en un {} %.",
  "Vergleicht zwei Fassungen der Mod mit demselben Spielstand. Gemessen wird aus dem Log, abwechselnd und je Fassung zwei- bis dreimal.": "Compara dos ediciones del mod con la misma partida guardada. Se mide a partir del registro, por turnos y dos o tres veces por edición.",
- "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Pon en el launcher y aquí en la herramienta la edición indicada arriba, y carga la partida guardada."
+ "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Pon en el launcher y aquí en la herramienta la edición indicada arriba, y carga la partida guardada.",
+ "🏷 Status ändern": "🏷 Cambiar estado",
+ "🌐 Geht sofort öffentlich ins Berichte-Repo": "🌐 Se publica al instante en el repo de informes",
+ "Gilt nur bei dir": "Solo vale para ti",
+ "Gilt nur bei dir, im Berichte-Repo steht dazu nichts": "Solo vale para ti, en el repo de informes no hay nada sobre esto",
+ "Gilt nur bei dir, der Bericht ist im Berichte-Repo gelöscht": "Solo vale para ti, el informe está borrado en el repo de informes",
+ "Gilt nur bei dir, der Bericht ist von jemand anderem": "Solo vale para ti, el informe es de otra persona",
+ "Gilt nur bei dir, im Berichte-Repo ist es ein Vorschlag": "Solo vale para ti, en el repo de informes es una propuesta",
+ "Bericht Nr. {} steht jetzt auch im Berichte-Repo auf „{}“.": "El informe n.º {} ahora también está en «{}» en el repo de informes.",
+ "Schreibe den Status in den Bericht Nr. {} …": "Escribiendo el estado en el informe n.º {} …",
+ "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Vuelve a poner el informe en «{}» aquí y en el repo de informes. Eso también se ve allí.",
+ "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ «{}» solo vale para ti. No está claro si llegó al informe n.º {}, míralo allí.",
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ «{}» solo vale para ti, en el informe n.º {} no ha cambiado nada."
 }

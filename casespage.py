@@ -33,6 +33,7 @@ import retest
 import retested
 import setupwin
 import skin
+import statusnow
 import suggest
 import tables
 import tags
@@ -220,7 +221,7 @@ class CasesPage:
         self._read_boxes()
         want = self.tree.table.filters
         rows = cs.select(known, ALL, self.var_search.get(), every=ALL)
-        key = {"status": lambda c: cs.STATUS.index(c.status) if c.status in cs.STATUS else 99, "title": lambda c: c.title.lower(), "kind": self._kind,
+        key = {"status": lambda c: cs.STATUS.index(s) if (s := statusnow.there(app, c) or c.status) in cs.STATUS else 99, "title": lambda c: c.title.lower(), "kind": self._kind,
                "about": lambda c: self._about(c).lower(), "day": lambda c: c.id, "link": lambda c: not c.link,
                "plan": lambda c: (cs.SIZES.index(c.size) if c.size in cs.SIZES else 9, cs.WAYS.index(c.way) if c.way in cs.WAYS else 9),
                "result": lambda c: glance.LEVELS.index(c.level) if c.level in glance.LEVELS else 9,
@@ -243,7 +244,7 @@ class CasesPage:
         for c in rows:
             mark = "   ◀ " + tr("aktuell") if c.id == app.case_id(create=False) else ""
             self.shown[c.id] = c
-            self.tree.insert("", "end", iid=c.id, values=(self._status(c) + (f" → {tr('Vorschlag')}" if not c.kind and self._idea_of(c) in there else ""), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open, c.tests, c.tests_open), self._about(c), ", ".join(c.tags), c.day,
+            self.tree.insert("", "end", iid=c.id, values=(self._shown_status(c) + (f" → {tr('Vorschlag')}" if not c.kind and self._idea_of(c) in there else ""), tr(self._kind(c)), (devtalk.OPEN + " " if c.asked else devtalk.SIGN + " " if c.talks else "") + app.label(c) + mark, " · ".join(tr(x) for x in (c.size, c.way, "wartet auf Claude" if c.wait else "") if x), "     " + c.level_word if c.level else "", followup.standing(c.adds, c.adds_open, c.tests, c.tests_open), self._about(c), ", ".join(c.tags), c.day,
                                                           "✓" if c.link else "", (tr(ARCHIVE) if c.archived else "") + (f" → {c.into}" if c.into else ""),
                                                           self._hint_text(c), f"#{r['no']}" + " 👀" * (r.get("raw") == "seen") if (r := app.repo.of(c)) else "", tr(self._who(c)) if self._who(c) == ME else self._who(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
@@ -259,8 +260,12 @@ class CasesPage:
     def _sign(self, row: str) -> tuple | None:
         """Der Status als Schild: (Fläche, Schrift, Text)"""
         c = self.shown.get(row)
-        colours = look.pill(c.status) if c else None
-        return (*colours, self._status(c)) if colours else None
+        colours = look.pill(statusnow.there(self.app, c) or c.status) if c else None
+        return (*colours, self._shown_status(c)) if colours else None
+
+    def _shown_status(self, c: cs.Case) -> str:
+        """Hat ihn jemand im Berichte-Repo geändert, steht der von dort da."""
+        return f"{statusnow.SIGN} {tr(theirs)}" if (theirs := statusnow.there(self.app, c)) else self._status(c)
 
     # ---------- Archiv ----------
     @property
@@ -291,7 +296,7 @@ class CasesPage:
     # ---------- Filter ----------
     def _parts(self, c: cs.Case, col: str) -> list[str]:
         """Werte einer Zelle zum Filtern, deutsch."""
-        got = {"status": lambda: [c.status], "kind": lambda: [self._kind(c)] + [AUTO] * c.unproven, "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
+        got = {"status": lambda: [c.status, statusnow.there(self.app, c)], "kind": lambda: [self._kind(c)] + [AUTO] * c.unproven, "title": lambda: [devtalk.ASKED] * bool(c.asked) + [devtalk.TALKED] * bool(c.talks), "plan": lambda: [c.size, c.way, "wartet auf Claude" if c.wait else ""],
                "result": lambda: [c.level_word if c.level else ""], "adds": lambda: [followup.OPEN] * bool(c.adds_open) + [followup.TEST_OPEN] * bool(c.tests_open) or [followup.GONE] * bool(c.adds + c.tests), "tags": lambda: list(c.tags), "where": lambda: [ARCHIVE if c.archived else ""], "retest": lambda: self._hint_parts(c), "repo": lambda: [IN_REPO] if self.app.repo.of(c) else [], "who": lambda: [self._who(c)]}[col]()
         return [x for x in got if x]
 
@@ -621,6 +626,9 @@ class CasesPage:
                     disabledforeground=p["muted"], relief="flat")
         one, busy = len(sel) == 1, self.app.locked
         m.add_command(label=tr("Fall öffnen"), command=self.open_case, state="normal" if one and not busy else "disabled")
+        sub = tables.new_menu(m)
+        statusnow.fill(self.app, sub, sel)
+        m.add_cascade(label=tr(statusnow.LABEL) + (f" ({len(sel)})" if len(sel) > 1 else ""), menu=sub, state="normal" if sel and not busy else "disabled")
         m.add_command(label=tr("↗ Beitrag"), command=self.open_link, state="normal" if one and sel[0].link else "disabled")
         if one and cs.DISCORD_LINK.fullmatch(sel[0].link):
             m.add_command(label=tr("↗ Im Browser öffnen"), command=lambda: self.app.report_page.show_post(sel[0].link, True))

@@ -87,6 +87,21 @@ def said(app, account, no: int) -> None:
     """Hier gleich zeigen, und eine Weile „Rückgängig“ anbieten."""
     show(app, no, "seen")
     app.activity.note("Berichte-Repo", f"#{no} als angesehen markiert")
+
+    def undo():
+        def work():
+            try:
+                ok = back(account, no)
+            except online.NotThere as exc:
+                app.q.put(("info", str(exc)))
+                return
+            app.q.put(("callback", lambda: (ok and show(app, no, "open"), app.var_info.set(f"Bericht #{no} steht wieder auf „Offen“." if ok else f"Bericht #{no} hat inzwischen einen anderen Status, der bleibt."))))
+        threading.Thread(target=work, daemon=True).start()
+    bar(app, f"{SIGN} {tr(f'Bericht #{no} als angesehen markiert.')}", "Stellt den Bericht im Berichte-Repo wieder auf „Offen“.", undo)
+
+
+def bar(app, text: str, hint: str, undo) -> None:
+    """Oben im Fenster eine Weile ein Satz mit „Rückgängig“. Es gibt immer nur eine solche Zeile."""
     if getattr(app, "note_seen", None):
         app.note_seen.destroy()
     f = app.note_seen = ttk.Frame(app, padding=(10, 4))
@@ -96,20 +111,8 @@ def said(app, account, no: int) -> None:
             f.destroy()
         if app.note_seen is f:
             app.note_seen = None
-
-    def undo():
-        away()
-
-        def work():
-            try:
-                ok = back(account, no)
-            except online.NotThere as exc:
-                app.q.put(("info", str(exc)))
-                return
-            app.q.put(("callback", lambda: (ok and show(app, no, "open"), app.var_info.set(f"Bericht #{no} steht wieder auf „Offen“." if ok else f"Bericht #{no} hat inzwischen einen anderen Status, der bleibt."))))
-        threading.Thread(target=work, daemon=True).start()
-    tip(ttk.Button(f, text="↩ Rückgängig", style="Small.TButton", command=undo), "Stellt den Bericht im Berichte-Repo wieder auf „Offen“.").pack(side="right", padx=(10, 0))
-    ttk.Label(f, text=f"{SIGN} {tr(f'Bericht #{no} als angesehen markiert.')}").pack(side="left")
+    tip(ttk.Button(f, text="↩ Rückgängig", style="Small.TButton", command=lambda: (away(), undo())), hint).pack(side="right", padx=(10, 0))
+    ttk.Label(f, text=text).pack(side="left")
     there = app.pack_slaves()
     f.pack(side="top", fill="x", **({"before": there[0]} if there else {}))
     app.after(STAY, away)

@@ -4423,5 +4423,17 @@
  "B braucht {} % weniger Zeit je Jahr.": "B leva {} % menos tempo por ano.",
  "Achtung: Auch gegen {} vom {} ist B langsamer, um {} %.": "Atenção: também em comparação com {} de {}, B é mais lenta, em {} %.",
  "Vergleicht zwei Fassungen der Mod mit demselben Spielstand. Gemessen wird aus dem Log, abwechselnd und je Fassung zwei- bis dreimal.": "Compara duas edições do mod com o mesmo save. A medição vem do log, em alternância e duas a três vezes por edição.",
- "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Defina no launcher e aqui na ferramenta a edição indicada acima, e carregue o save."
+ "Stell im Launcher und hier im Werkzeug die Fassung ein, die oben steht, und lade den Spielstand.": "Defina no launcher e aqui na ferramenta a edição indicada acima, e carregue o save.",
+ "🏷 Status ändern": "🏷 Mudar status",
+ "🌐 Geht sofort öffentlich ins Berichte-Repo": "🌐 Vai na hora, público, para o repo de relatórios",
+ "Gilt nur bei dir": "Vale só para você",
+ "Gilt nur bei dir, im Berichte-Repo steht dazu nichts": "Vale só para você, no repo de relatórios não há nada sobre isso",
+ "Gilt nur bei dir, der Bericht ist im Berichte-Repo gelöscht": "Vale só para você, o relatório foi apagado no repo de relatórios",
+ "Gilt nur bei dir, der Bericht ist von jemand anderem": "Vale só para você, o relatório é de outra pessoa",
+ "Gilt nur bei dir, im Berichte-Repo ist es ein Vorschlag": "Vale só para você, no repo de relatórios é uma sugestão",
+ "Bericht Nr. {} steht jetzt auch im Berichte-Repo auf „{}“.": "O relatório nº {} agora também está em “{}” no repo de relatórios.",
+ "Schreibe den Status in den Bericht Nr. {} …": "Escrevendo o status no relatório nº {} …",
+ "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Coloca o relatório de novo em “{}” aqui e no repo de relatórios. Isso também aparece lá.",
+ "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ “{}” vale só para você. Não está claro se chegou ao relatório nº {}, veja lá.",
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ “{}” vale só para você, nada mudou no relatório nº {}."
 }

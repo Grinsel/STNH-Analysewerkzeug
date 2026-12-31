@@ -112,6 +112,24 @@ class Server(unittest.TestCase):
         text, _ = self.ask("last_log")
         self.assertIn("kaputt in gui.py", text)
 
+    def test_only_real_trouble_counts_as_an_error(self):
+        for bad in ("FEHLER      KeyError: 'x'", "Meldung     Das Werkzeug hat 17 Sekunden nicht reagiert.", "Meldung     ⚠ Noch nicht gesichert", "KI          Error: overloaded"):
+            self.assertTrue(mc.trouble("10:00:00.000  " + bad), bad)
+        for fine in ("Reiter      🔎 Fehlersuche", "Liste       3 Zeilen, Filter: Logs (error.log, game.log)=59 Zeichen", "Knopf       ⚠ Fehler melden", "Meldung     error.log gelesen", "Start       alles gut", ""):
+            self.assertFalse(mc.trouble("10:00:00.000  " + fine), fine)
+
+    def test_links_stay_whole_and_only_public_ones_leave(self):
+        self.assertEqual(mc.out(f"siehe {LINK}8 und C:\\Users\\Max\\x\\a.txt"), f"siehe {LINK}8 und a.txt")
+        self.assertEqual(mc.out(LINK + "8?token=geheim"), LINK + "8")
+        for hidden in ("https://example.org/team/geheim", "https://max:pw@github.com/a", "https://github.com.example.org/a", "https://github.com@example.org/a", "ssh://git@example.org/a", "file:///C:/Users/Max/a.txt", "http://192.168.1.20:11434/x"):
+            self.assertEqual(mc.out(f"a {hidden} b"), "a [link] b")
+        self.assertEqual(mc.out("D:/Mods/STNH/events/a.txt"), "a.txt")
+        self.assertIn(LINK + "8", self.case_with_link())
+
+    def case_with_link(self):
+        self.case("2026-12-03_100001", title="Mit Link", desc=f"Mehr dazu: {LINK}8")
+        return self.ask("read_case", which="Mit Link")[0]
+
     def test_off_unless_switched_on_by_an_expert(self):
         for change in ({mc.ON: False}, {mc.ON: None}, {mc.ON: "ja"}, {"mode": "anfaenger"}):
             self.cfg = {"mode": "experte", mc.ON: True} | change

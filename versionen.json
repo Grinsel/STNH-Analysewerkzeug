@@ -1,5 +1,50 @@
 [
  {
+  "version": "1.310.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„Meldungen“, Rechtsklick: „🏷 Status ändern“ stellt einen Fall mit einem Klick um und schreibt den Status gleich ins Berichte-Repo, wenn du dort Rechte hast. „Rückgängig“ geht auch.",
+   "Hat jemand anderes den Status im Berichte-Repo geändert, steht er in „Meldungen“ mit 🌐 da. Nachgesehen wird alle 30 Minuten und beim Öffnen von „Meldungen“, höchstens alle fünf Minuten."
+  ],
+  "en": [
+   "“Reports”, right click: “🏷 Change status” changes a case with one click and writes the status straight into the report repo if you have rights there. “Undo” works too.",
+   "If somebody else changed the status in the report repo, “Reports” shows it with 🌐. The tool looks every 30 minutes and when you open “Reports”, at most every five minutes."
+  ],
+  "fi": [
+   "”Ilmoitukset”, oikea painike: ”🏷 Muuta tila” muuttaa tapauksen yhdellä napsautuksella ja kirjoittaa tilan heti raporttirepoon, jos sinulla on siellä oikeudet. Myös kumoaminen onnistuu.",
+   "Jos joku muu muutti tilan raporttirepossa, ”Ilmoitukset” näyttää sen merkillä 🌐. Työkalu katsoo 30 minuutin välein ja kun avaat ilmoitukset, enintään viiden minuutin välein."
+  ]
+ },
+ {
+  "version": "1.309.2",
+  "datum": "31.12.2026",
+  "de": [
+   "Fehlt der Ordner der Mod oder des Spiels, bleibt das Feld leer. Bisher trug das Werkzeug einen Punkt ein und hielt manchmal seinen eigenen Ordner für das Spiel."
+  ],
+  "en": [
+   "If the folder of the mod or the game is missing, the field stays empty. Until now the tool entered a dot and sometimes took its own folder for the game."
+  ],
+  "fi": [
+   "Jos modin tai pelin kansio puuttuu, kenttä jää tyhjäksi. Tähän asti työkalu merkitsi siihen pisteen ja piti joskus omaa kansiotaan pelin kansiona."
+  ]
+ },
+ {
+  "version": "1.309.1",
+  "datum": "31.12.2026",
+  "de": [
+   "Zugang für Claude Code und Codex: Links zu Berichten kommen wieder ganz an. Andere Adressen als bekannte öffentliche Seiten bleiben verborgen.",
+   "Zugang für Claude Code und Codex: Das letzte Protokoll nennt nur noch, was wirklich schiefging, auch wenn das Werkzeug nicht reagiert hat."
+  ],
+  "en": [
+   "Access for Claude Code and Codex: links to reports arrive complete again. Addresses other than known public pages stay hidden.",
+   "Access for Claude Code and Codex: the last log now lists only what really went wrong, including when the tool did not respond."
+  ],
+  "fi": [
+   "Claude Coden ja Codexin pääsy: linkit raportteihin tulevat taas kokonaisina. Muut kuin tunnetut julkiset osoitteet pysyvät piilossa.",
+   "Claude Coden ja Codexin pääsy: viimeisin loki näyttää vain sen, mikä todella meni vikaan, myös kun työkalu ei vastannut."
+  ]
+ },
+ {
   "version": "1.309.0",
   "datum": "31.12.2026",
   "de": [

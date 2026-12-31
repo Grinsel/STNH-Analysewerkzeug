@@ -50,6 +50,11 @@ class Clock:
             self.look()
         self.app.after(LOOK, self.tick)
 
+    def visit(self):
+        """„Meldungen“ wurde geöffnet: Was andere geändert haben, soll dort stehen. Höchstens alle fünf Minuten, und nie, wenn das Nachsehen aus ist."""
+        if every(self.app.cfg) and time.monotonic() - self.last >= LEAST * 60:
+            self.look()
+
     def look(self) -> bool:
         """False: Gerade läuft etwas, beim nächsten Blick auf die Uhr noch einmal."""
         app = self.app

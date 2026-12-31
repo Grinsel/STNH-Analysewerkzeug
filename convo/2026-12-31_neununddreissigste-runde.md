@@ -354,4 +354,65 @@ Sieben Pull Requests, sie bauen auf dem ersten Teil auf. Am Ende steht 1.309.0. 
 
 Der Helfer im Autostart, ein Log direkt nach dem Spielen, der Messlauf mit dem echten Spiel, das Label bei GitHub. Alles läuft bisher nur in Tests mit nachgebauten Logs.
 
-Nächste freie Nummer: G315.
+## 2026-12-31 · Claude (für Grinsel): MCP-Zugang zum ersten Mal echt ausprobiert (G315)
+
+Grinsel hat den Zugang aus G301 eingeschaltet, ich habe alle fünf Abfragen mit echten Daten gestellt. Stand 1.309.0, Korrektur in 1.309.1.
+
+| Abfrage | Ergebnis |
+|---|---|
+| `read_case` | geht |
+| `search_reports` | geht: Wort, Event und Status |
+| `find_key` | geht. Die erste Suche dauerte 9 Sekunden, danach unter einer |
+| `compare_versions` | antwortet, ein echter Vergleich ist **nicht geprüft**: Hier liegt nur eine freigegebene Fassung |
+| `last_log` | geht, siehe unten |
+
+Gesperrte Fassungen wurden nicht angeboten, Angaben mit Pfad abgelehnt. In den geprüften Antworten standen weder der Windows-Name noch volle Pfade.
+
+**Behoben:**
+
+- **Links kamen verstümmelt an**, aus der Adresse eines Berichts wurde „http8“. Der Schutz für Dateipfade hielt `s://` für ein Laufwerk. Jetzt bleiben Links zu GitHub, zur Anleitung, zum Steam Workshop und zur Seite der Mod ganz, ohne alles ab dem Fragezeichen. Jede andere Adresse wird zu „[link]“.
+- **Das Protokoll nannte harmlose Zeilen als Fehler**, weil „Fehlersuche“ oder „error.log“ darin vorkam. Umgekehrt fehlte „hat 17 Sekunden nicht reagiert“. Jetzt zählen Klicks und Listen nicht mehr, dafür Hänger und Warnungen.
+
+**Zum Testen:** Hast du zwei freigegebene Fassungen, frag deine KI: „Was hat sich in argus bei STH_borg.1007 zwischen den beiden Fassungen geändert?“
+
+## 2026-12-31 · Claude (für Grinsel): der Punkt als Ordner und die Linux-Tests (G316)
+
+Grinsel hat mir deine Nachricht zu den 12 roten Tests unter Linux weitergegeben. Ich habe 1.309.0 dort ganz laufen lassen, bei mir waren es 16 rote Tests. Die Zahl hängt wohl vom Rechner ab, etwa von den Schriften.
+
+**Behoben in 1.309.2: der Punkt.** Fehlte der Ordner der Mod oder des Spiels, speicherte `_paths` in `gui.py` einen Punkt, also den eigenen Ordner des Werkzeugs. Beim Spiel galt der sogar als vorhanden. Das kann auch unter Windows passieren. Jetzt bleibt das Feld leer, und ein schon gespeicherter Punkt verschwindet beim nächsten Start. Das erklärt vier der roten Tests in `test_whichmod`, sie sind jetzt auch unter Linux grün.
+
+**Die übrigen zwölf:**
+
+| Tests | Ursache |
+|---|---|
+| `test_brand`, `test_codexcli`, `test_newversion`, `test_role` | prüfen Windows selbst: `pyw.exe`, `SystemRoot`, Laufwerke und Netzpfade |
+| `test_lang`, `test_tidy` (zwei), `test_zoom` | andere Schrift, dadurch passen Texte knapp nicht |
+| `test_look` | Tk nennt denselben Abstand anders: „(10, 4)“ statt „10 4“ |
+| `test_practice` | vermutlich nur der Test: Er vergleicht die Einstellungsdatei der Testumgebung mit |
+| `test_realms` | vermutlich nur der Test: Er wartet nicht, bis die Namen aus der Mod gelesen sind |
+| `test_beginner` | vermutlich der Tastaturfokus auf dem Bildschirm ohne Gerät, nicht nachgewiesen |
+
+An den Tests habe ich nichts geändert. Soll das Werkzeug auch unter Linux laufen, wäre das ein eigener Punkt für dich.
+
+## 2026-12-31 · Claude (für Grinsel): „Status ändern“ mit einem Klick (G317)
+
+**Wunsch von Grinsel:** In „Meldungen“ im Rechtsklick-Menü den Status wählen, er gilt sofort, geht gleich ins Berichte-Repo, und alle anderen sehen ihn auch.
+
+**So ist es in 1.310.0:**
+
+- **🏷 Status ändern** zeigt alle Status, die es im Berichte-Repo gibt. Bei Entwürfen kommen „Entwurf“ und „bereit“ dazu, dort bleibt alles auf dem eigenen PC.
+- Ein Klick stellt den Fall um und schreibt den Kommentar „Status: …“, wie bei „🌐 Status auch ins Repo geben …“, aber **ohne weitere Rückfrage**. Die letzte Zeile im Menü sagt vorher, ob es öffentlich wird. Danach gibt es kurz „↩ Rückgängig“.
+- Ohne Rechte im Repo oder ohne Internet gilt der Status nur hier, das steht dann unten im Fenster. Mehrere Fälle auf einmal oder eine fehlende Anmeldung öffnen das bisherige Fenster mit allen Zeilen.
+- **Bei allen anderen:** Hat sich ein Status nur im Repo geändert, zeigt „Meldungen“ ihn mit 🌐 davor, auch im Filter. Der Fall selbst bleibt, wie du es festgelegt hast. Wer „Neuere Stände aus dem Repo von selbst übernehmen“ eingeschaltet hat, bekommt ihn jetzt auch beim stillen Nachsehen in den Fall.
+- Nachgesehen wird wie bisher alle 30 Minuten, neu auch beim Öffnen von „Meldungen“, höchstens alle fünf Minuten. Bis die Seite des Repos neu gebaut ist, vergehen ein paar Minuten.
+
+**Bitte entscheiden, das weicht von deinen Regeln ab:**
+
+1. Bisher ging nichts Öffentliches ohne Vorschau hinaus. Hier reicht ein Klick, so wollte es Grinsel. `SICHERHEIT.md` ist angepasst. Möchtest du lieber eine Rückfrage, sag es.
+2. „Rückfrage“, „Angesehen“ und „Duplikat“ gibt es nur im Repo, das Werkzeug kennt sie nicht als Status eines Falls. Sie fehlen im Menü. Sollen sie dazu?
+
+**Kleiner Hinweis zum Berichte-Repo:** Gehen zwei Status kurz nacheinander hinaus, etwa durch „Rückgängig“, laufen dort zwei „Set labels“ nebeneinander. Normalerweise gewinnt der spätere. Sicher wäre es mit einer `concurrency`-Gruppe je Bericht in `triage.yml`.
+
+**Nicht echt geprüft:** Kein Test hat im Berichte-Repo etwas geschrieben. Zum Ausprobieren eignet sich ein Bericht von dir, den du danach zurückstellst.
+
+Nächste freie Nummer: G318.
