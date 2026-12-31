@@ -401,6 +401,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G307 | „Angesehen“ setzt sich von selbst, wenn ein Entwickler einen Bericht öffnet | 1.307.0 |
 | G300 | Trefferquote in MIDAS ohne alte Funde der lokalen KI | 1.307.1 |
 | G306 | Messlauf für zwei Fassungen, Stotterer am Jahresende, MIDAS-Bereich „Leistung“, script_profiler, fremde Beschleuniger | 1.308.0 |
+| G315 | MCP-Zugang: Links bleiben ganz, das Protokoll nennt nur echte Fehler | 1.309.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

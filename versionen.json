@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.309.1",
+  "datum": "31.12.2026",
+  "de": [
+   "Zugang für Claude Code und Codex: Links zu Berichten kommen wieder ganz an. Andere Adressen als bekannte öffentliche Seiten bleiben verborgen.",
+   "Zugang für Claude Code und Codex: Das letzte Protokoll nennt nur noch, was wirklich schiefging, auch wenn das Werkzeug nicht reagiert hat."
+  ],
+  "en": [
+   "Access for Claude Code and Codex: links to reports arrive complete again. Addresses other than known public pages stay hidden.",
+   "Access for Claude Code and Codex: the last log now lists only what really went wrong, including when the tool did not respond."
+  ],
+  "fi": [
+   "Claude Coden ja Codexin pääsy: linkit raportteihin tulevat taas kokonaisina. Muut kuin tunnetut julkiset osoitteet pysyvät piilossa.",
+   "Claude Coden ja Codexin pääsy: viimeisin loki näyttää vain sen, mikä todella meni vikaan, myös kun työkalu ei vastannut."
+  ]
+ },
+ {
   "version": "1.309.0",
   "datum": "31.12.2026",
   "de": [
