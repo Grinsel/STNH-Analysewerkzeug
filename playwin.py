@@ -16,6 +16,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from tkinter import simpledialog, ttk
 
+import analyzerview
+import errorlog
 import faces
 import flow
 import gamelogs
@@ -41,6 +43,7 @@ class Facts:
     counts: dict[int, dict[str, float]] = field(default_factory=dict)
     writers: list[tuple[str, int, int]] = field(default_factory=list)
     spikes: dict[str, list] = field(default_factory=dict)
+    errors: list[tuple] = field(default_factory=list)      # (Spieltag, Anzahl, Meldung, Datei, Zeile), was am häufigsten kommt zuerst
     more: int = 0                                # so viele andere Partien stecken in denselben Logs
     map: str = ""
     mod: str = ""
@@ -77,9 +80,33 @@ def gather(sessions: list[gamelogs.Session], chosen: dict[str, bool]) -> Facts |
         every.append(data)
         if m := MAP.search(data):
             out.map = out.map or m[1].decode()
+    out.errors = faults([s for s in sessions if s.kind == "error"], main)
     whole = b"".join(every)
     out.writers, out.spikes = tempo.writers(whole), tempo.spikes(whole)
     return out
+
+
+FAULT = re.compile(r"^\[(\d\d):(\d\d):(\d\d)\]", re.M)
+
+
+def faults(logs: list[gamelogs.Session], g: playlog.Story, most: int = 300) -> list[tuple]:
+    """Meldungen aus dem error.log derselben Sitzungen, mit dem Spieldatum ihrer ersten Zeile."""
+    found: dict[str, list] = {}
+    for s in logs:
+        text = gamelogs.read(s.file)
+        first = FAULT.search(text)
+        for group in errorlog.parse(text) if first else ():
+            for e in group.entries:
+                if e.id in found:
+                    found[e.id][1] += e.count
+                    continue
+                head = text.find(e.text.split("\n")[0][:200])
+                m = FAULT.match(text, text.rfind("\n", 0, head) + 1) if head >= 0 else None
+                sec = lambda m: int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3])
+                at = s.start + (sec(m) - sec(first)) % 86400 if m else None
+                file, line = next(iter(e.refs), ("", 0))
+                found[e.id] = [playlog.played(g, at) if at else None, e.count, e.text.split("\n")[0][:300], file, line]
+    return [tuple(x) for x in sorted(found.values(), key=lambda x: (not x[3], -x[1]))[:most]]
 
 
 def ticks(top: float, most: int = 4) -> list[float]:
@@ -178,13 +205,14 @@ class Lane(tk.Canvas):
 
     def __init__(self, parent, app):
         super().__init__(parent, highlightthickness=0, borderwidth=0, height=int(70 * app.scale))
-        self.app, self.pieces, self.spots = app, [], []
+        self.app, self.pieces, self.cases, self.spots, self.dots = app, [], [], [], []
         self.bind("<Configure>", lambda e: self.draw())
         self._tip = Tip(self, "")
         self.bind("<Motion>", self._over, add="+")
 
-    def show(self, pieces: list[playlog.Piece]):
-        self.pieces = pieces
+    def show(self, pieces: list[playlog.Piece], cases=()):
+        """cases: [(Spieltag, Titel)], eigene Fälle aus diesen Sitzungen"""
+        self.pieces, self.cases = pieces, list(cases)
         self.draw()
 
     def rows(self) -> list[list[playlog.Piece]]:
@@ -200,7 +228,7 @@ class Lane(tk.Canvas):
         p, s, w = self.app.pal, self.app.scale, self.winfo_width()
         self.delete("all")
         self.configure(bg=p["bg"])
-        self.spots = []
+        self.spots, self.dots = [], []
         if not self.pieces or w < 80:
             return
         rows, bar, step = self.rows(), int(14 * s), int(19 * s)
@@ -215,12 +243,19 @@ class Lane(tk.Canvas):
                 left, right, y = x(q.start), max(x(q.end), x(q.start) + 3), n * step
                 self.create_rectangle(left, y, right, y + bar, fill=p["accent"] if q.valid else p["field"], outline=p["accent"] if q.valid else p["muted"], dash=() if q.valid else (3, 2))
                 self.spots.append((left, y, right, y + bar, q))
+        r, y = max(4, int(4 * s)), high - int(9 * s)
+        for d, title in self.cases:                          # Fälle als Punkte auf der Achse
+            if a <= d <= b:
+                self.create_line(x(d), 0, x(d), y - r, fill=p["warn"], dash=(2, 3))
+                self.create_oval(x(d) - r, y - r, x(d) + r, y + r, fill=p["warn"], outline=p["bg"])
+                self.dots.append((x(d), y, title, d))
         for d, anchor in ((a, "w"), (b, "e")):
             self.create_text(x(d), high - int(9 * s), text=playlog.date(d), anchor=anchor, fill=p["muted"], font=("Segoe UI", 9))
 
     def _over(self, e):
         q = next((q for a, b, c, d, q in self.spots if a - 2 <= e.x <= c + 2 and b <= e.y <= d), None)
-        text = "" if not q else f"{playlog.date(q.start)} – {playlog.date(q.end)}, " + tr("gilt" if q.valid else "Abstecher in einen alten Spielstand" if q.trip else "verworfen") + time.strftime(". %d.%m.%Y %H:%M", time.localtime(q.at))
+        near = [f"{playlog.date(d)}: {title}" for x, y, title, d in self.dots if abs(e.x - x) < 10 and abs(e.y - y) < 12]
+        text = "\n".join(near[:6]) if near else "" if not q else f"{playlog.date(q.start)} – {playlog.date(q.end)}, " + tr("gilt" if q.valid else "Abstecher in einen alten Spielstand" if q.trip else "verworfen") + time.strftime(". %d.%m.%Y %H:%M", time.localtime(q.at))
         if text != self._tip.text:
             self._tip.hide()
             self._tip.text = text
@@ -250,6 +285,10 @@ class Window(tk.Toplevel):
         self.btn_case.pack(side="left", padx=6)
         self.bar = ttk.Frame(low)                            # hier kommt der Log-Analyzer dazu
         self.bar.pack(side="left")
+        self.btn_view = tip(ttk.Button(self.bar, text="📊 Im Log-Analyzer öffnen", style="Accent.TButton", command=self.analyzer), "Öffnet Grinsels Log-Analyzer im Browser, mit den Logs dieser Partie schon geladen. Es bleibt alles auf deinem PC.")
+        self.btn_view.pack(side="left")
+        self.var_all = tk.BooleanVar(self, False)
+        tip(ttk.Checkbutton(self.bar, text="mit verworfenen Jahren", variable=self.var_all), "Sonst zeigt der Log-Analyzer nur, was am Ende gilt. Verworfene Jahre brächten seine Kurven durcheinander.").pack(side="left", padx=8)
         self.lbl_low = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
         self.lbl_low.pack(side="left", fill="x", expand=True, padx=8)
         left = ttk.Frame(f)
@@ -297,6 +336,10 @@ class Window(tk.Toplevel):
         self.lbl_marks = app._wrapped(ttk.Label(r))
         self.lbl_marks.pack(fill="x", pady=(6, 0))
         app._wrapped(ttk.Label(r, text=tempo.LIMITS, style="Muted.TLabel")).pack(fill="x", pady=(4, 8))
+        self.errors = app._tree(self._part(r, "Meldungen im error.log"), (("date", "Spieldatum", 110, False), ("n", "Anzahl", 75, False), ("text", "Meldung", 420, True), ("at", "Datei : Zeile", 260, True)), name="play-errors", left=("date",))
+        self.errors.configure(height=6)
+        self.errors.table.extra = self.error_menu
+        self.errors.bind("<Double-1>", lambda e: (row := self.errors.identify_row(e.y)) and self.place(row), add="+")
         self.years = app._tree(self._part(r, "Zahlen je Jahr"), (("year", "Jahr", 70, False), ("sec", "Sekunden", 95, False), ("over", "Über der Stufe", 130, False), ("still", "Stillstand", 110, False), ("pops", POPS, 110, False), ("planets", PLANETS, 95, False), ("empires", EMPIRES, 85, False)), name="play-years")
         self.years.configure(height=6)
         self.writers = app._tree(self._part(r, "Was schreibt am meisten ins Log?"), (("file", "Datei", 380, True), ("n", "Zeilen", 100, False), ("at", "vor allem Zeile", 130, False)), name="play-writers")
@@ -379,13 +422,13 @@ class Window(tk.Toplevel):
         self.look(a)
         if not a:
             self.lbl_told.configure(text="In diesen Logs steht nichts aus einer Partie.")
-            self.lane.show([])
+            self.lane.show([], [])
             self.chart.show([])
             return
         hours = sum(p.until - p.at for p in a.story.pieces) / 3600
         self.lbl_told.configure(text="\n".join(x for x in (playlog.told(a.story) + ".", " · ".join(x for x in (a.story.version, a.mod and f"Mod {a.mod}", a.map, tr(f"{num(hours)} Stunden gespielt")) if x),
                                                            tr(f"In denselben Logs stecken noch {a.more} andere Partien.") if a.more else "") if x))
-        self.lane.show(a.story.pieces)
+        self.lane.show(a.story.pieces, self.cases(a))
         if a.story.ask:
             q = next((p for p in a.story.pieces if p.key == a.story.ask), a.story.pieces[-1])
             self.lbl_ask.configure(text=f"Zuletzt wurde kurz der Stand {playlog.date(q.start)} geladen. Geht die Partie dort weiter, oder war es nur ein Blick?")
@@ -415,7 +458,66 @@ class Window(tk.Toplevel):
             out.append(tr(f"Am 1. Januar stand das Log bis zu {max(y)} Sekunden."))
         return " ".join(out)
 
+    # ---------- Was das Werkzeug dazu weiß ----------
+    def cases(self, a: Facts) -> list[tuple[int, str]]:
+        """Eigene Fälle, die beim Spielen dieser Partie angelegt wurden. Ihre Kennung nennt die Zeit, daraus folgt das Spieldatum."""
+        out = []
+        for c in self.app.known_cases:
+            try:
+                at = time.mktime(time.strptime(c.id[:17], "%Y-%m-%d_%H%M%S"))
+            except ValueError:
+                continue
+            if (d := playlog.played(a.story, at)) is not None:
+                out.append((d, c.title))
+        return out
+
+    def error_menu(self, m: tk.Menu, row: str):
+        file, line, _ = self.places[int(row)]
+        if file:
+            m.add_command(label=tr("Stelle zeigen"), command=lambda: self.place(row))
+            m.add_command(label=tr(self.app.COMPARE), command=lambda: self.app.compare_at(file.split("/")[-1], (), (file,), parent=self))
+            m.add_separator()
+
+    def place(self, row: str):
+        file, line, _ = self.places[int(row)]
+        if file:
+            self.app.show_place(file, line)
+            self.app.lift()
+
+    def analyzer(self):
+        """Eine Partie, oder zwei nebeneinander, wenn oben eine zum Vergleichen gewählt ist."""
+        n, app = self.other.current(), self.app
+        names = [self.name, *([self.names[n - 1]] if n > 0 and self.names[n - 1] != self.name else [])]
+        todo = [(x, self.kept.get(self.key(x)), [s for s in self.sessions[x] if s.kind == "game"]) for x in names]
+        everything = bool(self.var_all.get())
+        self.btn_view.configure(state="disabled")
+        self.lbl_low.configure(text="Bereite die Logs vor …")
+
+        def work():
+            try:
+                logs = []
+                for name, facts, rows in todo:
+                    parts = [(s, gamelogs.data(s.file)) for s in sorted(rows, key=lambda s: s.start)]
+                    logs.append((name, b"".join(d if everything or not facts else playlog.only_valid(d, s.start, s.file.name, facts.story) for s, d in parts)))
+                page, why = analyzerview.build(self.store.folder, logs), ""
+            except (OSError, EOFError, ValueError) as exc:
+                page, why = None, f"Das ging nicht: {exc}"
+            app.q.put(("callback", lambda: self.winfo_exists() and self.ready(page, why)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def ready(self, page, why: str):
+        self.btn_view.configure(state="normal")
+        self.lbl_low.configure(text=why)
+        if page:
+            analyzerview.show(page)
+
     def table(self, a: Facts):
+        self.places = []
+        e = self.errors
+        e.delete(*e.get_children())
+        for d, count, text, file, line in a.errors:
+            e.insert("", "end", iid=str(len(self.places)), values=(playlog.date(d) if d is not None else "–", count, text, f"{file} : {line}" if file and line else file))
+            self.places.append((file, line, text))
         t, w = self.years, self.writers
         t.delete(*t.get_children())
         by = {y.year: y for y in a.tempo.years}
@@ -428,6 +530,7 @@ class Window(tk.Toplevel):
 
     def look(self, a: Facts | None):
         on = "normal" if a and a.tempo.years else "disabled"
+        self.btn_view.configure(state="normal" if a else "disabled")
         for b in (self.btn_english, self.btn_case):
             b.configure(state=on)
         self.btn_name.configure(state="normal" if self.name == gamelogs.NONE else "disabled")

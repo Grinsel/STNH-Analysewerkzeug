@@ -347,3 +347,4 @@ def about(parent, app) -> None:
         ttk.Label(f, **({"image": img} if img else {})).grid(row=2 * n, column=0, rowspan=2, padx=(0, 14), pady=(0, 12))
         ttk.Label(f, text=name, style="Head.TLabel").grid(row=2 * n, column=1, sticky="sw")
         ttk.Label(f, text=f"{words}  ·  {tr(what)}").grid(row=2 * n + 1, column=1, sticky="nw", pady=(0, 12))
+    ttk.Label(f, style="Muted.TLabel", text="Der Log-Analyzer in „Partien“ stammt von Grinsel.").grid(row=2 * len(LONG), column=0, columnspan=2, sticky="w")

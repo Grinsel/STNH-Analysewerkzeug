@@ -164,6 +164,37 @@ def settle(g: Story, chosen: dict[str, bool]) -> None:
     g.pieces = out
 
 
+def only_valid(data: bytes, start: float, log: str, g: Story) -> bytes:
+    """Das Log ohne verworfene Jahre und Abstecher. Zeilen ohne Datum gehören zu der davor."""
+    good = [p for p in g.valid if p.log == log]
+    out, keep, last, days, first = [], True, None, 0, None
+    for row in data.splitlines(keepends=True):
+        m = LINE.match(row)
+        if m:
+            clock = int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3])
+            first = clock if first is None else first
+            days += last is not None and clock < last - 3600
+            last = clock
+            if m[4]:
+                d, at = day(int(m[4]), int(m[5]), int(m[6])), start + days * 86400 + clock - first
+                keep = any(p.start <= d <= p.end and p.at - 1 <= at <= p.until + 1 for p in good)
+        if keep:
+            out.append(row)
+    return b"".join(out)
+
+
+def played(g: Story, at: float) -> int | None:
+    """Welcher Spieltag war zu dieser echten Zeit? None: Da lief diese Partie nicht."""
+    p = next((p for p in g.pieces if p.at <= at <= p.until), None)
+    if not p:
+        return None
+    rows = [*p.months, (p.end, p.until)]
+    for (a, t), (b, u) in zip(rows, rows[1:]):
+        if t <= at <= u:
+            return round(a + (b - a) * (at - t) / (u - t)) if u > t else a
+    return p.end
+
+
 def told(g: Story) -> str:
     """„2200 bis 2235, zurück auf 2228, weiter bis 2260“. Bei kurzen Partien mit Monat."""
     if not g.pieces:
