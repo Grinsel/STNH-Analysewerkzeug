@@ -39,7 +39,7 @@ class Kept(unittest.TestCase):
 
     def there(self, label: str) -> bool:
         new = MOVED.get(label, label)
-        pieces = [re.sub(r"^\W+", "", x) for x in re.split(r" / |\s*\(?\{\}\)?", new)]      # „🗑 Löschen … ({}) / {}“ ist im Code aus Teilen zusammengesetzt
+        pieces = [re.sub(r"^\W+", "", x) for x in re.split(r" / |:?\s*\(?\{\}\)?", new)]      # „🗑 Löschen … ({}) / {}“ ist im Code aus Teilen zusammengesetzt
         return new.startswith(GONE) or new in self.texts or all(any(x in t for t in self.texts) for x in pieces if x)
 
     def test_every_button_is_still_there(self):
