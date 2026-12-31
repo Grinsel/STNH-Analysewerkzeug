@@ -98,7 +98,7 @@ class InTheTool(AppCase):
         app._load_case(f)
         box = app.glance_box
         self.assertEqual((box.data["level"], box.winfo_manager()), (glance.YELLOW, "pack"))
-        self.assertIn("◐  Gelb: Ursache gefunden, einzelne Punkte sind offen", box.head.cget("text"))
+        self.assertIn("◐  Gelb: Ursache gefunden, einzelnes ist noch zu klären", box.head.cget("text"))
         said = "\n".join(str(w.cget("text")) for w in box.body.winfo_children() if isinstance(w, gui.tk.Label))
         for x in ("Was ist es?", "Was ist die Lösung?", "Was machst du jetzt?", "• Die drei _delayed-Texte sind leer"):
             self.assertIn(x, said)
