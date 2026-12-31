@@ -1202,7 +1202,7 @@ class Link(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn = ttk.Button(low, text="Verknüpfen", style="Touch.TButton", command=self.save, state="disabled")
         self.btn.pack(side="right")
-        ttk.Button(low, text="Abbrechen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="TouchStop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.btn_off = ttk.Button(low, text="Verknüpfung lösen", style="Touch.TButton", command=lambda: self.put(""), state="normal" if point["linked"] else "disabled")
         self.btn_off.pack(side="left")
         self.tree = app._tree(f, (("title", "Titel", 380, True), ("status", "Status", 160, False), ("day", "Angelegt", 95, False)), name="plan-link")
@@ -1301,7 +1301,7 @@ class Edit(tk.Toplevel):
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(row, text="Speichern", style="Touch.TButton", command=self.save).pack(side="right")
-        ttk.Button(row, text="Abbrechen", style="Touch.TButton", command=self.leave).pack(side="right", padx=8)
+        ttk.Button(row, text="Abbrechen", style="TouchStop.TButton", command=self.leave).pack(side="right", padx=8)
         self.protocol("WM_DELETE_WINDOW", self.leave)
         self.lists, self.var_list = [None, *(x for x in win.plan.lists if x["kind"] != planlists.OWN)], tk.StringVar(self)      # None: „Eigene Punkte“, gibt es vielleicht noch nicht
         if not point:

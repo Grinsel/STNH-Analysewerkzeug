@@ -411,7 +411,7 @@ Below it you see how many seconds a game year took and from when on it takes lon
 
 The same rule everywhere. There is always a word or a sign with it.
 
-- Red: broken, or it cannot be undone.
+- Red: broken, or it cannot be undone. Buttons that cancel, discard or delete are wine red.
 - Orange: you need to do something here. The most important button is orange too.
 - Green: done.
 - Blue: clickable or selected.

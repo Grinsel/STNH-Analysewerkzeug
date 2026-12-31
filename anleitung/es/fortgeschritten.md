@@ -411,7 +411,7 @@ Debajo ves cuántos segundos tardó un año de juego y a partir de cuándo tarda
 
 La misma regla en todas partes. Siempre hay una palabra o un signo.
 
-- Rojo: roto, o no se puede deshacer.
+- Rojo: roto, o no se puede deshacer. Los botones para cancelar, descartar y borrar son granates.
 - Naranja: aquí tienes que hacer algo. El botón más importante también es naranja.
 - Verde: listo.
 - Azul: se puede hacer clic o está seleccionado.

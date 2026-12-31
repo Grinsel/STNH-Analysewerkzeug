@@ -505,7 +505,7 @@ class IncomePicker(tk.Toplevel):
         row.pack(side="bottom", fill="x", pady=(8, 0))
         self.btn = ttk.Button(row, text="Einfügen", style="Accent.TButton", command=self.take, state="disabled")
         self.btn.pack(side="left")
-        ttk.Button(row, text="Abbrechen", command=self.destroy).pack(side="right")
+        ttk.Button(row, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right")
         self.lst = tk.Listbox(f, selectmode="multiple", relief="flat", highlightthickness=0, activestyle="none", bg=p["field"], fg=p["fg"],
                               selectbackground=p["sel"], selectforeground=p["selfg"], font=("Segoe UI", 10))
         bars.upright(self.lst)

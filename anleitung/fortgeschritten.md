@@ -411,7 +411,7 @@ Darunter steht, wie viele Sekunden ein Spieljahr gebraucht hat und ab wann es l�
 
 Überall dieselbe Regel. Ein Wort oder Zeichen steht immer dabei.
 
-- Rot: kaputt, oder es lässt sich nicht mehr rückgängig machen.
+- Rot: kaputt, oder es lässt sich nicht mehr rückgängig machen. Knöpfe zum Abbrechen, Verwerfen und Löschen sind weinrot.
 - Orange: Hier musst du etwas tun. Auch der wichtigste Knopf ist orange.
 - Grün: fertig.
 - Blau: anklickbar oder ausgewählt.

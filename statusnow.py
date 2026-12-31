@@ -88,7 +88,7 @@ class Ask(tk.Toplevel):
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         tip(ttk.Button(low, text="🌐 Öffentlich schreiben", style="Accent.TButton", command=self.go), PUBLIC).pack(side="right")
-        ttk.Button(low, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.lbl = app._wrapped(ttk.Label(low))
         self.lbl.pack(side="left", fill="x", expand=True)
         if self.twin:

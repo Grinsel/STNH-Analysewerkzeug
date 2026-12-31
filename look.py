@@ -64,7 +64,7 @@ THEMES = {
 SAFE = {"light": ("#0a55b0", "#a83c00", "#6a5800"), "lightgray": ("#083f86", "#7c2c00", "#4c4000"), "gray": ("#9fd0ff", "#ffb27a", "#ffe98a"), "black": ("#6db3ff", "#ff944d", "#ffe16b"),
         "blue": ("#74b6ff", "#ff9a57", "#ffe16b"), "starday": ("#0a55b0", "#a23a00", "#665400"), "starnight": ("#74b6ff", "#ff9a57", "#ffe16b"), "contrast": ("#8cc8ff", "#ff9d5c", "#fff3a0")}
 # Eine Regel für alles, tests/test_colour_rule.py prüft sie:
-#   bad     rot: kaputt, oder nicht mehr rückgängig zu machen (STOPS: Löschen, Verwerfen, laufende Arbeit abbrechen)
+#   bad     rot: kaputt, oder nicht mehr rückgängig zu machen. Weinrote Knöpfe (STOPS) beenden, verwerfen oder löschen, das hat Spock in Runde 33 so entschieden
 #   warn    orange: Du musst etwas tun, ebenso CALL, der Hauptknopf
 #   ok      grün: fertig
 #   accent  blau: anklickbar oder ausgewählt. Überschriften sind darum nicht blau

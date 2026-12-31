@@ -411,7 +411,7 @@ Sotto vedi quanti secondi ha richiesto un anno di gioco e da quando ci vuole di 
 
 La stessa regola ovunque. C’è sempre una parola o un segno.
 
-- Rosso: rotto, oppure non si può annullare.
+- Rosso: rotto, oppure non si può annullare. I pulsanti per annullare, scartare ed eliminare sono bordeaux.
 - Arancione: qui devi fare qualcosa. Anche il pulsante più importante è arancione.
 - Verde: pronto.
 - Blu: cliccabile o selezionato.

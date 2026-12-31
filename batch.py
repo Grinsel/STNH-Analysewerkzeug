@@ -84,7 +84,7 @@ class Ask(tk.Toplevel):
         row.pack(fill="x", pady=(14, 0))
         self.btn = ttk.Button(row, text="▶ Starten", style="Accent.TButton", command=self.start)
         self.btn.pack(side="right")
-        ttk.Button(row, text="Abbrechen", command=self.destroy).pack(side="right", padx=8)
+        ttk.Button(row, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.bind("<Escape>", lambda e: self.destroy())
         app.apply_theme()
         self.geometry(f"+{app.winfo_rootx() + 80}+{app.winfo_rooty() + 120}")
@@ -186,7 +186,7 @@ class Batch(tk.Toplevel):
         self.bar.pack(fill="x", pady=(0, 8))
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(10, 0))
-        self.btn = ttk.Button(row, text="⏹ Nach diesem Fall anhalten", command=self.halt)
+        self.btn = ttk.Button(row, text="⏹ Nach diesem Fall anhalten", style="Stop.TButton", command=self.halt)
         self.btn.pack(side="right")
         self.btn_go = ttk.Button(row, text="▶ Weitermachen", style="Accent.TButton", command=self.go_on)      # erst zu sehen, wenn Entwürfe warten
         self.var_alone = tk.BooleanVar(self, alone)
