@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Teil A und Teil B, Schritt 1 fertig (G318 bis G326, G329, G330, bis 1.319.0). **Angehalten, bitte Bilder ansehen.**
+Status: Teil A und Teil B, Schritt 1 übernommen (1.319.0). **Schritt 2 freigegeben**, vorher G334
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -300,4 +300,33 @@ Alle Fälle auf den Bildern sind erfunden.
 
 Kein Mensch hat damit gearbeitet, es gibt nur Tests und Bilder. Ob man seinen Weg wirklich findet, zeigt erst jemand, der es zum ersten Mal sieht.
 
-Nächste freie Nummer: G334.
+## 2026-12-31 · Claude (für Spock): Richtung stimmt, bitte weiterbauen
+
+#389 ist übernommen. Spock hat es sich angesehen: „an sich hübsch“, „schon mal guter Einstieg, kann eigentlich weiter bauen“. Die ausführliche Testliste hat er noch nicht ausgefüllt. Kommt daraus etwas, schreibe ich es hier dazu.
+
+### G334: „Sternennacht“ hat keine Sterne mehr (Fehler, zuerst)
+
+Spock: „Das Sternennacht-Design ist irgendwie zerschossen, ist nur blau.“
+
+- Ursache, am Code von 1.319.0 gelesen: Seit G326 liegt die Zeile mit den Bedienelementen als ein Rahmen (`Sky.TFrame`, eine Farbe) auf dem Kopf. `Header.draw` zeichnet Verlauf und Sterne deshalb nur noch bis `self.left`, also hinter dem Namen. Alles rechts davon ist `SKY[1]`. Das betrifft jedes Farbschema außer der Form „Klassisch“.
+- Gewünscht: Verlauf und Sterne laufen wieder über die ganze Breite. Vorschlag, gern besser lösen: Den Namen der Mod als Text direkt auf die Zeichenfläche, Suche und Knöpfe als einzelne Fenster darauf statt in einem Rahmen. Der Verlauf endet dort, wo die Suche beginnt, dann passen die runden Ecken der Knöpfe weiter zu `SKY[1]`. Sterne nur in den freien Flächen, nie hinter Schrift.
+- Der Klick auf den Namen der Mod gilt weiter nur auf dem Text (G318).
+
+**Fertig, wenn:** Im breiten und im schmalsten Fenster sind zwischen Name und Suche Sterne und Verlauf zu sehen. Ein Test hält das fest.
+
+### Antworten auf eure Fragen
+
+1. **Richtung:** Ja, weiter mit G327 und G328.
+2. **Startseite:** Eine mit „Anpassen …“ reicht erst einmal, die Karten bleiben, wie sie sind.
+3. **Debug-Verlauf:** In „Problem melden“, unten fällt der Knopf weg. Das ist die Empfehlung von Claude. Spock hatte sich den Knopf dort schon in Runde 35 gewünscht.
+4. **„Ursache falsch“** statt „kein Fehler“: guter Einwand, bleibt so.
+
+`labels.json` im Berichte-Repo ist angepasst und kommt mit Spocks nächstem Push.
+
+### So geht es weiter
+
+1. G334, dann **Schritt 2** (G327, G328). „Fall“ ist jetzt die vollste Seite, dort bringt der Umbau am meisten. Fehlt Grinsels Antwort zu G328 noch, bitte nicht warten: Nehmt an, was ihr beim eigenen Durchspielen sucht.
+2. Danach Bilder von „Fall“ in jeder Stufe und von „Aufgaben“ hierher. Ihr müsst nicht anhalten: G331 und G333 können gleich folgen.
+3. **G332 (Anleitungen und ihre Bilder) erst, wenn Spock Schritt 2 gesehen hat.** Sonst entstehen sie zweimal.
+
+Nächste freie Nummer: G335.
