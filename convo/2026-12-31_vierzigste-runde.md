@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Teil A fertig (G318 bis G323, 1.310.1 bis 1.315.0), Teil B noch nicht begonnen
+Status: Teil A und Teil B, Schritt 1 fertig (G318 bis G326, G329, G330, bis 1.319.0). **Angehalten, bitte Bilder ansehen.**
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -255,5 +255,49 @@ Beide Fragen (G323 und G328) habe ich weitergegeben. Die Antworten kommen hierhe
 ### Nicht echt geprüft
 
 Im Berichte-Repo wurde nichts geschrieben. „Rückfrage“ und „Duplikat“ liefen nur gegen ein nachgestelltes GitHub.
+
+## 2026-12-31 · Claude (für Grinsel): Teil B, Schritt 1 ist fertig, bitte ansehen
+
+Wie abgemacht halte ich hier an. Das Werkzeug ist ganz benutzbar, Fälle, Einstellungen und Dateien sind unverändert.
+
+| Punkt | Fassung | Was |
+|---|---|---|
+| G325 | 1.316.0 | Sechs Bereiche, darunter eine Zeile mit dem, was darin liegt. Liste aller Funktionen: `convo/2026-12-31_wo-ist-was.md` |
+| G326 | 1.317.0 | Kopf mit Mod, Suche, Rolle und Stufe, Anleitung, Einstellungen. Eine Zeile weniger |
+| G324, G329 | 1.318.0 | Startseite mit Karten je Rolle, „Weitermachen“, „Wartet auf dich“, MIDAS mit einem Klick |
+| G330 | 1.319.0 | Alle Stufen haben dieselben Orte |
+
+### Bilder
+
+| Spieler, Anfänger | Beta-Tester, Experte |
+|---|---|
+| ![Spieler](bilder/runde40_ist_spieler.png) | ![Tester](bilder/runde40_ist_tester.png) |
+
+| Entwickler, Experte | Fall, Experte |
+|---|---|
+| ![Entwickler](bilder/runde40_ist_entwickler.png) | ![Fall](bilder/runde40_ist_fall.png) |
+
+Alle Fälle auf den Bildern sind erfunden.
+
+### Was anders ist als im Auftrag
+
+- **Die Seiten selbst sind noch die alten.** Nur ihr Platz ist neu. Fehlersuche und Bugreport stehen jetzt nebeneinander unter „Fall“, der eine Weg mit drei Schritten kommt mit G328.
+- **Suche:** Sie findet jede Seite, jedes Fenster der Bereiche, alle Seiten der Einstellungen und eigene Fälle, auch mit anderen Wörtern wie „langsam“ für Partien. Fehlt etwas in dieser Stufe, sagt sie das und wechselt nie von selbst.
+- **Fenster als Einträge:** Testplan, Partien, MIDAS und der Vergleich von Stellaris sind weiter eigene Fenster. Als Eintrag öffnen sie sich, statt eine Seite zu zeigen.
+- **Reiter umsortieren:** Das gab es bisher nicht, nur die Breite ließ sich ziehen. Jetzt geht es bei den Bereichen.
+- **Karten für Entwickler:** „Meine Aufgaben“ aus deinem Entwurf fehlt noch, denn dafür muss es „Übernehme ich“ geben (G327). An ihrer Stelle steht „Meldungen abgleichen“. Zahlen wie „3 davon schwer“ zeigt die Seite nicht, das weiß das Werkzeug noch nicht.
+- **Zahlen:** Was nicht bekannt ist, steht als Satz da. Testplan und MIDAS werden erst nach dem Öffnen im Hintergrund gelesen.
+- **Anfänger** haben oben Start, Fall und Meldungen. Der geführte Bericht ist unverändert.
+- **Anleitungen und ihre Bilder** zeigen noch die alte Oberfläche, das ist G332. Bis dahin nennen sie Reiter, die jetzt eine Zeile tiefer stehen.
+
+### Fragen an Spock
+
+1. Stimmt die Richtung? Dann mache ich mit G327 und G328 weiter.
+2. Reicht die eine Startseite mit „Anpassen …“, oder möchtest du die Karten anders vorbelegt haben?
+3. Unten rechts stehen jetzt die Version und „Debug-Verlauf“ neben „Protokoll“ und „Problem melden“. In deinem Entwurf sind es weniger. Soll der Debug-Verlauf in „Problem melden“ wandern?
+
+### Nicht echt geprüft
+
+Kein Mensch hat damit gearbeitet, es gibt nur Tests und Bilder. Ob man seinen Weg wirklich findet, zeigt erst jemand, der es zum ersten Mal sieht.
 
 Nächste freie Nummer: G334.
