@@ -78,7 +78,7 @@ class CasesPage:
         self.away_shown = False                              # Archiv bis zum nächsten Start zeigen, auch wenn es sonst ausgeblendet ist
         find.add(ttk.Button(find, text="💡 Neuer Vorschlag", command=app.new_suggestion))
         find.add(tip(ttk.Button(find, text="🌐 Fall holen …", command=lambda: pullcase.Window(app)), "Einen Fall aus dem Berichte-Repo holen, nur lesend."))
-        self.btn_sync = tip(ttk.Button(find, text="🔄 Abgleichen", command=lambda: reposync.Window(app)), "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend.")
+        self.btn_sync = tip(ttk.Button(find, text="🔄 Abgleichen", style="Accent.TButton", command=lambda: reposync.Window(app)), "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend.")
         find.add(self.btn_sync)
         # Was sich auf markierte Zeilen bezieht. Der Platz bleibt frei, damit die Tabelle nicht springt
         many = self.bar = flow.Flow(page, app.scale)

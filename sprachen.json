@@ -16926,5 +16926,69 @@
  "↻ Noch einmal suchen": {
   "en": "↻ Search again",
   "fi": "↻ Hae uudelleen"
+ },
+ "Beschreibe einen Fehler und such die Stelle dazu in der Mod. Eine KI kann dabei helfen.": {
+  "en": "Describe a bug and search for its place in the mod. An AI can help with that.",
+  "fi": "Kuvaile virhe ja etsi sen kohta modista. Tekoäly voi auttaa siinä."
+ },
+ "Findet fehlende, doppelte und fehlerhafte Texte der Mod.": {
+  "en": "Finds missing, duplicate and faulty texts of the mod.",
+  "fi": "Löytää modin puuttuvat, kaksinkertaiset ja virheelliset tekstit."
+ },
+ "Zeigt, was das Spiel ins error.log geschrieben hat, sortiert nach Art und Menge.": {
+  "en": "Shows what the game wrote to error.log, sorted by kind and number.",
+  "fi": "Näyttää, mitä peli kirjoitti error.log-tiedostoon, lajin ja määrän mukaan."
+ },
+ "Prüft Events, Flaggen und Verweise der ganzen Mod auf verdächtige Stellen.": {
+  "en": "Checks events, flags and references of the whole mod for suspicious places.",
+  "fi": "Tarkistaa koko modin tapahtumat, liput ja viittaukset epäilyttävien kohtien varalta."
+ },
+ "Zeigt und bearbeitet Texte so, wie sie im Spiel aussehen.": {
+  "en": "Shows and edits texts the way they look in the game.",
+  "fi": "Näyttää ja muokkaa tekstejä sellaisina kuin ne näkyvät pelissä."
+ },
+ "Deine kleine Mod zum Ausprobieren von Korrekturen. Die echte Mod bleibt unberührt.": {
+  "en": "Your small mod for trying out fixes. The real mod stays untouched.",
+  "fi": "Pieni modisi korjausten kokeiluun. Varsinaiseen modiin ei kosketa."
+ },
+ "Macht aus dem Fall einen fertigen Bericht zum Melden.": {
+  "en": "Turns the case into a finished report ready to send.",
+  "fi": "Tekee tapauksesta valmiin raportin ilmoitettavaksi."
+ },
+ "Alle deine Fälle mit Status, und der Abgleich mit dem Berichte-Repo.": {
+  "en": "All your cases with their status, and the comparison with the report repo.",
+  "fi": "Kaikki tapauksesi tiloineen ja vertailu raporttirepoon."
+ },
+ "Zeigt, was sich zwischen zwei Fassungen der Mod geändert hat.": {
+  "en": "Shows what has changed between two versions of the mod.",
+  "fi": "Näyttää, mikä on muuttunut kahden modiversion välillä."
+ },
+ "Abgleichen üben": {
+  "en": "Practise comparing",
+  "fi": "Harjoittele vertailua"
+ },
+ "Dasselbe Fenster mit erfundenen Berichten. Nichts wird gespeichert, nichts geht ins Repo.": {
+  "en": "The same window with made-up reports. Nothing is saved, nothing goes to the repo.",
+  "fi": "Sama ikkuna keksityillä raporteilla. Mitään ei tallenneta, mitään ei lähde repoon."
+ },
+ "🎓 Übung öffnen …": {
+  "en": "🎓 Open practice …",
+  "fi": "🎓 Avaa harjoitus …"
+ },
+ "Übung mit erfundenen Berichten. Klicke dich ruhig durch: Nichts davon wird gespeichert, nichts geht ins Repo, deine Fälle bleiben unberührt.": {
+  "en": "Practice with made-up reports. Feel free to click around: nothing is saved, nothing goes to the repo, your cases stay untouched.",
+  "fi": "Harjoitus keksityillä raporteilla. Kokeile rauhassa: mitään ei tallenneta, mitään ei lähde repoon, eikä tapauksiisi kosketa."
+ },
+ "So sieht das Fenster aus, wenn es etwas zu tun gibt.": {
+  "en": "This is what the window looks like when there is something to do.",
+  "fi": "Tältä ikkuna näyttää, kun on jotakin tehtävää."
+ },
+ "Das ist eine Übung. Sonst ginge hier das nächste Fenster auf.": {
+  "en": "This is practice. Otherwise the next window would open here.",
+  "fi": "Tämä on harjoitus. Muuten tässä avautuisi seuraava ikkuna."
+ },
+ "Das ist eine Übung. Sonst stünde die Nachricht jetzt im Verlauf deines Falls.": {
+  "en": "This is practice. Otherwise the message would now be in the history of your case.",
+  "fi": "Tämä on harjoitus. Muuten viesti olisi nyt tapauksesi historiassa."
  }
 }

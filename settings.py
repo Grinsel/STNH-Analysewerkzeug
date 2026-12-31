@@ -29,6 +29,7 @@ import newversion
 import outlets
 import pinwin
 import places
+import practice
 import role
 import sample
 import standfolder
@@ -604,6 +605,7 @@ class Settings(tk.Toplevel):
         for title, note, text, command in (("Läuft alles?", "Ordner, Git, KI, Wörterbücher, Platz und Fälle. Liest nur und kostet nichts.", "🔎 Einrichtung prüfen", app.show_checkup),
                                            ("Problem mit A.R.G.U.S.?", "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.", "🛠 Problem melden …", app.show_trouble),
                                            ("Debug-Ordner", "Alte Protokolle löschen, nach einer Vorschau.", "🧹 Debug-Ordner aufräumen", lambda: debugclean.Window(app)),
+                                           *((("Abgleichen üben", "Dasselbe Fenster mit erfundenen Berichten. Nichts wird gespeichert, nichts geht ins Repo.", "🎓 Übung öffnen …", lambda: practice.Window(app)),) if app.expert else ()),
                                            ("Spielstände", "Gleiche Spielstände belegen danach nur einmal Platz. Kein Fall verliert etwas.", "💾 Gleiche Spielstände zusammenlegen", app.merge_saves)):
             ttk.Button(self.item(page, title, note), text=text, command=command).pack()
 

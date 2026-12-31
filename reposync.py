@@ -390,9 +390,9 @@ AUTO = "repo_auto"                               # Einstellung: neuere Stände a
 
 
 class Window(tk.Toplevel):
-    def __init__(self, app, get=fetch, account: signin.Account | None = None, ask=vanished.check):
-        """ask: sieht bei GitHub nach einem einzelnen Bericht, siehe vanished.check"""
-        super().__init__(app)
+    def __init__(self, app, get=fetch, account: signin.Account | None = None, ask=vanished.check, parent=None):
+        """parent: Fenster darunter, wenn app nicht das Werkzeug selbst ist (practice.py). ask: sieht bei GitHub nach einem einzelnen Bericht, siehe vanished.check"""
+        super().__init__(parent or app)
         self.ask = ask
         self.app, self.get, self.rows, self.busy, self.later = app, get, [], False, set()
         self.account = account or signin.Account()

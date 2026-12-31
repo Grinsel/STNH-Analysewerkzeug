@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.302.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„🔄 Abgleichen“ ist jetzt farbig hervorgehoben. Unter Einstellungen, „Wartung“, lässt sich das Abgleichen in der Stufe „Experte“ mit erfundenen Berichten üben.",
+   "Jeder Reiter oben sagt beim Darüberfahren, wofür er da ist. Mit dem Finger zeigt langes Drücken den Hinweis, mit der Maus auch ein Rechtsklick.",
+   "Testplan: Die Spalte „Fall“ erscheint nur noch, wenn ein Punkt einen Fall hat."
+  ],
+  "en": [
+   "“🔄 Compare” now stands out in colour. Under Settings, “Maintenance”, you can practise comparing with made-up reports at the level “Expert”.",
+   "Every tab at the top says what it is for when you hover over it. With a finger, a long press shows the hint, with the mouse a right-click does too.",
+   "Test plan: the “Case” column only appears if an item has a case."
+  ],
+  "fi": [
+   "”🔄 Vertaa” erottuu nyt värillään. Kohdassa Asetukset, ”Huolto”, vertailua voi harjoitella keksityillä raporteilla tasolla ”Asiantuntija”.",
+   "Jokainen yläreunan välilehti kertoo osoitettaessa, mihin se on tarkoitettu. Sormella pitkä painallus näyttää vihjeen, hiirellä myös oikea painike.",
+   "Testisuunnitelma: sarake ”Tapaus” näkyy vain, jos jollakin kohdalla on tapaus."
+  ]
+ },
+ {
   "version": "1.301.1",
   "datum": "31.12.2026",
   "de": [
