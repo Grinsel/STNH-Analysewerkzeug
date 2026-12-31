@@ -16,6 +16,7 @@ from tkinter import ttk
 
 import flow
 import followup
+import modlist
 import modnews
 import online
 import places
@@ -159,15 +160,22 @@ class Judge:
 # Fenster
 # --------------------------------------------------------------------------
 
-BUTTON, ALL = "Noch aktuell? …", "Alle offenen gegen meine Fassung prüfen …"
+BUTTON = "Noch aktuell? …"
+ALL, ALL_OPEN = "Welche Berichte betrifft die neue Beta? …", "Welche Berichte betrifft die neue Fassung? …"
+RANK = {CHANGED: 0, SAME: 1, NONE: 2, AWAY: 3}   # so stehen sie nach dem Prüfen untereinander
 KEY = "uptodate"                                 # zuletzt gewählte Fassungen
 
 
+def all_label(cfg: dict) -> str:
+    """Versprochen wird nur, dass sich eine Stelle geändert hat, nicht, dass der Fehler weg ist."""
+    return ALL if any(x["kind"] == modlist.BETA for x in modlist.rows(cfg)) else ALL_OPEN
+
+
 class Window(tk.Toplevel):
-    def __init__(self, app, parent=None, numbers: list[int] | None = None, get=reposync.fetch):
-        """numbers: nur diese Berichte. None: alle offenen Fehlerberichte im Repo, auch ohne eigenen Fall dazu."""
+    def __init__(self, app, parent=None, numbers: list[int] | None = None, get=reposync.fetch, newest: bool = False):
+        """numbers: nur diese Berichte. None: alle offenen Fehlerberichte im Repo, auch ohne eigenen Fall dazu. newest: gleich gegen den Ordner prüfen, aus dem berichtet wird"""
         super().__init__(parent or app)
-        self.app, self.numbers, self.get = app, numbers, get
+        self.app, self.numbers, self.get, self.newest = app, numbers, get, newest
         self.rows: list[dict] = []
         self.sources: list[sides.Source] = []
         self.results: dict[int, Result] = {}
@@ -178,7 +186,7 @@ class Window(tk.Toplevel):
         self.minsize(int(620 * s), int(480 * s))
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Vergleicht die Fassung, zu der gemeldet wurde, mit deiner. Ohne KI, nur lesend. Ob ein Fehler wirklich weg ist, zeigt nur das Spiel. Das Ergebnis bleibt auf deinem PC, kein Status ändert sich.")).pack(fill="x", pady=(0, 6))
+        app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Kommt eine neue Fassung, siehst du hier, welche Berichte sie betrifft: Hat sich eine Stelle geändert, lohnt sich ein Nachtest. Verglichen wird mit der Fassung, zu der gemeldet wurde. Ohne KI, nur lesend, kein Status ändert sich.")).pack(fill="x", pady=(0, 6))
         pick = ttk.Frame(f)
         pick.pack(fill="x", pady=(0, 6))
         self.boxes = {}
@@ -191,6 +199,8 @@ class Window(tk.Toplevel):
         self.btn = tip(ttk.Button(pick, text="▶  Prüfen", style="Accent.TButton", command=self.run, state="disabled"), "Beginnt den Vergleich. Bei vielen Berichten dauert er etwas, das Werkzeug bleibt benutzbar.")
         self.btn.pack(side="left")
         flow.Wrap(pick, s)
+        self.lbl_sum = app._wrapped(ttk.Label(f, style="Head.TLabel"))      # die Zusammenfassung steht über der Liste
+        self.lbl_sum.pack(fill="x", pady=(0, 6))
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right")
@@ -198,6 +208,8 @@ class Window(tk.Toplevel):
         self.btn_plan.pack(side="left")
         self.btn_there = tip(ttk.Button(low, text="↗ Bericht ansehen", command=lambda: postlink.report(app, self.one().no), state="disabled"), "Öffnet den Bericht auf der Webseite.")
         self.btn_there.pack(side="left", padx=6)
+        self.btn_near = tip(ttk.Button(low, text="↔ Genau ansehen …", command=self.near, state="disabled"), "Zeigt die Stellen dieses Berichts in einem großen Fenster, damals und jetzt nebeneinander.")
+        self.btn_near.pack(side="left")
         self.lbl = app._wrapped(ttk.Label(low, text="Lade die Berichte …"))
         self.lbl.pack(side="left", fill="x", expand=True, padx=6)
         self.txt = app._textbox(f, height=11)
@@ -242,7 +254,9 @@ class Window(tk.Toplevel):
             self.tree.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), ", ".join(online.text(t, 30) for t in r.get("tags") or () if isinstance(t, str) and t != "Bug"), online.text(r.get("mod_version"), 30) or "–", ""))
         self.lbl.configure(text=why or ("Es ist noch keine Fassung eingetragen. Das geht unter ⚙ Einstellungen, „Ordner“." if not sources else "Diese Berichte gibt es im Repo nicht oder noch nicht." if not self.rows else ""))
         self.look()
-        if self.rows and sources and self.numbers is not None:      # wer von einem Bericht kommt, will gleich das Ergebnis sehen
+        if self.newest and (n := at(modlist.locate.key(self.app.cfg.get("mod_root") or "?"))) is not None:
+            self.boxes["mine"].current(n)
+        if self.rows and sources and (self.numbers is not None or self.newest):      # wer von einem Bericht kommt, will gleich das Ergebnis sehen
             self.run()
 
     def chosen(self, key: str) -> tuple[sides.Source, sides.Stand] | None:
@@ -256,6 +270,7 @@ class Window(tk.Toplevel):
             return
         app.set_option(KEY, {"mine": mine[0].id, "instead": instead[0].id if instead else ""})
         self.results.clear()
+        self.lbl_sum.configure(text="")
         for i in self.tree.get_children():
             self.tree.set(i, "state", "…")
         self.busy, self.stop = True, False
@@ -281,7 +296,11 @@ class Window(tk.Toplevel):
     def done(self, why: str):
         self.busy = False
         n = {s: sum(x.state == s for x in self.results.values()) for s in (SAME, CHANGED, NONE, AWAY)}
-        self.lbl.configure(text=why or f"Fertig: {n[SAME]} unverändert, {n[CHANGED]} geändert, {n[NONE] + n[AWAY]} nicht vergleichbar.")
+        self.lbl.configure(text=why)
+        self.lbl_sum.configure(text="" if why else f"{len(self.results)} Berichte: {n[CHANGED]} geändert, {n[SAME]} unverändert, {n[NONE] + n[AWAY]} nicht vergleichbar.")
+        order = sorted(self.results.values(), key=lambda x: (RANK.get(x.state, 9), -x.no))
+        for at, x in enumerate(x for x in order if self.tree.exists(str(x.no))):
+            self.tree.move(str(x.no), "", at)
         for i in self.tree.get_children():
             if self.tree.set(i, "state") == "…":
                 self.tree.set(i, "state", "")
@@ -301,10 +320,15 @@ class Window(tk.Toplevel):
         got, one = self.marked(), self.one()
         self.btn.configure(state="normal" if not self.busy and self.sources and self.rows else "disabled")
         self.btn_plan.configure(state="normal" if got and not self.busy else "disabled")
-        self.btn_there.configure(state="normal" if one else "disabled")
+        for b in (self.btn_there, self.btn_near):
+            b.configure(state="normal" if one else "disabled")
         text = "" if not one else "\n\n".join([f"#{one.no} {one.title}", one.said(), *(f"{c.name}  ({tr(c.state)})\n{c.file}\n{c.diff() or tr('(kein Textunterschied)')}" for c in one.hits[:20])])
         if text != self.txt.get("1.0", "end-1c"):
             self.app._set_text(self.txt, text)
+
+    def near(self):
+        if x := self.one():
+            self.app.compare_at(x.title, x.names, no=x.no, version=x.version, parent=self, get=lambda: (self.rows, ""))
 
     def to_plan(self):
         """Nur Nummer und Titel. Aus dem Entwicklungsstand kommt nichts hinein, auch nicht, welche Stellen sich geändert haben (whatnext.WHY)."""

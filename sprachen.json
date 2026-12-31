@@ -15103,14 +15103,6 @@
   "en": "Nothing compared yet",
   "fi": "Mitään ei ole vielä verrattu"
  },
- "Alles zeigen": {
-  "en": "Show everything",
-  "fi": "Näytä kaikki"
- },
- "Zeigt wieder alle Änderungen.": {
-  "en": "Shows all changes again.",
-  "fi": "Näyttää taas kaikki muutokset."
- },
  "Es gibt noch nichts zu vergleichen. Trage unter ⚙ Einstellungen, „Ordner“ zwei Fassungen ein.": {
   "en": "There is nothing to compare yet. Enter two versions under ⚙ Settings, “Folders”.",
   "fi": "Vertailtavaa ei vielä ole. Lisää kaksi versiota kohdassa ⚙ Asetukset, ”Kansiot”."
@@ -15127,22 +15119,6 @@
   "en": "About “{}”:",
   "fi": "Kohteesta ”{}”:"
  },
- "Klicke auf „▶ A mit B vergleichen“, dann stehen hier die geänderten Stellen.": {
-  "en": "Click “▶ Compare A with B”, then the changed places show up here.",
-  "fi": "Napsauta ”▶ Vertaa A:ta B:hen”, niin muuttuneet kohdat näkyvät tässä."
- },
- "{} Stellen sind zwischen A und B geändert. Geändert heißt nicht behoben.": {
-  "en": "{} places changed between A and B. Changed does not mean fixed.",
-  "fi": "{} kohtaa on muuttunut A:n ja B:n välillä. Muuttunut ei tarkoita korjattua."
- },
- "1 Stelle ist zwischen A und B geändert. Geändert heißt nicht behoben.": {
-  "en": "1 place changed between A and B. Changed does not mean fixed.",
-  "fi": "1 kohta on muuttunut A:n ja B:n välillä. Muuttunut ei tarkoita korjattua."
- },
- "Zwischen A und B hat sich an diesen Stellen nichts geändert.": {
-  "en": "Nothing changed at these places between A and B.",
-  "fi": "Näissä kohdissa mikään ei ole muuttunut A:n ja B:n välillä."
- },
  "↔ Mit anderer Fassung vergleichen": {
   "en": "↔ Compare with another version",
   "fi": "↔ Vertaa toiseen versioon"
@@ -15155,17 +15131,9 @@
   "en": "Still current? …",
   "fi": "Vieläkö ajankohtainen? …"
  },
- "Alle offenen gegen meine Fassung prüfen …": {
-  "en": "Check all open ones against my version …",
-  "fi": "Tarkista kaikki avoimet omaa versiotani vasten …"
- },
  "Haben sich die Stellen, die der Bericht nennt, in deiner Fassung der Mod geändert? Nur ein Vergleich, ohne KI.": {
   "en": "Have the places named in the report changed in your version of the mod? Only a comparison, without AI.",
   "fi": "Ovatko raportin mainitsemat kohdat muuttuneet sinun modiversiossasi? Vain vertailu, ilman tekoälyä."
- },
- "Dasselbe für alle offenen Berichte im Repo, auch wenn du sie nicht geholt hast.": {
-  "en": "The same for all open reports in the repo, even if you have not fetched them.",
-  "fi": "Sama kaikille avoimille raporteille, vaikka et olisi hakenut niitä."
  },
  "Geholte werden eigene Fälle. Der Text stammt von anderen.": {
   "en": "Fetched ones become your own cases. The text is by others.",
@@ -15223,10 +15191,6 @@
   "en": "Attention: the reported version {} is not on this PC. It was compared with {}.",
   "fi": "Huomio: raportoitu versio {} ei ole tällä koneella. Vertailussa käytettiin versiota {}."
  },
- "Vergleicht die Fassung, zu der gemeldet wurde, mit deiner. Ohne KI, nur lesend. Ob ein Fehler wirklich weg ist, zeigt nur das Spiel. Das Ergebnis bleibt auf deinem PC, kein Status ändert sich.": {
-  "en": "Compares the version the report was written for with yours. Without AI, only by reading. Only the game shows whether a bug is really gone. The result stays on your PC, no status changes.",
-  "fi": "Vertaa versiota, josta raportoitiin, omaasi. Ilman tekoälyä, vain lukemalla. Vain peli näyttää, onko vika todella poissa. Tulos jää koneellesi, mikään tila ei muutu."
- },
  "Meine Fassung:": {
   "en": "My version:",
   "fi": "Oma versioni:"
@@ -15282,10 +15246,6 @@
  "Der Vergleich ist fehlgeschlagen: {}": {
   "en": "The comparison failed: {}",
   "fi": "Vertailu epäonnistui: {}"
- },
- "Fertig: {} unverändert, {} geändert, {} nicht vergleichbar.": {
-  "en": "Done: {} unchanged, {} changed, {} not comparable.",
-  "fi": "Valmis: {} ennallaan, {} muuttunut, {} ei vertailtavissa."
  },
  "Berichte nachtesten": {
   "en": "Retest reports",
@@ -16870,5 +16830,57 @@
  "Gibt es hier nicht.": {
   "en": "Does not exist here.",
   "fi": "Ei ole täällä."
+ },
+ "Welche Berichte betrifft die neue Beta? …": {
+  "en": "Which reports does the new beta affect? …",
+  "fi": "Mitä raportteja uusi beta koskee? …"
+ },
+ "Welche Berichte betrifft die neue Fassung? …": {
+  "en": "Which reports does the new version affect? …",
+  "fi": "Mitä raportteja uusi versio koskee? …"
+ },
+ "Kommt eine neue Fassung, siehst du hier, welche Berichte sie betrifft: Hat sich eine Stelle geändert, lohnt sich ein Nachtest. Verglichen wird mit der Fassung, zu der gemeldet wurde. Ohne KI, nur lesend, kein Status ändert sich.": {
+  "en": "When a new version arrives, you see here which reports it affects: if a place has changed, a retest is worthwhile. It is compared with the version that was reported. Without AI, read-only, no status changes.",
+  "fi": "Kun uusi versio saapuu, näet tästä, mitä raportteja se koskee: jos jokin kohta on muuttunut, kannattaa testata uudelleen. Vertailukohtana on versio, josta ilmoitettiin. Ilman tekoälyä, vain lukien, mikään tila ei muutu."
+ },
+ "Prüft alle offenen Berichte im Repo auf einmal: Bei welchen hat sich die Stelle geändert? Dort lohnt sich ein Nachtest.": {
+  "en": "Checks all open reports in the repo at once: for which ones has the place changed? Those are worth a retest.",
+  "fi": "Tarkistaa kerralla kaikki repon avoimet raportit: missä kohta on muuttunut? Ne kannattaa testata uudelleen."
+ },
+ "↔ Genau ansehen …": {
+  "en": "↔ Look closely …",
+  "fi": "↔ Katso tarkemmin …"
+ },
+ "Zeigt die Stellen dieses Berichts in einem großen Fenster, damals und jetzt nebeneinander.": {
+  "en": "Shows the places of this report in a large window, then and now side by side.",
+  "fi": "Näyttää tämän raportin kohdat suuressa ikkunassa, silloin ja nyt vierekkäin."
+ },
+ "{} Berichte: {} geändert, {} unverändert, {} nicht vergleichbar.": {
+  "en": "{} reports: {} changed, {} unchanged, {} not comparable.",
+  "fi": "{} raporttia: {} muuttunut, {} ennallaan, {} ei vertailtavissa."
+ },
+ "Schließt den Hinweis. Für diese Fassung fragt das Werkzeug nicht noch einmal.": {
+  "en": "Closes the notice. The tool does not ask again for this version.",
+  "fi": "Sulkee ilmoituksen. Työkalu ei kysy tästä versiosta uudelleen."
+ },
+ "Vergleicht bei allen offenen Berichten die genannten Stellen. Ohne KI, nur lesend.": {
+  "en": "Compares the named places of all open reports. Without AI, read-only.",
+  "fi": "Vertaa kaikkien avointen raporttien mainitsemia kohtia. Ilman tekoälyä, vain lukien."
+ },
+ "Neue Beta {} ist da. Offene Berichte damit prüfen?": {
+  "en": "New beta {} has arrived. Check open reports with it?",
+  "fi": "Uusi beta {} on saapunut. Tarkistetaanko avoimet raportit sillä?"
+ },
+ "Neue Fassung {} ist da. Offene Berichte damit prüfen?": {
+  "en": "New version {} has arrived. Check open reports with it?",
+  "fi": "Uusi versio {} on saapunut. Tarkistetaanko avoimet raportit sillä?"
+ },
+ "Nein, danke": {
+  "en": "No, thanks",
+  "fi": "Ei kiitos"
+ },
+ "Prüfen …": {
+  "en": "Check …",
+  "fi": "Tarkista …"
  }
 }

@@ -440,7 +440,8 @@ class Window(tk.Toplevel):
         self.btn_take.pack(side="left")
         self.btn_still = tip(ttk.Button(bar, text="Noch aktuell? …", command=lambda: self.still([int(i) for i in self.new.selection()]), state="disabled"), "Haben sich die Stellen, die der Bericht nennt, in deiner Fassung der Mod geändert? Nur ein Vergleich, ohne KI.")
         self.btn_still.pack(side="left", padx=6)
-        self.btn_still_all = tip(ttk.Button(self.top, text="Alle offenen gegen meine Fassung prüfen …", command=lambda: self.still(None)), "Dasselbe für alle offenen Berichte im Repo, auch wenn du sie nicht geholt hast.")
+        import uptodate                                      # erst hier: uptodate braucht dieses Modul
+        self.btn_still_all = tip(ttk.Button(self.top, text=uptodate.all_label(app.cfg), command=lambda: self.still(None)), "Prüft alle offenen Berichte im Repo auf einmal: Bei welchen hat sich die Stelle geändert? Dort lohnt sich ein Nachtest.")
         self.btn_still_all.pack(side="right", padx=6, anchor="n")
         app._wrapped(ttk.Label(self.pages[0], text="Geholte werden eigene Fälle. Der Text stammt von anderen.", style="Muted.TLabel")).pack(side="bottom", fill="x", pady=(6, 0))
         self.new = app._tree(self.pages[0], (("no", "Repo-Nr.", 75, False), ("title", "Titel", 330, True), ("edition", "Fassung", 130, False), ("version", "Mod-Version", 110, False), ("who", "Von", 110, False), ("day", "Datum", 95, False),

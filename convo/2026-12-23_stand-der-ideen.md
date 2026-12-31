@@ -390,6 +390,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G308 | Mod-Versionen: A und B zeigen, was verglichen wird, auch im selben Ordner und nach einem Pull | 1.297.1 |
 | G309 | Mod-Versionen: eine Auswahl je Seite, neue Beta steht von selbst da | 1.298.0 |
 | G310 | Ein Bericht gegen eine Fassung: eigenes großes Fenster mit „Damals“ und „Jetzt“ | 1.299.0 |
+| G311 | „Welche Berichte betrifft die neue Beta?“ mit Zusammenfassung und Angebot nach einer neuen Fassung | 1.300.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

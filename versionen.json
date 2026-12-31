@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.300.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Aus „Alle offenen gegen meine Fassung prüfen …“ wird „Welche Berichte betrifft die neue Beta? …“. Oben steht eine Zusammenfassung, Geändertes kommt zuerst, und „↔ Genau ansehen …“ zeigt einen Bericht im großen Fenster.",
+   "Kommt eine neue Beta oder Fassung, bietet ein Streifen oben im Fenster diese Prüfung einmal an."
+  ],
+  "en": [
+   "“Check all open ones against my version …” is now “Which reports does the new beta affect? …”. A summary is at the top, changed ones come first, and “↔ Look closely …” shows a report in the large window.",
+   "When a new beta or version arrives, a strip at the top of the window offers this check once."
+  ],
+  "fi": [
+   "”Tarkista kaikki avoimet omaan versiooni …” on nyt ”Mitä raportteja uusi beta koskee? …”. Ylhäällä on yhteenveto, muuttuneet tulevat ensin, ja ”↔ Katso tarkemmin …” näyttää raportin suuressa ikkunassa.",
+   "Kun uusi beta tai versio saapuu, ikkunan yläreunan palkki tarjoaa tätä tarkistusta kerran."
+  ]
+ },
+ {
   "version": "1.299.0",
   "datum": "31.12.2026",
   "de": [

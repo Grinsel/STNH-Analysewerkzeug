@@ -124,6 +124,7 @@ import triage
 import trouble
 import troublewin
 import typos
+import uptodate
 import textpage
 import whichmod
 import whose
@@ -135,7 +136,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.299.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.300.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -577,6 +578,7 @@ class App(tk.Tk):
         widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         outlets.start(self.cfg)
+        self.note_beta: ttk.Frame | None = None              # Streifen „Neue Beta ist da“
         self.note_all: ttk.Frame | None = None               # Streifen „Discord wird nicht mehr benutzt“
         self._busy = False
         self._beside = None                                  # läuft gerade MIDAS? Dann ist nur die KI belegt, nicht der offene Fall
@@ -677,6 +679,7 @@ class App(tk.Tk):
         self.after(1200, self.check_mod_version)
         self.after(400, lambda: self.mode != "anfaenger" and logwin.reopen(self))
         self.show_note()
+        self.show_offer()
         self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ======================================================================
@@ -805,9 +808,11 @@ class App(tk.Tk):
             self.cards.pack(fill="both", expand=True)
             return
         if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
+            self.show_offer()
             self.beginner.pack(fill="both", expand=True)
             self.beginner.enter()
             return
+        self.show_offer()
         self.top_row.pack(fill="x")
         self.log_row.pack(side="bottom", fill="x")
         self.strip.pack(fill="x", padx=10)
@@ -1801,6 +1806,28 @@ class App(tk.Tk):
         if self.note_all:
             self.note_all.destroy()
             self.note_all = None
+
+    OFFER = "check_reports"                                  # Version, zu der die Frage unten noch offen ist
+
+    def show_offer(self):
+        """Nach einer neuen Fassung, einmal: ein Streifen oben im Fenster, keine Meldung davor. Anfänger haben mit fremden Berichten nichts zu tun."""
+        if self.note_beta:
+            self.note_beta.destroy()
+            self.note_beta = None
+        ver = self.cfg.get(self.OFFER)
+        if not ver or ver != pages.rp.mod_hash(self.version) or self.mode == "anfaenger" or not self.repo.links:
+            return
+        f = self.note_beta = ttk.Frame(self, padding=(10, 6))
+        tip(ttk.Button(f, text="Nein, danke", style="Small.TButton", command=self.away_offer), "Schließt den Hinweis. Für diese Fassung fragt das Werkzeug nicht noch einmal.").pack(side="right", padx=(6, 0))
+        tip(ttk.Button(f, text="Prüfen …", style="Small.TButton", command=lambda: (self.away_offer(), uptodate.Window(self, newest=True))), "Vergleicht bei allen offenen Berichten die genannten Stellen. Ohne KI, nur lesend.").pack(side="right", padx=(10, 0))
+        self._wrapped(ttk.Label(f, text=f"Neue Fassung {ver} ist da. Offene Berichte damit prüfen?" if self.edition == locate.PUBLIC else f"Neue Beta {ver} ist da. Offene Berichte damit prüfen?")).pack(side="left", fill="x", expand=True)
+        there = self.pack_slaves()
+        f.pack(side="top", fill="x", **({"before": there[0]} if there else {}))
+
+    def away_offer(self):
+        self.cfg.pop(self.OFFER, None)
+        self.save_cfg()
+        self.show_offer()
 
     def _discord(self, on: bool):
         if not on and self.key_owner:
@@ -4406,9 +4433,14 @@ class App(tk.Tk):
         public = self.edition == locate.PUBLIC
         seen = "last_mod_version" + ("_public" if public else "")
         last = self.cfg.get(seen, "")
+        if last == ver and self.cfg.get(self.OFFER) == ver and not self.note_beta:      # vom letzten Mal noch offen
+            self.show_offer()
         if last != ver:
             self.cfg[seen] = ver
             save_config(self.cfg)
+            if last:
+                self.set_option(self.OFFER, ver)
+                self.show_offer()
             if last and public:
                 self.var_info.set(f"Neue Version {ver} der öffentlichen Fassung (vorher {last}).")
             elif last:
