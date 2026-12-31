@@ -224,7 +224,7 @@ class Batch(tk.Toplevel):
         app.keep_case()
         self.kept = {"case": app.case_id(create=False), "ask": app.txt_ask.get("1.0", "end-1c"), "terms": app.var_terms.get(),
                      "task": app.var_task.get(), "auto": app._auto_terms, "complex": app.var_complex.get(), "states": app._save_states,
-                     "link": app.report_page.var_link.get(), "tab": app.bug_nb.index("current")}
+                     "link": app.report_page.var_link.get(), "tab": app.bug_nb.index("current"), "step": app.bug_step}
 
     def _give_back(self):
         app, k = self.app, self.kept
@@ -242,6 +242,7 @@ class Batch(tk.Toplevel):
         app._set_text(app.txt_ask, k["ask"])
         app.report_page.var_link.set(k["link"])
         app.bug_nb.select(k["tab"])
+        app.see_step(k["step"])
 
     # ---------- Ablauf ----------
     def halt(self):

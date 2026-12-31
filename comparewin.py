@@ -425,6 +425,6 @@ class Window(tk.Toplevel):
             app.new_case()
             app._set_text(app.txt_desc, f"#{self.no} {self.name}")
         app.var_task.set("\n\n".join(x for x in (app.var_task.get().strip(), text[:LONG] + (" …" if len(text) > LONG else "")) if x))
-        app.main.select(app.page_bug)
+        app.show_step(2)
         app.lift()
         app.var_info.set("Der Unterschied steht jetzt als Auftrag in der Fehlersuche. Gesendet wird erst, wenn du dort auf eine KI klickst.")

@@ -138,7 +138,7 @@ class Inside:
 
     def needed(self) -> bool:
         a = self.areas.now()
-        return len(a.items) > 1
+        return len(a.items) > 1 and a.key != "case"           # im Fall führt die Leiste links, siehe caseview.py
 
     def tabs(self) -> list[str]:
         return [*self.items, MORE]

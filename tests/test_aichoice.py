@@ -179,6 +179,8 @@ class InTheTool(AppCase):
     def test_nothing_local_is_left_to_see(self):
         app = self.app
         app.deiconify()
+        app.show_step(2)
+        app.set_option("ai_set_open", True)
         self.choose("claude", off=("ollama",))
         app.update()
         for w in (app.cmb_model, app.lbl_ollama, app.btn_bug_claude):

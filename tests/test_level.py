@@ -67,7 +67,7 @@ class Levels(AppCase):
         """Dieselbe Tabelle steht im Brief der dreißigsten Runde: Teil -> (Fortgeschritten, Experte). Den Anfänger-Modus füllt sein eigenes Fenster."""
         a, r, c = self.app, self.app.report_page, self.app.cases_page
         both = {"Fehlersuche": a.btn_bugsearch, "Bugreport": r.btn_step, "Meldungen": c.tree, "Log-Fehler": a.log_page.btn, "Mod-Versionen": a.news_page.btn, "Spielstände auswerten": a.btn_saves, "Ähnliche Fehler": a.btn_similar,
-                "Abgleichen": c.btn_sync, "Nachmeldung": c.btn_add, "Nachgetestet": c.btn_again, "Entwickler": c.btn_talk, "Zusammenlegen": c.btn_merge, "Vorschlag": a.btn_to_suggestion}
+                "Abgleichen": c.btn_sync, "Nachmeldung": c.btn_add, "Nachgetestet": c.btn_again, "Entwickler": c.btn_talk, "Zusammenlegen": c.btn_merge, "Mehr zum Fall": a.case_bar.btn_more}
         top = {"Lokal analysieren": a.btn_bug_local, "Mit Claude analysieren": a.btn_bug_claude, "KI-Antwort einfügen": a.btn_paste, "Gegenprüfung": a.cmb_reviewer, "Rückfrage an Claude": a.btn_ask, "Bild lesen": a.btn_read_img, "Auftrag an die KI": a.txt_task,
                "Felder ins Englische": r.btn_tr, "Modell": a.cmb_model, "Ollama unten": a.lbl_ollama, "Claude unten": a.lbl_claude, "Mehrere lokal": c.btn_many_local, "Mehrere mit Claude": c.btn_many_claude, "Vorsortieren": c.btn_triage,
                "Lokalisierung": a.btn_scan, "Events & Flags und MIDAS": a.audit_page.btn, "Texte & Vorschau": a.text_page.btn, "Testmod": a.page_test}
@@ -75,6 +75,9 @@ class Levels(AppCase):
 
     def test_every_level_shows_what_the_table_says(self):
         app = self.app
+        app.show_step(2)
+        app.set_option("ai_set_open", True)
+        app.shelf.look(app.box_ai_set)
         parts, order = self.table(), {str(w.master): [str(x) for x in w.master.pack_slaves()] for w in app.shelf.parts if not isinstance(w.master, flow.Flow)}
         for mode in ("fortgeschritten", "experte", "anfaenger", "fortgeschritten", "anfaenger", "experte"):
             app.set_mode(mode)
