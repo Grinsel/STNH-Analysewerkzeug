@@ -403,7 +403,8 @@ class InTheTool(Clean, AppCase):
         self.assertTrue(cell.startswith("…") and cell.endswith("kopie"))
         before = w.mods.tree.winfo_height()
         w.geometry(f"{w.winfo_width() + 150}x{w.winfo_height() + 160}")
-        for _ in range(20):
+        end = time.time() + 5
+        while w.mods.tree.winfo_height() <= before + 80 and time.time() < end:
             self.app.update()
             time.sleep(.01)
         self.assertGreater(w.mods.tree.winfo_height(), before + 80)
