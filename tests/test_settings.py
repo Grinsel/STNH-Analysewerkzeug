@@ -59,7 +59,7 @@ class InTheTool(AppCase):
             for key in settings.PAGES:
                 w.open(key)
                 self.app.update()
-                bad = [str(x) for x in self.app._widgets(w.pages[key]) if x.winfo_viewable() and not isinstance(x, ttk.Entry)
+                bad = [str(x) for x in self.app._widgets(w.pages[key]) if x.winfo_viewable() and not isinstance(x, ttk.Entry) and x is not w.mods.tree      # die Tabelle hat ihren eigenen Rollbalken
                        and (x.winfo_width() < x.winfo_reqwidth() - 2 or x.winfo_height() < x.winfo_reqheight() - 2)]
                 self.assertEqual(bad, [], (form, code, key))
         self.app.set_language("de")
