@@ -32,6 +32,48 @@ class Calm:
         return self
 
 
+class Hold(ttk.Frame):
+    """Ein Platz, dessen Inhalt beim schnellen Ziehen am Fenster stehen bleibt: Erst zieht nur der Rahmen mit, der Inhalt ordnet sich, sobald kurz Ruhe ist, dazwischen
+    in Abständen, die der Rechner auch schafft. Ein einzelner Größenwechsel wirkt sofort. Der Inhalt entsteht mit hold(...) und bekommt keinen eigenen Platz mit pack."""
+    REST, LONG, STEPS = .06, .25, 3                          # so lange Ruhe, so lange wartet es beim Ziehen höchstens, und ab so vielen Schritten dicht hintereinander ist es ein Ziehen
+
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.inner: tk.Misc | None = None
+        self.laid = 0                                        # so oft wurde der Inhalt geordnet, für die Tests
+        self._size, self._job, self._quick, self._stirred, self._done, self._cost = (0, 0), None, 0, 0.0, 0.0, 0.0
+        self.bind("<Configure>", self._moved)
+
+    def hold(self, w: tk.Misc) -> tk.Misc:
+        self.inner = w
+        w.place(x=0, y=0, relwidth=1, relheight=1)
+        return w
+
+    def _moved(self, e):
+        if e.widget is not self or (e.width, e.height) == self._size:
+            return
+        now = time.monotonic()
+        self._quick = self._quick + 1 if now - self._stirred < self.REST + self._cost else 0
+        self._stirred, self._size = now, (e.width, e.height)
+        if self._job is not None:
+            self.after_cancel(self._job)
+            self._job = None
+        if self._quick < self.STEPS or now - self._done > max(self.LONG, 2 * self._cost):
+            self._lay()
+        else:
+            self._job = self.after(int(self.REST * 1000), self._lay)
+
+    def _lay(self):
+        self._job, start = None, time.monotonic()
+        self.laid += 1
+        self.inner.place_configure(relwidth=0, relheight=0, width=self._size[0], height=self._size[1])
+        self._done = start
+
+        def measured():
+            self._cost, self._done = min(1.0, time.monotonic() - start), time.monotonic()
+        self.after_idle(measured)
+
+
 class Flow(Calm, ttk.Frame):
     GAP, NEAR, LINE = 12, 4, 4                               # zwischen Gruppen, in einer Gruppe, zwischen Reihen
 

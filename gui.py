@@ -136,7 +136,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.301.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.301.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -802,7 +802,7 @@ class App(tk.Tk):
         first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.log_row, self.strip, self.main)
+        full = (self.top_row, self.log_row, self.strip, self.hold)
         for w in (*full, self.beginner):
             w.pack_forget()
         if self.cfg.get("choose_level"):
@@ -818,7 +818,7 @@ class App(tk.Tk):
         self.top_row.pack(fill="x")
         self.log_row.pack(side="bottom", fill="x")
         self.strip.pack(fill="x", padx=10)
-        self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         for page in (self.page_loc, self.page_audit, self.page_text, self.page_test):
             self.main.tab(page, state="normal" if self.expert else "hidden")
         self.strip.later()
@@ -1225,8 +1225,9 @@ class App(tk.Tk):
         self.txt_log = tk.Text(logf, undo=False)             # sammelt nur, zu sehen ist sie im Fenster „Protokoll“
         self.var_info.trace_add("write", lambda *_: self._log_status(self.var_info.get()))
 
-        self.main = ttk.Notebook(self, style="Bare.TNotebook", takefocus=0)      # die Reiter selbst zeigt tabstrip.Strip
-        self.main.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        self.hold = flow.Hold(self)                          # beim Ziehen am Fenster ordnet sich der Inhalt erst, wenn kurz Ruhe ist
+        self.main = self.hold.hold(ttk.Notebook(self.hold, style="Bare.TNotebook", takefocus=0))      # die Reiter selbst zeigt tabstrip.Strip
+        self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         page_loc = self.page_loc = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         page_bug = self.page_bug = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.page_rep = ttk.Frame(self.main, padding=(0, 6, 0, 0))
@@ -1266,7 +1267,7 @@ class App(tk.Tk):
         flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
         self.strip = tabstrip.Strip(self, self.main, {page_bug: "bug", page_loc: "loc", page_log: "log", page_audit: "audit", self.page_text: "text", page_test: "test", self.page_rep: "rep", self.page_cases: "cases", self.page_news: "news"})
-        self.strip.pack(fill="x", padx=10, before=self.main)
+        self.strip.pack(fill="x", padx=10, before=self.hold)
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
         frame = self.look.frame(parent)

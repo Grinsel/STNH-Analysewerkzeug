@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.301.1",
+  "datum": "31.12.2026",
+  "de": [
+   "Das Hauptfenster folgt beim schnellen Größerziehen sofort: Erst zieht nur der Rahmen mit, der Inhalt ordnet sich, sobald die Maus kurz ruht."
+  ],
+  "en": [
+   "The main window follows at once when you quickly drag it larger: first only the frame moves, the content is arranged as soon as the mouse rests for a moment."
+  ],
+  "fi": [
+   "Pääikkuna seuraa heti, kun sitä suurennetaan nopeasti: ensin liikkuu vain kehys, ja sisältö järjestyy, kun hiiri hetken lepää."
+  ]
+ },
+ {
   "version": "1.301.0",
   "datum": "31.12.2026",
   "de": [
