@@ -14,6 +14,7 @@ import webbrowser
 import cases as cs
 import online
 import pullcase
+import seenmark
 from lang import tr
 
 
@@ -24,6 +25,7 @@ def page(app, no: int, github: bool = False) -> str:
 
 def report(app, no: int, github: bool = False) -> None:
     webbrowser.open(page(app, no, github))
+    seenmark.opened(app, int(no))
 
 
 def number(link: str) -> int:

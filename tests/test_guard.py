@@ -204,6 +204,7 @@ WRITES = {
     "package.pack": "nur beim Bauen: Paket und Prüfsumme im genannten Zielordner",
     "pages.NewsPage._done": "Vergleich zweier Mod-Versionen im eigenen Debug-Ordner",
     "planlists.bring": "Kopie einer Testliste im eigenen Ordner „testplaene“. Eine andere Datei gleichen Namens bleibt oder kommt vorher nach „_alt“",
+    "analyzerview.build": "eigene Seite und Logs in spiellogs/_ansicht, wird jedes Mal ersetzt",
     "gamelogs.Store._alone": "leeres Zeichen im eigenen Ordner, damit Werkzeug und Helfer nicht zugleich schreiben",
     "gamelogs.Store._write": "eigenes Verzeichnis der gesicherten Spiel-Logs",
     "practice.build.case": "erfundener Fall im eigenen Übungsordner",

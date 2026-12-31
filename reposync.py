@@ -58,6 +58,11 @@ def status(r: dict) -> str:
     return pullcase.STATUS.get(r.get("status"), "gemeldet")
 
 
+def shown_status(r: dict) -> str:
+    """Zum Anzeigen: „Angesehen“ gibt es nur im Repo. Beim Vergleichen zählt es wie „gemeldet“ und ist nie ein Konflikt."""
+    return f"👀 {tr('angesehen')}" if r.get("status") == "seen" else tr(status(r))
+
+
 def further(mine: str, theirs: str) -> str:
     """MINE, THEIRS oder leer, wenn sich die beiden ausschließen."""
     if mine not in WAY or theirs not in WAY or mine == theirs:
@@ -271,7 +276,7 @@ class Store:
         self.listed = {r["number"] for r in rows}
         for r in rows:
             if r.get("kind") in ("bug", "suggestion"):       # ein Fall, der dort inzwischen ein Vorschlag ist, steht trotzdem dort
-                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "kind": r["kind"]} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
+                got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "raw": online.text(r.get("status"), 40), "kind": r["kind"]} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
                 for link in {pullcase.address(r), pullcase.link_of(r)}:
                     self.links[flat(link)] = got
         self.save()
@@ -601,13 +606,13 @@ class Window(tk.Toplevel):
         if not self.told_me:
             self.lbl_me.configure(text=why_none(self.rows, app.known_cases, app.repo.heard, app.repo.me, ideas))
         for r, like in d.new:
-            self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), tr(status(r)), like))
+            self.new.insert("", "end", iid=str(r["number"]), values=(f"#{r['number']}", online.title(r), tr(EDITIONS.get(r.get("edition"), "")), online.text(r.get("mod_version"), 30), " ".join(online.text(r.get("reporter"), 40).split()), day(r.get("created")), shown_status(r), like))
         for x in self.shown():
             hint = "schon abgeschickt" if x.how == SENT else "vielleicht schon abgeschickt" if x.how else "nur hier behalten" if x.settled else BOTH if x.both else x.proposal
-            self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), tr(x.theirs), since(x.row), tr(hint)))
+            self.differs.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), shown_status(x.row), since(x.row), tr(hint)))
         for t, rows in ((self.newer, d.newer), (self.ahead, d.ahead)):
             for x in rows:
-                t.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), tr(x.theirs), since(x.row)))
+                t.insert("", "end", iid=x.case.id, values=(f"#{x.row['number']}", x.case.title, tr(x.mine) or "–", _changed(x.case.file), shown_status(x.row), since(x.row)))
         for c, like in d.only:
             self.only.insert("", "end", iid=c.id, values=(c.title, tr(c.status), c.day, like))
         self.lbl_rest.configure(text=" ".join(tr(x) for x in (f"Schon gemeldet, auf der Seite in ein paar Minuten zu sehen: {d.soon}." if d.soon else "", f"Entwürfe, Vorschläge und Archiviertes zählen hier nicht: {d.rest}." if d.rest else "") if x))

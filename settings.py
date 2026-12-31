@@ -33,6 +33,7 @@ import places
 import practice
 import role
 import sample
+import seenmark
 import standfolder
 import tags
 import whose
@@ -555,6 +556,8 @@ class Settings(tk.Toplevel):
         self.every.pack()
         self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
         self.var_discord.set(outlets.discord())              # ohne eigene Wahl gilt der gemeinsame Schalter
+        if role.of(app.cfg) == role.DEV:
+            self.var_seen = self._switch(page, "Zeigen, dass du einen Bericht angesehen hast", "Öffnest du einen offenen Bericht, steht er im Berichte-Repo auf „Angesehen“, für alle zu sehen. Dafür musst du angemeldet sein und dort Rechte haben.", seenmark.KEY, default=False)
         self.cmb_place = self._box(self.item(page, "Beiträge öffnen in", "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl."), 18, lambda i: app.set_option(outlets.PLACE, (outlets.APP, outlets.BROWSER)[i]))
         self.cmb_place.log_name = "Beiträge öffnen in"
         place = self.item(page, "Dein Name in älteren Berichten", "So heißt du in Berichten, die aus Discord übernommen sind. Mehrere Namen sind möglich, sie gehen nirgends hinaus.")

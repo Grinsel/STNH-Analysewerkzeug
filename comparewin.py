@@ -26,6 +26,7 @@ import places
 import planlists
 import postlink
 import reposync
+import seenmark
 import sides
 import standpick
 import tables
@@ -243,6 +244,7 @@ class Window(tk.Toplevel):
             self.names |= reposync.names(r)
         self.ready_ = True
         self.start()
+        self.after(1500, lambda: self.winfo_exists() and seenmark.opened(self.app, self.no))
 
     def loaded(self):
         self.start()

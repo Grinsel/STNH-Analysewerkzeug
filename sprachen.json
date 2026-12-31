@@ -17434,5 +17434,41 @@
  "mit verworfenen Jahren": {
   "en": "with discarded years",
   "fi": "hylättyjen vuosien kanssa"
+ },
+ "Sollen andere sehen, dass du einen Bericht geöffnet hast?\n\nBei „Ja“ steht er im Berichte-Repo auf „Angesehen“, sobald du ihn öffnest, für alle zu sehen und mit deinem Namen bei GitHub. Das gilt nur für Berichte, die noch auf „Offen“ stehen und nicht von dir sind.\n\nDas Werkzeug fragt nur dieses eine Mal. Ändern geht unter ⚙ Einstellungen, „Meldungen“.": {
+  "en": "Should others see that you have opened a report?\n\nWith “Yes”, it is set to “Seen” in the report repo as soon as you open it, visible to everyone and with your name on GitHub. This only applies to reports that are still “Open” and not yours.\n\nThe tool asks only this once. You can change it under ⚙ Settings, “Messages”.",
+  "fi": "Saavatko muut nähdä, että olet avannut raportin?\n\nJos vastaat ”Kyllä”, sen tilaksi raporttirepossa tulee ”Nähty”, kun avaat sen, kaikkien nähtävissä ja GitHub-nimelläsi. Tämä koskee vain raportteja, jotka ovat vielä ”Avoin” eivätkä ole sinun.\n\nTyökalu kysyy vain tämän kerran. Voit muuttaa sen kohdassa ⚙ Asetukset, ”Viestit”."
+ },
+ "Angesehene Berichte": {
+  "en": "Reports you have seen",
+  "fi": "Nähdyt raportit"
+ },
+ "angesehen": {
+  "en": "seen",
+  "fi": "nähty"
+ },
+ "Bericht #{} als angesehen markiert.": {
+  "en": "Report #{} marked as seen.",
+  "fi": "Raportti #{} merkitty nähdyksi."
+ },
+ "Bericht #{} steht wieder auf „Offen“.": {
+  "en": "Report #{} is “Open” again.",
+  "fi": "Raportti #{} on taas ”Avoin”."
+ },
+ "Bericht #{} hat inzwischen einen anderen Status, der bleibt.": {
+  "en": "Report #{} has another status by now, which stays.",
+  "fi": "Raportilla #{} on jo toinen tila, ja se säilyy."
+ },
+ "Zeigen, dass du einen Bericht angesehen hast": {
+  "en": "Show that you have seen a report",
+  "fi": "Näytä, että olet nähnyt raportin"
+ },
+ "Öffnest du einen offenen Bericht, steht er im Berichte-Repo auf „Angesehen“, für alle zu sehen. Dafür musst du angemeldet sein und dort Rechte haben.": {
+  "en": "If you open an open report, it is set to “Seen” in the report repo, visible to everyone. For that you must be signed in and have rights there.",
+  "fi": "Kun avaat avoimen raportin, sen tilaksi raporttirepossa tulee ”Nähty”, kaikkien nähtävissä. Siihen sinun on oltava kirjautuneena ja sinulla on oltava siellä oikeudet."
+ },
+ "Stellt den Bericht im Berichte-Repo wieder auf „Offen“.": {
+  "en": "Sets the report in the report repo back to “Open”.",
+  "fi": "Palauttaa raportin tilaksi raporttirepossa ”Avoin”."
  }
 }

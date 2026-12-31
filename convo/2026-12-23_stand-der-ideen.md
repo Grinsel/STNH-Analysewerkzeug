@@ -398,6 +398,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G303 | Partien im Log erkennen: Rücksprünge, Abstecher, Lücken, neues Spiel | 1.305.0 |
 | G304 | Leistung aus dem game.log: Sekunden je Spieljahr, Vergleich zweier Partien | 1.305.0 |
 | G305 | Grinsels Log-Analyzer in „Partien“, dazu eigene Fälle und Meldungen auf der Zeitleiste | 1.306.0 |
+| G307 | „Angesehen“ setzt sich von selbst, wenn ein Entwickler einen Bericht öffnet | 1.307.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

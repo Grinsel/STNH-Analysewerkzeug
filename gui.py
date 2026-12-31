@@ -95,6 +95,7 @@ import pages
 import pasted as paste_box
 import places
 import playwin
+import postlink
 import proof
 import proposals
 import precheck
@@ -106,6 +107,7 @@ import role
 import rulelab
 import scanner
 import scriptedit
+import seenmark
 import settings
 import setupwin
 import spell
@@ -137,7 +139,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.306.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.307.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -4684,6 +4686,8 @@ class App(tk.Tk):
             f = Path(shutil.move(str(f), str(self.CASES / f.name)))
         self._load_case(f)
         self.main.select(self.page_rep)
+        if (c := self.known.read(f)) and c.report and not c.sent:      # aus dem Berichte-Repo geholt und jetzt wirklich geöffnet
+            self.after(400, lambda: seenmark.opened(self, postlink.number(c.report)))
         if back and self._merged_into:
             self.var_info.set(f"Fall aus dem Archiv zurückgeholt. Sein Inhalt steht auch in „{self._merged_into.get('title', '')}“.")
         elif back:

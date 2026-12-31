@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.307.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Für Entwickler: Öffnest du einen offenen Bericht, kann er im Berichte-Repo von selbst auf „Angesehen“ stehen. Beim ersten Mal fragt das Werkzeug, danach geht es still, mit „Rückgängig“ und einem Schalter in den Einstellungen.",
+   "👀 zeigt in „Meldungen“ und beim Abgleichen, was schon jemand aus dem Team angesehen hat."
+  ],
+  "en": [
+   "For developers: if you open an open report, it can be set to “Seen” in the report repo by itself. The first time the tool asks, after that it happens quietly, with “Undo” and a switch in the settings.",
+   "👀 shows in “Messages” and when comparing what someone from the team has already seen."
+  ],
+  "fi": [
+   "Kehittäjille: kun avaat avoimen raportin, sen tila raporttirepossa voi muuttua itsestään muotoon ”Nähty”. Ensimmäisellä kerralla työkalu kysyy, sen jälkeen se tapahtuu hiljaa, ja mukana on ”Kumoa” ja kytkin asetuksissa.",
+   "👀 näyttää kohdassa ”Viestit” ja vertailussa, minkä joku tiimistä on jo nähnyt."
+  ]
+ },
+ {
   "version": "1.306.0",
   "datum": "31.12.2026",
   "de": [
