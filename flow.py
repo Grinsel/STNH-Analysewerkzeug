@@ -328,9 +328,10 @@ class Scroll(Calm, ttk.Frame):
             self.canvas.yview_moveto(0)
 
     def _swings(self, now: tuple) -> bool:
-        """Ist der Inhalt schmal niedriger als breit, käme und ginge der Balken ohne Ende. Beim vierten Mal in einer Sekunde bleibt er."""
+        """Ist der Inhalt schmal niedriger als breit, käme und ginge der Balken ohne Ende. Beim vierten Mal in fünf Sekunden bleibt er. In einer Sekunde
+        schafft ein langsamer Rechner keine vier, dort flackerte das Fenster endlos."""
         t = time.monotonic()
-        self._hid = [(k, at) for k, at in self._hid if t - at < 1] + [(now, t)]
+        self._hid = [(k, at) for k, at in self._hid if t - at < 5] + [(now, t)]
         return sum(k == now for k, _ in self._hid) > 3
 
     def scrolls(self) -> bool:
