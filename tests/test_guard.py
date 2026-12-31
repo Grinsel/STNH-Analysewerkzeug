@@ -126,6 +126,7 @@ PLACES = {
     "caseflow.at": (GONE, "ersetzt den eigenen Fall durch seinen gesicherten Stand"),
     "caseflow.write": (GONE, "ersetzt den Fall, erst vollständig geschrieben"),
     "cases.write_fields": (GONE, "ersetzt den Fall, erst vollständig geschrieben"),
+    "practice.Room.close": (GONE, "nur der eigene Übungsordner im Zwischenspeicher von Windows, eben erst angelegt"),
     "crash._running": (GONE, "benennt die eigene Laufdatei kurz um und wieder zurück"),
     "crash.Run.leftovers": (GONE, "eigene Laufdateien in debug"),
     "crash.Run.stop": (GONE, "die eigene Laufdatei"),
