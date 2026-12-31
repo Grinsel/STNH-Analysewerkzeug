@@ -1,6 +1,7 @@
 """Beim Umbau zu 2.0 geht nichts verloren: Jedes Fenster und jeder Knopf von 1.315.0 steht in places.json mit seinem neuen Platz (G325). Start: python -m unittest discover tests"""
 import ast
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -38,7 +39,7 @@ class Kept(unittest.TestCase):
 
     def there(self, label: str) -> bool:
         new = MOVED.get(label, label)
-        return new.startswith(GONE) or new in self.texts or all(part in self.texts for part in new.split(" / ")) or any(new in t for t in self.texts)
+        return new.startswith(GONE) or new in self.texts or all(any(part in t for t in self.texts) for part in re.split(r" / |\{\}", new) if part.strip())      # „A / B“: je nach Lage das eine oder andere
 
     def test_every_button_is_still_there(self):
         self.assertEqual([(c, x) for c, d in PLACES.items() for x in d["items"] if not self.there(x)], [])

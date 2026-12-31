@@ -41,7 +41,7 @@ AREAS = (
     Area("check", "🔬 Mod prüfen", "Sucht Fehler in der ganzen Mod: im Log, in den Texten, in den Events.",
          (Item("log"), Item("loc", expert=True), Item("audit", expert=True), Item("midas", "🔬 MIDAS", "Die Großprüfung: Python und Claude gehen die ganze Mod nach festen Regeln durch.", expert=True, window=True))),
     Area("test", "🧪 Testen", "Was du im Spiel prüfen willst, und womit.",
-         (Item("plan", "✅ Testplan", "Deine Liste mit Punkten, die du im Spiel prüfen willst.", window=True), Item("plays", "🎮 Partien", "Deine gesicherten Partien: was wann gespielt wurde, und ab wann es langsamer wurde.", window=True),
+         (Item("plan", "✅ Testplan", "Deine Liste mit Punkten, die du im Spiel prüfen willst.", window=True), Item("plays", "🎮 Partien", "Deine gesicherten Partien: was wann gespielt wurde, und ab wann das Spiel langsamer wurde.", window=True),
           Item("test", expert=True), Item("text", expert=True))),
     Area("versions", "🔄 Versionen", "Was hat sich zwischen zwei Fassungen der Mod oder von Stellaris geändert?", (Item("news"), Item("vanilla", "🌌 Stellaris", "Vergleicht zwei Fassungen des Grundspiels.", expert=True, window=True))),
 )
