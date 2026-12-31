@@ -6,6 +6,16 @@ import tkinter as tk
 from lang import tr
 
 DELAY = 500                 # Millisekunden
+SIZE, STYLE = "tip_size", "tip_style"            # Einstellungen
+SIZES = {"small": "klein", "normal": "normal", "large": "groß", "off": "aus"}
+STYLES = {"strong": "kontrastreich", "window": "wie das Fenster"}
+POINTS = {"small": 9, "normal": 10, "large": 13}      # in Punkt: Sie wachsen mit der Größe der Oberfläche von selbst mit
+
+
+def dress(pal: dict, cfg: dict) -> tuple[str, str, int]:
+    """(Fläche, Schrift, Größe in Punkt), Größe 0 = keine Hinweise. „kontrastreich“ dreht die Farben des Fensters um."""
+    size = POINTS.get(cfg.get(SIZE, "normal"), 0 if cfg.get(SIZE) == "off" else POINTS["normal"])
+    return (pal["field"], pal["fg"], size) if cfg.get(STYLE) == "window" else (pal["fg"], pal["bg"], size)
 
 
 class Tip:
@@ -26,15 +36,17 @@ class Tip:
         w = self.widget
         import hints                                         # erst hier: hints braucht dieses Modul
         text = (w.told() if hasattr(w, "told") else "") or hints.text_for(w) or self.text      # aibutton.Button: Was fehlt, geht vor
-        if not text:
+        root = w.nametowidget(".")
+        p, scale = root.pal, getattr(root, "scale", 1)       # Farben des gewählten Designs
+        back, ink, size = dress(p, getattr(root, "cfg", {}))
+        if not text or not size:
             return
-        p = w.nametowidget(".").pal                          # Farben des gewählten Designs
         win = self.win = tk.Toplevel(w)
         win.withdraw()
         win.overrideredirect(True)
         win.configure(bg=p["border"])
-        tk.Label(win, text=tr(text), bg=p["field"], fg=p["fg"], font=("Segoe UI", 9), padx=8, pady=4, justify="left",
-                 wraplength=360).pack(padx=1, pady=1)
+        tk.Label(win, text=tr(text), bg=back, fg=ink, font=("Segoe UI", size), padx=round(12 * scale), pady=round(8 * scale), justify="left",
+                 wraplength=round(420 * scale)).pack(padx=1, pady=1)
         win.update_idletasks()
         left, y, top = self._place(w)
         x = min(left, w.winfo_screenwidth() - win.winfo_reqwidth() - 4)

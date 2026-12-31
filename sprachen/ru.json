@@ -4446,5 +4446,12 @@
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Отчёт № {} — дубликат. Какой номер у первого отчёта?",
  "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Что ты хочешь узнать об отчёте № {}? Вопрос появится под ним публично, лучше на английском.",
  "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "Случай ещё не отправлен. Статус появится только после этого.",
- "Klick: Status ändern": "Щелчок: изменить статус"
+ "Klick: Status ändern": "Щелчок: изменить статус",
+ "Hinweise beim Zeigen": "Подсказки при наведении",
+ "Der Kasten, der erscheint, wenn die Maus auf einem Knopf stehen bleibt.": "Рамка, которая появляется, когда мышь задерживается на кнопке.",
+ "normal": "обычные",
+ "kontrastreich": "контрастные",
+ "wie das Fenster": "как окно",
+ "Größe der Hinweise, oder „aus“.": "Размер подсказок или выключить их.",
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "«Контрастные» выделяет рамку на фоне окна."
 }

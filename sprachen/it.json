@@ -4446,5 +4446,12 @@
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "La segnalazione n. {} è un duplicato. Che numero ha la prima segnalazione?",
  "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Che cosa vuoi sapere sulla segnalazione n. {}? La domanda comparirà sotto in pubblico, meglio in inglese.",
  "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "Il caso non è ancora segnalato. Avrà uno stato solo dopo.",
- "Klick: Status ändern": "Clic: cambia stato"
+ "Klick: Status ändern": "Clic: cambia stato",
+ "Hinweise beim Zeigen": "Suggerimenti al passaggio",
+ "Der Kasten, der erscheint, wenn die Maus auf einem Knopf stehen bleibt.": "Il riquadro che appare quando il mouse resta su un pulsante.",
+ "normal": "normale",
+ "kontrastreich": "ad alto contrasto",
+ "wie das Fenster": "come la finestra",
+ "Größe der Hinweise, oder „aus“.": "Dimensione dei suggerimenti, oppure spenti.",
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "«Ad alto contrasto» stacca il riquadro dalla finestra."
 }

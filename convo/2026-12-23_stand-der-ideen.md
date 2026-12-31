@@ -407,6 +407,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G318 | „Mod: …“ nur noch auf dem Text anklickbar | 1.310.1 |
 | G319 | „angesehen“, „Rückfrage“ und „Duplikat“ als Status, überall dieselbe Auswahl, Nachfrage nur beim Abschließen | 1.311.0 |
 | G320 | Klick auf den Status in „Meldungen“ öffnet die Auswahl | 1.312.0 |
+| G321 | Hinweise beim Zeigen: umgekehrte Farben, größer, einstellbar | 1.313.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

@@ -17790,5 +17790,33 @@
  "Klick: Status ändern": {
   "en": "Click: change status",
   "fi": "Napsauta: muuta tila"
+ },
+ "Hinweise beim Zeigen": {
+  "en": "Hints on hover",
+  "fi": "Vihjeet osoitettaessa"
+ },
+ "Der Kasten, der erscheint, wenn die Maus auf einem Knopf stehen bleibt.": {
+  "en": "The box that appears when the mouse rests on a button.",
+  "fi": "Laatikko, joka ilmestyy, kun hiiri pysyy painikkeen päällä."
+ },
+ "normal": {
+  "en": "normal",
+  "fi": "tavallinen"
+ },
+ "kontrastreich": {
+  "en": "high contrast",
+  "fi": "suuri kontrasti"
+ },
+ "wie das Fenster": {
+  "en": "like the window",
+  "fi": "kuten ikkuna"
+ },
+ "Größe der Hinweise, oder „aus“.": {
+  "en": "Size of the hints, or “off”.",
+  "fi": "Vihjeiden koko tai ”pois”."
+ },
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": {
+  "en": "“High contrast” makes the box stand out from the window.",
+  "fi": "”Suuri kontrasti” erottaa laatikon ikkunasta."
  }
 }

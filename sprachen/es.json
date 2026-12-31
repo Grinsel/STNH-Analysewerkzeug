@@ -4446,5 +4446,12 @@
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "El informe n.º {} es un duplicado. ¿Qué número tiene el primer informe?",
  "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "¿Qué quieres saber sobre el informe n.º {}? La pregunta aparecerá debajo en público, mejor en inglés.",
  "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "El caso aún no se ha informado. Solo después tendrá un estado.",
- "Klick: Status ändern": "Clic: cambiar estado"
+ "Klick: Status ändern": "Clic: cambiar estado",
+ "Hinweise beim Zeigen": "Consejos al señalar",
+ "Der Kasten, der erscheint, wenn die Maus auf einem Knopf stehen bleibt.": "El recuadro que aparece cuando el ratón se queda sobre un botón.",
+ "normal": "normal",
+ "kontrastreich": "con contraste",
+ "wie das Fenster": "como la ventana",
+ "Größe der Hinweise, oder „aus“.": "Tamaño de los consejos, o apagados.",
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "«Con contraste» separa el recuadro de la ventana."
 }

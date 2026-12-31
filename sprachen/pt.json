@@ -4446,5 +4446,12 @@
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "O relatório nº {} é um duplicado. Qual é o número do primeiro relatório?",
  "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "O que você quer saber sobre o relatório nº {}? A pergunta aparece abaixo em público, de preferência em inglês.",
  "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "O caso ainda não foi relatado. Só depois ele ganha um status.",
- "Klick: Status ändern": "Clique: mudar status"
+ "Klick: Status ändern": "Clique: mudar status",
+ "Hinweise beim Zeigen": "Dicas ao apontar",
+ "Der Kasten, der erscheint, wenn die Maus auf einem Knopf stehen bleibt.": "A caixa que aparece quando o mouse fica parado em um botão.",
+ "normal": "normal",
+ "kontrastreich": "com contraste",
+ "wie das Fenster": "como a janela",
+ "Größe der Hinweise, oder „aus“.": "Tamanho das dicas, ou desligadas.",
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "“Com contraste” destaca a caixa da janela."
 }

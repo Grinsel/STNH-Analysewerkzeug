@@ -4446,5 +4446,12 @@
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Mae adroddiad rhif {} yn ddyblygiad. Beth yw rhif yr adroddiad cyntaf?",
  "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Beth hoffet ti ei wybod am adroddiad rhif {}? Bydd y cwestiwn yn gyhoeddus oddi tano, yn Saesneg os oes modd.",
  "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "Dydy’r achos ddim wedi’i adrodd eto. Dim ond wedyn y caiff statws.",
- "Klick: Status ändern": "Clic: newid statws"
+ "Klick: Status ändern": "Clic: newid statws",
+ "Hinweise beim Zeigen": "Awgrymiadau wrth bwyntio",
+ "Der Kasten, der erscheint, wenn die Maus auf einem Knopf stehen bleibt.": "Y blwch sy’n ymddangos pan fydd y llygoden yn aros ar fotwm.",
+ "normal": "arferol",
+ "kontrastreich": "cyferbyniad uchel",
+ "wie das Fenster": "fel y ffenestr",
+ "Größe der Hinweise, oder „aus“.": "Maint yr awgrymiadau, neu eu diffodd.",
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "Mae “cyferbyniad uchel” yn gwneud i’r blwch sefyll allan."
 }

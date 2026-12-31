@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.313.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Hinweise beim Zeigen heben sich vom Fenster ab: umgekehrte Farben, größere Schrift, mehr Rand. Größe und Farbe wählst du unter Einstellungen, „Allgemein“, auch „aus“."
+  ],
+  "en": [
+   "Hints on hover stand out from the window: reversed colours, larger text, more margin. You choose size and colour under Settings, “General”, including “off”."
+  ],
+  "fi": [
+   "Vihjeet erottuvat ikkunasta: käänteiset värit, suurempi teksti, enemmän reunaa. Koon ja värin valitset kohdassa Asetukset, ”Yleiset”, myös ”pois”."
+  ]
+ },
+ {
   "version": "1.312.0",
   "datum": "31.12.2026",
   "de": [
