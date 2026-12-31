@@ -59,6 +59,14 @@ class Keep(Case):
         self.assertEqual(sorted(p.name for p in self.logs.iterdir()), ["error.log", "game.log"])      # dort entsteht nichts
         self.assertFalse((self.store.folder / "verzeichnis.sperre").exists())
 
+    def test_both_logs_of_an_evening_stay_together(self):
+        end = DAY + 23 * 3600
+        self.save("borg_123", end - 100)
+        self.put(self.logs / "game.log", log("18:00:00", "23:00:00", "2200.1.1"), end)
+        self.put(self.logs / "error.log", "[18:00:09][a.cpp:1]: broken\n", end - 4 * 3600)      # danach kam keine Meldung mehr
+        self.store.keep(self.logs, self.saves)
+        self.assertEqual({(s.game, s.kind) for s in self.store.sessions()}, {("borg_123", "game"), ("borg_123", "error")})
+
     def test_over_midnight(self):
         r = gl.Read.of(log("23:30:00", "01:10:00", "2200.1.1").encode(), DAY + 70 * 60)
         self.assertEqual(time.strftime("%d %H:%M", time.localtime(r.start)), "29 23:30")
