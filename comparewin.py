@@ -207,7 +207,7 @@ class Window(tk.Toplevel):
         self.wide, gap = wide, int(8 * self.app.scale)
         for n in range(3):
             self.mid.columnconfigure(n, weight=0, uniform="")
-            self.mid.rowconfigure(n, weight=0)
+            self.mid.rowconfigure(n, weight=0, uniform="")
         if wide:
             for n, (w, share) in enumerate(((self.left, 2), (self.old, 3), (self.new, 3))):
                 w.grid(row=0, column=n, sticky="nsew", padx=(gap if n else 0, 0), pady=0)
@@ -216,7 +216,7 @@ class Window(tk.Toplevel):
         else:
             for n, w in enumerate((self.left, self.old, self.new)):
                 w.grid(row=n, column=0, sticky="nsew", padx=0, pady=(gap if n else 0, 0))
-                self.mid.rowconfigure(n, weight=1)
+                self.mid.rowconfigure(n, weight=3 if n else 2, uniform="y")      # sonst bliebe im niedrigen Fenster für die Texte nichts übrig
             self.mid.columnconfigure(0, weight=1)
 
     # ---------- Laden ----------
