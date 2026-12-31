@@ -75,7 +75,7 @@ class InTheTool(AppCase):
                 if cell and cell[0] >= 0:
                     self.assertTrue(status and pics, why)
                     self.assertTrue(cell[0] <= status[1] + left <= cell[0] + cell[2], why)
-                    self.assertTrue(tree.set(row, "status").startswith(status[0].rstrip("…")), why)      # immer auch ein Wort
+                    self.assertTrue(tree.set(row, "status").startswith(status[0].rstrip("… ▾")), why)      # immer auch ein Wort
             else:
                 self.assertFalse(pics, why)
 
