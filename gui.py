@@ -851,6 +851,7 @@ class App(tk.Tk):
         self.cases_page.show_level()
         self._show_edition()
         self.btn_role.configure(text=self._role_text())
+        self.start_page.fill()                               # in „Experte“ gibt es mehr Karten
         self.report_page.preview()
         if self.expert and not getattr(self, "_engines_asked", False):      # sonst wird Ollama weder gesucht noch gestartet
             self._engines_asked = True
