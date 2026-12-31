@@ -4979,10 +4979,6 @@
   "en": "Debug log",
   "fi": "Virheenjäljitysloki"
  },
- "⚠ Debug-Verlauf": {
-  "en": "⚠ Debug log",
-  "fi": "⚠ Virheenjäljitysloki"
- },
  "Zeigen:": {
   "en": "Show:",
   "fi": "Näytä:"
@@ -10623,10 +10619,6 @@
   "en": "The tool did not close normally last time.\n\nLook at the report and pass it on? Nothing is sent by itself.",
   "fi": "Työkalu ei sulkeutunut viimeksi normaalisti.\n\nKatsotaanko raportti ja annetaanko se eteenpäin? Mitään ei lähetetä itsestään."
  },
- "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": {
-  "en": "The tool did not respond for {} seconds. You can report this at the bottom right in the debug log.",
-  "fi": "Työkalu ei vastannut {} sekuntiin. Voit ilmoittaa siitä oikeassa alakulmassa debug-lokissa."
- },
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": {
   "en": "The tool had to be closed: {}\n\nA report to pass on is here, without your name:\n{}",
   "fi": "Työkalu oli suljettava: {}\n\nEteenpäin annettava raportti on täällä, ilman nimeäsi:\n{}"
@@ -15559,10 +15551,6 @@
   "en": "Show this text in its own window, for example on the second monitor.",
   "fi": "Näytä tämä teksti omassa ikkunassa, esimerkiksi toisella näytöllä."
  },
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": {
-  "en": "What is happening in the background, and the way to report a problem with the tool.",
-  "fi": "Mitä taustalla tapahtuu, ja tapa ilmoittaa työkalun ongelmasta."
- },
  "Bild davor.": {
   "en": "Previous image.",
   "fi": "Edellinen kuva."
@@ -18230,5 +18218,17 @@
  "Anpassen …": {
   "en": "Adjust …",
   "fi": "Muokkaa …"
+ },
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts kannst du das melden.": {
+  "en": "The tool did not respond for {} seconds. You can report this at the bottom right.",
+  "fi": "Työkalu ei vastannut {} sekuntiin. Voit ilmoittaa siitä oikeassa alakulmassa."
+ },
+ "⚠ Problem melden": {
+  "en": "⚠ Report a problem",
+  "fi": "⚠ Ilmoita ongelmasta"
+ },
+ "fehler hintergrund ablauf": {
+  "en": "error background trace",
+  "fi": "virhe tausta kulku"
  }
 }

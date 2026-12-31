@@ -1244,7 +1244,6 @@
  "Schließen behält den Text.": "При закрытии текст сохраняется.",
  "Auftrag an die KI": "Задание для ИИ",
  "Debug-Verlauf": "Журнал отладки",
- "⚠ Debug-Verlauf": "⚠ Журнал отладки",
  "Zeigen:": "Показать:",
  "Bedienung": "Клики и клавиши",
  "Fenster und Rückfragen": "Окна и вопросы",
@@ -2655,7 +2654,6 @@
  "Für Fehler im Werkzeug selbst, nicht in der Mod": "Для ошибок в самой программе, а не в моде",
  "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.": "Составляет отчёт. Само ничего не отправляется.",
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": "В прошлый раз программа завершилась с ошибкой.\n\nПосмотреть отчёт и передать его дальше? Само ничего не отправляется.",
- "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": "Программа не отвечала {} секунд. Сообщить об этом можно справа внизу в журнале отладки.",
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": "Программу пришлось закрыть: {}\n\nОтчёт для передачи лежит здесь, без твоего имени:\n{}",
  "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": "Папка тестового мода указывает на сам мод:\n{}\n\nКаждое исправление записывалось бы там прямо в мод. Убери эту связь.",
  "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.": "Что-то не так с самой программой? Само ничего не отправляется.",
@@ -3776,7 +3774,6 @@
  "Bild entfernen.": "Убрать изображение.",
  "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur.": "С твоим собственным ключом. Сам смотрит мод и базовую игру, только читает.",
  "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.": "Показать этот текст в отдельном окне, например на втором мониторе.",
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": "Что происходит в фоне и как сообщить о проблеме с программой.",
  "Bild davor.": "Предыдущее изображение.",
  "Für Fehler im Werkzeug selbst, nicht in der Mod.": "Для ошибок в самой программе, а не в моде.",
  "Hier liegt ein Protokoll je Programmlauf.": "Здесь лежит по одному журналу на каждый запуск программы.",
@@ -4556,5 +4553,8 @@
  "1 Fall": "1 случай",
  "  🏠 Start  ": "  🏠 Главная  ",
  "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um.": "Это есть начиная со ступени «Продвинутый». Ступень меняется справа вверху.",
- "Anpassen …": "Настроить …"
+ "Anpassen …": "Настроить …",
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts kannst du das melden.": "Программа не отвечала {} секунд. Сообщить об этом можно справа внизу.",
+ "⚠ Problem melden": "⚠ Сообщить о проблеме",
+ "fehler hintergrund ablauf": "ошибка фон журнал"
 }

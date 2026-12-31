@@ -116,12 +116,12 @@ class Windows(AppCase):
 
     def test_a_failure_makes_the_button_stand_out(self):
         app = self.app
-        self.assertEqual(str(app.btn_trace.cget("style")), "Small.TButton")
+        self.assertEqual(str(app.btn_trouble.cget("style")), "Small.TButton")
         try:
             raise ValueError("kaputt")
         except ValueError as exc:
             app.report_callback_exception(type(exc), exc, exc.__traceback__)
-        self.assertEqual(str(app.btn_trace.cget("style")), "SmallBad.TButton")
+        self.assertEqual(str(app.btn_trouble.cget("style")), "SmallBad.TButton")
         win = logwin.show(app, "trace")
         self.assertEqual(str(win.btn_crash.cget("style")), "Accent.TButton")
         before = {w for w in app.winfo_children() if isinstance(w, tk.Toplevel)}
@@ -155,12 +155,12 @@ class Windows(AppCase):
         win.cmb.current(0)
         win.refill()
         self.assertIn("KNOPFTEXT", text(win))
-        app.btn_trace.invoke()                               # der rote Knopf führt gleich dorthin
+        logwin.trace(app)                                    # nach einem Fehler gleich dorthin
         self.assertEqual((win.cmb.current(), "KNOPFTEXT" in text(win)), (list(logwin.KINDS).index("Fehler"), False))
 
     def test_the_button_without_a_failure(self):
         app = self.app
-        app.btn_trace.invoke()
+        logwin.trace(app)
         self.assertEqual(app.log_windows["trace"].cmb.current(), 0)
 
 

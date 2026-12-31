@@ -1244,7 +1244,6 @@
  "Schließen behält den Text.": "Fechar mantém o texto.",
  "Auftrag an die KI": "Tarefa para a IA",
  "Debug-Verlauf": "Log de depuração",
- "⚠ Debug-Verlauf": "⚠ Log de depuração",
  "Zeigen:": "Mostrar:",
  "Bedienung": "Cliques e teclas",
  "Fenster und Rückfragen": "Janelas e perguntas",
@@ -2655,7 +2654,6 @@
  "Für Fehler im Werkzeug selbst, nicht in der Mod": "Para erros na própria ferramenta, não no mod",
  "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.": "Monta um relatório. Nada é enviado sozinho.",
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": "A ferramenta não foi fechada normalmente da última vez.\n\nVer o relatório e repassá-lo? Nada é enviado sozinho.",
- "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": "A ferramenta ficou sem responder por {} segundos. Você pode informar isso no log de depuração, no canto inferior direito.",
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": "A ferramenta precisou ser fechada: {}\n\nHá um relatório para repassar aqui, sem seu nome:\n{}",
  "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": "A pasta do mod de teste aponta para o próprio mod:\n{}\n\nCada correção gravaria dentro do mod. Remova o link.",
  "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.": "Há algo errado com a própria ferramenta? Nada é enviado sozinho.",
@@ -3776,7 +3774,6 @@
  "Bild entfernen.": "Remover imagem.",
  "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur.": "Com sua própria chave. Olha o mod e o jogo base por conta própria, só lê.",
  "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.": "Mostrar este texto em uma janela própria, por exemplo no segundo monitor.",
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": "O que acontece em segundo plano e o caminho para informar um problema com a ferramenta.",
  "Bild davor.": "Imagem anterior.",
  "Für Fehler im Werkzeug selbst, nicht in der Mod.": "Para erros na própria ferramenta, não no mod.",
  "Hier liegt ein Protokoll je Programmlauf.": "Aqui fica um log por execução do programa.",
@@ -4556,5 +4553,8 @@
  "1 Fall": "1 caso",
  "  🏠 Start  ": "  🏠 Início  ",
  "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um.": "Isso existe a partir do nível “Avançado”. O nível é mudado no canto superior direito.",
- "Anpassen …": "Ajustar …"
+ "Anpassen …": "Ajustar …",
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts kannst du das melden.": "A ferramenta ficou sem responder por {} segundos. Você pode informar isso no canto inferior direito.",
+ "⚠ Problem melden": "⚠ Informar problema",
+ "fehler hintergrund ablauf": "erro segundo plano registro"
 }

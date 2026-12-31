@@ -1244,7 +1244,6 @@
  "Schließen behält den Text.": "Zamknięcie zachowuje tekst.",
  "Auftrag an die KI": "Zadanie dla AI",
  "Debug-Verlauf": "Dziennik debugowania",
- "⚠ Debug-Verlauf": "⚠ Dziennik debugowania",
  "Zeigen:": "Pokaż:",
  "Bedienung": "Kliknięcia i klawisze",
  "Fenster und Rückfragen": "Okna i pytania",
@@ -2655,7 +2654,6 @@
  "Für Fehler im Werkzeug selbst, nicht in der Mod": "Na błędy samego narzędzia, nie moda",
  "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.": "Składa zgłoszenie. Nic nie wysyła się samo.",
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": "Ostatnio narzędzie nie zostało zamknięte normalnie.\n\nPrzejrzeć raport i przekazać go dalej? Nic nie wysyła się samo.",
- "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": "Narzędzie nie odpowiadało przez {} s. Możesz to zgłosić u dołu po prawej w dzienniku debugowania.",
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": "Trzeba było zamknąć narzędzie: {}\n\nRaport do przekazania dalej jest tutaj, bez twojej nazwy:\n{}",
  "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": "Folder moda testowego wskazuje na samego moda:\n{}\n\nKażda poprawka pisałaby tam w modzie. Usuń to dowiązanie.",
  "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.": "Coś nie gra z samym narzędziem? Nic nie jest wysyłane samo.",
@@ -3776,7 +3774,6 @@
  "Bild entfernen.": "Usuń obraz.",
  "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur.": "Z twoim kluczem. Sam zagląda do moda i gry podstawowej, tylko czyta.",
  "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.": "Pokaż ten tekst w osobnym oknie, np. na drugim monitorze.",
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": "Co dzieje się w tle i jak zgłosić problem z narzędziem.",
  "Bild davor.": "Poprzedni obraz.",
  "Für Fehler im Werkzeug selbst, nicht in der Mod.": "Na błędy samego narzędzia, nie moda.",
  "Hier liegt ein Protokoll je Programmlauf.": "Tu trzymany jest jeden log na każde uruchomienie programu.",
@@ -4556,5 +4553,8 @@
  "1 Fall": "1 przypadek",
  "  🏠 Start  ": "  🏠 Start  ",
  "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um.": "To jest od poziomu „Zaawansowany”. Poziom zmienisz w prawym górnym rogu.",
- "Anpassen …": "Dostosuj …"
+ "Anpassen …": "Dostosuj …",
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts kannst du das melden.": "Narzędzie nie odpowiadało przez {} s. Możesz to zgłosić u dołu po prawej.",
+ "⚠ Problem melden": "⚠ Zgłoś problem",
+ "fehler hintergrund ablauf": "błąd tło przebieg"
 }

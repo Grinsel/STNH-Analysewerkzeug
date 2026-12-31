@@ -1244,7 +1244,6 @@
  "Schließen behält den Text.": "Chiudendo il testo resta.",
  "Auftrag an die KI": "Compito per l’IA",
  "Debug-Verlauf": "Log di debug",
- "⚠ Debug-Verlauf": "⚠ Log di debug",
  "Zeigen:": "Mostrare:",
  "Bedienung": "Clic e tasti",
  "Fenster und Rückfragen": "Finestre e conferme",
@@ -2655,7 +2654,6 @@
  "Für Fehler im Werkzeug selbst, nicht in der Mod": "Per errori dello strumento stesso, non della mod",
  "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.": "Compone una segnalazione. Nulla viene inviato da sé.",
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": "L’ultima volta lo strumento non si è chiuso normalmente.\n\nGuardare il rapporto e passarlo? Nulla viene inviato da sé.",
- "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": "Lo strumento non ha risposto per {} secondi. Puoi segnalarlo in basso a destra nel log di debug.",
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": "Lo strumento ha dovuto chiudersi: {}\n\nQui c’è un rapporto da passare, senza il tuo nome:\n{}",
  "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": "La cartella della mod di test punta alla mod stessa:\n{}\n\nOgni correzione scriverebbe lì nella mod. Rimuovi il collegamento.",
  "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.": "C’è qualcosa che non va nello strumento stesso? Nulla viene inviato da sé.",
@@ -3776,7 +3774,6 @@
  "Bild entfernen.": "Rimuovere immagine.",
  "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur.": "Con la tua chiave. Guarda da sé nella mod e nel gioco base, legge soltanto.",
  "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.": "Mostrare questo testo in una finestra propria, per esempio sul secondo monitor.",
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": "Cosa succede in background e il modo per segnalare un problema dello strumento.",
  "Bild davor.": "Immagine precedente.",
  "Für Fehler im Werkzeug selbst, nicht in der Mod.": "Per errori dello strumento stesso, non della mod.",
  "Hier liegt ein Protokoll je Programmlauf.": "Qui c’è un log per ogni esecuzione del programma.",
@@ -4556,5 +4553,8 @@
  "1 Fall": "1 caso",
  "  🏠 Start  ": "  🏠 Inizio  ",
  "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um.": "C’è a partire dal livello «Avanzato». Il livello si cambia in alto a destra.",
- "Anpassen …": "Adatta …"
+ "Anpassen …": "Adatta …",
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts kannst du das melden.": "Lo strumento non ha risposto per {} secondi. Puoi segnalarlo in basso a destra.",
+ "⚠ Problem melden": "⚠ Segnalare problema",
+ "fehler hintergrund ablauf": "errore sfondo registro"
 }

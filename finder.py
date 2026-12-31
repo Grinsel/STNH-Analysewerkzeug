@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 import areas
+import logwin
 import settings
 import tabstrip
 from lang import tr
@@ -60,6 +61,7 @@ def spots(app) -> list[Spot]:
             Spot("bench", "📊 Benchmarks", "Einstellungen", app.show_bench, "lokale ki vergleichen modell", True),
             Spot("guide", "❓ Anleitung", "", app.show_guide, "hilfe"),
             Spot("log_", "Protokoll", "", app.show_log, "meldungen verlauf"),
+            Spot("trace", "Debug-Verlauf", "", lambda: logwin.trace(app), "fehler hintergrund ablauf"),
             Spot("trouble", "🛠 Problem melden", "", app.show_trouble, "fehler im werkzeug absturz")]
     return out
 

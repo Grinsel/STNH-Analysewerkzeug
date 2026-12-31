@@ -144,7 +144,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.319.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.319.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1207,18 +1207,16 @@ class App(tk.Tk):
         self._proc = None        # laufender Claude- oder Codex-Prozess
         self._pictures: list = []                             # Bilder, die Codex mit der nächsten Anfrage bekommt
 
-        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
+        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Der Debug-Verlauf öffnet sich aus „Problem melden“ oder über die Suche oben.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         logf.pack(side="bottom", fill="x")
         self.log_windows: dict[str, logwin.Window] = {}
         self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
-        self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.trace(self)),
-                             "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.")
-        self.btn_trace.pack(side="right")
         self.btn_version = tip(ttk.Button(logf, text=VERSION, style="Small.TButton", command=lambda: newversion.show(self) if self.newer else self.show_versions()), "Was ist neu?")
         self.btn_version.pack(side="right", padx=(6, 0))
-        tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
-            "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
+        self.btn_trouble = tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
+                               "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.")
+        self.btn_trouble.pack(side="right", padx=(6, 0))
         tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=self.show_log),
             "Alle Meldungen seit dem Start.").pack(side="right", padx=6)
         self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
@@ -2179,7 +2177,7 @@ class App(tk.Tk):
         """Lebenszeichen geben, damit Hänger auffallen, und nach einem Absturz den Bericht anbieten."""
         def slow(secs: float):
             self.q.put(("callback", self.show_failure))
-            self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden."))
+            self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Unten rechts kannst du das melden."))
         run.on_hang, run.note = slow, self.activity.note
         run.asking = lambda: activity.asking
         run.recent = lambda: trouble.steps(self.activity.since(0)[0], 5)      # ohne Titel und Texte
@@ -4744,7 +4742,7 @@ class App(tk.Tk):
     def show_failure(self):
         """Nach einem Fehler im Werkzeug fällt der Knopf unten rechts auf, dort lässt sich das Problem melden."""
         self.tool_failed = True
-        self.btn_trace.configure(text="⚠ Debug-Verlauf", style="SmallBad.TButton")
+        self.btn_trouble.configure(text="⚠ Problem melden", style="SmallBad.TButton")
 
     def report_callback_exception(self, exc, val, tb):
         self.activity.note("FEHLER", f"{exc.__name__}: {val}  (Einzelheiten in debug/fehler.log)")

@@ -1244,7 +1244,6 @@
  "Schließen behält den Text.": "Fermer conserve le texte.",
  "Auftrag an die KI": "Tâche pour l’IA",
  "Debug-Verlauf": "Journal de débogage",
- "⚠ Debug-Verlauf": "⚠ Journal de débogage",
  "Zeigen:": "Afficher :",
  "Bedienung": "Clics et touches",
  "Fenster und Rückfragen": "Fenêtres et questions",
@@ -2655,7 +2654,6 @@
  "Für Fehler im Werkzeug selbst, nicht in der Mod": "Pour les erreurs de l’outil lui-même, pas du mod",
  "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.": "Compose un rapport. Rien n’est envoyé tout seul.",
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": "L’outil ne s’est pas fermé normalement la dernière fois.\n\nConsulter le rapport et le transmettre ? Rien n’est envoyé tout seul.",
- "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": "L’outil n’a pas répondu pendant {} secondes. Tu peux le signaler en bas à droite dans le journal de débogage.",
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": "L’outil a dû être fermé : {}\n\nUn rapport à transmettre est ici, sans ton nom :\n{}",
  "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": "Le dossier du mod de test pointe vers le mod lui-même :\n{}\n\nChaque correction écrirait dans le mod à cet endroit. Supprime le lien.",
  "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.": "Un problème avec l’outil lui-même ? Rien n’est envoyé tout seul.",
@@ -3776,7 +3774,6 @@
  "Bild entfernen.": "Retirer l’image.",
  "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur.": "Avec ta propre clé. Consulte elle-même le mod et le jeu de base, en lecture seule.",
  "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.": "Afficher ce texte dans sa propre fenêtre, par exemple sur le second écran.",
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": "Ce qui se passe en arrière-plan, et le moyen de signaler un problème avec l’outil.",
  "Bild davor.": "Image précédente.",
  "Für Fehler im Werkzeug selbst, nicht in der Mod.": "Pour les erreurs de l’outil lui-même, pas du mod.",
  "Hier liegt ein Protokoll je Programmlauf.": "Un journal par lancement du programme est conservé ici.",
@@ -4556,5 +4553,8 @@
  "1 Fall": "1 cas",
  "  🏠 Start  ": "  🏠 Accueil  ",
  "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um.": "Disponible à partir du niveau « Avancé ». Le niveau se change en haut à droite.",
- "Anpassen …": "Adapter …"
+ "Anpassen …": "Adapter …",
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts kannst du das melden.": "L’outil n’a pas répondu pendant {} secondes. Tu peux le signaler en bas à droite.",
+ "⚠ Problem melden": "⚠ Signaler un problème",
+ "fehler hintergrund ablauf": "erreur arrière-plan journal"
 }

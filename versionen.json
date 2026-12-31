@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.319.2",
+  "datum": "31.12.2026",
+  "de": [
+   "Der „Debug-Verlauf“ steht jetzt in „🛠 Problem melden“, unten ist ein Knopf weniger. Nach einem Fehler im Werkzeug fällt „⚠ Problem melden“ auf. Die Suche oben findet ihn auch."
+  ],
+  "en": [
+   "The “Debug log” is now inside “🛠 Report a problem”, so there is one button less at the bottom. After an error in the tool, “⚠ Report a problem” stands out. The search at the top finds it as well."
+  ],
+  "fi": [
+   "”Virheenjäljitysloki” on nyt kohdassa ”🛠 Ilmoita ongelmasta”, joten alhaalla on yksi painike vähemmän. Työkalun virheen jälkeen ”⚠ Ilmoita ongelmasta” erottuu. Myös yläreunan haku löytää sen."
+  ]
+ },
+ {
   "version": "1.319.1",
   "datum": "31.12.2026",
   "de": [

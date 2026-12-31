@@ -1244,7 +1244,6 @@
  "Schließen behält den Text.": "Mae cau yn cadw'r testun.",
  "Auftrag an die KI": "Tasg i'r AI",
  "Debug-Verlauf": "Log dadfygio",
- "⚠ Debug-Verlauf": "⚠ Log dadfygio",
  "Zeigen:": "Dangos:",
  "Bedienung": "Cliciau a bysellau",
  "Fenster und Rückfragen": "Ffenestri a chwestiynau",
@@ -2655,7 +2654,6 @@
  "Für Fehler im Werkzeug selbst, nicht in der Mod": "Ar gyfer gwallau yn yr offeryn ei hun, nid yn y mod",
  "Stellt einen Bericht zusammen. Verschickt wird nichts von selbst.": "Yn llunio adroddiad. Ni anfonir dim ohono'i hun.",
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": "Ni chaeodd yr offeryn yn normal y tro diwethaf.\n\nEdrych ar yr adroddiad a'i basio ymlaen? Ni anfonir dim ohono'i hun.",
- "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": "Nid ymatebodd yr offeryn am {} eiliad. Gelli adrodd hyn ar y dde isaf yn y log dadfygio.",
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": "Bu'n rhaid cau'r offeryn: {}\n\nMae adroddiad i'w basio ymlaen yma, heb dy enw:\n{}",
  "Der Ordner der Testmod zeigt auf die Mod selbst:\n{}\n\nJede Korrektur würde dort in die Mod schreiben. Bitte die Verknüpfung entfernen.": "Mae ffolder y mod prawf yn pwyntio at y mod ei hun:\n{}\n\nByddai pob cywiriad yn ysgrifennu i'r mod yno. Tynna'r ddolen.",
  "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.": "Oes rhywbeth o'i le ar yr offeryn ei hun? Ni anfonir dim ohono'i hun.",
@@ -3776,7 +3774,6 @@
  "Bild entfernen.": "Tynnu delwedd.",
  "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur.": "Gyda dy allwedd dy hun. Mae'n edrych yn y mod a'r gêm sylfaenol ei hun, dim ond darllen.",
  "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.": "Dangos y testun hwn yn ei ffenestr ei hun, er enghraifft ar yr ail fonitor.",
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": "Beth sy'n digwydd yn y cefndir, a'r ffordd i adrodd am broblem gyda'r offeryn.",
  "Bild davor.": "Delwedd flaenorol.",
  "Für Fehler im Werkzeug selbst, nicht in der Mod.": "Ar gyfer gwallau yn yr offeryn ei hun, nid yn y mod.",
  "Hier liegt ein Protokoll je Programmlauf.": "Cedwir un log yma ar gyfer pob rhediad o'r rhaglen.",
@@ -4556,5 +4553,8 @@
  "1 Fall": "1 achos",
  "  🏠 Start  ": "  🏠 Cychwyn  ",
  "Das gibt es ab der Stufe „Fortgeschritten“. Die Stufe stellst du oben rechts um.": "Mae hyn ar gael o’r lefel “Uwch” ymlaen. Rwyt yn newid y lefel ar y dde uchaf.",
- "Anpassen …": "Addasu …"
+ "Anpassen …": "Addasu …",
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts kannst du das melden.": "Nid ymatebodd yr offeryn am {} eiliad. Gelli adrodd hyn ar y dde isaf.",
+ "⚠ Problem melden": "⚠ Adrodd am broblem",
+ "fehler hintergrund ablauf": "gwall cefndir olrhain"
 }
