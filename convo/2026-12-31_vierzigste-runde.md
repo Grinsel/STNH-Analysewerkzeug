@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Schritt 2 fertig (G334, G335, G327, G328, bis 1.321.0), Bilder sind da. Weiter mit G331 und G333. **G332 wartet auf Spocks Blick auf Schritt 2.**
+Status: Schritt 2 (G334, G335, G327, G328) sowie G331 und G333 fertig, bis 1.323.0. Bilder sind da. **Es fehlt nur noch G332, das wartet auf Spocks Blick auf Schritt 2.**
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -384,6 +384,25 @@ Kein Status ging wirklich ins Berichte-Repo, die Tests benutzen ein nachgestellt
 1. Findest du dich im Fall mit der Leiste links zurecht? Fehlt dort etwas?
 2. Soll es Labels für die Schwere geben?
 
-Ich mache mit G331 und G333 weiter. G332 beginnt erst, wenn du Schritt 2 gesehen hast.
+3. Sollen „Abbrechen“ und „Anhalten“ weinrot bleiben? Siehe G331.
+
+### G331: Eine Farbregel für alles (1.322.0)
+
+- Die Regel steht in `look.py`, in der Anleitung (Abschnitt 15, in allen Sprachen) und als Test: `tests/test_colour_rule.py` kennt jede rote Stelle mit ihrem Grund. Eine neue lässt ihn rot werden.
+- **Überschriften** sind nicht mehr blau, denn man kann sie nicht anklicken. Das ist die auffälligste Änderung.
+- **Trefferliste:** „Text“ war blau und „Event“ orange, ohne dass es etwas bedeutete. Die Art steht als Wort daneben. Rot bleiben nur Zeilen aus dem `error.log`.
+- **Ampel im Bericht:** „Noch nicht melden“ ist orange statt rot, denn da ist etwas zu tun und nichts kaputt. „Kann raus, besser wäre mehr“ ist grau.
+- „nicht verbunden“ bei einer KI und fehlende Ordner in den Einstellungen sind orange statt rot.
+- **Nicht geändert:** „Abbrechen“, „Anhalten“, „Verwerfen“ und „Löschen“ sind weiter weinrot, so hat Spock es in Runde 33 entschieden. Streng nach der neuen Regel wäre „Abbrechen“ in einem Fenster, in dem nichts verloren geht, neutral. Bitte sag, was gelten soll.
+
+### G333: MCP-Zugang erweitert (1.323.0)
+
+- `search_reports` versteht englische und deutsche Status, dazu `unsolved` für alles, woran noch gearbeitet werden muss. Neu ist `area`, zum Beispiel `Event`.
+- `whats_waiting`: Rückfragen, Nachtests und Entwürfe, dieselbe Quelle wie auf der Startseite.
+- `midas_findings`: Regel, Schlüssel und Stelle, sichere zuerst. Verdachte sind als solche gekennzeichnet, Widerlegtes fehlt. Nur Beta und öffentliche Fassung.
+- Weiter nur lesen, `PUBLIC` ist unverändert. Die Bereiche kennt der Zugang erst, nachdem einmal mit dieser Version abgeglichen wurde, bis dahin sagt er das.
+- Geprüft mit nachgestellten Daten, noch nicht mit einem echten Claude Code. „Welche offenen Berichte gibt es zu Events?“ ist ein Test.
+
+G332 beginnt, sobald du Schritt 2 gesehen hast.
 
 Nächste freie Nummer: G336.
