@@ -1077,7 +1077,7 @@ class App(tk.Tk):
     def _header_line(self) -> str:
         """Fassung, Mod- und Spielversion und die eigene Rolle für die Kopfzeile. Nur hier im Fenster, in Berichte kommt die Rolle nicht."""
         mod, game = pages.rp.mod_hash(read_beta_version(Path(self.cfg["mod_root"]))), pages.rp.game_version(Path(self.cfg["game_root"]))
-        return " · ".join(x for x in (f"{tr('Beta') if self.edition == locate.BETA else tr('Öffentliche Fassung')} {mod}" if mod else "", f"Stellaris {game}" if game else "", tr(role.ROLES[role.of(self.cfg)])) if x)
+        return " · ".join(x for x in (f"{tr('Beta') if self.edition == locate.BETA else tr('Öffentliche Fassung')} {mod}" if mod else "", f"Stellaris {game}" if game else "") if x) or "STNH"      # die Rolle steht rechts daneben
 
     def role_changed(self):
         self.header.show(self._header_line())
@@ -1170,16 +1170,16 @@ class App(tk.Tk):
         self.newer = ""                                      # neuere Version, von der das Paket weiß (newversion.tell)
         self.shelf = level.Shelf()                           # was es nur in „Experte“ gibt
         self.outlets = level.Shelf()                         # was es nur mit Discord gibt
-        self.gear(top).pack(side="right")
-        self.help_button(top).pack(side="right", padx=near)
-        self.btn_role = tip(ttk.Menubutton(top), "Wer du bist und wie viel du siehst. Die Orte bleiben in jeder Stufe dieselben.")
+        self.gear(top, style="Sky.TButton").pack(side="right")
+        self.help_button(top, style="Sky.TButton").pack(side="right", padx=near)
+        self.btn_role = tip(ttk.Menubutton(top, style="Sky.TMenubutton"), "Wer du bist und wie viel du siehst. Die Orte bleiben in jeder Stufe dieselben.")
         self.btn_role.log_name = "Rolle und Stufe"
         self.btn_role.menu = tables.new_menu(self.btn_role)
         self.btn_role.menu.configure(postcommand=self._fill_role)
         self.btn_role.configure(menu=self.btn_role.menu)
         self.btn_role.pack(side="right")
         self.var_find = tk.StringVar()
-        self.ent_find = ttk.Entry(top, textvariable=self.var_find, width=20)
+        self.ent_find = ttk.Entry(top, textvariable=self.var_find, width=20, style="Sky.TEntry")
         self.ent_find.log_name = "Suche oben"
         self.ent_find.pack(side="right", padx=near)
         pages.ReportPage._placeholder(self.ent_find, self.var_find, "🔍 Suchen")
@@ -1834,9 +1834,9 @@ class App(tk.Tk):
         self.txt_de, self.txt_en = self._report_tab(self.nb)
 
     # ---------- Einstellungen ----------
-    def gear(self, parent) -> ttk.Button:
+    def gear(self, parent, **kw) -> ttk.Button:
         """Knopf zu den Einstellungen. Die Flagge zeigt die Sprache, auch wer kein Deutsch kann, findet sie so."""
-        b = ttk.Button(parent, text="⚙ Einstellungen", compound="right", image=self._flags[lang.current], command=self.show_settings)
+        b = ttk.Button(parent, text="⚙ Einstellungen", compound="right", image=self._flags[lang.current], command=self.show_settings, **kw)
         self.gears.append(b)
         return b
 
@@ -2073,17 +2073,17 @@ class App(tk.Tk):
         r.preview()
 
     def _show_mod(self):
-        """Links oben. Ohne Kopfzeile (Form „Klassisch“) steht hier auch die Rolle."""
-        path, me = self.var_mod.get(), "" if self.look.modern else f" · {tr(role.ROLES[role.of(self.cfg)])}"
+        """Links oben."""
+        path = self.var_mod.get()
         ok = settings.folder_ok(path, "localisation")
         self.after_idle(self.ask_what_it_is)
         if ok and locate.edition(path) == locate.PUBLIC:     # für Beta-Tester bleibt die Zeile, wie sie war
             hint = self.misfit()
-            self.lbl_mod.configure(text="\n".join([tr("Öffentliche Fassung") + me] + ([tr(hint)] if hint else [])),
+            self.lbl_mod.configure(text="\n".join([tr("Öffentliche Fassung")] + ([tr(hint)] if hint else [])),
                                    foreground=self.header.ink(bool(hint)))
             return
         self.tip_mod.text = path
-        self.lbl_mod.configure(text=f"Mod: {Path(path).name}{me}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
+        self.lbl_mod.configure(text=f"Mod: {Path(path).name}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
                                foreground=self.header.ink(not ok))
 
     # ======================================================================

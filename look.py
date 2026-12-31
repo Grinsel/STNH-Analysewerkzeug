@@ -21,6 +21,7 @@ from tkinter import ttk
 
 import bars
 import brand
+import faces
 import touch
 import glance
 
@@ -380,7 +381,8 @@ class Look:
         s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         sky = SKY[1] if self.modern else p["bg"]
         s.configure("Sky.TFrame", background=sky)
-        s.configure("Sky.TLabel", background=sky)
+        for name in ("TLabel", "TButton", "TMenubutton", "TEntry"):      # die Ecken zeigen, was dahinter liegt
+            s.configure(f"Sky.{name}", background=sky if self.modern or name == "TLabel" else p["button"])
         s.configure("Area.TLabel", background=p["head"], foreground=p["muted"], font=("Segoe UI", 11, "bold"), padding=(14, 6), bordercolor=p["border"], relief="flat")      # die Bereiche, eine Stufe größer als das, was darin liegt
         s.map("Area.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         s.configure("TPanedwindow", background=p["bg"])
@@ -439,6 +441,8 @@ class Look:
         s.map("Strip.TLabel", background=[], foreground=[("selected", p["selfg"])])
         s.configure("Area.TLabel", padding=px(12, 6), background=p["bg"])
         s.map("Area.TLabel", background=[], foreground=[("selected", p["selfg"])])
+        for name in ("TButton", "TMenubutton", "TEntry"):
+            s.map(f"Sky.{name}", background=[])
 
     # ---------- Schilder ----------
     def pill(self, colour: str, width: int, height: int) -> tk.PhotoImage:
@@ -504,25 +508,29 @@ class Header(tk.Canvas):
             self.pack(side="top", fill="x", **({"before": others[0]} if others else {}))
         elif not on:
             self.pack_forget()
+        if self.row is not None:                             # nach einem Wechsel der Form liegt er auf dem Kopf oder ist wieder eine eigene Zeile
+            self.hold(self.row)
 
     def draw(self):
         s, wide, high = self.app.scale, self.winfo_width(), self.winfo_height()
         for i in self.find_all():
             if "row" not in self.gettags(i):
                 self.delete(i)
+        left = round(12 * s)
+        img = brand.small(self.app, brand.chosen(self.app.cfg), round(32 * s))
+        if img:
+            left = round(12 * s) + img.width()
+        big, small = ("Segoe UI", 14, "bold"), ("Segoe UI", 9)
+        self.left = left + max(faces.wide(self, big, brand.DOTTED), faces.wide(self, small, self.line)) + round(12 * s)
+        end = self.left if self.row is not None else wide    # hinter den Bedienelementen ist die Fläche einfarbig, bis dorthin läuft der Verlauf
         a, b, n = rgb(SKY[0]), rgb(SKY[1]), 96
         for k in range(n):
-            self.create_rectangle(wide * k // n, 0, wide * (k + 1) // n + 1, high, outline="", fill="#%02x%02x%02x" % mix(a, b, k / (n - 1)))
+            self.create_rectangle(end * k // n, 0, end * (k + 1) // n + 1, high, outline="", fill="#%02x%02x%02x" % mix(a, b, k / (n - 1)))
+        self.create_rectangle(end, 0, wide, high, outline="", fill=SKY[1])
         for x, y, size in STARS:
             r = max(1, round(size * s * .6))
-            self.create_oval(x * wide, y * high, x * wide + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
-        left = round(12 * s)
-        if img := brand.small(self.app, brand.chosen(self.app.cfg), round(32 * s)):
+            self.create_oval(x * end, y * high, x * end + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
+        if img:
             self.create_image(round(6 * s), high // 2, image=img, anchor="w")
-            left = round(12 * s) + img.width()
-        name = self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=("Segoe UI", 14, "bold"))
-        end = self.create_text(left, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=("Segoe UI", 9))
-        at = max(self.bbox(x)[2] for x in (name, end) if self.bbox(x)) + round(10 * s)
-        if self.row is not None:                             # hinter den Bedienelementen ist die Fläche einfarbig, dort endet der Verlauf
-            self.create_rectangle(at, 0, wide, high, outline="", fill=SKY[1])
-        self.left = at
+        self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=big)
+        self.create_text(left, round(30 * s), text=self.line, anchor="w", fill="#c9d6f5", font=small)

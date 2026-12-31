@@ -38,16 +38,15 @@ class AtTheTop(AppCase):
             win.cmb_role.current(n)
             win.cmb_role.event_generate("<<ComboboxSelected>>")
             app.update()
-            self.assertTrue(app.header.line.endswith(f" · {name}"), app.header.line)
-            self.assertNotIn(name, app.lbl_mod.cget("text"))      # mit Kopfzeile steht es nur dort
+            self.assertIn(name, app.btn_role.cget("text"))
+            self.assertNotIn(name, app.lbl_mod.cget("text") + app.header.line)      # es steht nur an einer Stelle
         win.close()
         app.set_language("en")
-        self.assertTrue(app.header.line.endswith(" · Developer"), app.header.line)
+        self.assertIn("Developer", app.btn_role.cget("text"))
         app.set_language("de")
-        app.set_theme(form="classic")
-        self.assertTrue(app.lbl_mod.cget("text").endswith(" · Entwickler"), app.lbl_mod.cget("text"))
-        app.set_theme(form="round")
-        self.assertNotIn("Entwickler", app.lbl_mod.cget("text"))
+        for form in ("classic", "round"):
+            app.set_theme(form=form)
+            self.assertIn("Entwickler", app.btn_role.cget("text"), form)
 
     def test_it_is_in_no_report(self):
         import forai
@@ -57,7 +56,7 @@ class AtTheTop(AppCase):
         app.set_theme(form="classic")
         app.deiconify()
         app.update()
-        self.assertIn("Beta-Tester", app.lbl_mod.cget("text"))
+        self.assertIn("Beta-Tester", app.btn_role.cget("text"))
         app.report_page.vars["title"].set("Titel")
         app.report_page.preview()
         for text in (app.report_page.txt_prev.get("1.0", "end"), "\n".join(forai.plan(app))):
