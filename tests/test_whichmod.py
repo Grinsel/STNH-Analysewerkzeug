@@ -401,12 +401,15 @@ class InTheTool(Clean, AppCase):
             self.app.update()
         cell = w.mods.tree.set(locate.key(far), "root")
         self.assertTrue(cell.startswith("…") and cell.endswith("kopie"))
-        before = w.mods.tree.winfo_height()
-        w.geometry(f"{w.winfo_width() + 150}x{w.winfo_height() + 160}")
-        for _ in range(20):
+        before, high = w.mods.tree.winfo_height(), w.winfo_height()
+        w.geometry(f"{w.winfo_width() + 150}x{high + 160}")
+        end = time.time() + 5
+        while time.time() < end and not (w.winfo_height() > high and w.mods.tree.winfo_height() - before >= w.winfo_height() - high - 4):
             self.app.update()
             time.sleep(.01)
-        self.assertGreater(w.mods.tree.winfo_height(), before + 80)
+        gained = w.winfo_height() - high                                         # auf einem niedrigen Bildschirm weniger als gewünscht
+        self.assertGreater(gained, 10)
+        self.assertGreaterEqual(w.mods.tree.winfo_height() - before, gained - 4)
         w.close()
 
 
