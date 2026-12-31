@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.318.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neu: die Startseite „Was möchtest du tun?“ mit Karten passend zu deiner Rolle, darunter „Weitermachen“ und „Wartet auf dich“. Mit „Anpassen …“ wählst du die Karten selbst.",
+   "MIDAS ist von der Startseite aus mit einem Klick offen. Die Karte zeigt, ob eine Prüfung läuft und wie viele bestätigte Funde es gibt."
+  ],
+  "en": [
+   "New: the start page “What do you want to do?” with cards for your role, below them “Carry on” and “Waiting for you”. “Adjust …” lets you choose the cards.",
+   "MIDAS opens from the start page with one click. The card shows if a check is running and how many confirmed findings there are."
+  ],
+  "fi": [
+   "Uutta: aloitussivu ”Mitä haluat tehdä?” ja roolisi mukaiset kortit, alla ”Jatka” ja ”Odottaa sinua”. Kortit valitset itse kohdasta ”Muokkaa …”.",
+   "MIDAS avautuu aloitussivulta yhdellä napsautuksella. Kortti kertoo, onko tarkistus käynnissä ja montako vahvistettua löytöä on."
+  ]
+ },
+ {
   "version": "1.317.0",
   "datum": "31.12.2026",
   "de": [

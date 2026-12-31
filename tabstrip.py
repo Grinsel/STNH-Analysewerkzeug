@@ -37,6 +37,7 @@ def widths(full: list[int], small: list[int], own: list[int], active: int, room:
 
 
 HINTS = {
+    "Start": "Was möchtest du tun? Und was wartet auf dich?",
     "Fehlersuche": "Beschreibe einen Fehler und such die Stelle dazu in der Mod. Eine KI kann dabei helfen.",
     "Lokalisierung": "Findet fehlende, doppelte und fehlerhafte Texte der Mod.",
     "Log-Fehler": "Zeigt, was das Spiel ins error.log geschrieben hat, sortiert nach Art und Menge.",

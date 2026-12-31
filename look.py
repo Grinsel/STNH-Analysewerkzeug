@@ -379,6 +379,10 @@ class Look:
         s.configure("Bare.TNotebook", tabmargins=0)
         s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 4), bordercolor=p["border"], relief="flat")
         s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
+        s.configure("Card.TFrame", background=p["field"])      # die Karten der Startseite
+        s.configure("Card.TLabel", background=p["field"], foreground=p["muted"])
+        s.configure("CardHead.TLabel", background=p["field"], foreground=p["fg"], font=f_bold)
+        s.configure("CardBig.TLabel", background=p["field"], foreground=p["fg"], font=("Segoe UI", 12, "bold"))
         sky = SKY[1] if self.modern else p["bg"]
         s.configure("Sky.TFrame", background=sky)
         for name in ("TLabel", "TButton", "TMenubutton", "TEntry"):      # die Ecken zeigen, was dahinter liegt

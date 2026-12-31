@@ -119,6 +119,7 @@ import steps
 import suggest
 import suggestbox
 import stages
+import start
 import sweep
 import tabkey
 import tables
@@ -143,7 +144,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.317.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.318.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1083,6 +1084,7 @@ class App(tk.Tk):
         self.header.show(self._header_line())
         self._show_mod()
         self.btn_role.configure(text=self._role_text())
+        self.start_page.fill()
         self.area_bar.later()                                # Entwickler haben eine andere Reihenfolge
 
     @classmethod
@@ -1256,6 +1258,8 @@ class App(tk.Tk):
         self.main.add(self.page_cases, text="  📋 Meldungen  ")
         self.page_news = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_news, text="  🔄 Mod-Versionen  ")
+        self.page_start = ttk.Frame(self.main)
+        self.main.add(self.page_start, text="  🏠 Start  ")      # hinten im Buch, vorn in der Leiste. main() öffnet sie
         self._build_bug_page(page_bug)
         self._build_loc_page(page_loc)
         self.app_dir = APP_DIR
@@ -1267,6 +1271,7 @@ class App(tk.Tk):
         self.news_page = pages.NewsPage(self, self.page_news)
         self.text_page = textpage.TextPage(self, self.page_text)
         self.beginner = beginner.BeginnerPage(self)
+        self.start_page = start.Page(self, self.page_start)
         self.show_outlets()
         self.spell = spell.Watch(self)
         for t in (self.txt_desc, *self.report_page.txt.values()):
@@ -1275,7 +1280,7 @@ class App(tk.Tk):
             self.spell.entry(e)
         flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
-        self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases,
+        self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases, "start": self.page_start,
                                                                "news": self.page_news}.items()})
         self.area_bar = tabstrip.Strip(self, self.areas, style="Area.TLabel")
         self.area_bar.pack(fill="x", padx=10, before=self.hold)
@@ -1323,6 +1328,14 @@ class App(tk.Tk):
             return self.beginner.show_list()
         item = self.strip.book.items[key]
         return self.open_item(key) if item.window else self.main.select(self.areas.pages[key])
+
+    def show_cases(self, col: str, values: tuple[str, ...]):
+        """„Meldungen“, gleich gefiltert. Über der Liste steht, was gefiltert ist."""
+        self.go_to("cases")
+        if self.mode != "anfaenger":
+            t = self.cases_page.tree.table
+            t.clear()
+            t.pick(col, set(values))
 
     def _role_text(self) -> str:
         return f"👤 {tr(role.ROLES[role.of(self.cfg)])} · {tr(MODES[self.mode])}"
@@ -5710,6 +5723,11 @@ class App(tk.Tk):
         sel = self.main.select()
         if hasattr(self, "news_page") and sel == str(self.page_news):
             self.news_page.refresh()
+        if hasattr(self, "start_page") and sel == str(self.page_start):
+            self.refresh_cases()
+            self.start_page.fill()
+            if getattr(self, "clock", None):
+                self.clock.visit()
         if hasattr(self, "cases_page") and sel == str(self.page_cases):
             self.refresh_cases()
             self.cases_page.fill()
@@ -5779,6 +5797,7 @@ def main():
             app.after(1500, lambda: level.moved(app))
         if app.mode != "anfaenger":
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
+        app.main.select(app.page_start)
         app.clock = autosync.Clock(app)
         app.clock.start()
         if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start

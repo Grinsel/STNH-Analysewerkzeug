@@ -36,6 +36,7 @@ class Area:
 
 MORE = "more"
 AREAS = (
+    Area("start", "🏠 Start", "Was möchtest du tun? Und was wartet auf dich?", (Item("start"),)),
     Area("case", "🐞 Fall", "Ein Fehler von der Beschreibung bis zum fertigen Bericht.", (Item("bug"), Item("rep"))),
     Area("cases", "📋 Meldungen", "Alle deine Fälle mit Status, und der Abgleich mit dem Berichte-Repo.", (Item("cases"),)),
     Area("check", "🔬 Mod prüfen", "Sucht Fehler in der ganzen Mod: im Log, in den Texten, in den Events.",
@@ -71,7 +72,7 @@ class Areas:
     def now(self) -> Area:
         """Der offene Bereich."""
         key = self.keys.get(str(self.app.main.select()), "")
-        area = of(key) or AREAS[0]
+        area = of(key) or AREAS[1]
         self.last[area.key] = key                            # beim Zurückkommen ist wieder dieselbe Seite offen
         return area
 

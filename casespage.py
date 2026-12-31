@@ -285,7 +285,12 @@ class CasesPage:
         """Von wem ist die Meldung? Der Name aus dem Repo steht nur hier in der Liste, nie im Fall."""
         return ((self.app.repo.of(c) or {}).get("who") or "–") if c.report and not c.sent and not c.belongs else "" if c.kind else ME
 
+    news = 0                                                 # so viel Neues gab es beim letzten stillen Nachsehen
+
     def show_news(self, n: int):
+        self.news = n
+        if (page := getattr(self.app, "start_page", None)) and page.shown():
+            page.fill()
         self.btn_sync.configure(text=f"🔄 Abgleichen ({n})" if n else "🔄 Abgleichen")
 
     def _show_away(self, n: int, searched: bool):

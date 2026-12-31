@@ -17962,5 +17962,265 @@
  "nur in „Experte“": {
   "en": "only in “Expert”",
   "fi": "vain tasolla ”Asiantuntija”"
+ },
+ "Was möchtest du tun? Und was wartet auf dich?": {
+  "en": "What do you want to do? And what is waiting for you?",
+  "fi": "Mitä haluat tehdä? Ja mikä odottaa sinua?"
+ },
+ "🐞 Fehler melden": {
+  "en": "🐞 Report a bug",
+  "fi": "🐞 Ilmoita virheestä"
+ },
+ "Was wurde daraus?": {
+  "en": "What became of them?",
+  "fi": "Mitä niistä tuli?"
+ },
+ "❓ Kurz erklärt": {
+  "en": "❓ Briefly explained",
+  "fi": "❓ Lyhyesti selitettynä"
+ },
+ "In fünf Minuten zum ersten Bericht": {
+  "en": "Your first report in five minutes",
+  "fi": "Ensimmäinen raportti viidessä minuutissa"
+ },
+ "📄 Log ansehen": {
+  "en": "📄 Look at the log",
+  "fi": "📄 Katso lokia"
+ },
+ "Was das Spiel zuletzt gemeldet hat": {
+  "en": "What the game reported last",
+  "fi": "Mitä peli viimeksi ilmoitti"
+ },
+ "✅ Testplan weiterführen": {
+  "en": "✅ Continue the test plan",
+  "fi": "✅ Jatka testisuunnitelmaa"
+ },
+ "Punkte, die du im Spiel prüfen willst": {
+  "en": "Points you want to check in the game",
+  "fi": "Kohdat, jotka haluat tarkistaa pelissä"
+ },
+ "🔬 MIDAS, Großprüfung": {
+  "en": "🔬 MIDAS, big check",
+  "fi": "🔬 MIDAS, suuri tarkistus"
+ },
+ "Die ganze Mod nach festen Regeln": {
+  "en": "The whole mod by fixed rules",
+  "fi": "Koko modi kiintein säännöin"
+ },
+ "🔄 Neue Beta vergleichen": {
+  "en": "🔄 Compare the new beta",
+  "fi": "🔄 Vertaa uutta betaa"
+ },
+ "Was hat sich geändert?": {
+  "en": "What changed?",
+  "fi": "Mikä muuttui?"
+ },
+ "🌐 Meldungen abgleichen": {
+  "en": "🌐 Sync reports",
+  "fi": "🌐 Vertaa ilmoituksia"
+ },
+ "Neues aus dem Berichte-Repo": {
+  "en": "News from the report repo",
+  "fi": "Uutta raporttireposta"
+ },
+ "✅ Nächsten Fehler lösen": {
+  "en": "✅ Solve the next bug",
+  "fi": "✅ Ratkaise seuraava virhe"
+ },
+ "Offene Berichte der Reihe nach": {
+  "en": "Open reports one after another",
+  "fi": "Avoimet raportit järjestyksessä"
+ },
+ "📥 Neu gemeldet": {
+  "en": "📥 Newly reported",
+  "fi": "📥 Uudet ilmoitukset"
+ },
+ "Noch nicht angesehen": {
+  "en": "Not looked at yet",
+  "fi": "Ei vielä katsottu"
+ },
+ "🔄 Fassungen vergleichen": {
+  "en": "🔄 Compare versions",
+  "fi": "🔄 Vertaa versioita"
+ },
+ "Entwicklungsstand gegen Beta": {
+  "en": "Development state against beta",
+  "fi": "Kehitysversio vastaan beta"
+ },
+ "Was wann gespielt wurde": {
+  "en": "What was played when",
+  "fi": "Mitä pelattiin milloin"
+ },
+ "💡 Vorschlag machen": {
+  "en": "💡 Make a suggestion",
+  "fi": "💡 Tee ehdotus"
+ },
+ "Eine Idee statt eines Fehlers": {
+  "en": "An idea instead of a bug",
+  "fi": "Idea virheen sijaan"
+ },
+ "{} von {} Punkten erledigt": {
+  "en": "{} of {} points done",
+  "fi": "{}/{} kohtaa tehty"
+ },
+ "läuft gerade": {
+  "en": "running now",
+  "fi": "käynnissä"
+ },
+ "1 bestätigter Fund": {
+  "en": "1 confirmed finding",
+  "fi": "1 vahvistettu löytö"
+ },
+ "{} bestätigte Funde": {
+  "en": "{} confirmed findings",
+  "fi": "{} vahvistettua löytöä"
+ },
+ "Startseite anpassen": {
+  "en": "Adjust the start page",
+  "fi": "Muokkaa aloitussivua"
+ },
+ "Laut Team behoben, bitte im Spiel prüfen": {
+  "en": "Fixed according to the team, please check in the game",
+  "fi": "Tiimin mukaan korjattu, tarkista pelissä"
+ },
+ "„Abgleichen“ zeigt sie": {
+  "en": "“Sync” shows them",
+  "fi": "”Vertaa” näyttää ne"
+ },
+ "Neue Fassung der Mod": {
+  "en": "New version of the mod",
+  "fi": "Modin uusi versio"
+ },
+ "Offene Berichte damit prüfen": {
+  "en": "Check open reports with it",
+  "fi": "Tarkista avoimet raportit sillä"
+ },
+ "{} Fälle": {
+  "en": "{} cases",
+  "fi": "{} tapausta"
+ },
+ "Alles angesehen": {
+  "en": "Everything looked at",
+  "fi": "Kaikki katsottu"
+ },
+ "1 Rückfrage": {
+  "en": "1 question",
+  "fi": "1 kysymys"
+ },
+ "{} Rückfragen": {
+  "en": "{} questions",
+  "fi": "{} kysymystä"
+ },
+ "1 Bericht nachtesten": {
+  "en": "Retest 1 report",
+  "fi": "Testaa 1 raportti uudelleen"
+ },
+ "{} Berichte nachtesten": {
+  "en": "Retest {} reports",
+  "fi": "Testaa {} raporttia uudelleen"
+ },
+ "1 Neuigkeit im Berichte-Repo": {
+  "en": "1 news item in the report repo",
+  "fi": "1 uutinen raporttirepossa"
+ },
+ "{} Neuigkeiten im Berichte-Repo": {
+  "en": "{} news items in the report repo",
+  "fi": "{} uutista raporttirepossa"
+ },
+ "1 Neuigkeit": {
+  "en": "1 news item",
+  "fi": "1 uutinen"
+ },
+ "{} Neuigkeiten": {
+  "en": "{} news items",
+  "fi": "{} uutista"
+ },
+ "Offener Fall": {
+  "en": "Open case",
+  "fi": "Avoin tapaus"
+ },
+ "Entwurf vom {}": {
+  "en": "Draft from {}",
+  "fi": "Luonnos {}"
+ },
+ "Karten ein- und ausblenden und umsortieren.": {
+  "en": "Show, hide and rearrange cards.",
+  "fi": "Näytä, piilota ja järjestä kortteja."
+ },
+ "Woran arbeitest du?": {
+  "en": "What are you working on?",
+  "fi": "Minkä parissa työskentelet?"
+ },
+ "Was möchtest du tun?": {
+  "en": "What do you want to do?",
+  "fi": "Mitä haluat tehdä?"
+ },
+ "Weitermachen": {
+  "en": "Carry on",
+  "fi": "Jatka"
+ },
+ "Kein angefangener Fall.": {
+  "en": "No case started.",
+  "fi": "Ei aloitettua tapausta."
+ },
+ "Wartet auf dich": {
+  "en": "Waiting for you",
+  "fi": "Odottaa sinua"
+ },
+ "Gerade nichts.": {
+  "en": "Nothing right now.",
+  "fi": "Ei mitään juuri nyt."
+ },
+ "1 offener Bericht": {
+  "en": "1 open report",
+  "fi": "1 avoin raportti"
+ },
+ "{} offene Berichte": {
+  "en": "{} open reports",
+  "fi": "{} avointa raporttia"
+ },
+ "1 noch nicht angesehen": {
+  "en": "1 not looked at yet",
+  "fi": "1 katsomatta"
+ },
+ "{} noch nicht angesehen": {
+  "en": "{} not looked at yet",
+  "fi": "{} katsomatta"
+ },
+ "Wieder die übliche Auswahl für deine Rolle.": {
+  "en": "Back to the usual choice for your role.",
+  "fi": "Takaisin roolisi tavalliseen valintaan."
+ },
+ "Eine Stelle nach unten.": {
+  "en": "One place down.",
+  "fi": "Yksi paikka alas."
+ },
+ "Eine Stelle nach oben.": {
+  "en": "One place up.",
+  "fi": "Yksi paikka ylös."
+ },
+ "Was angehakt ist, steht auf der Startseite. Das gilt nur für deine jetzige Rolle.": {
+  "en": "What is ticked is on the start page. This only counts for your current role.",
+  "fi": "Valitut näkyvät aloitussivulla. Koskee vain nykyistä rooliasi."
+ },
+ "Zurücksetzen": {
+  "en": "Reset",
+  "fi": "Palauta"
+ },
+ "🏠 Start": {
+  "en": "🏠 Start",
+  "fi": "🏠 Alku"
+ },
+ "Beschreiben, suchen, Bericht": {
+  "en": "Describe, search, report",
+  "fi": "Kuvaa, etsi, raportoi"
+ },
+ "1 Fall": {
+  "en": "1 case",
+  "fi": "1 tapaus"
+ },
+ "  🏠 Start  ": {
+  "en": "  🏠 Start  ",
+  "fi": "  🏠 Alku  "
  }
 }

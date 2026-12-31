@@ -11,6 +11,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import flow  # noqa: E402
 import lang  # noqa: E402
+import areas  # noqa: E402
 import look  # noqa: E402
 import tips  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -346,6 +347,7 @@ class InTheTool(AppCase):
 
     def test_every_button_is_still_there(self):
         names = self.names()
+        names |= {i.name for a in areas.AREAS for i in a.items}                  # Testplan und Partien stehen seit 1.316 als Eintrag bei den Bereichen
         self.assertEqual([x for x in BEFORE if x not in names], [])
         self.assertEqual([x for x in STARTS if not any(n.startswith(x) for n in names)], [])
 
