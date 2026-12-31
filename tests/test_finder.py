@@ -1,5 +1,6 @@
 """Die Suche oben im Fenster (finder.py). Start: python -m unittest discover tests"""
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -11,6 +12,14 @@ import areas  # noqa: E402
 import finder  # noqa: E402
 import look  # noqa: E402
 from appcase import AppCase  # noqa: E402
+
+
+class Sizes(unittest.TestCase):
+    def test_no_size_is_read_as_a_number(self):
+        """Ab Tk 9 nennt cget Maße auch als „7c“. float() stolperte darüber, und die Fehlerbehandlung gab mitten in einer Analyse alles frei."""
+        bad = [f"{f.name}:{n}" for f in Path(finder.__file__).parent.glob("*.py") for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
+               if re.search(r"float\(str\([\w.]*cget\(|int\([\w.]*canvas\.cget\(", line)]
+        self.assertEqual(bad, [])
 
 
 class InTheTool(AppCase):

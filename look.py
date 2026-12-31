@@ -509,7 +509,7 @@ class Header(tk.Canvas):
         high = max(round(self.HIGH * s), self.row.winfo_reqheight())
         self.coords("row", self.left, 0)
         self.itemconfigure("row", width=max(1, wide - self.left), height=high)
-        if int(float(str(self.cget("height")))) != high:
+        if self.winfo_pixels(self.cget("height")) != high:
             self.configure(height=high)
 
     def show(self, line: str = ""):
