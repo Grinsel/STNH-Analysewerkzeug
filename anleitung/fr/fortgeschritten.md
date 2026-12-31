@@ -306,7 +306,7 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
 
 ### Un rapport est-il toujours d’actualité ?
 
-**Toujours d’actualité ? …** compare l’édition pour laquelle le rapport a été fait avec la tienne. Les endroits que cite le rapport ont-ils changé ? Le bouton se trouve dans la comparaison, dans le pool de tests et, avec un clic droit, sur les cas qui ont un rapport. Ce n’est qu’une comparaison, sans IA, et le résultat reste sur ton PC. Changé ne veut pas dire corrigé : seul le jeu montre si un bug a vraiment disparu, pour cela il y a **✅ Vers le plan de test**. Pour les développeurs : **Vérifier tous les ouverts avec mon édition …** dans la fenêtre de comparaison le fait pour tous les rapports ouverts d’un coup, aussi pour ceux que tu n’as pas récupérés et même sans aucune bêta. Si l’édition signalée n’est pas sur ton PC, l’outil en prend une autre et le précise.
+**Toujours d’actualité ? …** compare l’édition pour laquelle le rapport a été fait avec la tienne. Les endroits que cite le rapport ont-ils changé ? Le bouton se trouve dans la comparaison, dans le pool de tests et, avec un clic droit, sur les cas qui ont un rapport. Ce n’est qu’une comparaison, sans IA, et le résultat reste sur ton PC. Changé ne veut pas dire corrigé : seul le jeu montre si un bug a vraiment disparu, pour cela il y a **✅ Vers le plan de test**. Pour les développeurs : **Quels rapports la nouvelle bêta concerne-t-elle ? …** dans la fenêtre de comparaison le fait pour tous les rapports ouverts d’un coup, aussi pour ceux que tu n’as pas récupérés et même sans aucune bêta. Si l’édition signalée n’est pas sur ton PC, l’outil en prend une autre et le précise.
 
 ### Récupérer un cas
 

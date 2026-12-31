@@ -306,7 +306,7 @@ Mae **🔄 Cymharu** (ar frig “Adroddiadau”) yn cymharu dy achosion â'r rep
 
 ### Ydy adroddiad yn dal yn gyfredol?
 
-Mae **Yn dal yn gyfredol? …** yn cymharu'r argraffiad yr adroddwyd ar ei gyfer â dy un di. Ydy'r lleoedd mae'r adroddiad yn eu henwi wedi newid? Mae'r botwm ar gael wrth gymharu, yn y pwll profi a thrwy glic de ar achosion sydd ag adroddiad. Dim ond cymhariaeth yw hi, heb AI, ac mae'r canlyniad yn aros ar dy gyfrifiadur. Dydy wedi newid ddim yn golygu wedi'i drwsio: dim ond y gêm sy'n dangos a yw nam wedi mynd go iawn, ac ar gyfer hynny mae **✅ I'r cynllun profi**. I ddatblygwyr: mae **Gwirio pob un agored yn erbyn fy argraffiad …** yn y ffenestr gymharu yn gwneud hyn ar gyfer pob adroddiad agored ar unwaith, hefyd ar gyfer rhai heb eu nôl a heb beta o gwbl. Os nad yw'r argraffiad a adroddwyd ar dy gyfrifiadur, mae'r offeryn yn cymryd un arall ac yn nodi hynny.
+Mae **Yn dal yn gyfredol? …** yn cymharu'r argraffiad yr adroddwyd ar ei gyfer â dy un di. Ydy'r lleoedd mae'r adroddiad yn eu henwi wedi newid? Mae'r botwm ar gael wrth gymharu, yn y pwll profi a thrwy glic de ar achosion sydd ag adroddiad. Dim ond cymhariaeth yw hi, heb AI, ac mae'r canlyniad yn aros ar dy gyfrifiadur. Dydy wedi newid ddim yn golygu wedi'i drwsio: dim ond y gêm sy'n dangos a yw nam wedi mynd go iawn, ac ar gyfer hynny mae **✅ I'r cynllun profi**. I ddatblygwyr: mae **Pa adroddiadau mae'r beta newydd yn effeithio arnyn nhw? …** yn y ffenestr gymharu yn gwneud hyn ar gyfer pob adroddiad agored ar unwaith, hefyd ar gyfer rhai heb eu nôl a heb beta o gwbl. Os nad yw'r argraffiad a adroddwyd ar dy gyfrifiadur, mae'r offeryn yn cymryd un arall ac yn nodi hynny.
 
 ### Nôl achos
 

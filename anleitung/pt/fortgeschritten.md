@@ -306,7 +306,7 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 
 ### Um relatório ainda está atual?
 
-**Ainda atual? …** compara a edição para a qual o relatório foi feito com a sua. Os trechos que o relatório cita mudaram? O botão aparece na sincronização, no grupo de testes e com um clique direito em casos com relatório. É só uma comparação, sem IA, e o resultado fica no seu PC. Mudado não quer dizer corrigido: se um bug sumiu mesmo, só o jogo mostra, e para isso existe **✅ Para o plano de teste**. Para desenvolvedores: **Conferir todos os abertos com a minha edição …** na janela de sincronização faz isso para todos os relatórios abertos de uma vez, também para os não buscados e mesmo sem nenhuma Beta. Se a edição relatada não estiver no seu PC, a ferramenta usa outra e avisa.
+**Ainda atual? …** compara a edição para a qual o relatório foi feito com a sua. Os trechos que o relatório cita mudaram? O botão aparece na sincronização, no grupo de testes e com um clique direito em casos com relatório. É só uma comparação, sem IA, e o resultado fica no seu PC. Mudado não quer dizer corrigido: se um bug sumiu mesmo, só o jogo mostra, e para isso existe **✅ Para o plano de teste**. Para desenvolvedores: **Quais relatórios a nova beta afeta? …** na janela de sincronização faz isso para todos os relatórios abertos de uma vez, também para os não buscados e mesmo sem nenhuma Beta. Se a edição relatada não estiver no seu PC, a ferramenta usa outra e avisa.
 
 ### Buscar um caso
 
