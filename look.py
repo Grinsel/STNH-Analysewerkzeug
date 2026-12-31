@@ -211,8 +211,9 @@ class Look:
                  "call": (CALL, CALL), "call_lit": (CALL_LIT, CALL_LIT), "call_focus": (CALL, p["fg"]), "stop": (stop()[0], stop()[0]), "stop_lit": (stop()[1], stop()[1]), "stop_focus": (stop()[0], p["fg"]), "on": (p["sel"], p["accent"]), "on_focus": (p["sel"], p["fg"]), "field": (p["field"], p["border"]), "field_focus": (p["field"], p["accent"]),
                  "field_off": (soft, p["border"]), "tab": (p["bg"], p["bg"]), "tab_lit": (p["head"], p["head"]), "tab_on": (p["sel"], p["sel"])}
         wide = 2 * border + self.MIDDLE
+        looks |= {"sky_" + n: looks[n] for n in ("button", "button_lit", "button_off", "button_focus", "field", "field_off", "field_focus")}      # dieselben für den Kopf: Um die runden Ecken liegt dort das Blau
         for name, (fill, edge) in looks.items():
-            data = base64.b64encode(box(wide, wide, self.radius, line, fill, edge, p["bg"]))
+            data = base64.b64encode(box(wide, wide, self.radius, line, fill, edge, SKY[1] if name.startswith("sky_") else p["bg"]))
             if name in self.images:
                 self.images[name].configure(data=data)
             else:
@@ -237,6 +238,8 @@ class Look:
         st.element_create("Look.on", "image", i["on"], **opts)
         st.element_create("Look.pick", "image", i["on"], ("focus", i["on_focus"]), **opts)
         st.element_create("Look.field", "image", i["field"], ("disabled", i["field_off"]), ("focus", i["field_focus"]), **inner)
+        st.element_create("Sky.button", "image", i["sky_button"], ("disabled", i["sky_button_off"]), ("active", i["sky_button_lit"]), ("focus", i["sky_button_focus"]), **opts)
+        st.element_create("Sky.field", "image", i["sky_field"], ("disabled", i["sky_field_off"]), ("focus", i["sky_field_focus"]), **inner)
         st.element_create("Look.box", "image", i["field"], **opts)
         st.element_create("Look.tab", "image", i["tab"], ("selected", i["tab_on"]), ("active", i["tab_lit"]), **opts)
         self._layouts()
@@ -273,6 +276,10 @@ class Look:
         st.layout("Pick.TButton", inside("Look.pick", "Button.padding", "Button.label"))
         st.layout("TMenubutton", [("Look.button", {"sticky": "nswe", "children": [("Menubutton.indicator", {"side": "right", "sticky": ""}),
                                                                                   ("Menubutton.padding", {"sticky": "we", "children": [("Menubutton.label", {"side": "left", "sticky": ""})]})]})])
+        menu = st.layout("TMenubutton")
+        st.layout("Sky.TButton", inside("Sky.button", "Button.padding", "Button.label"))
+        st.layout("Sky.TMenubutton", [("Sky.button", menu[0][1])])
+        st.layout("Sky.TEntry", inside("Sky.field", "Entry.padding", "Entry.textarea"))
         st.layout("TEntry", inside("Look.field", "Entry.padding", "Entry.textarea"))
         st.layout("TCombobox", [("Look.field", {"sticky": "nswe", "children": [("Combobox.downarrow", {"side": "right", "sticky": "ns"}),
                                                                                ("Combobox.padding", {"sticky": "nswe", "children": [("Combobox.textarea", {"sticky": "nswe"})]})]})])
@@ -533,7 +540,8 @@ class Header(tk.Canvas):
         self.create_rectangle(end, 0, wide, high, outline="", fill=SKY[1])
         for x, y, size in STARS:
             r = max(1, round(size * s * .6))
-            self.create_oval(x * end, y * high, x * end + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
+            if x * wide < end:                               # sonst drängten sie sich alle hinter dem Namen
+                self.create_oval(x * wide, y * high, x * wide + r, y * high + r, outline="", fill="#ffffff" if size == 1 else "#ffe9c4")
         if img:
             self.create_image(round(6 * s), high // 2, image=img, anchor="w")
         self.create_text(left, round(13 * s), text=brand.DOTTED, anchor="w", fill="#ffffff", font=big)
