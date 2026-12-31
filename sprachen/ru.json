@@ -4453,5 +4453,18 @@
  "kontrastreich": "контрастные",
  "wie das Fenster": "как окно",
  "Größe der Hinweise, oder „aus“.": "Размер подсказок или выключить их.",
- "„kontrastreich“ hebt den Kasten vom Fenster ab.": "«Контрастные» выделяет рамку на фоне окна."
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "«Контрастные» выделяет рамку на фоне окна.",
+ "Einschätzung der KI": "Оценка ИИ",
+ "Stand der Prüfung": "Состояние проверки",
+ "noch zu klären": "нужно выяснить",
+ "Beweis fehlt noch": "пока нет доказательства",
+ "Ursache falsch": "причина неверна",
+ "Ursache gefunden, einzelnes ist noch zu klären": "Причина найдена, кое-что нужно выяснить",
+ "Beweis fehlt noch, keine Ursache gefunden": "Пока нет доказательства, причина не найдена",
+ "Diese Ursache ist falsch, so nicht melden": "Эта причина неверна, в таком виде не сообщать",
+ "Was ist noch zu klären?": "Что ещё нужно выяснить?",
+ "Klick: Was ist noch zu klären?": "Щелчок: что ещё нужно выяснить?",
+ "Öffnet den Fall, dort steht die ganze Analyse.": "Открывает случай, там весь анализ.",
+ "leer": "пусто",
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Stand der Prüfung“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": "Клик сортирует: ▲, ▼, затем как было. Shift + клик добавляет ещё один столбец, например сначала по «Состояние проверки», а внутри по «Статус». Ширина меняется перетаскиванием линии, двойной клик по ней подгоняет ширину. Правый клик показывает больше. ▾ фильтрует."
 }

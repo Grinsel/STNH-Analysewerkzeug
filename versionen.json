@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.314.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„Meldungen“: „Einschätzung der KI“ und „Stand der Prüfung“ statt „Einschätzung“ und „Analyse“. Dort steht jetzt „noch zu klären“, „Beweis fehlt noch“ oder „Ursache falsch“.",
+   "Ein Klick auf „noch zu klären“ zeigt, was genau fehlt. Spalten, die bei allen Fällen leer sind, blendet das Werkzeug aus."
+  ],
+  "en": [
+   "“Reports”: “AI estimate” and “State of the check” instead of “Estimate” and “Analysis”. It now says “still to clarify”, “proof still missing” or “cause is wrong”.",
+   "A click on “still to clarify” shows exactly what is missing. Columns that are empty for all cases are hidden."
+  ],
+  "fi": [
+   "”Ilmoitukset”: ”Tekoälyn arvio” ja ”Tarkistuksen tila” entisten ”Arvio” ja ”Analyysi” tilalla. Siinä lukee nyt ”vielä selvitettävä”, ”todiste puuttuu vielä” tai ”syy on väärä”.",
+   "”Vielä selvitettävä” -kohdan napsautus näyttää, mitä puuttuu. Kaikissa tapauksissa tyhjät sarakkeet piilotetaan."
+  ]
+ },
+ {
   "version": "1.313.0",
   "datum": "31.12.2026",
   "de": [

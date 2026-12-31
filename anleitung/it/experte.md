@@ -238,7 +238,7 @@ In «Segnalazioni» la barra sopra la tabella ha due pulsanti in più: **🖥 An
 
 ### Analizzarne più di una di seguito
 
-- Seleziona le bozze, poi **🖥 Analizzare in locale**. L’IA locale fa anche da sé la controverifica, Claude non viene mai interpellato. Poi nella colonna **Analisi** c’è:
+- Seleziona le bozze, poi **🖥 Analizzare in locale**. L’IA locale fa anche da sé la controverifica, Claude non viene mai interpellato. Poi nella colonna **Stato della verifica** c’è:
   - «prove trovate»: causa trovata, controverifica confermata. «non chiaro»: non netto. «Mancano prove»: nessuna causa trovata. «Claude»: analizzata da Claude, senza controverifica. Un clic sull’intestazione ordina.
   - Ciò che non è provato alla fine è già selezionato. **☁ Analizzare con Claude** chiede prima e dice il numero. Parte una richiesta per ogni bozza.
   - Finché la finestra lavora, il resto è bloccato, altrimenti ciò che scrivi finirebbe nel caso sbagliato. Il tuo caso aperto torna poi invariato.
@@ -536,7 +536,7 @@ Le nuove conoscenze su Stellaris (per es. cosa funziona e cosa no) stanno in `re
 
 ### Tabelle nel dettaglio
 
-- Ordinare: un clic su un’intestazione ordina in modo crescente (▲), il secondo decrescente (▼), il terzo ripristina l’ordine di prima. Shift + clic aggiunge un’altra colonna, per es. prima per «Analisi» (▲1) e poi per «Stato» (▲2), al massimo tre. Digitando lettere salti alla prima voce corrispondente, prima nella colonna ordinata. Nelle dipendenze l’ordine resta, mostra l’annidamento.
+- Ordinare: un clic su un’intestazione ordina in modo crescente (▲), il secondo decrescente (▼), il terzo ripristina l’ordine di prima. Shift + clic aggiunge un’altra colonna, per es. prima per «Stato della verifica» (▲1) e poi per «Stato» (▲2), al massimo tre. Digitando lettere salti alla prima voce corrispondente, prima nella colonna ordinata. Nelle dipendenze l’ordine resta, mostra l’annidamento.
 - Filtrare: un clic sul piccolo **▾** di un’intestazione (o clic destro → **▾ Filtrare …**) mostra tutti i valori della colonna con caselle e numero. Più caselle significa «uno di questi», i filtri su più colonne valgono tutti insieme. Sopra l’elenco c’è cosa è filtrato, un clic lo toglie, **Rimuovere tutti i filtri** tutto. Ctrl + Shift + L lo apre senza mouse.
 - Salvare i filtri: **💾 Salvare …** li salva con un nome, per esempio «Casi Undine aperti». Li trovi con il clic destro su un’intestazione sotto **Filtri salvati**, lì si possono anche rinominare ed eliminare. Al prossimo avvio non è filtrato nulla. I filtri ci sono in Segnalazioni, Versioni mod, nei risultati di Caccia ai bug e in «Bug simili», per gli esperti anche in MIDAS, Localizzazione, Testi e benchmark.
 - Larghezza: se qualcosa non ci sta, in basso compare una barra di scorrimento (oppure inclina la rotella di lato, o Shift + rotella). Tra le intestazioni ci sono linee sottili: trascinando cambi la larghezza, con un doppio clic si adatta al contenuto, come in Excel. Il clic destro su un’intestazione adatta una o tutte le larghezze o le ripristina.

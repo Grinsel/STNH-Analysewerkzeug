@@ -4453,5 +4453,18 @@
  "kontrastreich": "cyferbyniad uchel",
  "wie das Fenster": "fel y ffenestr",
  "Größe der Hinweise, oder „aus“.": "Maint yr awgrymiadau, neu eu diffodd.",
- "„kontrastreich“ hebt den Kasten vom Fenster ab.": "Mae “cyferbyniad uchel” yn gwneud i’r blwch sefyll allan."
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "Mae “cyferbyniad uchel” yn gwneud i’r blwch sefyll allan.",
+ "Einschätzung der KI": "Asesiad yr AI",
+ "Stand der Prüfung": "Cyflwr y gwiriad",
+ "noch zu klären": "i’w egluro eto",
+ "Beweis fehlt noch": "prawf ar goll o hyd",
+ "Ursache falsch": "rheswm anghywir",
+ "Ursache gefunden, einzelnes ist noch zu klären": "Canfuwyd y rheswm, mae rhai pethau i’w hegluro",
+ "Beweis fehlt noch, keine Ursache gefunden": "Prawf ar goll o hyd, dim rheswm wedi’i ganfod",
+ "Diese Ursache ist falsch, so nicht melden": "Mae’r rheswm hwn yn anghywir, paid ag adrodd fel hyn",
+ "Was ist noch zu klären?": "Beth sydd i’w egluro eto?",
+ "Klick: Was ist noch zu klären?": "Clic: beth sydd i’w egluro eto?",
+ "Öffnet den Fall, dort steht die ganze Analyse.": "Yn agor yr achos, mae’r dadansoddiad cyfan yno.",
+ "leer": "gwag",
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Stand der Prüfung“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": "Mae clic yn trefnu: ▲, ▼, yna yn ôl i'r dechrau. Mae Shift + clic yn ychwanegu colofn arall, er enghraifft yn gyntaf yn ôl “Cyflwr y gwiriad” ac o fewn hynny yn ôl “Statws”. Llusga'r llinell i newid y lled, clicia ddwywaith arni i'w ffitio. Mae clic de yn dangos mwy. Mae ▾ yn hidlo."
 }

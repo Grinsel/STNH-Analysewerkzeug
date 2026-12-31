@@ -4453,5 +4453,18 @@
  "kontrastreich": "com contraste",
  "wie das Fenster": "como a janela",
  "Größe der Hinweise, oder „aus“.": "Tamanho das dicas, ou desligadas.",
- "„kontrastreich“ hebt den Kasten vom Fenster ab.": "“Com contraste” destaca a caixa da janela."
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "“Com contraste” destaca a caixa da janela.",
+ "Einschätzung der KI": "Avaliação da IA",
+ "Stand der Prüfung": "Situação da verificação",
+ "noch zu klären": "a esclarecer",
+ "Beweis fehlt noch": "ainda falta a prova",
+ "Ursache falsch": "causa errada",
+ "Ursache gefunden, einzelnes ist noch zu klären": "Causa encontrada, falta esclarecer algo",
+ "Beweis fehlt noch, keine Ursache gefunden": "Ainda falta a prova, nenhuma causa encontrada",
+ "Diese Ursache ist falsch, so nicht melden": "Esta causa está errada, não relate assim",
+ "Was ist noch zu klären?": "O que falta esclarecer?",
+ "Klick: Was ist noch zu klären?": "Clique: o que falta esclarecer?",
+ "Öffnet den Fall, dort steht die ganze Analyse.": "Abre o caso, a análise completa está lá.",
+ "leer": "vazia",
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Stand der Prüfung“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": "Um clique ordena: ▲, ▼ e volta ao início. Shift + clique adiciona outra coluna, por exemplo primeiro por \"Situação da verificação\" e, dentro dela, por \"Status\". Arraste a linha para mudar a largura, clique duas vezes para ajustar. O clique direito mostra mais. ▾ filtra."
 }

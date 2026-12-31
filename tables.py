@@ -111,7 +111,7 @@ def new_menu(parent) -> tk.Menu:
 
 
 class Table:
-    HINT = "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Analyse“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert."
+    HINT = "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Stand der Prüfung“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert."
 
     def __init__(self, tree: ttk.Treeview, sort: bool = True, name: str = ""):
         """sort=False: nur Springen, z. B. bei den Abhängigkeiten, deren Reihenfolge die Verschachtelung zeigt. name: darunter merkt sich das Werkzeug Breiten und mehr."""
@@ -138,6 +138,8 @@ class Table:
         self.striped, self._soon = True, None
         self.csv = not self.has_names                        # Listen mit Gruppen haben ihre eigene Ausgabe
         self.hidden: list[str] = []
+        self.empty: set[str] = set()                         # Spalten ohne einen einzigen Wert: Sie erscheinen von selbst wieder, die eigene Auswahl bleibt davon unberührt
+        self.renamed: dict[str, str] = {}                    # frühere Namen von Werten, für gemerkte Filter
         self.sequence = list(tree["columns"])                # Reihenfolge von links nach rechts, auch ausgeblendete
         self._grab: tuple[str, int] | None = None            # (Spalte, wo gedrückt), solange eine Überschrift gezogen werden könnte
         self._mark: tk.Frame | None = None
@@ -289,11 +291,18 @@ class Table:
             widetable.keep(self.tree, hidden=self.hidden)
 
     def arrange(self):
-        self.tree.configure(displaycolumns=[c for c in self.sequence if c not in self.hidden])
+        self.tree.configure(displaycolumns=[c for c in self.sequence if c not in self.hidden and (c not in self.empty or c == self.main)])
         if wide := getattr(self.tree, "wide", None):
             wide.later()
         for dots in getattr(self.tree, "dots", ()):
             dots.later()
+
+    def without(self, cols: set[str]):
+        """Diese Spalten sind bei allen Zeilen leer. Danach wird gefiltert oder sortiert? Dann bleibt sie stehen."""
+        cols = {c for c in cols if c not in self.filters and c not in {k for k, _ in self.keys}}
+        if cols != self.empty:
+            self.empty = cols
+            self.arrange()
 
     def standard(self):
         self.sequence = list(self.tree["columns"])
@@ -366,7 +375,8 @@ class Table:
     # ---------- Gemerkte Filter ----------
     def saved(self) -> dict[str, dict[str, list[str]]]:
         got = widetable.prefs(self.tree).get("saved")
-        return {str(n): {c: [str(v) for v in vs] for c, vs in f.items() if isinstance(vs, list)} for n, f in got.items() if isinstance(f, dict)} if isinstance(got, dict) else {}
+        now = lambda v: next((v.replace(a, b) for a, b in self.renamed.items() if a in v), v)
+        return {str(n): {c: [now(str(v)) for v in vs] for c, vs in f.items() if isinstance(vs, list)} for n, f in got.items() if isinstance(f, dict)} if isinstance(got, dict) else {}
 
     def save_filter(self, name: str, old: str = ""):
         """Die Filter von jetzt unter einem Namen. old: stattdessen einen gemerkten umbenennen."""
@@ -564,7 +574,7 @@ class Table:
             for c in self.cols:
                 if c != "#0":
                     sub.vars.append(var := tk.BooleanVar(self.tree, c not in self.hidden))
-                    sub.add_checkbutton(label=tr(self.title(c)), variable=var, command=lambda c=c: self.hide(*(set(self.hidden) ^ {c})), state="disabled" if c == self.main else "normal")
+                    sub.add_checkbutton(label=tr(self.title(c)) + (f" ({tr('leer')})" if c in self.empty else ""), variable=var, command=lambda c=c: self.hide(*(set(self.hidden) ^ {c})), state="disabled" if c == self.main else "normal")
             sub.add_separator()
             sub.add_command(label=tr("Standard wiederherstellen"), command=self.standard)
             m.add_cascade(label=tr("Spalten"), menu=sub)

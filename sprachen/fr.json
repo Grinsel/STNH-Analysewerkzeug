@@ -4453,5 +4453,18 @@
  "kontrastreich": "contrasté",
  "wie das Fenster": "comme la fenêtre",
  "Größe der Hinweise, oder „aus“.": "Taille des bulles d’aide, ou « désactivé ».",
- "„kontrastreich“ hebt den Kasten vom Fenster ab.": "« Contrasté » détache le cadre de la fenêtre."
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "« Contrasté » détache le cadre de la fenêtre.",
+ "Einschätzung der KI": "Estimation de l’IA",
+ "Stand der Prüfung": "État de la vérification",
+ "noch zu klären": "reste à clarifier",
+ "Beweis fehlt noch": "preuve encore manquante",
+ "Ursache falsch": "cause erronée",
+ "Ursache gefunden, einzelnes ist noch zu klären": "Cause trouvée, il reste des points à clarifier",
+ "Beweis fehlt noch, keine Ursache gefunden": "Preuve encore manquante, aucune cause trouvée",
+ "Diese Ursache ist falsch, so nicht melden": "Cette cause est erronée, ne pas signaler ainsi",
+ "Was ist noch zu klären?": "Que reste-t-il à clarifier ?",
+ "Klick: Was ist noch zu klären?": "Clic : que reste-t-il à clarifier ?",
+ "Öffnet den Fall, dort steht die ganze Analyse.": "Ouvre le cas, l’analyse complète s’y trouve.",
+ "leer": "vide",
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Stand der Prüfung“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": "Un clic trie : ▲, ▼, puis retour au début. Shift + clic ajoute une colonne, par exemple d’abord par « État de la vérification », puis par « Statut ». Fais glisser le trait pour changer la largeur, double-clique pour ajuster. Le clic droit montre plus. ▾ filtre."
 }

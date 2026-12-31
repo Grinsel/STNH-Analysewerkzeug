@@ -4453,5 +4453,18 @@
  "kontrastreich": "kontrastowe",
  "wie das Fenster": "jak okno",
  "Größe der Hinweise, oder „aus“.": "Rozmiar podpowiedzi albo wyłączone.",
- "„kontrastreich“ hebt den Kasten vom Fenster ab.": "„Kontrastowe” odróżnia ramkę od okna."
+ "„kontrastreich“ hebt den Kasten vom Fenster ab.": "„Kontrastowe” odróżnia ramkę od okna.",
+ "Einschätzung der KI": "Ocena AI",
+ "Stand der Prüfung": "Stan sprawdzenia",
+ "noch zu klären": "do wyjaśnienia",
+ "Beweis fehlt noch": "brak jeszcze dowodu",
+ "Ursache falsch": "błędna przyczyna",
+ "Ursache gefunden, einzelnes ist noch zu klären": "Przyczyna znaleziona, coś jest jeszcze do wyjaśnienia",
+ "Beweis fehlt noch, keine Ursache gefunden": "Brak jeszcze dowodu, nie znaleziono przyczyny",
+ "Diese Ursache ist falsch, so nicht melden": "Ta przyczyna jest błędna, nie zgłaszaj w tej formie",
+ "Was ist noch zu klären?": "Co jest jeszcze do wyjaśnienia?",
+ "Klick: Was ist noch zu klären?": "Kliknięcie: co jest jeszcze do wyjaśnienia?",
+ "Öffnet den Fall, dort steht die ganze Analyse.": "Otwiera przypadek, tam jest cała analiza.",
+ "leer": "pusta",
+ "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Stand der Prüfung“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": "Kliknięcie sortuje: ▲, ▼, potem z powrotem na początek. Shift + klik dodaje kolejną kolumnę, np. najpierw wg „Stan sprawdzenia”, a w niej wg „Status”. Przeciągnij linię, aby zmienić szerokość, kliknij ją dwa razy, aby dopasować. Prawy przycisk pokazuje więcej. ▾ filtruje."
 }

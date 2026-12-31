@@ -92,7 +92,7 @@ class Several(AppCase):
         self.run_all("ollama")
         self.assertEqual((self.asked, self.results()), ([0, 1, 2], ["belegt", "Belege fehlen", "belegt"]))
         page = self.app.cases_page
-        self.assertEqual(page.tree.set(self.ids[1], "result").strip(), "? Belege fehlen")
+        self.assertEqual(page.tree.set(self.ids[1], "result").strip(), "? Beweis fehlt noch")
         self.assertEqual(page.tree.selection(), (self.ids[1],))              # das Unklare ist für Claude markiert
         page.sort_by("result")
         self.assertEqual(page.tree.selection(), (self.ids[1],))
