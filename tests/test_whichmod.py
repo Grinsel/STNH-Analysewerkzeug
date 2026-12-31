@@ -6,6 +6,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
@@ -411,6 +412,31 @@ class InTheTool(Clean, AppCase):
         self.assertGreater(gained, 10)
         self.assertGreaterEqual(w.mods.tree.winfo_height() - before, gained - 4)
         w.close()
+
+
+class NoFolder(Clean, unittest.TestCase):
+    """Fehlt ein Ordner, bleibt das Feld leer. Ein Punkt hieße: der eigene Ordner des Werkzeugs."""
+
+    def test_an_empty_field_never_becomes_a_dot(self):
+        field = lambda v: SimpleNamespace(get=lambda: v)
+        app = SimpleNamespace(cfg={}, var_mod=field(""), var_game=field(" "))
+        with mock.patch.object(gui, "save_config"):
+            mod, game = gui.App._paths(app)
+            self.assertEqual(app.cfg, {"mod_root": "", "game_root": ""})
+            self.assertFalse(mod.is_dir())
+            self.assertIsNone(game)
+            with tempfile.TemporaryDirectory() as d:
+                app.var_mod = app.var_game = field(d)
+                self.assertEqual(gui.App._paths(app), (Path(d), Path(d)))
+                self.assertEqual(app.cfg["mod_root"], str(Path(d)))
+
+    def test_an_old_dot_disappears_on_loading(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "einstellungen.json"
+            f.write_text(json.dumps({"mode": "anfaenger", "mod_root": ".", "game_root": ".", "mods": [{"path": ".", "name": "x", "kind": "beta"}]}), encoding="utf-8")
+            with mock.patch.object(gui, "CONFIG_FILE", f), mock.patch.object(gui, "APP_DIR", Path(d)), mock.patch.object(locate, "settings", return_value={}):
+                cfg = gui.load_config()
+        self.assertEqual((cfg["mod_root"], cfg["game_root"], cfg["mods"]), ("", "", []))
 
 
 class Launcher(unittest.TestCase):

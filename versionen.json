@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.309.2",
+  "datum": "31.12.2026",
+  "de": [
+   "Fehlt der Ordner der Mod oder des Spiels, bleibt das Feld leer. Bisher trug das Werkzeug einen Punkt ein und hielt manchmal seinen eigenen Ordner für das Spiel."
+  ],
+  "en": [
+   "If the folder of the mod or the game is missing, the field stays empty. Until now the tool entered a dot and sometimes took its own folder for the game."
+  ],
+  "fi": [
+   "Jos modin tai pelin kansio puuttuu, kenttä jää tyhjäksi. Tähän asti työkalu merkitsi siihen pisteen ja piti joskus omaa kansiotaan pelin kansiona."
+  ]
+ },
+ {
   "version": "1.309.1",
   "datum": "31.12.2026",
   "de": [

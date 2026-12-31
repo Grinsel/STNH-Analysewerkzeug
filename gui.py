@@ -139,7 +139,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.309.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.309.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -262,6 +262,11 @@ def load_config() -> dict:
         cfg["theme"] = DEFAULTS["theme"]
     if cfg["form"] not in look.FORMS:
         cfg["form"] = look.CLASSIC
+    for k in ("mod_root", "game_root"):                  # bis 1.309 wurde aus einem fehlenden Ordner ein Punkt
+        if cfg.get(k) == ".":
+            cfg[k] = ""
+    if isinstance(cfg.get(modlist.MODS), list):
+        cfg[modlist.MODS] = [x for x in cfg[modlist.MODS] if not (isinstance(x, dict) and x.get("path") == ".")]
     _trust(cfg)
     try:                                                # Versionen, die das Berichte-Repo beim letzten Abgleich nannte
         known = json.loads((APP_DIR / "staende" / "repo.json").read_text(encoding="utf-8"))
@@ -2317,10 +2322,10 @@ class App(tk.Tk):
         return find_claude() is not None if engine == ais.CLAUDE else engine == ais.CHATGPT and not self.codex_state
 
     def _paths(self) -> tuple[Path, Path | None]:
-        mod, game = Path(self.var_mod.get()), Path(self.var_game.get())
-        self.cfg.update(mod_root=str(mod), game_root=str(game))
+        mod, game = self.var_mod.get().strip(), self.var_game.get().strip()
+        self.cfg.update(mod_root=mod and str(Path(mod)), game_root=game and str(Path(game)))      # Path("") wäre „.“, der eigene Ordner des Werkzeugs
         save_config(self.cfg)
-        return mod, (game if game.is_dir() else None)
+        return Path(mod or "?"), (Path(game) if settings.folder_ok(game) else None)
 
     def _ensure_index(self, mod: Path, game: Path | None):
         """Lokalisierungsindex laden (im Hintergrund-Thread aufrufen). Zwei zugleich: Der zweite wartet und liest nicht noch einmal."""
