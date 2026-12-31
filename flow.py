@@ -33,15 +33,15 @@ class Calm:
 
 
 class Hold(ttk.Frame):
-    """Ein Platz, dessen Inhalt beim schnellen Ziehen am Fenster stehen bleibt: Erst zieht nur der Rahmen mit, der Inhalt ordnet sich, sobald kurz Ruhe ist, dazwischen
-    in Abständen, die der Rechner auch schafft. Ein einzelner Größenwechsel wirkt sofort. Der Inhalt entsteht mit hold(...) und bekommt keinen eigenen Platz mit pack."""
-    REST, LONG, STEPS = .06, .25, 3                          # so lange Ruhe, so lange wartet es beim Ziehen höchstens, und ab so vielen Schritten dicht hintereinander ist es ein Ziehen
+    """Ein Platz, dessen Inhalt beim Ziehen am Fenster stehen bleibt: Erst zieht nur der Rahmen mit, der Inhalt ordnet sich, sobald kurz Ruhe ist, dazwischen in
+    Abständen, die der Rechner auch schafft. Ein einzelner Größenwechsel wirkt sofort. Der Inhalt entsteht mit hold(...) und bekommt keinen eigenen Platz mit pack."""
+    REST, LONG, CLOSE, STEPS = .06, .25, 1.0, 2              # so lange Ruhe; so lange wartet es beim Ziehen wenigstens; so dicht folgen Schritte beim Ziehen aufeinander, auch auf einem langsamen Rechner; und ab so vielen ist es eins
 
     def __init__(self, parent):
         super().__init__(parent)
         self.inner: tk.Misc | None = None
         self.laid = 0                                        # so oft wurde der Inhalt geordnet, für die Tests
-        self._size, self._job, self._quick, self._stirred, self._done, self._cost = (0, 0), None, 0, 0.0, 0.0, 0.0
+        self._size, self._job, self._quick, self._stirred, self._start, self._cost, self._open = (0, 0), None, 0, 0.0, 0.0, 0.0, False
         self.bind("<Configure>", self._moved)
 
     def hold(self, w: tk.Misc) -> tk.Misc:
@@ -53,28 +53,22 @@ class Hold(ttk.Frame):
         if e.widget is not self or (e.width, e.height) == self._size:
             return
         now = time.monotonic()
-        self._quick = self._quick + 1 if now - max(self._stirred, self._done) < self.REST else 0      # die Zeit, die das Ordnen selbst braucht, ist keine Ruhe
+        if self._open:                                       # so lange hat das letzte Ordnen höchstens gedauert
+            self._open, self._cost = False, min(self.CLOSE, now - self._start)
+        self._quick = self._quick + 1 if now - self._stirred < self.CLOSE else 0
         self._stirred, self._size = now, (e.width, e.height)
         if self._job is not None:
             self.after_cancel(self._job)
             self._job = None
-        if self._quick < self.STEPS or now - self._done > max(self.LONG, 2 * self._cost):
+        if self._quick < self.STEPS or now - self._start > max(self.LONG, 3 * self._cost):
             self._lay()
         else:
             self._job = self.after(int(self.REST * 1000), self._lay)
 
     def _lay(self):
-        self._job, start = None, time.monotonic()
+        self._job, self._start, self._open = None, time.monotonic(), True
         self.laid += 1
         self.inner.place_configure(relwidth=0, relheight=0, width=self._size[0], height=self._size[1])
-        self._done = start
-
-        def measured(rounds: int = 6):
-            """Der Inhalt ordnet sich in mehreren Durchgängen, jeder meldet sich erst nach dem davor."""
-            self._cost, self._done = min(1.0, time.monotonic() - start), time.monotonic()
-            if rounds:
-                self.after_idle(measured, rounds - 1)
-        self.after_idle(measured)
 
 
 class Flow(Calm, ttk.Frame):
