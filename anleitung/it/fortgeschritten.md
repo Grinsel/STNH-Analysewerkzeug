@@ -306,7 +306,7 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 
 ### Una segnalazione è ancora attuale?
 
-**Ancora attuale? …** confronta l’edizione per cui è stata fatta la segnalazione con la tua. I punti citati dalla segnalazione sono cambiati? Il pulsante c’è durante l’allineamento, nel pool di test e con un clic destro sui casi che hanno una segnalazione. È solo un confronto, senza IA, e il risultato resta sul tuo PC. Cambiato non vuol dire risolto: se un bug è davvero sparito lo dice solo il gioco, e per questo c’è **✅ Nel piano di test**. Per gli sviluppatori: **Controlla tutte quelle aperte con la mia edizione …** nella finestra di allineamento lo fa per tutte le segnalazioni aperte in una volta, anche per quelle non prese e del tutto senza Beta. Se l’edizione segnalata non è sul tuo PC, lo strumento ne usa un’altra e te lo scrive.
+**Ancora attuale? …** confronta l’edizione per cui è stata fatta la segnalazione con la tua. I punti citati dalla segnalazione sono cambiati? Il pulsante c’è durante l’allineamento, nel pool di test e con un clic destro sui casi che hanno una segnalazione. È solo un confronto, senza IA, e il risultato resta sul tuo PC. Cambiato non vuol dire risolto: se un bug è davvero sparito lo dice solo il gioco, e per questo c’è **✅ Nel piano di test**. Per gli sviluppatori: **Quali segnalazioni riguarda la nuova beta? …** nella finestra di allineamento lo fa per tutte le segnalazioni aperte in una volta, anche per quelle non prese e del tutto senza Beta. Se l’edizione segnalata non è sul tuo PC, lo strumento ne usa un’altra e te lo scrive.
 
 ### Prendere un caso
 
