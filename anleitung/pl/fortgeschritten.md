@@ -306,7 +306,7 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
 
 ### Czy zgłoszenie jest nadal aktualne?
 
-**Nadal aktualne? …** porównuje wersję, której dotyczy zgłoszenie, z twoją. Czy miejsca wymienione w zgłoszeniu się zmieniły? Ten przycisk jest przy porównywaniu z repo, w puli testów i po kliknięciu prawym przyciskiem na sprawach ze zgłoszeniem. To tylko porównanie, bez AI, a wynik zostaje na twoim PC. Zmienione nie znaczy naprawione: czy błąd naprawdę zniknął, pokaże tylko gra, do tego służy **✅ Do planu testów**. Dla deweloperów: **Sprawdź wszystkie otwarte względem mojej wersji …** w oknie porównywania robi to dla wszystkich otwartych zgłoszeń naraz, także dla niepobranych i całkiem bez bety. Jeśli zgłoszonej wersji nie ma na twoim PC, narzędzie bierze inną i to dopisuje.
+**Nadal aktualne? …** porównuje wersję, której dotyczy zgłoszenie, z twoją. Czy miejsca wymienione w zgłoszeniu się zmieniły? Ten przycisk jest przy porównywaniu z repo, w puli testów i po kliknięciu prawym przyciskiem na sprawach ze zgłoszeniem. To tylko porównanie, bez AI, a wynik zostaje na twoim PC. Zmienione nie znaczy naprawione: czy błąd naprawdę zniknął, pokaże tylko gra, do tego służy **✅ Do planu testów**. Dla deweloperów: **Których zgłoszeń dotyczy nowa beta? …** w oknie porównywania robi to dla wszystkich otwartych zgłoszeń naraz, także dla niepobranych i całkiem bez bety. Jeśli zgłoszonej wersji nie ma na twoim PC, narzędzie bierze inną i to dopisuje.
 
 ### Pobieranie sprawy
 

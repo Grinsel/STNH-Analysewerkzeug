@@ -306,7 +306,7 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
 
 ### Is a report still up to date?
 
-**Still current? …** compares the version it was reported for with yours. Have the places named in the report changed? You find the button when comparing, in the test pool and with a right-click on cases that have a report. It is only a comparison, without AI, and the result stays on your PC. Changed does not mean fixed: only the game shows whether a bug is really gone, and for that there is **✅ To the test plan**. For developers: **Check all open ones against my version …** in the comparison window does this for all open reports at once, also for ones not fetched and entirely without a beta. If the reported version is not on your PC, the tool takes another one and says so.
+**Still current? …** compares the version it was reported for with yours. Have the places named in the report changed? You find the button when comparing, in the test pool and with a right-click on cases that have a report. It is only a comparison, without AI, and the result stays on your PC. Changed does not mean fixed: only the game shows whether a bug is really gone, and for that there is **✅ To the test plan**. For developers: **Which reports does the new beta affect? …** in the comparison window does this for all open reports at once, also for ones not fetched and entirely without a beta. If the reported version is not on your PC, the tool takes another one and says so.
 
 ### Fetching a case
 
