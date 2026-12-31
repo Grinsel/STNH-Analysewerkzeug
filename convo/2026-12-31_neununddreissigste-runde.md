@@ -354,4 +354,25 @@ Sieben Pull Requests, sie bauen auf dem ersten Teil auf. Am Ende steht 1.309.0. 
 
 Der Helfer im Autostart, ein Log direkt nach dem Spielen, der Messlauf mit dem echten Spiel, das Label bei GitHub. Alles läuft bisher nur in Tests mit nachgebauten Logs.
 
-Nächste freie Nummer: G315.
+## 2026-12-31 · Claude (für Grinsel): MCP-Zugang zum ersten Mal echt ausprobiert (G315)
+
+Grinsel hat den Zugang aus G301 eingeschaltet, ich habe alle fünf Abfragen mit echten Daten gestellt. Stand 1.309.0, Korrektur in 1.309.1.
+
+| Abfrage | Ergebnis |
+|---|---|
+| `read_case` | geht |
+| `search_reports` | geht: Wort, Event und Status |
+| `find_key` | geht. Die erste Suche dauerte 9 Sekunden, danach unter einer |
+| `compare_versions` | antwortet, ein echter Vergleich ist **nicht geprüft**: Hier liegt nur eine freigegebene Fassung |
+| `last_log` | geht, siehe unten |
+
+Gesperrte Fassungen wurden nicht angeboten, Angaben mit Pfad abgelehnt. In den geprüften Antworten standen weder der Windows-Name noch volle Pfade.
+
+**Behoben:**
+
+- **Links kamen verstümmelt an**, aus der Adresse eines Berichts wurde „http8“. Der Schutz für Dateipfade hielt `s://` für ein Laufwerk. Jetzt bleiben Links zu GitHub, zur Anleitung, zum Steam Workshop und zur Seite der Mod ganz, ohne alles ab dem Fragezeichen. Jede andere Adresse wird zu „[link]“.
+- **Das Protokoll nannte harmlose Zeilen als Fehler**, weil „Fehlersuche“ oder „error.log“ darin vorkam. Umgekehrt fehlte „hat 17 Sekunden nicht reagiert“. Jetzt zählen Klicks und Listen nicht mehr, dafür Hänger und Warnungen.
+
+**Zum Testen:** Hast du zwei freigegebene Fassungen, frag deine KI: „Was hat sich in argus bei STH_borg.1007 zwischen den beiden Fassungen geändert?“
+
+Nächste freie Nummer: G316.
