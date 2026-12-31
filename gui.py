@@ -1160,7 +1160,7 @@ class App(tk.Tk):
     # ======================================================================
     def _build(self):
         # Der Kopf: links Mod und Fassung oder was gerade läuft, rechts Suche, Rolle, Hilfe und Einstellungen. Bei „Eckig“ und „Rund“ liegt er auf dem Nachtblau (look.Header)
-        top = self.top_row = ttk.Frame(self, padding=(10, 8, 10, 6), style="Sky.TFrame")
+        top = self.top_row = ttk.Frame(self, padding=(10, 5, 10, 4), style="Sky.TFrame")
         near = int(4 * self.scale)
         self.var_mod = tk.StringVar(value=self.cfg["mod_root"])
         self.var_game = tk.StringVar(value=self.cfg["game_root"])
