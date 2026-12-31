@@ -2727,6 +2727,8 @@ class NewsPage:
         which.current(0)
         if source:
             self.wish[side] = sha
+            if not source.repo:                              # ohne Verlauf gibt es nichts nachzulesen
+                self.stands.setdefault(source.id, [sides.Stand(tr("Ordner, wie er jetzt ist"), "", source.version())])
             self._show_stands(side) if source.id in self.stands else self._ask_stands(source)
 
     def _ask_stands(self, source: sides.Source):
