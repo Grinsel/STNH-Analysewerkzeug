@@ -193,7 +193,7 @@ class Settings(tk.Toplevel):
         self._spell_state()
         place = self.item(page, "Editor für die Testmod", "Damit öffnen sich deine Kopien. Der eingebaute zeigt die Lösung der Analyse und den Unterschied zum Original daneben.")
         self.cmb_editor = self._box(place, 34, self._choose_editor)
-        place = self.item(page, "Hinweise beim Zeigen", "Der Kasten, der erscheint, wenn die Maus auf einem Knopf stehen bleibt.")
+        place = self.item(page, "Hinweise beim Zeigen")
         self.cmb_tip_style = self._box(place, 16, lambda n: self._choose_tip(tips.STYLE, n))
         self.cmb_tip = self._box(place, 8, lambda n: self._choose_tip(tips.SIZE, n))
         self.cmb_tip.log_name, self.cmb_tip_style.log_name = "Größe der Hinweise", "Farbe der Hinweise"
