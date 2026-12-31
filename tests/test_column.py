@@ -34,6 +34,11 @@ class Layout(AppCase):
         while time.time() < end:
             self.app.update()
             time.sleep(0.01)
+        while self.app.hold._job is not None:                                                 # beim Ziehen ordnet sich der Inhalt erst, wenn kurz Ruhe ist
+            self.app.update()
+            time.sleep(0.01)
+            if self.app.hold._job is None:
+                self.wait(seconds)
 
     def test_the_width_is_fixed_before_it_was_ever_seen(self):
         app = self.app
