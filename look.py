@@ -276,7 +276,8 @@ class Look:
         st.layout("TCombobox", [("Look.field", {"sticky": "nswe", "children": [("Combobox.downarrow", {"side": "right", "sticky": "ns"}),
                                                                                ("Combobox.padding", {"sticky": "nswe", "children": [("Combobox.textarea", {"sticky": "nswe"})]})]})])
         st.layout("TNotebook.Tab", inside("Look.tab", "Notebook.padding", "Notebook.label"))
-        st.layout("Strip.TLabel", inside("Look.tab", "Label.padding", "Label.label"))
+        for name in ("Strip.TLabel", "Area.TLabel"):
+            st.layout(name, inside("Look.tab", "Label.padding", "Label.label"))
         st.layout("Box.TFrame", [("Look.box", {"sticky": "nswe"})])
 
     # ---------- Einstellen ----------
@@ -377,6 +378,8 @@ class Look:
         s.configure("Bare.TNotebook", tabmargins=0)
         s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 4), bordercolor=p["border"], relief="flat")
         s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
+        s.configure("Area.TLabel", background=p["head"], foreground=p["muted"], font=("Segoe UI", 11, "bold"), padding=(14, 6), bordercolor=p["border"], relief="flat")      # die Bereiche, eine Stufe größer als das, was darin liegt
+        s.map("Area.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
         s.configure("TPanedwindow", background=p["bg"])
         s.configure("Grip.TFrame", background=p["border"])
         app.column.canvas.configure(bg=p["bg"])
@@ -431,6 +434,8 @@ class Look:
         s.map("TNotebook.Tab", background=[], foreground=[("selected", p["selfg"])], expand=[], padding=[], lightcolor=[])
         s.configure("Strip.TLabel", padding=px(9, 5), background=p["bg"])
         s.map("Strip.TLabel", background=[], foreground=[("selected", p["selfg"])])
+        s.configure("Area.TLabel", padding=px(12, 6), background=p["bg"])
+        s.map("Area.TLabel", background=[], foreground=[("selected", p["selfg"])])
 
     # ---------- Schilder ----------
     def pill(self, colour: str, width: int, height: int) -> tk.PhotoImage:

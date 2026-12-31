@@ -17866,5 +17866,81 @@
  "Klick sortiert: ▲, ▼, dann wieder wie am Anfang. Umschalt + Klick nimmt eine weitere Spalte dazu, zum Beispiel erst nach „Stand der Prüfung“ und darin nach „Status“. Trennlinie ziehen ändert die Breite, Doppelklick darauf passt sie an. Rechtsklick zeigt mehr. ▾ filtert.": {
   "en": "Click sorts: ▲, ▼, then back to the start. Shift + click adds another column, for example first by \"State of the check\" and within that by \"Status\". Drag the line to change the width, double-click it to fit. Right-click shows more. ▾ filters.",
   "fi": "Napsautus lajittelee: ▲, ▼, sitten takaisin alkuun. Vaihto + napsautus lisää toisen sarakkeen, esimerkiksi ensin \"Tarkistuksen tilan\" ja sen sisällä \"Tilan\" mukaan. Vedä viivaa muuttaaksesi leveyttä, kaksoisnapsautus sovittaa sen. Oikea painike näyttää lisää. ▾ suodattaa."
+ },
+ "🐞 Fall": {
+  "en": "🐞 Case",
+  "fi": "🐞 Tapaus"
+ },
+ "🔬 Mod prüfen": {
+  "en": "🔬 Check mod",
+  "fi": "🔬 Tarkista modi"
+ },
+ "🧪 Testen": {
+  "en": "🧪 Test",
+  "fi": "🧪 Testaa"
+ },
+ "🔄 Versionen": {
+  "en": "🔄 Versions",
+  "fi": "🔄 Versiot"
+ },
+ "✅ Aufgaben": {
+  "en": "✅ Tasks",
+  "fi": "✅ Tehtävät"
+ },
+ "🔬 MIDAS": {
+  "en": "🔬 MIDAS",
+  "fi": "🔬 MIDAS"
+ },
+ "🪐 Stellaris": {
+  "en": "🪐 Stellaris",
+  "fi": "🪐 Stellaris"
+ },
+ "🎮 Partien": {
+  "en": "🎮 Playthroughs",
+  "fi": "🎮 Pelikerrat"
+ },
+ "Ein Fehler von der Beschreibung bis zum fertigen Bericht.": {
+  "en": "One bug, from the description to the finished report.",
+  "fi": "Yksi virhe kuvauksesta valmiiseen raporttiin."
+ },
+ "Sucht Fehler in der ganzen Mod: im Log, in den Texten, in den Events.": {
+  "en": "Looks for bugs in the whole mod: in the log, the texts, the events.",
+  "fi": "Etsii virheitä koko modista: lokista, teksteistä ja tapahtumista."
+ },
+ "Die Großprüfung: Python und Claude gehen die ganze Mod nach festen Regeln durch.": {
+  "en": "The big check: Python and Claude go through the whole mod by fixed rules.",
+  "fi": "Suuri tarkistus: Python ja Claude käyvät koko modin läpi kiintein säännöin."
+ },
+ "Was du im Spiel prüfen willst, und womit.": {
+  "en": "What you want to check in the game, and with what.",
+  "fi": "Mitä haluat tarkistaa pelissä ja millä."
+ },
+ "Deine Liste mit Punkten, die du im Spiel prüfen willst.": {
+  "en": "Your list of points you want to check in the game.",
+  "fi": "Luettelosi kohdista, jotka haluat tarkistaa pelissä."
+ },
+ "Was hat sich zwischen zwei Fassungen der Mod oder von Stellaris geändert?": {
+  "en": "What changed between two versions of the mod or of Stellaris?",
+  "fi": "Mikä muuttui modin tai Stellariksen kahden version välillä?"
+ },
+ "Vergleicht zwei Fassungen des Grundspiels.": {
+  "en": "Compares two versions of the base game.",
+  "fi": "Vertaa peruspelin kahta versiota."
+ },
+ "Mehr in „Experte“": {
+  "en": "More in “Expert”",
+  "fi": "Lisää tasolla ”Asiantuntija”"
+ },
+ "In dieser Stufe fehlt hier:": {
+  "en": "Missing here at this level:",
+  "fi": "Tällä tasolla tästä puuttuu:"
+ },
+ "Ein Klick wechselt zu „Experte“.": {
+  "en": "A click switches to “Expert”.",
+  "fi": "Napsautus vaihtaa tasolle ”Asiantuntija”."
+ },
+ "Stufe „Experte“. Zurück geht es oben rechts.": {
+  "en": "Level “Expert”. You can go back at the top right.",
+  "fi": "Taso ”Asiantuntija”. Takaisin pääset oikealta ylhäältä."
  }
 }

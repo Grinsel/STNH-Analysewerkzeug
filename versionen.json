@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.316.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Sechs Bereiche statt neun Reiter: Fall, Meldungen, Mod prüfen, Testen und Versionen, bald auch Start. Was in einem Bereich liegt, steht in der Zeile darunter. Alles Bisherige ist noch da.",
+   "MIDAS, Testplan, Partien und der Vergleich von Stellaris-Fassungen haben dort einen eigenen Eintrag. Bereiche lassen sich mit der Maus umsortieren.",
+   "Alle Stufen haben dieselben Orte. Fehlt etwas, steht dort „Mehr in „Experte““."
+  ],
+  "en": [
+   "Areas instead of nine tabs: Case, Reports, Check mod, Test and Versions, soon also Start. What is inside an area is in the row below. Everything from before is still there.",
+   "MIDAS, the test plan, playthroughs and comparing Stellaris versions have their own entry there. Areas can be rearranged with the mouse.",
+   "All levels have the same places. If something is missing, it says “More in “Expert””."
+  ],
+  "fi": [
+   "Alueet yhdeksän välilehden tilalla: Tapaus, Ilmoitukset, Tarkista modi, Testaa ja Versiot, pian myös Alku. Alueen sisältö on alemmalla rivillä. Kaikki entinen on tallella.",
+   "MIDASilla, testisuunnitelmalla, pelikerroilla ja Stellaris-versioiden vertailulla on siellä oma kohtansa. Alueita voi järjestää hiirellä.",
+   "Kaikilla tasoilla on samat paikat. Jos jotain puuttuu, siinä lukee ”Lisää tasolla ”Asiantuntija””."
+  ]
+ },
+ {
   "version": "1.315.0",
   "datum": "31.12.2026",
   "de": [

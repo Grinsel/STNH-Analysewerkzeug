@@ -37,6 +37,7 @@ from tkinter import ttk, filedialog, font as tkfont, messagebox
 import activity
 import attach
 import aftergame
+import areas
 import auditpage
 import autosync
 import bars
@@ -128,6 +129,7 @@ import trouble
 import troublewin
 import typos
 import uptodate
+import vanilla as stellaris
 import textpage
 import whichmod
 import whose
@@ -139,7 +141,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.315.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.316.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -814,7 +816,7 @@ class App(tk.Tk):
         first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.log_row, self.strip, self.hold)
+        full = (self.top_row, self.log_row, self.area_bar, self.strip, self.hold)
         for w in (*full, self.beginner):
             w.pack_forget()
         if self.cfg.get("choose_level"):
@@ -829,11 +831,12 @@ class App(tk.Tk):
         self.show_offer()
         self.top_row.pack(fill="x")
         self.log_row.pack(side="bottom", fill="x")
-        self.strip.pack(fill="x", padx=10)
+        self.area_bar.pack(fill="x", padx=10)
         self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         for page in (self.page_loc, self.page_audit, self.page_text, self.page_test):
             self.main.tab(page, state="normal" if self.expert else "hidden")
-        self.strip.later()
+        self.area_bar.later()
+        self.show_inside()
         self.shelf.show(self.expert)
         self.steps.relabel({} if self.expert else steps.PLAIN)
         self._hints[1][0].configure(text=self.HINT_PICTURE if self.expert else self.HINT_PLAIN)
@@ -933,6 +936,7 @@ class App(tk.Tk):
             return
         rev = self.reviewer()
         lang.switch(code)
+        self.area_bar.later()
         self.strip.later()
         self.cfg["lang"] = lang.current
         save_config(self.cfg)
@@ -1143,6 +1147,7 @@ class App(tk.Tk):
 
     def _recolour(self):
         self.apply_theme()
+        self.area_bar.later()
         self.strip.later()
         self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
         self.show_earlier()
@@ -1278,8 +1283,35 @@ class App(tk.Tk):
             self.spell.entry(e)
         flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
-        self.strip = tabstrip.Strip(self, self.main, {page_bug: "bug", page_loc: "loc", page_log: "log", page_audit: "audit", self.page_text: "text", page_test: "test", self.page_rep: "rep", self.page_cases: "cases", self.page_news: "news"})
-        self.strip.pack(fill="x", padx=10, before=self.hold)
+        self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases,
+                                                               "news": self.page_news}.items()})
+        self.area_bar = tabstrip.Strip(self, self.areas, style="Area.TLabel")
+        self.area_bar.pack(fill="x", padx=10, before=self.hold)
+        self.strip = tabstrip.Strip(self, areas.Inside(self.areas))      # was im offenen Bereich liegt
+        self.main.bind("<<NotebookTabChanged>>", lambda e: self.show_inside(), add="+")
+        self.show_inside()
+
+    def show_inside(self):
+        """Die zweite Zeile steht nur da, wenn es im Bereich mehr als eines gibt."""
+        on = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.strip.book.needed()
+        if on and not self.strip.winfo_manager():
+            self.strip.pack(fill="x", padx=10, pady=(int(4 * self.scale), 0), after=self.area_bar)
+        elif not on:
+            self.strip.pack_forget()
+        self.area_bar.later()
+        self.strip.later()
+
+    def strip_german(self, page: str) -> str:
+        return next((t for nb, child, t in reversed(lang._tabs) if nb is self.main and str(child) == page), "")
+
+    def open_item(self, key: str):
+        """Einträge der Bereiche, die ein eigenes Fenster haben."""
+        return {"plan": self.show_testplan, "plays": self.show_plays, "midas": lambda: sweep.show(self), "vanilla": lambda: stellaris.show(self)}[key]()
+
+    def more_of_this(self):
+        """Der leise Hinweis „Mehr in „Experte““: dieselbe Stelle, nur mit allem."""
+        self.set_mode("experte")
+        self.var_info.set("Stufe „Experte“. Zurück geht es oben rechts.")
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
         frame = self.look.frame(parent)

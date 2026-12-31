@@ -1,0 +1,1270 @@
+{
+ "aftergame.Window": {
+  "place": "Kommt von selbst",
+  "kind": "Fenster",
+  "items": [
+   "Nach dem Spielen zeigen",
+   "Schließen",
+   "{}  ·  {}",
+   "→ Entwurf anlegen",
+   "💥 Stellaris ist abgestürzt: {}. Absturzbericht anhängen"
+  ]
+ },
+ "aibutton.Answer": {
+  "place": "Fall › Beschreiben",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "🧭 Schritt für Schritt einrichten"
+  ]
+ },
+ "aibutton.Pair": {
+  "place": "Fall › Beschreiben",
+  "kind": "Teil",
+  "items": [
+   "Andere KI"
+  ]
+ },
+ "attach.Choice": {
+  "place": "Fall › Bericht",
+  "kind": "Teil",
+  "items": [
+   "Bild {}",
+   "👁 Ansehen"
+  ]
+ },
+ "attach.Pictures": {
+  "place": "Fall › Bericht",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "🌐 Öffentlich an Bericht Nr. {} anhängen"
+  ]
+ },
+ "attach.Window": {
+  "place": "Fall › Bericht",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "↗ Bericht öffnen",
+   "↗ Spielernamen herausnehmen",
+   "✓ angehängt",
+   "📂 Ordner öffnen",
+   "🖼 Bilder anhängen …"
+  ]
+ },
+ "auditpage.AuditPage": {
+  "place": "Mod prüfen › Events & Flags",
+  "kind": "Teil",
+  "items": [
+   "CSV-Export",
+   "Nur neue",
+   "auch Reste aus Vanilla",
+   "→ Fall anlegen",
+   "▶  Prüfen",
+   "🔬 MIDAS – Großprüfung …",
+   "🖼 Bilder prüfen"
+  ]
+ },
+ "autosync.Choice": {
+  "place": "Einstellungen",
+  "kind": "Teil",
+  "items": []
+ },
+ "backups.Window": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "Alle außer der neuesten auswählen",
+   "Schließen",
+   "🗑 In den Papierkorb"
+  ]
+ },
+ "batch.Ask": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Punkte einzeln bearbeiten (gründlicher, dauert länger)",
+   "▶ Starten"
+  ]
+ },
+ "batch.Batch": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "von selbst weitermachen, sobald das Kontingent wieder da ist",
+   "⏹ Nach diesem Fall anhalten",
+   "▶ Weitermachen"
+  ]
+ },
+ "beginner.BeginnerPage": {
+  "place": "Fall › Anfänger",
+  "kind": "Teil",
+  "items": [
+   "Anderen Spielstand wählen …",
+   "Mehr Funktionen …",
+   "Weiter ▶",
+   "↗ Einladung zum Discord-Server",
+   "↗ Im Steam-Workshop ansehen",
+   "↗ stnh_bugs_forum in Discord öffnen",
+   "↺ von vorn",
+   "↻ Noch einmal suchen",
+   "⌨ Mit Taste {}",
+   "◀ Zurück",
+   "✕",
+   "＋ Neuer Bericht",
+   "🌐 Ohne Discord: nur ins Berichte-Repo melden …",
+   "💡 Neuer Vorschlag",
+   "📋 Bild aus Zwischenablage",
+   "📋 Meine Meldungen",
+   "🖼 Datei …",
+   "🗑 Verwerfen"
+  ]
+ },
+ "benchpage.Preview": {
+  "place": "Einstellungen › KI",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "Speichern …"
+  ]
+ },
+ "benchpage.Window": {
+  "place": "Einstellungen › KI",
+  "kind": "Fenster",
+  "items": [
+   "Bericht speichern …",
+   "Berichte einlesen …",
+   "Schließen",
+   "↻ Neu bewerten",
+   "⏵ Fortsetzen",
+   "⏹ Nach dieser Aufgabe anhalten",
+   "▶ Start",
+   "📐 Regeln messen …"
+  ]
+ },
+ "bundles.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Markierte anlegen",
+   "Markierte zusammenlegen",
+   "Schließen",
+   "↗ Fall öffnen"
+  ]
+ },
+ "casespage.CasesPage": {
+  "place": "Meldungen",
+  "kind": "Teil",
+  "items": [
+   "Fall öffnen",
+   "Ins Archiv ({}) / {}",
+   "nur diese",
+   "↗ Auf GitHub öffnen",
+   "↗ Beitrag",
+   "↗ Bericht ansehen",
+   "↗ Im Browser öffnen",
+   "↗ Vorschlag dazu öffnen / 💡 Vorschlag daraus machen …",
+   "⚖ Vorsortieren …",
+   "⧉ Zusammenlegen …",
+   "⧉ Zusammenlegen … ({}) / {}",
+   "🌐 Fall holen …",
+   "🌐 Punkt für andere Tester …",
+   "🏷 Tags …",
+   "💡 Neuer Vorschlag",
+   "🔁 Bitte nachtesten?",
+   "🔄 Abgleichen",
+   "🗑 Alle automatisch gefundenen Entwürfe löschen … ({})",
+   "🗑 Löschen … ({}) / {}"
+  ]
+ },
+ "checkup.Window": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "Noch einmal prüfen",
+   "Schließen",
+   "📋 Als Text kopieren"
+  ]
+ },
+ "collect.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "An diesen Fall anhängen:",
+   "Anlegen",
+   "Neuer Fall mit dem Titel:"
+  ]
+ },
+ "comparewin.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "↗ Bericht ansehen",
+   "▶  Prüfen",
+   "◐ Status ändern",
+   "✅ In den Testplan",
+   "📋 Kopieren",
+   "🤖 An KI geben"
+  ]
+ },
+ "costs.Question": {
+  "place": "Fall › Beschreiben",
+  "kind": "Fenster",
+  "items": [
+   "Ja, {} fragen",
+   "Nein",
+   "Nicht mehr fragen (ändern unter ⚙ Einstellungen)"
+  ]
+ },
+ "councilstat.Window": {
+  "place": "Mod prüfen › Events & Flags",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "▶ Zählen",
+   "📋 Als Text kopieren"
+  ]
+ },
+ "debugclean.Window": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "Alle ohne Fall auswählen",
+   "Schließen",
+   "🗑 In den Papierkorb"
+  ]
+ },
+ "depspage.DepsPage": {
+  "place": "Fall › Suchen",
+  "kind": "Teil",
+  "items": [
+   "Anzeigen",
+   "CSV",
+   "auch Nebensächliches",
+   "🌐 Wiki"
+  ]
+ },
+ "devtalk.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Braucht ein neues Spiel",
+   "Haken setzen",
+   "Nur Vorschlag anlegen",
+   "Schließen",
+   "Status übernehmen",
+   "↗ Beitrag",
+   "↗ Fall öffnen",
+   "↶ Rückgängig",
+   "☁ Mit Claude prüfen",
+   "＋ Nebenbefund als neuer Fall",
+   "＋ Neue Nachricht",
+   "🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …",
+   "💡 Als Vorschlag weiterführen",
+   "📋 Antwort kopieren",
+   "🗑 Löschen"
+  ]
+ },
+ "digest.Preview": {
+  "place": "Fall › Bericht",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Angekreuztes übernehmen"
+  ]
+ },
+ "digest.ToSuggestion": {
+  "place": "Fall › Bericht",
+  "kind": "Teil",
+  "items": [
+   "Ohne KI: Texte übernehmen"
+  ]
+ },
+ "emptyhint.EmptyHint": {
+  "place": "Überall in Tabellen",
+  "kind": "Teil",
+  "items": [
+   "Alle zeigen"
+  ]
+ },
+ "followup.Out": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Anhänge herausnehmen",
+   "Schließen",
+   "steht im Berichte-Repo",
+   "steht im Forum",
+   "↗ Beitrag",
+   "↻ Vorschau neu",
+   "🌐 Ins Berichte-Repo",
+   "🌐 Ins Englische",
+   "💾 Spielstand …",
+   "📋 Kopieren / 📋 Nachricht {}",
+   "📎 Anhänge kopieren",
+   "🖼 Bild …"
+  ]
+ },
+ "followup.Window": {
+  "place": "Meldungen",
+  "kind": "Teil",
+  "items": [
+   "＋ Noch eine",
+   "🗑 Löschen"
+  ]
+ },
+ "forai.Window": {
+  "place": "Fall › Beschreiben",
+  "kind": "Fenster",
+  "items": [
+   "Debug-Verlauf öffnen",
+   "Schließen",
+   "📋 Kopieren"
+  ]
+ },
+ "gamecrash.Window": {
+  "place": "Mod prüfen › Log-Fehler",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "💥 Anhängen"
+  ]
+ },
+ "glance.Missing": {
+  "place": "Start",
+  "kind": "Fenster",
+  "items": [
+   "Fall öffnen",
+   "Schließen"
+  ]
+ },
+ "gui.App (Einstellungen › KI)": {
+  "place": "Einstellungen › KI",
+  "kind": "Teil",
+  "items": [
+   "↻",
+   "📊 Benchmarks"
+  ]
+ },
+ "gui.App (Fall › Beschreiben)": {
+  "place": "Fall › Beschreiben",
+  "kind": "Teil",
+  "items": [
+   "Antworten aller KIs zeigen …",
+   "Gegenprüfung durch zweiten Durchgang",
+   "In den Verlauf mit Entwicklern verschieben",
+   "Komplexes Thema",
+   "Laden",
+   "← Alle Fundstellen",
+   "ⓘ",
+   "▶",
+   "◀",
+   "☁  Mit {} analysieren",
+   "☁ Fragen",
+   "✕",
+   "⤢ Großes Fenster",
+   "⧉",
+   "＋ Neuer Fall",
+   "＋ Neuer Fall aus Markierung",
+   "👁 Bild lesen",
+   "💡 Aus diesem Fall …",
+   "💡 Kein Fehler? Neuer Vorschlag",
+   "💬 Kommentar übersetzen",
+   "💾 Spielstände auswerten …",
+   "📂 Debug",
+   "📋 Bild aus Zwischenablage",
+   "📋 Kopieren",
+   "📋 Prompt kopieren",
+   "📥 KI-Antwort einfügen …",
+   "🔁 Ähnliche Fehler suchen",
+   "🔎  Im Mod suchen",
+   "🖼 Datei …",
+   "🗄",
+   "🗑 Verwerfen"
+  ]
+ },
+ "gui.App (Kommt von selbst)": {
+  "place": "Kommt von selbst",
+  "kind": "Teil",
+  "items": [
+   "Nein, danke",
+   "Prüfen …",
+   "Schließen",
+   "Verstanden"
+  ]
+ },
+ "gui.App (Kopf)": {
+  "place": "Kopf",
+  "kind": "Teil",
+  "items": [
+   "ℹ Version {} – was ist neu?",
+   "⏹ Abbrechen",
+   "⚙ Einstellungen",
+   "❓ Anleitung"
+  ]
+ },
+ "gui.App (Mod prüfen › Lokalisierung)": {
+  "place": "Mod prüfen › Lokalisierung",
+  "kind": "Teil",
+  "items": [
+   "CSV-Export",
+   "Nur neue",
+   "„Fehlt EN + DE“ nur mit Beleg",
+   "→ Sammelbericht",
+   "↗ Fall öffnen",
+   "▶  Scannen",
+   "▾ Vorschau",
+   "🌐 Sprachlücken …",
+   "👁 Vorschau"
+  ]
+ },
+ "gui.App (Testen › Testplan)": {
+  "place": "Testen › Testplan",
+  "kind": "Teil",
+  "items": [
+   "✅ Testplan"
+  ]
+ },
+ "gui.App (Unterste Zeile)": {
+  "place": "Unterste Zeile",
+  "kind": "Teil",
+  "items": [
+   "Debug-Verlauf",
+   "Protokoll",
+   "🛠 Problem melden"
+  ]
+ },
+ "gui.App (Überall in Tabellen)": {
+  "place": "Überall in Tabellen",
+  "kind": "Teil",
+  "items": [
+   "Kopieren"
+  ]
+ },
+ "lang.Picker": {
+  "place": "Einstellungen",
+  "kind": "Teil",
+  "items": []
+ },
+ "langgaps.Window": {
+  "place": "Mod prüfen › Lokalisierung",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "nur Texte, die das Skript nennt",
+   "📄 Datei mit den Lücken",
+   "🖥  Lücken übersetzen (lokal)"
+  ]
+ },
+ "logpage.LogPage": {
+  "place": "Mod prüfen › Log-Fehler",
+  "kind": "Teil",
+  "items": [
+   "Nur mit Skriptstelle",
+   "Nur neue",
+   "→ Fall anlegen",
+   "▶  Auswerten",
+   "🎮 Partien …"
+  ]
+ },
+ "logpanel.Panel": {
+  "place": "Einstellungen",
+  "kind": "Teil",
+  "items": [
+   "Einlesen …",
+   "Ersetzen …",
+   "📂 Ordner öffnen",
+   "🧹 Aufräumen …"
+  ]
+ },
+ "logwin.Trace": {
+  "place": "Unterste Zeile",
+  "kind": "Teil",
+  "items": [
+   "📂 Ordner öffnen",
+   "🛠 Problem melden …"
+  ]
+ },
+ "logwin.Window": {
+  "place": "Unterste Zeile",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "📋 Kopieren"
+  ]
+ },
+ "mcpwin.Window": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "📋 Kopieren"
+  ]
+ },
+ "measurewin.Window": {
+  "place": "Testen › Partien",
+  "kind": "Fenster",
+  "items": [
+   "Letzten Lauf verwerfen",
+   "Schließen",
+   "▶ Neu beginnen",
+   "📋 Kurz auf Englisch"
+  ]
+ },
+ "merge.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Zusammenlegen",
+   "{} – {}"
+  ]
+ },
+ "modpanel.Panel": {
+  "place": "Einstellungen",
+  "kind": "Teil",
+  "items": [
+   "Aus der Liste nehmen",
+   "Was ist es?",
+   "✎ Name …",
+   "✓ Hieraus berichten",
+   "＋ Alle in einem Ordner suchen …",
+   "＋ Ordner …"
+  ]
+ },
+ "modpanel.Search": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "In die Liste aufnehmen",
+   "Schließen",
+   "⏹ Suche anhalten"
+  ]
+ },
+ "myreports.Page": {
+  "place": "Meldungen",
+  "kind": "Teil",
+  "items": [
+   "Antwort der Entwickler",
+   "Öffnen",
+   "↗ Beitrag in Discord",
+   "↗ Bericht im Berichte-Repo",
+   "＋ Noch einen Bericht schreiben",
+   "🌐 Auch ins Berichte-Repo melden …"
+  ]
+ },
+ "nature.Row": {
+  "place": "Fall › Bericht",
+  "kind": "Teil",
+  "items": []
+ },
+ "newpoint.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "🌐 Öffentlich senden"
+  ]
+ },
+ "newversion.Window": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "⬆ Einspielen und neu starten"
+  ]
+ },
+ "online.Plans": {
+  "place": "Testen › Testplan",
+  "kind": "Fenster",
+  "items": [
+   "In den Testplan einlesen",
+   "Schließen"
+  ]
+ },
+ "pages.NewsPage": {
+  "place": "Versionen",
+  "kind": "Teil",
+  "items": [
+   "Noch nichts verglichen",
+   "nur was meine Fälle oder die Testmod betrifft",
+   "{}  →  {}",
+   "⇄ Tauschen",
+   "▶ A mit B vergleichen",
+   "⚙ Ordner eintragen …",
+   "✅ In den Testplan übernehmen …",
+   "📋 Zusammenfassung …",
+   "🕘 Zuletzt",
+   "🪐 Stellaris-Fassungen vergleichen …"
+  ]
+ },
+ "pages.ReportPage": {
+  "place": "Fall › Bericht",
+  "kind": "Teil",
+  "items": [
+   "Auch ins Berichte-Repo",
+   "Aus Fehlersuche",
+   "Braucht ein neues Spiel",
+   "Dateien …",
+   "Es gibt keinen Absturzbericht",
+   "In den Bericht:",
+   "Langer Bericht: kurzer Beitrag, Rest als Datei",
+   "Leeren",
+   "Lösung in der Testmod getestet",
+   "Neuester",
+   "Problem und Ursache als Kasten",
+   "Trotzdem melden …",
+   "Vom Bericht lösen …",
+   "Wählen …",
+   "error.log anhängen:",
+   "game.log-Auszug",
+   "Σ Aus dem ganzen Fall …",
+   "↗",
+   "↗ Forum",
+   "↶ Deutsch zurück",
+   "↺ von vorn",
+   "⇦ Aus Fehlersuche übernehmen",
+   "⌨ Mit Taste {}",
+   "✕",
+   "⧉",
+   "🌐  Ins Berichte-Repo melden …",
+   "🌐 Felder ins Englische (lokal)",
+   "🌐 Vorschau und melden …",
+   "🏷 Ändern …",
+   "💥 Stellaris-Absturz anhängen …",
+   "📋",
+   "📦  Paket-Ordner erstellen und öffnen"
+  ]
+ },
+ "pages.TestmodPage": {
+  "place": "Testen › Testmod",
+  "kind": "Teil",
+  "items": [
+   "Andere Datei …",
+   "Datei herausnehmen",
+   "Fehlversuche kurz erwähnen",
+   "In die Felder laden",
+   "Markierte als Textkorrektur speichern",
+   "Original aus STNH laden",
+   "Testmod einrichten",
+   "Text herausnehmen",
+   "Textkorrektur speichern",
+   "→ Bugreport (getestete Lösung)",
+   "↺ ungetestet",
+   "✎ Bearbeiten",
+   "✎ Kopie anlegen und bearbeiten",
+   "✓ funktioniert",
+   "✗ funktioniert nicht"
+  ]
+ },
+ "pasted.Answers": {
+  "place": "Fall › Beschreiben",
+  "kind": "Fenster",
+  "items": [
+   "Schließen"
+  ]
+ },
+ "pasted.Window": {
+  "place": "Fall › Beschreiben",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Nein, das ist von einer KI",
+   "Übernehmen",
+   "💬 Ja, in den Verlauf mit Entwicklern"
+  ]
+ },
+ "pinwin.Window": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "📂 Ordner zeigen"
+  ]
+ },
+ "places.Mirror": {
+  "place": "Überall",
+  "kind": "Fenster",
+  "items": [
+   "Schließen"
+  ]
+ },
+ "planlists.Panel": {
+  "place": "Testen › Testplan",
+  "kind": "Teil",
+  "items": [
+   "Alle",
+   "Aus Datei …",
+   "Datei neu einlesen",
+   "Entfernen …",
+   "Fertig",
+   "Keine",
+   "Liste",
+   "Umbenennen …",
+   "🌐 Pläne der Entwickler …",
+   "📂 Ordner öffnen"
+  ]
+ },
+ "playwin.Window": {
+  "place": "Testen › Partien",
+  "kind": "Fenster",
+  "items": [
+   "Der ältere Stand gilt",
+   "Es war nur ein Blick",
+   "Schließen",
+   "Stelle zeigen",
+   "Zuordnen …",
+   "mit verworfenen Jahren",
+   "→ Fall anlegen",
+   "⏱ Messlauf …",
+   "⚙ Spiel-Logs …",
+   "📊 Im Log-Analyzer öffnen",
+   "📋 Kurz auf Englisch"
+  ]
+ },
+ "pool.Window": {
+  "place": "Testen › Testplan",
+  "kind": "Fenster",
+  "items": [
+   "Doch nicht",
+   "Ergebnisse aus meinem Testplan",
+   "Noch nicht von mir getestet",
+   "Nur freie Punkte",
+   "Schließen",
+   "↗ Seite „Neuer Testplan“",
+   "↻ Neu laden",
+   "🌐 Punkt für andere Tester …",
+   "🌐 Öffentlich senden"
+  ]
+ },
+ "pullcase.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Fall anlegen",
+   "Schließen",
+   "🌐 Suchen"
+  ]
+ },
+ "refuse.Note": {
+  "place": "Überall",
+  "kind": "Fenster",
+  "items": []
+ },
+ "reportmany.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Anhalten",
+   "Einen weiteren Status als „gemeldet“ danach als Kommentar mitgeben",
+   "Schließen",
+   "📎 Dateien nachreichen …"
+  ]
+ },
+ "reposync.Part": {
+  "place": "Meldungen",
+  "kind": "Teil",
+  "items": []
+ },
+ "reposync.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Alle übernehmen",
+   "Der vom Repo",
+   "Fall öffnen",
+   "Markierte holen",
+   "Markierte übernehmen",
+   "Meinen behalten",
+   "Neuere Stände aus dem Repo von selbst übernehmen",
+   "Nicht nötig",
+   "Noch aktuell? …",
+   "Nur hier behalten",
+   "Schließen",
+   "Schon entschiedene zeigen",
+   "Später",
+   "↗ Beitrag",
+   "↗ Bericht",
+   "↩ Rückgängig",
+   "🌐 Alle fehlenden melden …",
+   "🌐 Meinen ins Repo geben …",
+   "🌐 Melden …",
+   "💬 In den Verlauf legen",
+   "🔄 Neu laden"
+  ]
+ },
+ "retested.Row": {
+  "place": "Meldungen",
+  "kind": "Teil",
+  "items": [
+   "in einem neuen Spiel",
+   "✕"
+  ]
+ },
+ "retested.Window": {
+  "place": "Meldungen",
+  "kind": "Teil",
+  "items": [
+   "Das ist ein anderer Fehler",
+   "✓ Eintragen",
+   "＋ Noch eine Karte",
+   "🗑 Löschen"
+  ]
+ },
+ "rulelab.Window": {
+  "place": "Mod prüfen › MIDAS",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "jeden Fall dreimal",
+   "▶ Vergleichen",
+   "☁ Regelentwurf aus markierten Fehlgriffen",
+   "📋 Regeln kopieren"
+  ]
+ },
+ "scriptedit.Window": {
+  "place": "Testen › Testmod",
+  "kind": "Fenster",
+  "items": [
+   "Aa",
+   "Alle ersetzen",
+   "Ersetzen",
+   "Schließen",
+   "Verwerfen",
+   "Zeile …",
+   "↶",
+   "↷",
+   "⏭ Fundstelle",
+   "▶",
+   "◀",
+   "✓ Einbauen",
+   "✕",
+   "✨ Änderung vorschlagen lassen",
+   "⤵ Markiertes einfügen",
+   "💾 Speichern",
+   "🔍 Suchen"
+  ]
+ },
+ "settings.Settings": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "Auf Standard zurücksetzen",
+   "Bei Farbschwäche: Blau und Orange statt Grün und Rot",
+   "ChatGPT: So geht es",
+   "Ich benutze keine lokale KI (Ollama wird dann weder gesucht noch gestartet)",
+   "Jetzt neu starten",
+   "Schließen",
+   "Schlüssel löschen",
+   "Speichern",
+   "Standard",
+   "Verbindung testen",
+   "Vor jeder Anfrage an {} fragen",
+   "{}  ✕",
+   "…",
+   "↗ Bedingungen",
+   "↗ Preise",
+   "↗ Schlüssel holen",
+   "↺ Wie von Anfang an",
+   "✏ Falschen Text melden …",
+   "⬆ Nach neuer Version sehen …",
+   "📋 Eintrag zeigen …",
+   "🔗 Verknüpfung anlegen",
+   "🛠 Problem melden …",
+   "🧭 Experte einrichten …",
+   "🧹 Alte Sicherungen aufräumen"
+  ]
+ },
+ "setupwin.Cards": {
+  "place": "Einstellungen",
+  "kind": "Teil",
+  "items": [
+   "Hier anfangen / Auswählen",
+   "❓ Anleitung für Anfänger"
+  ]
+ },
+ "setupwin.Window": {
+  "place": "Einstellungen",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Dieses benutzen",
+   "Noch einmal prüfen",
+   "Schließen",
+   "{}, {} GB",
+   "Überspringen",
+   "◀ Zurück",
+   "⚙ Einstellungen, „KI“ öffnen",
+   "⬇ Herunterladen"
+  ]
+ },
+ "signwin.Signing": {
+  "place": "Einstellungen",
+  "kind": "Teil",
+  "items": [
+   "↗ github.com/login/device",
+   "📋 Kopieren"
+  ]
+ },
+ "similar.Window": {
+  "place": "Fall › Beschreiben",
+  "kind": "Fenster",
+  "items": [
+   "Alle auswählen",
+   "Entwürfe anlegen",
+   "Schließen"
+  ]
+ },
+ "spell.Watch": {
+  "place": "Fall › Beschreiben",
+  "kind": "Teil",
+  "items": [
+   "Kein Vorschlag",
+   "Wort merken: {}"
+  ]
+ },
+ "stages.Window": {
+  "place": "Fall › Beschreiben",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Alles in einer Anfrage",
+   "Von vorn",
+   "＋ Schritt"
+  ]
+ },
+ "standfolder.Place": {
+  "place": "Versionen › Stellaris",
+  "kind": "Teil",
+  "items": [
+   "Ordner ändern …",
+   "📂 Ordner öffnen"
+  ]
+ },
+ "statusnow.Ask": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "🌐 Öffentlich schreiben"
+  ]
+ },
+ "statuspush.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Anhalten",
+   "Schließen"
+  ]
+ },
+ "suggest.IncomePicker": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Einfügen"
+  ]
+ },
+ "suggest.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "Texte als Kasten",
+   "im Beitrag",
+   "↗ Fall dazu",
+   "↗ Kanal in Discord öffnen",
+   "↺ von vorn",
+   "⌨ Mit Taste {}",
+   "▶",
+   "◀",
+   "✕",
+   "＋ Punkt",
+   "🌐 Kopieren und Formular öffnen",
+   "📊 Einnahmen aus Spielstand …",
+   "📋 Beitrag kopieren / 📋 Nachricht {}",
+   "📋 Titel kopieren"
+  ]
+ },
+ "sweep.Judge": {
+  "place": "Mod prüfen › MIDAS",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Speichern"
+  ]
+ },
+ "sweep.Rates": {
+  "place": "Mod prüfen › MIDAS",
+  "kind": "Fenster",
+  "items": [
+   "Schließen"
+  ]
+ },
+ "sweep.Window": {
+  "place": "Mod prüfen › MIDAS",
+  "kind": "Fenster",
+  "items": [
+   "Als ein Sammelfall …",
+   "Entwürfe anlegen",
+   "Prüfsteine …",
+   "Rat im Spielstand …",
+   "Schließen",
+   "Spielstände auswerten …",
+   "Trefferquote …",
+   "⏹ Nach diesem Häppchen anhalten",
+   "▶ Prüfen, ohne KI",
+   "☁ Von Claude gegenprüfen",
+   "✎ Urteil eintragen …",
+   "💡 Sammelfälle vorschlagen …",
+   "🖥 Mit der lokalen KI prüfen",
+   "🪐 Fassungen vergleichen …"
+  ]
+ },
+ "tablefilter.Bar": {
+  "place": "Überall in Tabellen",
+  "kind": "Teil",
+  "items": [
+   "Alle Filter löschen",
+   "{}: {}  ✕",
+   "💾 Merken …"
+  ]
+ },
+ "tablefilter.Name": {
+  "place": "Überall in Tabellen",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Speichern"
+  ]
+ },
+ "tablefilter.Pick": {
+  "place": "Überall in Tabellen",
+  "kind": "Fenster",
+  "items": [
+   "Alle",
+   "Fertig",
+   "Keine",
+   "{} ({}) "
+  ]
+ },
+ "tables.Table": {
+  "place": "Überall in Tabellen",
+  "kind": "Teil",
+  "items": [
+   "Alle Breiten anpassen",
+   "Als CSV speichern …",
+   "Breite anpassen",
+   "Breiten zurücksetzen",
+   "Filter löschen",
+   "Filter speichern unter …",
+   "Gemerkte Filter",
+   "Nach links",
+   "Nach rechts",
+   "Nur diese Zelle kopieren",
+   "Spalte ausblenden",
+   "Spalten",
+   "Standard wiederherstellen",
+   "▾ Filtern …",
+   "📋 Zeile kopieren / 📋 Zeilen kopieren ({}) / {}"
+  ]
+ },
+ "tags.Picker": {
+  "place": "Fall › Bericht",
+  "kind": "Fenster",
+  "items": [
+   "Fertig",
+   "Vorschlag nehmen"
+  ]
+ },
+ "tellrepo.Window": {
+  "place": "Fall › Bericht",
+  "kind": "Fenster",
+  "items": [
+   "Ohne Berichte-Repo fertig",
+   "Schließen",
+   "angehängt",
+   "↗ Bericht öffnen",
+   "↗ Formular im Browser",
+   "↗ Spielernamen herausnehmen",
+   "🌐 Öffentlich melden",
+   "📂 Ordner öffnen"
+  ]
+ },
+ "testplan.Edit": {
+  "place": "Testen › Testplan",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Speichern"
+  ]
+ },
+ "testplan.Empire": {
+  "place": "Testen › Testplan",
+  "kind": "Fenster",
+  "items": [
+   "Eintragen",
+   "So lassen"
+  ]
+ },
+ "testplan.Link": {
+  "place": "Testen › Testplan",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen",
+   "Verknüpfen",
+   "Verknüpfung lösen"
+  ]
+ },
+ "testplan.Window": {
+  "place": "Testen › Testplan",
+  "kind": "Fenster",
+  "items": [
+   "Alles wieder offen",
+   "Immer im Vordergrund",
+   "Nur offene",
+   "Reich …",
+   "Schließen",
+   "↗ Entwurf öffnen",
+   "✎ Ändern",
+   "➕ Nachtrag …",
+   "＋ Eigener Punkt",
+   "🌐 Auch anderen Testern geben …",
+   "🌐 Punkt für andere Tester …",
+   "🗑",
+   "🧪 Testpool …"
+  ]
+ },
+ "textfind.Bar": {
+  "place": "Fall › Beschreiben",
+  "kind": "Teil",
+  "items": [
+   "✕"
+  ]
+ },
+ "textpage.TextPage": {
+  "place": "Testen › Texte & Vorschau",
+  "kind": "Teil",
+  "items": [
+   "Ansehen",
+   "Herausnehmen",
+   "In der Fehlersuche verwenden",
+   "Schlüssel kopieren",
+   "nur fehlende / unübersetzte",
+   "→ Bugreport",
+   "↺ Original",
+   "✓ im Spiel geprüft",
+   "＋ In die Sammlung",
+   "🔎  Suchen",
+   "🖥 Lokal übersetzen"
+  ]
+ },
+ "timelinewin.Window": {
+  "place": "Testen › Partien",
+  "kind": "Fenster",
+  "items": [
+   "Markierte Reiche mit den übrigen vergleichen",
+   "Schließen",
+   "Spielstände wählen …",
+   "⏹ Anhalten",
+   "▶ Auswerten"
+  ]
+ },
+ "touchstones.Window": {
+  "place": "Mod prüfen › MIDAS",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "▶ Nachsehen",
+   "📋 Kopieren"
+  ]
+ },
+ "triage.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "▶ Entwürfe jetzt analysieren"
+  ]
+ },
+ "troublewin.Window": {
+  "place": "Unterste Zeile",
+  "kind": "Fenster",
+  "items": [
+   "Debug-Verlauf öffnen",
+   "Felder leeren",
+   "Ja, Felder leeren",
+   "Nein, behalten",
+   "Schließen",
+   "↺ Neu zusammenstellen",
+   "🌐 Auf GitHub melden …",
+   "💾 Speichern …",
+   "📋 Kopieren",
+   "🖼 Bild dazu …",
+   "🗑 Alte Einträge löschen",
+   "🤖 Zustand für eine KI kopieren …"
+  ]
+ },
+ "typos.Panel": {
+  "place": "Fall › Bericht",
+  "kind": "Teil",
+  "items": [
+   "beim Übernehmen auch in Beschreibung und Auftrag ändern",
+   "stimmt so"
+  ]
+ },
+ "uptodate.Window": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "↔ Genau ansehen …",
+   "↗ Bericht ansehen",
+   "▶  Prüfen",
+   "✅ In den Testplan"
+  ]
+ },
+ "vanilla.Window": {
+  "place": "Versionen › Stellaris",
+  "kind": "Fenster",
+  "items": [
+   "Bekanntes ausblenden",
+   "Schließen",
+   "▶ Vergleichen",
+   "＋ Fall aus markierten Treffern",
+   "📦 Stand sichern",
+   "🔬 In MIDAS weiter prüfen",
+   "🗑"
+  ]
+ },
+ "vanished.Page": {
+  "place": "Meldungen",
+  "kind": "Teil",
+  "items": []
+ },
+ "whatnext.Take": {
+  "place": "Testen › Testplan",
+  "kind": "Fenster",
+  "items": [
+   "Abbrechen"
+  ]
+ },
+ "whose.Row": {
+  "place": "Fall › Bericht",
+  "kind": "Teil",
+  "items": []
+ },
+ "wrongtext.Window": {
+  "place": "Mod prüfen › Lokalisierung",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "🌐 Auf GitHub öffnen",
+   "📋 Kopieren"
+  ]
+ }
+}
