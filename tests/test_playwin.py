@@ -66,7 +66,7 @@ class InTheTool(AppCase):
         self.assertEqual(w.years.set("2200", "pops"), "40")
         self.assertEqual(len(w.lane.rows()), 2)
         self.assertTrue(w.chart.find_all())
-        w.what.current(1)
+        w.what.current(pw.WHAT.index(pw.POPS))
         w.what.event_generate("<<ComboboxSelected>>")
         app.update()
         self.assertEqual(w.chart.rows, [("borg_1", [(2200, 40.0)])])

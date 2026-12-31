@@ -22,6 +22,8 @@ import faces
 import flow
 import gamelogs
 import logpanel
+import measure
+import measurewin
 import places
 import playlog
 import tables
@@ -31,7 +33,9 @@ from tips import Tip, tip
 
 CHOICE = "play_choice"                           # Einstellung: Stück -> gilt es, oder war es nur ein Blick?
 SEC, POPS, PLANETS, EMPIRES = "Sekunden je Spieljahr", "Bevölkerung", "Planeten", "Reiche"
+NEWYEAR, FIRSTS = "Sekunden am 1. Januar", "Sekunden an den übrigen Monatsersten"
 KEYS = {POPS: "pops", PLANETS: "planets", EMPIRES: "empires"}
+WHAT = (SEC, NEWYEAR, FIRSTS, *KEYS)
 MAP = re.compile(rb"file: common/solar_system_initializers/STH_map_flags\.txt line: \d+\. (sth_\w+?)_map\b")
 LOGGING = "In diesen Logs stehen keine Zahlen zu Bevölkerung und Reichen. STNH schreibt sie nur mit, wenn es im Spiel eingeschaltet ist: Contacts → Adv Diplomacy → Advanced country data logging options."
 
@@ -44,11 +48,17 @@ class Facts:
     writers: list[tuple[str, int, int]] = field(default_factory=list)
     spikes: dict[str, list] = field(default_factory=dict)
     errors: list[tuple] = field(default_factory=list)      # (Spieltag, Anzahl, Meldung, Datei, Zeile), was am häufigsten kommt zuerst
+    profile: str = ""                            # was script_profiler im Spiel gemessen hat, wie es dort steht
     more: int = 0                                # so viele andere Partien stecken in denselben Logs
     map: str = ""
     mod: str = ""
 
     def series(self, what: str) -> list[tuple[int, float]]:
+        if what in (NEWYEAR, FIRSTS):                        # der Stotterer verschwände im Mittel des Jahres
+            by: dict[int, list[float]] = {}
+            for d, sec, _ in self.spikes.get("year" if what == NEWYEAR else "month", []):
+                by.setdefault(d // 360, []).append(sec)
+            return [(y, max(v)) for y, v in sorted(by.items())]
         return [(y.year, y.sec) for y in self.tempo.years] if what == SEC else [(y, r[KEYS[what]]) for y, r in sorted(self.counts.items()) if r[KEYS[what]]]
 
     @property
@@ -81,6 +91,7 @@ def gather(sessions: list[gamelogs.Session], chosen: dict[str, bool]) -> Facts |
         if m := MAP.search(data):
             out.map = out.map or m[1].decode()
     out.errors = faults([s for s in sessions if s.kind == "error"], main)
+    out.profile = "\n\n".join(f"{s.file.name}\n{gamelogs.read(s.file)[:200_000]}" for s in sessions if s.kind == "script_profiling_summary")
     whole = b"".join(every)
     out.writers, out.spikes = tempo.writers(whole), tempo.spikes(whole)
     return out
@@ -296,6 +307,9 @@ class Window(tk.Toplevel):
         bar = ttk.Frame(left)
         bar.pack(side="bottom", fill="x", pady=(6, 0))
         tip(ttk.Button(bar, text="⚙ Spiel-Logs …", style="Small.TButton", command=lambda: app.show_settings("logs")), "Ob und wo gesichert wird, wie viel Platz es braucht, und alte Sicherungen einlesen.").pack(side="left")
+        self.btn_measure = tip(ttk.Button(bar, text="⏱ Messlauf …", style="Small.TButton", command=lambda: measurewin.Window(app, self)), "Vergleicht zwei Fassungen der Mod mit demselben Spielstand und führt dich Schritt für Schritt durch.")
+        if app.expert:
+            self.btn_measure.pack(side="left", padx=(6, 0))
         self.btn_name = tip(ttk.Button(bar, text="Zuordnen …", style="Small.TButton", command=self.assign), "Legt die Logs ohne Spielstand in den Ordner einer Partie.")
         self.btn_name.pack(side="left", padx=6)
         self.tree = app._tree(left, (("name", "Partie", 190, True), ("last", "Zuletzt", 95, False), ("size", "Größe", 80, False)), name="plays", wide=False)
@@ -321,7 +335,7 @@ class Window(tk.Toplevel):
         head = self.head = ttk.Frame(r)
         head.pack(fill="x", pady=(10, 4))
         ttk.Label(head, text="Zeigen:").pack(side="left")
-        self.what = tip(ttk.Combobox(head, state="readonly", width=24, values=[tr(x) for x in (SEC, *KEYS)]), "Was die Kurve zeigt, je Spieljahr ein Wert.")
+        self.what = tip(ttk.Combobox(head, state="readonly", width=24, values=[tr(x) for x in WHAT]), "Was die Kurve zeigt, je Spieljahr ein Wert.")
         self.what.current(0)
         self.what.pack(side="left", padx=(4, 14))
         ttk.Label(head, text="Vergleichen mit:").pack(side="left")
@@ -345,6 +359,12 @@ class Window(tk.Toplevel):
         self.writers = app._tree(self._part(r, "Was schreibt am meisten ins Log?"), (("file", "Datei", 380, True), ("n", "Zeilen", 100, False), ("at", "vor allem Zeile", 130, False)), name="play-writers")
         self.writers.configure(height=6)
         app._wrapped(ttk.Label(r, text="Viele Zeilen heißen nicht, dass das Skript viel Rechenzeit braucht. Es ist nur ein Hinweis, wo man nachsehen kann.", style="Muted.TLabel")).pack(fill="x", pady=(4, 0))
+        ttk.Label(r, text="Messung des Spiels selbst", style="Head.TLabel").pack(anchor="w", pady=(8, 2))
+        self.lbl_profile = app._wrapped(ttk.Label(r, text=measure.HOW, style="Muted.TLabel"))
+        self.lbl_profile.pack(fill="x")
+        self.txt = app._textbox(r, height=12)
+        self.txt.configure(wrap="none")
+        self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
         self.bind("<<ThemeChanged>>", lambda e: e.widget is self and self.pick(), add="+")
         app.apply_theme()
@@ -435,12 +455,14 @@ class Window(tk.Toplevel):
             self.row_ask.pack(fill="x", pady=(4, 0), before=self.head)
         else:
             self.row_ask.pack_forget()
-        what = (SEC, *KEYS)[max(0, self.what.current())]
-        self.chart.show([(n, f.series(what)) for n, f in zip(names, facts) if f], [x * 12 for x in a.tempo.levels] if what == SEC else [], a.tempo.marks if what == SEC and not b else [], "s" if what == SEC else "")
+        what = WHAT[max(0, self.what.current())]
+        self.chart.show([(n, f.series(what)) for n, f in zip(names, facts) if f], [x * 12 for x in a.tempo.levels] if what == SEC else [], a.tempo.marks if what == SEC and not b else [], "s" if what in (SEC, NEWYEAR, FIRSTS) else "")
         self.lbl_marks.configure(text=self.told(a, b, names, what))
         self.table(a)
 
     def told(self, a: Facts, b: Facts | None, names: list[str], what: str) -> str:
+        if what in (NEWYEAR, FIRSTS):
+            return tr("So lange stand das Log an diesem Tag. STNH schreibt am 1. Januar seine Testausgaben, das trägt vermutlich dazu bei. Wie viel, zeigt nur ein Vergleich mit und ohne sie.")
         if what != SEC:
             return "" if a.counts else tr(LOGGING)
         if b:
@@ -515,6 +537,8 @@ class Window(tk.Toplevel):
 
     def table(self, a: Facts):
         self.places = []
+        self.app._set_text(self.txt, a.profile)
+        self.txt.master.pack(fill="x", pady=(4, 0)) if a.profile else self.txt.master.pack_forget()
         e = self.errors
         e.delete(*e.get_children())
         for d, count, text, file, line in a.errors:

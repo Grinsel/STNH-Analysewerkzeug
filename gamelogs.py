@@ -28,9 +28,10 @@ FOLDER, INDEX = "spiellogs", "verzeichnis.json"
 OPTION, ALWAYS, LIMIT = "keep_logs", "keep_logs_always", "keep_logs_gb"      # Einstellungen
 NONE = "Ohne Spielstand"
 KINDS = ("game", "error")
+PROFILES = ("script_profiling", "script_profiling_summary")      # nur da, wenn jemand im Spiel script_profiler benutzt hat (measure.HOW)
 CLOCK = re.compile(rb"^\[(\d\d):(\d\d):(\d\d)\]", re.M)
 PLAYED = re.compile(rb"^\[\d\d:\d\d:\d\d\]\[[^\]\n]*\]: \[(\d{4}\.\d{1,2}\.\d{1,2})\]", re.M)
-NAME = re.compile(r"(\d{4})-(\d\d)-(\d\d)_(\d\d)-(\d\d)(?:_\d+)?_(game|error)\.log\.gz")
+NAME = re.compile(r"(\d{4})-(\d\d)-(\d\d)_(\d\d)-(\d\d)(?:_\d+)?_(game|error|script_profiling|script_profiling_summary)\.log\.gz")
 OLD = re.compile(r"(game|error)_(\d{4})-(\d\d)-(\d\d)_(\d\d)-(\d\d)-(\d\d)\.log")      # so nennen sie logsicherung.ps1 und save_gamelog.ps1
 SLACK = 600                                      # Sekunden: so viel später als das Log darf der letzte Spielstand noch geschrieben sein
 
@@ -170,8 +171,8 @@ class Store:
 
     def keep(self, log_dir: Path, save_root: Path, mod: str = "") -> list[Path]:
         """game.log und error.log der letzten Sitzung. Nur aufrufen, wenn Stellaris nicht läuft."""
-        logs = {kind: Path(log_dir) / f"{kind}.log" for kind in KINDS}
-        until = max((f.stat().st_mtime for f in logs.values() if f.is_file()), default=0.0)      # ins error.log schreibt das Spiel oft lange nichts mehr
+        logs = {kind: Path(log_dir) / f"{kind}.log" for kind in (*KINDS, *PROFILES)}
+        until = max((f.stat().st_mtime for k, f in logs.items() if k in KINDS and f.is_file()), default=0.0)      # ins error.log schreibt das Spiel oft lange nichts mehr
         with self._alone():
             return [p for kind, f in logs.items() if (p := self.put(f, kind, Path(save_root), mod=mod, until=until))]
 

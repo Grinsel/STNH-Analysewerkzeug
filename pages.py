@@ -33,6 +33,7 @@ import kinds
 import level
 import locate
 import loclang
+import measure
 import modnews
 import nature
 import newgame
@@ -941,7 +942,8 @@ class ReportPage(stepkeys.StepKeys):
         """Betriebssystem dieses PCs, einmal ermittelt."""
         if self._system is None:
             game = Path(self.app.var_game.get())
-            self._system = osinfo.detect(game if game.is_dir() else None)
+            far = measure.foreign(game)                      # sonst jagt das Team Fehler, die gar nicht aus der Mod kommen
+            self._system = ", ".join(x for x in (osinfo.detect(game if game.is_dir() else None), f"third-party files in the game folder: {' '.join(far)}" if far else "") if x)
         return self._system
 
     def store_here(self) -> str:

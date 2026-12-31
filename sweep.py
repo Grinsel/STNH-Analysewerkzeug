@@ -32,6 +32,7 @@ import bundles
 import cards
 import collect
 import costmods
+import heavy
 import costs
 import councilors
 import councilstat
@@ -61,7 +62,7 @@ from lang import tr
 from sweepbase import MAYBE, SURE
 from tips import tip
 
-AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "jobs": jobnames, "costs": costmods, "saves": timeline, "update": vanillafix}
+AREAS = {"traits": traits, "civics": civics, "origins": origins, "councilors": councilors, "weapons": weapons, "traditions": traditions, "texts": textrefs, "buildings": buildings, "jobs": jobnames, "costs": costmods, "heavy": heavy, "saves": timeline, "update": vanillafix}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil zu einem Verdacht
