@@ -31,7 +31,7 @@ Beim ersten Start siehst du drei Karten:
 
 Umschalten geht jederzeit, dein Bericht bleibt: **Mehr Funktionen …** oben rechts führt zu Fortgeschritten, dort bringt dich **Stufe:** zurück.
 
-Mod und Stellaris sucht das Werkzeug selbst. Findet es sie nicht, steht oben **Ordner wählen …**. Ist nicht klar, welcher Ordner was ist, zeigt es alle und fragt. Hast du beide Fassungen der Mod, fragt es, welche du spielst: **Beta** oder **Öffentliche Fassung (Steam-Workshop)**.
+Mod und Stellaris sucht das Werkzeug selbst, nach einem Ordner fragt es dich nie. Es nimmt die Fassung, die im Launcher von Stellaris eingeschaltet ist, sonst die Beta, sonst die aus dem Steam-Workshop. Steht nicht fest, was dein Ordner ist, fragt es einmal, mit zwei Knöpfen: **Aus dem Steam-Workshop** oder **Beta vom Team**. Fehlt STNH ganz, abonniere die Mod im Steam-Workshop und klicke danach auf **↻ Noch einmal suchen**. Im Bugreport steht die Fassung bei „Mod Edition“.
 
 ## 3. Dein erster Bericht
 

@@ -306,7 +306,7 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
 
 ### Czy zgłoszenie jest nadal aktualne?
 
-**Nadal aktualne? …** porównuje wersję, której dotyczy zgłoszenie, z twoją. Czy miejsca wymienione w zgłoszeniu się zmieniły? Ten przycisk jest przy porównywaniu z repo, w puli testów i po kliknięciu prawym przyciskiem na sprawach ze zgłoszeniem. To tylko porównanie, bez AI, a wynik zostaje na twoim PC. Zmienione nie znaczy naprawione: czy błąd naprawdę zniknął, pokaże tylko gra, do tego służy **✅ Do planu testów**. Dla deweloperów: **Sprawdź wszystkie otwarte względem mojej wersji …** w oknie porównywania robi to dla wszystkich otwartych zgłoszeń naraz, także dla niepobranych i całkiem bez bety. Jeśli zgłoszonej wersji nie ma na twoim PC, narzędzie bierze inną i to dopisuje.
+**Nadal aktualne? …** pokazuje w dużym oknie, czy zmieniły się miejsca wymienione w zgłoszeniu: po lewej miejsca, po prawej „Wtedy” i „Teraz” obok siebie, zmiany w kolorze i ze znakami. Przycisk znajdziesz przy porównywaniu, w puli testów oraz po kliknięciu prawym przyciskiem spraw ze zgłoszeniem. Przy sprawach bez zgłoszenia i przy dopasowaniach ta sama droga nazywa się **↔ Porównaj z inną wersją**. To tylko porównanie, bez AI, a wynik zostaje na twoim PC. Zmienione nie znaczy naprawione: czy błąd naprawdę zniknął, pokaże tylko gra, do tego służy **✅ Do planu testów**. Jeśli zgłoszonej wersji nie ma na twoim PC, wybierasz u góry inną. Gdy pojawi się nowa beta, pasek u góry okna proponuje sprawdzenie wszystkich otwartych zgłoszeń naraz. Ręcznie zrobisz to przy porównywaniu przyciskiem **Których zgłoszeń dotyczy nowa beta? …**, także dla niepobranych zgłoszeń.
 
 ### Pobieranie sprawy
 
@@ -318,10 +318,10 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
 
 ## 11. Wersje moda
 
-Karta **🔄 Wersje moda** pokazuje, czym różnią się dwie wersje moda. **A** i **B** to dowolne dwie z twojej listy w ustawieniach, wpisz część nazwy, wersji lub daty, aby wyszukać. **▶ Porównaj A z B** pokazuje, co w B jest inne niż w A, tylko odczytując. **⇄ Zamień** odwraca je, **🕘 Ostatnie** przywraca wcześniejszą parę. Beta nie jest do tego potrzebna.
+Karta **🔄 Wersje moda** pokazuje, co się różni między dwiema wersjami moda. Dla **A** i **B** jest po jednym polu wyboru, które rozwija listę: wszystkie wersje z twoich ustawień, a pod nimi ich stany z numerem wersji i datą. U góry wpisujesz fragment nazwy, numeru wersji lub daty, żeby wyszukać. **▶ Porównaj A z B** pokazuje, co w B jest inne niż w A, tylko do odczytu. **⇄ Zamień** zamienia je miejscami, **🕘 Ostatnie** przywraca wcześniejszą parę. Beta nie jest do tego potrzebna.
 
-- Jeśli źródło ma historię Git, jego ostatnie stany są na liście, także te z innych gałęzi. Bez Gita jest tam tylko folder taki, jaki jest teraz, a narzędzie porównuje plik po pliku.
-- Jeśli A jest nowsza niż B, narzędzie to powie, ale cię nie zatrzyma. Jeśli nie ma czego wybrać, **⚙ Podaj foldery …** prowadzi do listy. Prawy przycisk na sprawie, zgłoszeniu lub trafieniu: **↔ Porównaj z inną wersją** prowadzi prosto do zmian w tych miejscach.
+- Jeśli folder ma historię Git, na liście jest pięć jego ostatnich stanów, **Pokaż starsze …** pokazuje więcej. Gdy jest nowa beta, sama zostaje zestawiona z tą, którą już znasz. Jeśli w folderze są twoje własne zmiany, występuje on na liście jako „z własnymi zmianami”. Bez Git jest tylko folder, a narzędzie porównuje plik po pliku.
+- Jeśli A jest nowsza niż B, narzędzie o tym mówi, ale cię nie zatrzymuje. Jeśli obie są takie same, przycisk jest szary. Jeśli nie ma nic do wyboru, **⚙ Podaj foldery …** prowadzi do listy.
 - **📋 Podsumowanie …** kopiuje krótką wersję po angielsku, na przykład na Discorda: co jest nowe, co według statusu jest naprawione i co na razie istnieje tylko w wersji rozwojowej. Jeśli jedna strona nie jest publiczna, narzędzie najpierw pyta.
 - Zgłoszenia z repozytorium zgłoszeń, które wymieniają zmienione miejsce, są pokazane z numerem. Zmienione nie znaczy naprawione, mówi o tym tylko status.
 - Porównywane są wydarzenia, obiekty skryptów i klucze tekstów, a nie wiersze. Kliknięcie pokazuje stare i nowe.

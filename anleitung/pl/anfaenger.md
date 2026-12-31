@@ -31,7 +31,7 @@ Przy pierwszym uruchomieniu zobaczysz trzy karty:
 
 Poziom możesz zmienić w każdej chwili, twoje zgłoszenie zostaje: **Więcej funkcji …** w prawym górnym rogu prowadzi do poziomu Zaawansowany, a stamtąd wrócisz przez **Poziom:**.
 
-Narzędzie samo szuka moda i Stellaris. Jeśli ich nie znajdzie, na górze pojawi się **Wybierz folder …**. Jeśli nie wiadomo, który folder jest czym, pokazuje wszystkie i pyta. Jeśli masz obie wersje moda, zapyta, w którą grasz: **Beta** czy **Wersja publiczna (Steam Workshop)**.
+Moda i Stellaris narzędzie szuka samo, nigdy nie pyta cię o folder. Bierze wersję włączoną w launcherze Stellaris, w przeciwnym razie betę, a w przeciwnym razie wersję ze Steam Workshop. Jeśli nie wiadomo, czym jest twój folder, pyta raz, dwoma przyciskami: **Ze Steam Workshop** albo **Beta od zespołu**. Jeśli STNH w ogóle brakuje, zasubskrybuj moda w Steam Workshop, a potem kliknij **↻ Szukaj ponownie**. W zgłoszeniu błędu wersja znajduje się przy „Mod Edition”.
 
 ## 3. Twoje pierwsze zgłoszenie
 

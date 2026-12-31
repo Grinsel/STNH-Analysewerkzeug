@@ -219,6 +219,8 @@ Os gall y model a ddewiswyd ddefnyddio offer, caiff chwilio a darllen yn y mod, 
 
 Os wyt ti'n gweithio gyda Claude Code neu Codex ar yr un cyfrifiadur, gallan nhw edrych ar bethau yn yr offeryn: darllen achos, chwilio adroddiadau, canfod digwyddiad neu allwedd, cymharu dau argraffiad mewn un lle a darllen y log diwethaf. Rho fe ymlaen o dan **⚙ Gosodiadau** → **AI**, yna mae **📋 Dangos y cofnod …** yn dangos y llinell barod i'w chopïo. Dydy'r offeryn byth yn newid gosodiadau Claude Code neu Codex ei hun. Dim ond darllen y gall yr AI, nid newid, dileu nac anfon dim. Dydy e ddim yn cael y cyflwr datblygu, ffeiliau cadw, enwau na llwybrau llawn. Mae'r hyn mae'n gofyn amdano yn mynd at ei ddarparwr ac yn defnyddio cwota.
 
+**Ymarfer cymharu:** O dan **⚙ Gosodiadau** → **Cynnal a chadw**, mae **🎓 Agor yr ymarfer …** yn agor y ffenestr gymharu gydag adroddiadau dychmygol. Gelli di roi cynnig ar bopeth: does dim yn cael ei gadw, does dim yn mynd i'r repo, ac mae dy achosion yn aros fel y maen nhw.
+
 ## 4. Adroddiad nam gydag AI a chyfieithu
 
 Mae'r meysydd yn y [canllaw ar gyfer y lefel uwch](fortgeschritten.md#3-adroddiad-nam). Ar y lefel hon rwyt ti'n eu llenwi yn dy iaith di ac yn cyfieithu ar y diwedd.

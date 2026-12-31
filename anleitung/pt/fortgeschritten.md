@@ -306,7 +306,7 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 
 ### Um relatório ainda está atual?
 
-**Ainda atual? …** compara a edição para a qual o relatório foi feito com a sua. Os trechos que o relatório cita mudaram? O botão aparece na sincronização, no grupo de testes e com um clique direito em casos com relatório. É só uma comparação, sem IA, e o resultado fica no seu PC. Mudado não quer dizer corrigido: se um bug sumiu mesmo, só o jogo mostra, e para isso existe **✅ Para o plano de teste**. Para desenvolvedores: **Conferir todos os abertos com a minha edição …** na janela de sincronização faz isso para todos os relatórios abertos de uma vez, também para os não buscados e mesmo sem nenhuma Beta. Se a edição relatada não estiver no seu PC, a ferramenta usa outra e avisa.
+**Ainda atual? …** mostra em uma janela grande se mudaram os locais que um relatório cita: à esquerda os locais, à direita “Antes” e “Agora” lado a lado, com as mudanças em cores e com sinais. O botão está na comparação, no grupo de testes e com um clique direito em casos com relatório. Em casos sem relatório e nas ocorrências, o mesmo caminho se chama **↔ Comparar com outra versão**. É só uma comparação, sem IA, e o resultado fica no seu PC. Mudado não quer dizer resolvido: se um bug sumiu mesmo, só o jogo mostra, e para isso existe **✅ Para o plano de teste**. Se a edição relatada não estiver no seu PC, você escolhe outra no alto. Quando chega uma nova beta, uma faixa no alto da janela oferece verificar de uma vez todos os relatórios abertos. À mão, isso se faz na comparação com **Quais relatórios a nova beta afeta? …**, também para relatórios não buscados.
 
 ### Buscar um caso
 
@@ -318,10 +318,10 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 
 ## 11. Versões do mod
 
-A aba **🔄 Versões do mod** mostra o que muda entre duas versões do mod. **A** e **B** são duas quaisquer da sua lista nas configurações, digite parte do nome, da versão ou da data para procurar. **▶ Comparar A com B** mostra o que é diferente em B em relação a A, só lendo. **⇄ Trocar** inverte as duas, **🕘 Recentes** traz de volta um par anterior. Não precisa de beta.
+A aba **🔄 Versões do mod** mostra o que é diferente entre duas edições do mod. Para **A** e para **B** há uma seleção cada, que abre uma lista: todas as edições das suas configurações e, abaixo de cada uma, as versões dela com número e data. No alto você digita parte do nome, da versão ou da data para procurar. **▶ Comparar A com B** mostra o que é diferente em B em relação a A, só leitura. **⇄ Trocar** inverte os dois, **🕘 Recentes** traz de volta um par anterior. Para isso não é preciso uma beta.
 
-- Se uma fonte tem histórico Git, os últimos estados dela estão na lista, também os de outros ramos. Sem Git há só a pasta como está agora, e a ferramenta compara arquivo por arquivo.
-- Se A for mais nova que B, a ferramenta avisa, mas não impede. Se não houver nada para escolher, **⚙ Informar pastas …** leva à lista. Com um clique direito em um caso, um relato ou um resultado, **↔ Comparar com outra versão** leva direto às mudanças nesses lugares.
+- Se uma pasta tem histórico Git, as últimas cinco versões dela estão na lista, **Mostrar as mais antigas …** mostra mais. Se chegou uma nova beta, ela já aparece sozinha contra a que você conhece. Se você mesmo mudou algo na pasta, ela aparece como “com alterações suas”. Sem Git há só a pasta, e a ferramenta compara arquivo por arquivo.
+- Se A for mais nova que B, a ferramenta avisa, mas não impede você. Se as duas forem iguais, o botão fica cinza. Se não houver nada para escolher, **⚙ Informar pastas …** leva à lista.
 - **📋 Resumo …** copia uma versão curta em inglês, por exemplo para o Discord: o que é novo, o que está corrigido segundo o status e o que por enquanto só existe no desenvolvimento. Se um lado não é público, a ferramenta pergunta antes.
 - Os relatos do repositório que citam um lugar alterado aparecem com o número. Alterado não quer dizer corrigido, só o status diz isso.
 - A comparação é por eventos, objetos de script e chaves de texto, não por linhas. Um clique mostra antigo e novo.

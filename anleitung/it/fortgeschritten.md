@@ -306,7 +306,7 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 
 ### Una segnalazione è ancora attuale?
 
-**Ancora attuale? …** confronta l’edizione per cui è stata fatta la segnalazione con la tua. I punti citati dalla segnalazione sono cambiati? Il pulsante c’è durante l’allineamento, nel pool di test e con un clic destro sui casi che hanno una segnalazione. È solo un confronto, senza IA, e il risultato resta sul tuo PC. Cambiato non vuol dire risolto: se un bug è davvero sparito lo dice solo il gioco, e per questo c’è **✅ Nel piano di test**. Per gli sviluppatori: **Controlla tutte quelle aperte con la mia edizione …** nella finestra di allineamento lo fa per tutte le segnalazioni aperte in una volta, anche per quelle non prese e del tutto senza Beta. Se l’edizione segnalata non è sul tuo PC, lo strumento ne usa un’altra e te lo scrive.
+**Ancora attuale? …** mostra in una finestra grande se sono cambiati i punti citati da una segnalazione: a sinistra i punti, a destra «Allora» e «Adesso» affiancati, con le modifiche a colori e con simboli. Il pulsante c’è nel confronto, nel pool di test e con un clic destro sui casi con segnalazione. Nei casi senza segnalazione e nei riscontri la stessa strada si chiama **↔ Confronta con un’altra versione**. È solo un confronto, senza IA, e il risultato resta sul tuo PC. Cambiato non vuol dire risolto: se un bug è davvero sparito lo mostra solo il gioco, per questo c’è **✅ Nel piano di test**. Se l’edizione segnalata non è sul tuo PC, ne scegli un’altra in alto. Quando arriva una nuova beta, una striscia in alto nella finestra propone di controllare in una volta tutte le segnalazioni aperte. A mano si fa nel confronto con **Quali segnalazioni riguarda la nuova beta? …**, anche per le segnalazioni non prese.
 
 ### Prendere un caso
 
@@ -318,10 +318,10 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 
 ## 11. Versioni mod
 
-La scheda **🔄 Versioni mod** mostra che cosa cambia tra due versioni della mod. **A** e **B** sono due qualsiasi del tuo elenco nelle impostazioni, scrivi una parte di nome, versione o data per cercare. **▶ Confronta A con B** mostra che cosa è diverso in B rispetto ad A, solo leggendo. **⇄ Scambia** le inverte, **🕘 Recenti** riporta una coppia precedente. Non serve una beta.
+La scheda **🔄 Versioni mod** mostra cosa è diverso tra due edizioni della mod. Per **A** e per **B** c’è una scelta ciascuno, che apre un elenco: tutte le edizioni delle tue impostazioni e, sotto ognuna, le sue versioni con numero e data. In alto scrivi una parte del nome, della versione o della data per cercare. **▶ Confronta A con B** mostra cosa è diverso in B rispetto ad A, in sola lettura. **⇄ Scambia** inverte i due, **🕘 Recenti** richiama una coppia precedente. Per questo non serve una beta.
 
-- Se una fonte ha una cronologia Git, i suoi ultimi stati sono nell’elenco, anche quelli di altri rami. Senza Git c’è solo la cartella com’è adesso, e lo strumento confronta file per file.
-- Se A è più recente di B, lo strumento lo dice, ma non ti ferma. Se non c’è nulla da scegliere, **⚙ Indica cartelle …** porta all’elenco. Con un clic destro su un caso, una segnalazione o un risultato, **↔ Confronta con un’altra versione** porta subito alle modifiche in quei punti.
+- Se una cartella ha una cronologia Git, nell’elenco ci sono le sue ultime cinque versioni, **Mostrare le più vecchie …** ne mostra di più. Se è arrivata una nuova beta, si trova da sola contro quella che già conosci. Se hai cambiato tu qualcosa nella cartella, compare come «con modifiche tue». Senza Git c’è solo la cartella, e lo strumento confronta file per file.
+- Se A è più recente di B, lo strumento te lo dice ma non ti ferma. Se sono uguali, il pulsante è grigio. Se non c’è nulla da scegliere, **⚙ Indica cartelle …** porta all’elenco.
 - **📋 Riassunto …** copia una versione breve in inglese, per esempio per Discord: che cosa è nuovo, che cosa è risolto secondo lo stato e che cosa esiste per ora solo in sviluppo. Se un lato non è pubblico, lo strumento chiede prima.
 - Le segnalazioni del repository che nominano un punto cambiato compaiono con il loro numero. Cambiato non vuol dire risolto, lo dice solo lo stato.
 - Il confronto è per eventi, oggetti di script e chiavi di testo, non per righe. Un clic mostra vecchio e nuovo.

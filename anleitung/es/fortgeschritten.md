@@ -306,7 +306,7 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 
 ### ¿Sigue vigente un informe?
 
-**¿Sigue vigente? …** compara la edición para la que se hizo el informe con la tuya. ¿Han cambiado los puntos que menciona el informe? El botón está al comparar, en el grupo de pruebas y, con clic derecho, en los casos con informe. Es solo una comparación, sin IA, y el resultado se queda en tu PC. Cambiado no significa corregido: solo el juego muestra si un error ha desaparecido de verdad, para eso está **✅ Al plan de pruebas**. Para desarrolladores: **Comprobar todos los abiertos con mi edición …** en la ventana de comparación lo hace para todos los informes abiertos de una vez, también para los que no has traído y sin ninguna beta. Si la edición informada no está en tu PC, la herramienta usa otra y lo indica.
+**¿Sigue vigente? …** muestra en una ventana grande si han cambiado los puntos que menciona un informe: a la izquierda los puntos, a la derecha «Entonces» y «Ahora» lado a lado, los cambios en color y con signos. El botón está al comparar, en el grupo de pruebas y con un clic derecho en los casos con informe. En los casos sin informe y en las coincidencias, el mismo camino se llama **↔ Comparar con otra versión**. Es solo una comparación, sin IA, y el resultado se queda en tu PC. Cambiado no significa corregido: solo el juego muestra si un error ha desaparecido de verdad, y para eso está **✅ Al plan de pruebas**. Si la edición informada no está en tu PC, eliges otra arriba. Cuando llega una beta nueva, una franja en la parte superior de la ventana ofrece comprobar de una vez todos los informes abiertos. A mano se hace al comparar con **¿A qué informes afecta la nueva beta? …**, también para los informes no descargados.
 
 ### Traer un caso
 
@@ -318,10 +318,10 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 
 ## 11. Versiones del mod
 
-La pestaña **🔄 Versiones del mod** muestra qué cambia entre dos versiones del mod. **A** y **B** son dos cualesquiera de tu lista en los ajustes; escribe parte del nombre, la versión o la fecha para buscar. **▶ Comparar A con B** muestra qué es distinto en B respecto a A, solo leyendo. **⇄ Intercambiar** las invierte, **🕘 Recientes** recupera una pareja anterior. No hace falta una beta.
+La pestaña **🔄 Versiones del mod** muestra lo que es distinto entre dos ediciones del mod. **A** y **B** tienen cada uno su selección, que despliega una lista: todas las ediciones de tus ajustes y, debajo de cada una, sus versiones con número y fecha. Arriba escribes una parte del nombre, la versión o la fecha para buscar. **▶ Comparar A con B** muestra lo que es distinto en B respecto a A, solo lectura. **⇄ Intercambiar** los intercambia, **🕘 Recientes** recupera una pareja anterior. Para esto no hace falta una beta.
 
-- Si una fuente tiene historial de Git, sus últimos estados están en la lista, también los de otras ramas. Sin Git solo está la carpeta tal como está ahora, y la herramienta compara archivo por archivo.
-- Si A es más nueva que B, la herramienta lo dice, pero no te detiene. Si no hay nada que elegir, **⚙ Indicar carpetas …** lleva a la lista. Con un clic derecho en un caso, un informe o un resultado, **↔ Comparar con otra versión** lleva directamente a los cambios en esos lugares.
+- Si una carpeta tiene historial de Git, sus cinco últimas versiones están en la lista, **Mostrar las anteriores …** muestra más. Cuando hay una beta nueva, se coloca sola frente a la que ya conoces. Si has cambiado algo tú mismo en la carpeta, aparece como «con cambios propios». Sin Git solo existe la carpeta, y la herramienta compara archivo por archivo.
+- Si A es más nuevo que B, la herramienta lo dice, pero no te detiene. Si los dos son iguales, el botón está en gris. Si no hay nada para elegir, **⚙ Indicar carpetas …** lleva a la lista.
 - **📋 Resumen …** copia una versión corta en inglés, por ejemplo para Discord: qué es nuevo, qué está corregido según el estado y qué existe por ahora solo en desarrollo. Si un lado no es público, la herramienta pregunta antes.
 - Los informes del repositorio de informes que nombran un lugar cambiado aparecen con su número. Cambiado no significa corregido, eso solo lo dice el estado.
 - Se compara por eventos, objetos de script y claves de texto, no por líneas. Un clic muestra lo antiguo y lo nuevo.

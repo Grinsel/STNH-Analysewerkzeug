@@ -219,6 +219,8 @@ If the chosen model can use tools, it may search and read in the mod, Stellaris 
 
 If you work with Claude Code or Codex on the same PC, they can look things up in the tool: read a case, search reports, find an event or a key, compare two versions at one place and read the last log. Switch it on under **⚙ Settings** → **AI**, then **📋 Show entry …** shows the ready-made line to copy. The tool never changes the settings of Claude Code or Codex itself. The AI can only read, not change, delete or send anything. It does not get the development state, saves, names or full paths. What it asks for goes to its provider and uses up quota.
 
+**Practise comparing:** Under **⚙ Settings** → **Maintenance**, **🎓 Open practice …** opens the comparison window with made-up reports. You can try everything: nothing is saved, nothing goes to the repo, your cases stay as they are.
+
 ## 4. Bug report with AI and translation
 
 The fields are described in the [guide for advanced users](fortgeschritten.md#3-bug-report). At this level you fill them in in your own language and translate at the end.

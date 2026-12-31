@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.303.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Anleitungen und alle neuen Texte in zehn Sprachen: die Auswahl für A und B, das große Vergleichsfenster, die Übung zum Abgleichen und der Start für Anfänger."
+  ],
+  "en": [
+   "Guides and all new texts in ten languages: the choice for A and B, the large comparison window, the practice for comparing and the start for beginners."
+  ],
+  "fi": [
+   "Ohjeet ja kaikki uudet tekstit kymmenellä kielellä: A:n ja B:n valinta, suuri vertailuikkuna, vertailun harjoitus ja aloittelijoiden alku."
+  ]
+ },
+ {
   "version": "1.302.0",
   "datum": "31.12.2026",
   "de": [

@@ -219,6 +219,8 @@ Jos valittu malli osaa käyttää työkaluja, se saa etsiä ja lukea modista, St
 
 Jos käytät Claude Codea tai Codexia samalla tietokoneella, ne voivat katsoa asioita työkalusta: lukea tapauksen, etsiä raportteja, löytää tapahtuman tai avaimen, verrata kahta versiota yhdessä kohdassa ja lukea viimeisimmän lokin. Ota käyttöön kohdassa **⚙ Asetukset** → **Tekoäly**, niin **📋 Näytä merkintä …** näyttää valmiin rivin kopioitavaksi. Työkalu ei koskaan itse muuta Claude Coden tai Codexin asetuksia. Tekoäly voi vain lukea, ei muuttaa, poistaa eikä lähettää mitään. Kehitysversiota, tallennuksia, nimiä tai kokonaisia polkuja se ei saa. Se, mitä se hakee, menee sen palveluntarjoajalle ja kuluttaa kiintiötä.
 
+**Harjoittele vertailua:** Kohdassa **⚙ Asetukset** → **Ylläpito** painike **🎓 Avaa harjoitus …** avaa vertailuikkunan keksityillä raporteilla. Voit kokeilla kaikkea: mitään ei tallenneta, mitään ei lähde repoon, ja tapauksesi pysyvät ennallaan.
+
 ## 4. Vikaraportti tekoälyllä ja kääntäminen
 
 Kentät kerrotaan [edistyneen ohjeessa](fortgeschritten.md#3-vikaraportti). Tällä tasolla täytät ne omalla kielelläsi ja käännät lopuksi.

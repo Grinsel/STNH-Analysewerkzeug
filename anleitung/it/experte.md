@@ -219,6 +219,8 @@ Se il modello scelto sa usare strumenti, può cercare e leggere nella mod, in St
 
 Se lavori con Claude Code o Codex sullo stesso PC, possono consultare lo strumento: leggere un caso, cercare segnalazioni, trovare un evento o una chiave, confrontare due edizioni in un punto e leggere l’ultimo log. Lo attivi in **⚙ Impostazioni** → **IA**, poi **📋 Mostra la voce …** mostra la riga pronta da copiare. Lo strumento non modifica mai da solo le impostazioni di Claude Code o Codex. L’IA può solo leggere, non può modificare, eliminare né inviare nulla. Stato di sviluppo, salvataggi, nomi e percorsi completi non li riceve. Quello che consulta va al suo fornitore e consuma la tua quota.
 
+**Esercitarsi a confrontare:** in **⚙ Impostazioni** → **Manutenzione**, **🎓 Aprire l’esercitazione …** apre la finestra di confronto con segnalazioni inventate. Puoi provare di tutto: non si salva nulla, nel repo non va nulla, i tuoi casi restano come sono.
+
 ## 4. Segnalazione bug con IA e traduzione
 
 I campi sono spiegati nella [guida per avanzati](fortgeschritten.md#3-segnalazione-bug). A questo livello li compili nella tua lingua e alla fine traduci.

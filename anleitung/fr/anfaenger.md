@@ -31,7 +31,7 @@ Au premier lancement, tu vois trois cartes :
 
 Tu peux changer à tout moment, ton rapport reste : **Plus de fonctions …** en haut à droite mène à Avancé, et là, **Niveau :** te ramène.
 
-L’outil cherche lui-même le mod et Stellaris. S’il ne les trouve pas, **Choisir un dossier …** s’affiche en haut. Si l’on ne sait pas quel dossier est quoi, il les montre tous et demande. Si tu as les deux versions du mod, il demande à laquelle tu joues : **Bêta** ou **Version publique (Steam Workshop)**.
+L’outil cherche lui-même le mod et Stellaris, il ne te demande jamais de dossier. Il prend la version activée dans le launcher de Stellaris, sinon la bêta, sinon celle du Steam Workshop. Si l’on ne sait pas avec certitude ce qu’est ton dossier, il pose la question une fois, avec deux boutons : **Depuis le Steam Workshop** ou **Bêta de l’équipe**. Si STNH manque complètement, abonne-toi au mod dans le Steam Workshop, puis clique sur **↻ Chercher à nouveau**. Dans le rapport de bug, la version figure sous « Mod Edition ».
 
 ## 3. Ton premier rapport
 

@@ -306,7 +306,7 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 
 ### Ist ein Bericht noch aktuell?
 
-**Noch aktuell? …** vergleicht die Fassung, zu der gemeldet wurde, mit deiner. Haben sich die Stellen geändert, die der Bericht nennt? Den Knopf gibt es beim Abgleichen, im Testpool und mit einem Rechtsklick auf Fälle mit Bericht. Es ist nur ein Vergleich, ohne KI, und das Ergebnis bleibt auf deinem PC. Geändert heißt nicht behoben: Ob ein Fehler wirklich weg ist, zeigt nur das Spiel, dafür gibt es **✅ In den Testplan**. Für Entwickler: **Alle offenen gegen meine Fassung prüfen …** im Fenster zum Abgleichen macht das für alle offenen Berichte auf einmal, auch für nicht geholte und ganz ohne Beta. Liegt die gemeldete Fassung nicht auf deinem PC, nimmt das Werkzeug eine andere und schreibt es dazu.
+**Noch aktuell? …** zeigt in einem großen Fenster, ob sich die Stellen geändert haben, die ein Bericht nennt: links die Stellen, rechts „Damals“ und „Jetzt“ nebeneinander, Änderungen farbig und mit Zeichen. Den Knopf gibt es beim Abgleichen, im Testpool und mit einem Rechtsklick auf Fälle mit Bericht. An Fällen ohne Bericht und an Fundstellen heißt derselbe Weg **↔ Mit anderer Fassung vergleichen**. Es ist nur ein Vergleich, ohne KI, und das Ergebnis bleibt auf deinem PC. Geändert heißt nicht behoben: Ob ein Fehler wirklich weg ist, zeigt nur das Spiel, dafür gibt es **✅ In den Testplan**. Liegt die gemeldete Fassung nicht auf deinem PC, wählst du oben eine andere. Kommt eine neue Beta, bietet ein Streifen oben im Fenster an, alle offenen Berichte auf einmal zu prüfen. Von Hand geht das beim Abgleichen mit **Welche Berichte betrifft die neue Beta? …**, auch für nicht geholte Berichte.
 
 ### Einen Fall holen
 
@@ -318,10 +318,10 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 
 ## 11. Mod-Versionen
 
-Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. **A** und **B** sind zwei beliebige aus deiner Liste in den Einstellungen, tippe einen Teil von Name, Version oder Datum zum Suchen. **▶ A mit B vergleichen** zeigt, was in B anders ist als in A, nur lesend. **⇄ Tauschen** dreht beide um, **🕘 Zuletzt** holt ein früheres Paar zurück. Eine Beta braucht es dafür nicht.
+Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. Für **A** und **B** gibt es je eine Auswahl, sie klappt eine Liste auf: alle Fassungen aus deinen Einstellungen, darunter ihre Stände mit Version und Datum. Oben tippst du einen Teil von Name, Version oder Datum zum Suchen. **▶ A mit B vergleichen** zeigt, was in B anders ist als in A, nur lesend. **⇄ Tauschen** dreht beide um, **🕘 Zuletzt** holt ein früheres Paar zurück. Eine Beta braucht es dafür nicht.
 
-- Hat eine Quelle einen Git-Verlauf, stehen ihre letzten Stände in der Auswahl, auch die von anderen Zweigen. Ohne Git gibt es dort nur den Ordner, wie er jetzt ist, und das Werkzeug vergleicht Datei für Datei.
-- Ist A neuer als B, sagt das Werkzeug es, hält dich aber nicht auf. Steht dort nichts zur Auswahl, führt **⚙ Ordner eintragen …** zur Liste. Mit einem Rechtsklick auf einen Fall, einen Bericht oder eine Fundstelle führt **↔ Mit anderer Fassung vergleichen** gleich zu den Änderungen an diesen Stellen.
+- Hat ein Ordner einen Git-Verlauf, stehen seine letzten fünf Stände in der Liste, **Ältere zeigen …** zeigt mehr. Ist eine neue Beta da, steht sie von selbst gegen die, die du schon kennst. Hast du im Ordner selbst etwas geändert, steht er als „mit eigenen Änderungen“ dabei. Ohne Git gibt es nur den Ordner, und das Werkzeug vergleicht Datei für Datei.
+- Ist A neuer als B, sagt das Werkzeug es, hält dich aber nicht auf. Sind beide gleich, ist der Knopf grau. Steht dort nichts zur Auswahl, führt **⚙ Ordner eintragen …** zur Liste.
 - **📋 Zusammenfassung …** kopiert eine kurze Fassung auf Englisch, zum Beispiel für Discord: was neu ist, was laut Status behoben ist und was es bisher nur in der Entwicklung gibt. Ist eine Seite nicht öffentlich, fragt das Werkzeug vorher.
 - Berichte aus dem Berichte-Repo, die eine geänderte Stelle nennen, stehen mit Nummer dabei. Geändert heißt nicht behoben, das sagt nur der Status.
 - Verglichen wird nach Events, Skriptobjekten und Textschlüsseln, nicht nach Zeilen. Klick zeigt alt und neu.

@@ -219,6 +219,8 @@ Si el modelo elegido sabe usar herramientas, puede buscar y leer en el mod, en S
 
 Si trabajas con Claude Code o Codex en el mismo PC, pueden consultar cosas en la herramienta: leer un caso, buscar informes, encontrar un evento o una clave, comparar dos ediciones en un punto y leer el último registro. Se activa en **⚙ Ajustes** → **IA**, y entonces **📋 Mostrar entrada …** muestra la línea lista para copiar. La herramienta nunca cambia por sí misma los ajustes de Claude Code o de Codex. La IA solo puede leer, no puede cambiar, borrar ni enviar nada. No recibe el estado de desarrollo, las partidas, los nombres ni las rutas completas. Lo que consulta va a su proveedor y gasta cuota.
 
+**Practicar la comparación:** en **⚙ Ajustes** → **Mantenimiento**, **🎓 Abrir práctica …** abre la ventana de comparación con informes inventados. Puedes probarlo todo: no se guarda nada, nada va al repo, tus casos se quedan como están.
+
 ## 4. Informe de error con IA y traducción
 
 Los campos están en la [guía para nivel avanzado](fortgeschritten.md#3-informe-de-error). En este nivel los rellenas en tu idioma y traduces al final.

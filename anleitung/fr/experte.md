@@ -219,6 +219,8 @@ Si le modèle choisi sait utiliser des outils, il peut chercher et lire dans le 
 
 Si tu travailles avec Claude Code ou Codex sur le même PC, ils peuvent consulter des choses dans l’outil : lire un cas, chercher des rapports, trouver un événement ou une clé, comparer deux éditions à un endroit et lire le dernier journal. Active cela sous **⚙ Réglages** → **IA**, puis **📋 Afficher l’entrée …** affiche la ligne toute prête à copier. L’outil ne modifie jamais lui-même les réglages de Claude Code ou de Codex. L’IA peut seulement lire, elle ne peut rien modifier, supprimer ou envoyer. Elle ne reçoit ni l’état de développement, ni les sauvegardes, ni les noms, ni les chemins complets. Ce qu’elle demande va à son fournisseur et consomme du quota.
 
+**S’entraîner à comparer :** dans **⚙ Réglages** → **Maintenance**, **🎓 Ouvrir l’exercice …** ouvre la fenêtre de comparaison avec des rapports inventés. Tu peux tout essayer : rien n’est enregistré, rien ne va dans le dépôt, tes cas restent tels qu’ils sont.
+
 ## 4. Rapport de bug avec IA et traduction
 
 Les champs sont décrits dans le [guide pour utilisateurs avancés](fortgeschritten.md#3-rapport-de-bug). À ce niveau, tu les remplis dans ta langue et tu traduis à la fin.

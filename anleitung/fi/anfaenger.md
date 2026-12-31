@@ -31,7 +31,7 @@ Ensimmäisellä käynnistyksellä näet kolme korttia:
 
 Voit vaihtaa tasoa milloin tahansa, ja raporttisi säilyy: oikean yläkulman **Lisää toimintoja …** vie edistyneen tasolle, ja siellä **Taso:** tuo sinut takaisin.
 
-Työkalu etsii modin ja Stellariksen itse. Jos se ei löydä niitä, ylhäällä näkyy **Valitse kansio …**. Jos on epäselvää, mikä kansio on mikä, se näyttää kaikki ja kysyy. Jos sinulla on modista molemmat versiot, työkalu kysyy, kumpaa pelaat: **Beta** vai **Julkinen versio (Steam Workshop)**.
+Työkalu etsii modin ja Stellariksen itse eikä koskaan kysy sinulta kansiota. Se ottaa version, joka on käytössä Stellariksen käynnistimessä, muuten betan, muuten Steam Workshopin version. Jos ei ole selvää, mikä kansiosi on, se kysyy kerran kahdella painikkeella: **Steam Workshopista** tai **Tiimin beta**. Jos STNH puuttuu kokonaan, tilaa modi Steam Workshopista ja napsauta sen jälkeen **↻ Hae uudelleen**. Virheraportissa versio näkyy kohdassa ”Mod Edition”.
 
 ## 3. Ensimmäinen raporttisi
 

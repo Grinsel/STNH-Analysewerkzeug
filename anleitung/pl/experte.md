@@ -219,6 +219,8 @@ Jeśli wybrany model potrafi używać narzędzi, może szukać i czytać w modzi
 
 Jeśli pracujesz z Claude Code lub Codex na tym samym PC, mogą one zaglądać do narzędzia: przeczytać sprawę, przeszukać zgłoszenia, znaleźć wydarzenie lub klucz, porównać dwie wersje w jednym miejscu i przeczytać ostatni log. Włączysz to przez **⚙ Ustawienia** → **AI**, potem **📋 Pokaż wpis …** pokazuje gotowy wiersz do skopiowania. Narzędzie nigdy samo nie zmienia ustawień Claude Code ani Codex. AI może tylko czytać, nie może niczego zmieniać, usuwać ani wysyłać. Nie dostaje stanu rozwojowego, zapisów gry, nazw ani pełnych ścieżek. To, o co pyta, trafia do jej dostawcy i zużywa limit.
 
+**Poćwicz porównywanie:** W **⚙ Ustawienia** → **Konserwacja** przycisk **🎓 Otwórz ćwiczenie …** otwiera okno porównywania ze zmyślonymi zgłoszeniami. Możesz wypróbować wszystko: nic nie jest zapisywane, nic nie trafia do repo, twoje sprawy zostają takie, jakie są.
+
 ## 4. Zgłoszenie błędu z AI i tłumaczenie
 
 Pola opisuje [instrukcja dla zaawansowanych](fortgeschritten.md#3-zgłoszenie-błędu). Na tym poziomie wypełniasz je w swoim języku i na końcu tłumaczysz.

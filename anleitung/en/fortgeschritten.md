@@ -306,7 +306,7 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
 
 ### Is a report still up to date?
 
-**Still current? …** compares the version it was reported for with yours. Have the places named in the report changed? You find the button when comparing, in the test pool and with a right-click on cases that have a report. It is only a comparison, without AI, and the result stays on your PC. Changed does not mean fixed: only the game shows whether a bug is really gone, and for that there is **✅ To the test plan**. For developers: **Check all open ones against my version …** in the comparison window does this for all open reports at once, also for ones not fetched and entirely without a beta. If the reported version is not on your PC, the tool takes another one and says so.
+**Still current? …** shows in a large window whether the places a report names have changed: the places on the left, “Then” and “Now” side by side on the right, changes in colour and with signs. The button is available when comparing, in the test pool and with a right-click on cases with a report. On cases without a report and on places found, the same way is called **↔ Compare with another version**. It is only a comparison, without AI, and the result stays on your PC. Changed does not mean fixed: only the game shows whether a bug is really gone, and that is what **✅ To the test plan** is for. If the reported version is not on your PC, you choose another one at the top. When a new beta arrives, a strip at the top of the window offers to check all open reports at once. By hand you do that when comparing with **Which reports does the new beta affect? …**, also for reports you have not fetched.
 
 ### Fetching a case
 
@@ -318,10 +318,10 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
 
 ## 11. Mod versions
 
-Tab **🔄 Mod versions** shows what differs between two versions of the mod. **A** and **B** are any two from your list in the settings, type part of the name, version or date to search. **▶ Compare A with B** shows what is different in B from A, only by reading. **⇄ Swap** turns them around, **🕘 Recent** brings back an earlier pair. You do not need a beta for this.
+The tab **🔄 Mod versions** shows what is different between two versions of the mod. **A** and **B** each have one choice that opens a list: all versions from your settings, and under each its commits with version and date. At the top you type part of the name, version or date to search. **▶ Compare A with B** shows what is different in B compared with A, read-only. **⇄ Swap** swaps the two, **🕘 Recent** brings back an earlier pair. You do not need a beta for this.
 
-- If a source has a Git history, its latest states are in the list, also those of other branches. Without Git there is only the folder as it is now, and the tool compares file by file.
-- If A is newer than B, the tool says so but does not stop you. If there is nothing to choose, **⚙ Enter folders …** takes you to the list. Right-click a case, a report or a hit: **↔ Compare with another version** goes straight to the changes at these places.
+- If a folder has a Git history, its last five versions are in the list, **Show older ones …** shows more. When a new beta has arrived, it is set against the one you already know by itself. If you have changed something in the folder yourself, it is listed as “with your own changes”. Without Git there is only the folder, and the tool compares file by file.
+- If A is newer than B, the tool says so but does not stop you. If both are the same, the button is grey. If there is nothing to choose from, **⚙ Enter folders …** leads to the list.
 - **📋 Summary …** copies a short version in English, for example for Discord: what is new, what is fixed according to its status, and what exists only in development so far. If one side is not public, the tool asks first.
 - Reports from the reports repo that name a changed place are shown with their number. Changed does not mean fixed, only the status says that.
 - The comparison is by events, script objects and text keys, not by lines. A click shows old and new.

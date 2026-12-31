@@ -219,6 +219,8 @@ Se o modelo escolhido souber usar ferramentas, ele pode buscar e ler no mod, no 
 
 Se você trabalha com o Claude Code ou o Codex no mesmo PC, eles podem consultar a ferramenta: ler um caso, procurar relatórios, achar um evento ou uma chave, comparar duas edições em um trecho e ler o último log. Ative em **⚙ Configurações** → **IA**, e então **📋 Mostrar a entrada …** mostra a linha pronta para copiar. A ferramenta nunca muda sozinha as configurações do Claude Code ou do Codex. A IA só pode ler, não pode alterar, apagar nem enviar nada. Ela não recebe o estado de desenvolvimento, os saves, os nomes nem os caminhos completos. O que ela consulta vai para o provedor dela e gasta a sua cota.
 
+**Treinar a comparação:** em **⚙ Configurações** → **Manutenção**, **🎓 Abrir o treino …** abre a janela de comparação com relatórios inventados. Você pode experimentar tudo: nada é salvo, nada vai para o repo, seus casos ficam como estão.
+
 ## 4. Relatório de bug com IA e tradução
 
 Os campos estão no [guia para usuários avançados](fortgeschritten.md#3-relatório-de-bug). Neste nível, você preenche no seu idioma e traduz no final.
