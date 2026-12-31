@@ -1776,6 +1776,7 @@ class App(tk.Tk):
         elif n == caseview.SEARCH and not there:
             self._pan.add(self._right, weight=1)
             self._pan.panes_kept.soon()
+            self.after(20, self._pan.panes_kept.soon)
         self.column.show((0, 1) if n == caseview.WRITE else (2, 3))
 
     def show_step(self, n: int):
@@ -2205,6 +2206,8 @@ class App(tk.Tk):
     def _show_step(self):
         """Was von selbst nachzieht: Spalte, Knöpfe, Leiste und der nächste Schritt. Während gearbeitet wird, bleibt der nächste Schritt stehen."""
         self.column.follow()
+        if self.bug_step == caseview.SEARCH and self._pan.winfo_ismapped() and self._right.winfo_width() < 100 * self.scale:      # ttk verteilt erst nach dem Einhängen, auf einem langsamen Rechner noch später
+            self._pan.panes_kept.soon()
         self._ai_tabs()
         want = self.expert and lang.ANSWER_IN[lang.current] != lang.ANSWER_IN["en"] and bool(precheck.said(self._bug_ctx_text))      # die Kommentare sind englisch, übersetzt werden sie mit KI
         if want != bool(self.btn_comment.winfo_manager()):

@@ -8,6 +8,7 @@ from unittest import mock
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import areas  # noqa: E402
+import bugsearch  # noqa: E402
 import caseview  # noqa: E402
 import look  # noqa: E402
 import steps  # noqa: E402
@@ -78,7 +79,7 @@ class Way(AppCase):
         self.assertEqual((self.rows()["desc"], self.rows()["hits"], self.rows()["ai"]), ((caseview.OPEN, "fehlt"), (caseview.LACKS, ""), (caseview.LACKS, "")))
         self.assertNotIn("talk", self.rows())
         app.txt_desc.insert("1.0", "Kaputt")
-        app._bug_ctx_text, app.bug_hits = "x", [1, 2]
+        app._bug_ctx_text, app.bug_hits = "x", [bugsearch.Hit("Text", k, "", "a.txt", 1, 1) for k in "ab"]
         app._last_bug_analysis, app._verdict = "### Ursache\nx", "BESTÄTIGT"
         got = self.rows()
         self.assertEqual((got["desc"], got["hits"], got["ai"]), ((caseview.THERE, ""), (caseview.THERE, "2"), (caseview.THERE, "bestätigt")))
@@ -100,8 +101,8 @@ class Way(AppCase):
                 side = next(s for s in app.case_sides if s.winfo_ismapped())
                 app.show_way()
                 line = next(f for box in side.lines.values() for f in box.winfo_children() if f.key == key)
-                line.focus_force()
-                line.event_generate("<Return>")              # auch ohne Maus
+                self.assertTrue(line.bind("<Return>") and str(line.cget("takefocus")) == "1", key)      # auch ohne Maus
+                line.event_generate("<ButtonRelease-1>")
                 self.settle(.2)
                 self.assertEqual(app.case_step(), step, key)
             caseview.go(app, "talk")
