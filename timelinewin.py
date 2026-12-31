@@ -35,7 +35,7 @@ class Window(tk.Toplevel):
         self.btn_pick.pack(side="left")
         self.btn = ttk.Button(bar, text="▶ Auswerten", style="Accent.TButton", command=self.run, state="disabled")
         self.btn.pack(side="left", padx=6)
-        self.btn_stop = ttk.Button(bar, text="⏹ Anhalten", command=self.halt, state="disabled")
+        self.btn_stop = ttk.Button(bar, text="⏹ Anhalten", style="Stop.TButton", command=self.halt, state="disabled")
         self.btn_stop.pack(side="left")
         ttk.Label(bar, text="Auch nach dieser Flagge vergleichen:").pack(side="left", padx=(14, 4))
         self.var_flag = tk.StringVar(self)

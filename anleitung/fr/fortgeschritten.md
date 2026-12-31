@@ -411,7 +411,7 @@ En dessous, tu vois combien de secondes une année de jeu a pris et à partir de
 
 La même règle partout. Il y a toujours un mot ou un signe.
 
-- Rouge : cassé, ou impossible à annuler.
+- Rouge : cassé, ou impossible à annuler. Les boutons pour annuler, abandonner ou supprimer sont bordeaux.
 - Orange : ici, tu dois faire quelque chose. Le bouton le plus important est aussi orange.
 - Vert : terminé.
 - Bleu : cliquable ou sélectionné.

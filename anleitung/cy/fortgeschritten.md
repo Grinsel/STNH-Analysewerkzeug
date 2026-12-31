@@ -411,7 +411,7 @@ Mae **Iaith** o dan ⚙ Gosodiadau, adran Cyffredinol. Mae Almaeneg, Saesneg a F
 
 Yr un rheol ym mhobman. Mae gair neu arwydd yno bob amser.
 
-- Coch: wedi torri, neu ni ellir ei ddadwneud.
+- Coch: wedi torri, neu ni ellir ei ddadwneud. Mae botymau i ganslo, gwaredu a dileu yn goch tywyll.
 - Oren: mae rhaid i ti wneud rhywbeth yma. Mae'r botwm pwysicaf yn oren hefyd.
 - Gwyrdd: yn barod.
 - Glas: gellir clicio arno, neu wedi'i ddewis.

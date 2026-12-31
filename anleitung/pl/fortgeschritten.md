@@ -411,7 +411,7 @@ Niżej widać, ile sekund zajął rok w grze i od kiedy trwa dłużej. To wskaz�
 
 Wszędzie ta sama zasada. Zawsze jest też słowo albo znak.
 
-- Czerwony: zepsute albo nie da się tego cofnąć.
+- Czerwony: zepsute albo nie da się tego cofnąć. Przyciski anulowania, odrzucania i usuwania są bordowe.
 - Pomarańczowy: tu trzeba coś zrobić. Najważniejszy przycisk też jest pomarańczowy.
 - Zielony: gotowe.
 - Niebieski: można kliknąć albo wybrane.

@@ -411,7 +411,7 @@ Embaixo aparece quantos segundos um ano no jogo levou e a partir de quando passa
 
 A mesma regra em todo lugar. Há sempre uma palavra ou um sinal.
 
-- Vermelho: quebrado, ou não dá mais para desfazer.
+- Vermelho: quebrado, ou não dá mais para desfazer. Os botões para cancelar, descartar e excluir são bordô.
 - Laranja: aqui você precisa fazer algo. O botão mais importante também é laranja.
 - Verde: pronto.
 - Azul: clicável ou selecionado.

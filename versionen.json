@@ -20,17 +20,17 @@
   "datum": "31.12.2026",
   "de": [
    "Eine Farbregel für alles. Rot: kaputt oder nicht mehr rückgängig zu machen. Orange: Du musst etwas tun. Grün: fertig. Blau: anklickbar oder ausgewählt. Grau: nur zur Information.",
-   "Darum sind Überschriften nicht mehr blau und „Abbrechen“ nicht mehr rot, wo nichts verloren geht. Die Ampel im Bericht ist orange statt rot, wenn noch etwas fehlt.",
+   "Darum sind Überschriften nicht mehr blau. Die Ampel im Bericht ist orange statt rot, wenn noch etwas fehlt.",
    "Die Regel steht auch in der Anleitung. Die Farben der Status bleiben wie im Berichte-Repo."
   ],
   "en": [
    "One colour rule for everything. Red: broken or cannot be undone. Orange: you need to do something. Green: done. Blue: clickable or selected. Grey: for information only.",
-   "That is why headings are no longer blue, and “Cancel” is no longer red where nothing is lost. The traffic light in the report is orange instead of red when something is missing.",
+   "That is why headings are no longer blue. The traffic light in the report is orange instead of red when something is missing.",
    "The rule is in the guide as well. The status colours stay the same as in the reports repo."
   ],
   "fi": [
    "Yksi värisääntö kaikelle. Punainen: rikki tai ei enää peruttavissa. Oranssi: sinun täytyy tehdä jotain. Vihreä: valmis. Sininen: napsautettavissa tai valittu. Harmaa: vain tiedoksi.",
-   "Siksi otsikot eivät ole enää sinisiä eikä ”Peruuta” ole punainen, kun mitään ei menetetä. Raportin liikennevalo on oranssi eikä punainen, kun jotain puuttuu.",
+   "Siksi otsikot eivät ole enää sinisiä. Raportin liikennevalo on oranssi eikä punainen, kun jotain puuttuu.",
    "Sääntö on myös oppaassa. Tilojen värit pysyvät samoina kuin raporttivarastossa."
   ]
  },

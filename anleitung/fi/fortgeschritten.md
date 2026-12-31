@@ -411,7 +411,7 @@ Sen alla näkyy, montako sekuntia pelivuosi kesti ja mistä alkaen se kestää k
 
 Sama sääntö kaikkialla. Mukana on aina sana tai merkki.
 
-- Punainen: rikki, tai sitä ei voi enää perua.
+- Punainen: rikki, tai sitä ei voi enää perua. Peruutus-, hylkäys- ja poistopainikkeet ovat viininpunaisia.
 - Oranssi: tässä sinun täytyy tehdä jotain. Myös tärkein painike on oranssi.
 - Vihreä: valmis.
 - Sininen: napsautettavissa tai valittu.
