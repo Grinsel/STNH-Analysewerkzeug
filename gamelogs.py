@@ -130,8 +130,9 @@ class Store:
                 mark.unlink()
 
     # ---------- Sichern ----------
-    def put(self, src: Path, kind: str, save_root: Path, end: float | None = None, mod: str = "") -> Path | None:
-        """Eine Kopie anlegen. None: schon da, leer oder nicht lesbar. end: Ende der Sitzung, sonst die Zeit der Datei."""
+    def put(self, src: Path, kind: str, save_root: Path, end: float | None = None, mod: str = "", until: float = 0.0) -> Path | None:
+        """Eine Kopie anlegen. None: schon da, leer oder nicht lesbar. end: Ende der Sitzung, sonst die Zeit der Datei. until: bis dahin wurde gespielt, auch wenn dieses Log
+        früher zuletzt beschrieben wurde."""
         try:
             end = end or src.stat().st_mtime
             data = src.read_bytes()
@@ -144,7 +145,7 @@ class Store:
             d["seen"][r.digest] = {"empty": True, "start": int(r.start), "end": int(r.end)}
             self._write(d)
             return None
-        played = games(save_root, r.start, r.end)
+        played = games(save_root, r.start, max(r.end, until))
         name = safe(played[0]) if played else NONE
         home = self.folder / name
         home.mkdir(parents=True, exist_ok=True)
@@ -169,8 +170,10 @@ class Store:
 
     def keep(self, log_dir: Path, save_root: Path, mod: str = "") -> list[Path]:
         """game.log und error.log der letzten Sitzung. Nur aufrufen, wenn Stellaris nicht läuft."""
+        logs = {kind: Path(log_dir) / f"{kind}.log" for kind in KINDS}
+        until = max((f.stat().st_mtime for f in logs.values() if f.is_file()), default=0.0)      # ins error.log schreibt das Spiel oft lange nichts mehr
         with self._alone():
-            return [p for kind in KINDS if (p := self.put(Path(log_dir) / f"{kind}.log", kind, Path(save_root), mod=mod))]
+            return [p for kind, f in logs.items() if (p := self.put(f, kind, Path(save_root), mod=mod, until=until))]
 
     def old(self, log_dir: Path) -> list[Path]:
         """Sicherungen der früheren Skripte, die noch nicht hier sind, nach dem Namen und der Zeit beurteilt."""

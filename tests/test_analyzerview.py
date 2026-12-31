@@ -72,7 +72,7 @@ class InTheTool(AppCase):
             store.put(base / "g.log", "game", base / "sv", at)
             (base / "e.log").write_text("[10:00:00][a.cpp:1]: start\n[10:06:00][trigger.cpp:9]: Broken thing in events/x.txt line: 7\n[10:06:00][trigger.cpp:9]: Broken thing in events/x.txt line: 7\n", encoding="utf-8")
             begin = store.sessions()[0].start
-            store.put(base / "e.log", "error", base / "sv", begin + 360)
+            store.put(base / "e.log", "error", base / "sv", begin + 360, until=at)
             app.CASES.mkdir(exist_ok=True)
             key = time.strftime("%Y-%m-%d_%H%M%S", time.localtime(begin + 24 * 30))
             (app.CASES / f"{key}.json").write_text(json.dumps({"title": "Mein Fund", "desc": "x", "status": "Entwurf"}), encoding="utf-8")
