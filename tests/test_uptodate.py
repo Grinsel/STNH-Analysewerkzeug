@@ -146,7 +146,7 @@ class InTheTool(AppCase):
         app = self.app
         app.repo.links = {"x": {"no": 1, "title": "a", "names": [], "status": "gemeldet", "kind": "bug"}}
         self.assertEqual(up.all_label(app.cfg), up.ALL)
-        with mock.patch("gui.read_beta_version", return_value="cafe1234 (beta)"):
+        with mock.patch("gui.read_beta_version", return_value="cafe1234"):
             app.check_mod_version()
             self.assertTrue(app.note_beta)
             text = next(w for w in app.note_beta.winfo_children() if w.winfo_class() == "TLabel").cget("text")
