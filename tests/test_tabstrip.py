@@ -54,7 +54,8 @@ class InTheTool(AppCase):
                 self.assertEqual(text, name, why)
                 self.assertGreaterEqual(lbl.winfo_x(), 0, why)
                 self.assertLessEqual(lbl.winfo_x() + lbl.winfo_width(), strip.winfo_width() + 1, why)
-            self.assertEqual(lbl._tip.text, "" if text == name else name.partition(" ")[2], why)
+            plain, lines = name.partition(" ")[2], lbl._tip.text.split("\n")
+            self.assertEqual((lines[0] == plain, len(lines)), (text != name, 1 if text == name else 2), why)      # der Name, wenn er abgeschnitten ist, und immer ein Satz dazu
             self.assertGreaterEqual(lbl.winfo_width() + 1, lbl.winfo_reqwidth(), (why, name))
 
     def test_every_tab_in_every_shape(self):

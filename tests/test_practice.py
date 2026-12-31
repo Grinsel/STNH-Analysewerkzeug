@@ -41,9 +41,11 @@ class Practice(AppCase):
             w.take()
             self.until(lambda: not w.busy and w.parts["new"].n == 0)
             w.differs.selection_set(w.differs.get_children())
+            app.update()
             w.btn_theirs.invoke()
             self.assertEqual(w.parts["ask"].n, 0)
             w.talk.selection_set(w.talk.get_children())
+            app.update()
             w.hear()
             self.assertEqual(w.parts["talk"].n, 0)
             for go in (w.push, w.tell, w.tell_all, w.files, w.post, w.still, w.open_case):

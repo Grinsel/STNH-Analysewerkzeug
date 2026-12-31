@@ -399,7 +399,7 @@ class Overview(AppCase):
             self.open_at(wide, 700)
             self.panel.shut()
             self.settle()
-            used = sum(int(win.tree.column(c, "width")) for c in win.tree["columns"])
+            used = sum(int(win.tree.column(c, "width")) for c in win.tree["displaycolumns"])
             self.assertLessEqual(used, win.tree.winfo_width() + 2, wide)
             self.assertGreaterEqual(int(win.tree.column("state", "width")), int(130 * self.app.scale) - 1)
 
