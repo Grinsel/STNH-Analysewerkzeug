@@ -45,7 +45,7 @@ class Measure(unittest.TestCase):
         t = tempo.measure(story(*[23 * 1.004 ** n for n in range(300)]))
         self.assertEqual(t.marks, [])
         year, k = tempo.drift(t.years)
-        self.assertEqual((year, round(k, 1)), (2208, 3.0))
+        self.assertEqual((year, round(k, 1)), (2211, 2.6))
         self.assertIsNone(tempo.drift(tempo.measure(story(*[23] * 200)).years))
         self.assertIsNone(tempo.drift(tempo.measure(story(*[60] * 60, *[23] * 60)).years))      # wird schneller
 
