@@ -18494,5 +18494,13 @@
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": {
   "en": "“Developer” is then listed with the levels in the menu at the top. It is the same view as the role, just another way to it.",
   "fi": "”Kehittäjä” on silloin yläreunan valikossa tasojen joukossa. Näkymä on sama kuin roolissa, vain reitti on toinen."
+ },
+ "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": {
+  "en": "Also shows reports that need no more work in the code.",
+  "fi": "Näyttää myös raportit, joissa koodissa ei ole enää tehtävää."
+ },
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": {
+  "en": "To take, ask and close reports, please sign in to GitHub.",
+  "fi": "Kirjaudu GitHubiin, jotta voit ottaa raportteja, kysyä ja sulkea niitä."
  }
 }

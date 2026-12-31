@@ -4622,5 +4622,7 @@
  "Kein Bericht gewählt": "Nessuna segnalazione scelta",
  "auch betroffen": "anche colpiti",
  "Versuch: Entwickler als eigene Stufe": "Prova: Sviluppatore come livello a sé",
- "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Sviluppatore» compare allora tra i livelli nel menu in alto. È la stessa vista del ruolo, solo un’altra strada."
+ "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Sviluppatore» compare allora tra i livelli nel menu in alto. È la stessa vista del ruolo, solo un’altra strada.",
+ "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Mostra anche le segnalazioni per cui nel codice non c’è più nulla da fare.",
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Per prendere in carico, chiedere e chiudere, accedi a GitHub."
 }

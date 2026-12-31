@@ -182,8 +182,6 @@ class Settings(tk.Toplevel):
         self._lang_note()
         place = self.item(page, "Ich bin", "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Welche Fassungen der Mod du hast, trägst du unter „Ordner“ ein.")
         self.cmb_role = self._box(place, 34, self._choose_role)
-        self.var_dev = self._switch(page, "Versuch: Entwickler als eigene Stufe", "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.", role.LEVEL, False,
-                                    lambda: (app.set_option(role.LEVEL, bool(self.var_dev.get())), app.role_changed()))
         place = self.item(page, "Fassung der Mod", "Welche du gerade spielst und prüfst")
         self.cmb_edition = self._box(place, 34, lambda i: self._choose_edition())
         self.lbl_misfit = ttk.Label(page, wraplength=int(680 * app.scale), justify="left")
@@ -576,6 +574,8 @@ class Settings(tk.Toplevel):
         self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
         self.var_discord.set(outlets.discord())              # ohne eigene Wahl gilt der gemeinsame Schalter
         if role.of(app.cfg) == role.DEV:
+            self.var_dev = self._switch(page, "Versuch: Entwickler als eigene Stufe", "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.", role.LEVEL, False,
+                                        lambda: (app.set_option(role.LEVEL, bool(self.var_dev.get())), app.role_changed()))
             self.var_seen = self._switch(page, "Zeigen, dass du einen Bericht angesehen hast", "Öffnest du einen offenen Bericht, steht er im Berichte-Repo auf „Angesehen“, für alle zu sehen. Dafür musst du angemeldet sein und dort Rechte haben.", seenmark.KEY, default=False)
         self.cmb_place = self._box(self.item(page, "Beiträge öffnen in", "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl."), 18, lambda i: app.set_option(outlets.PLACE, (outlets.APP, outlets.BROWSER)[i]))
         self.cmb_place.log_name = "Beiträge öffnen in"

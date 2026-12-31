@@ -4622,5 +4622,7 @@
  "Kein Bericht gewählt": "Dim adroddiad wedi'i ddewis",
  "auch betroffen": "hefyd wedi'i effeithio",
  "Versuch: Entwickler als eigene Stufe": "Arbrawf: Datblygwr fel lefel ei hun",
- "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "Bydd “Datblygwr” wedyn gyda'r lefelau yn y ddewislen uchod. Yr un olwg â'r rôl yw hi, dim ond ffordd arall yno."
+ "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "Bydd “Datblygwr” wedyn gyda'r lefelau yn y ddewislen uchod. Yr un olwg â'r rôl yw hi, dim ond ffordd arall yno.",
+ "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Yn dangos hefyd adroddiadau lle nad oes mwy i'w wneud yn y cod.",
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "I gymryd, holi a chau adroddiadau, mewngofnoda i GitHub."
 }

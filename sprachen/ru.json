@@ -4622,5 +4622,7 @@
  "Kein Bericht gewählt": "Отчёт не выбран",
  "auch betroffen": "также столкнулись",
  "Versuch: Entwickler als eigene Stufe": "Опыт: «Разработчик» как отдельный уровень",
- "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Разработчик» тогда стоит среди уровней в верхнем меню. Это тот же вид, что и у роли, просто другой путь."
+ "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Разработчик» тогда стоит среди уровней в верхнем меню. Это тот же вид, что и у роли, просто другой путь.",
+ "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Показывает и отчёты, по которым в коде больше нечего делать.",
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Чтобы брать отчёты, спрашивать и закрывать, войди в GitHub."
 }

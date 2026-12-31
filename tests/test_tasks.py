@@ -237,7 +237,7 @@ class InTheTool(AppCase):
 class Account(unittest.TestCase):
     def test_only_the_known_way_out(self):
         """Geschrieben wird nur über statusnow.send, und nie etwas anderes als ein Kommentar."""
-        src = (Path(tasks.__file__)).read_text(encoding="utf-8")
+        src = Path(tasks.__file__).read_text(encoding="utf-8")
         self.assertEqual([w for w in (".comment(", ".ask(f", "urlopen", "rewrite(", ".report(\"") if w in src], [])
         self.assertTrue(signin.API.endswith("/stnh-reports"))
 

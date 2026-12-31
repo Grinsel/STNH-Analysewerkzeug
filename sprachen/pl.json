@@ -4622,5 +4622,7 @@
  "Kein Bericht gewählt": "Nie wybrano zgłoszenia",
  "auch betroffen": "też dotyczy",
  "Versuch: Entwickler als eigene Stufe": "Próba: Deweloper jako osobny poziom",
- "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "„Deweloper” jest wtedy wśród poziomów w górnym menu. To ten sam widok co rola, tylko inna droga."
+ "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "„Deweloper” jest wtedy wśród poziomów w górnym menu. To ten sam widok co rola, tylko inna droga.",
+ "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Pokazuje też zgłoszenia, przy których w kodzie nie ma już nic do zrobienia.",
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Aby przejmować, pytać i zamykać, zaloguj się do GitHuba."
 }

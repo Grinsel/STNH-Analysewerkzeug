@@ -163,7 +163,7 @@ class Page(signwin.Signing, ttk.Frame):
         for c in (self.cmb_area, self.cmb_who):
             c.bind("<<ComboboxSelected>>", lambda e: self.fill())
         self.var_done = tk.BooleanVar(self, False)
-        ttk.Checkbutton(top, text="auch erledigte", variable=self.var_done, command=self.fill).pack(side="left", padx=near)
+        tip(ttk.Checkbutton(top, text="auch erledigte", variable=self.var_done, command=self.fill), "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.").pack(side="left", padx=near)
         self.lbl = app._wrapped(ttk.Label(top, style="Muted.TLabel"))
         self.lbl.pack(side="left", fill="x", expand=True, padx=near)
         self.sign_line(self)
@@ -174,21 +174,24 @@ class Page(signwin.Signing, ttk.Frame):
         left, right = ttk.Frame(pan, padding=(0, 0, 6, 0)), ttk.Frame(pan, padding=(6, 0, 0, 0))
         pan.add(left, weight=1)
         pan.add(right, weight=1)
-        self.tree = app._tree(left, (("no", "Nr.", 55, False), ("title", "Titel", 260, True), ("area", "Bereich", 130, False), ("weight", "Schwere", 120, False), ("status", "Status", 150, False), ("who", "Wer", 100, False), ("day", "Gemeldet", 90, False)), name="tasks", picks=("area", "status", "who"), count=True)
+        self.tree = app._tree(left, (("no", "Nr.", 50, False), ("title", "Titel", 250, True), ("status", "Status", 130, False), ("area", "Bereich", 130, False), ("weight", "Schwere", 125, False), ("who", "Wer", 100, False), ("day", "Gemeldet", 90, False)), name="tasks", picks=("area", "status", "who"), count=True)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look_at())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.now and postlink.report(app, self.now, True))
         self.skin = skin.Skin(app, self.tree, ("weight", round(10 * s), lambda row: ""), ("status", self._pill))
-        self.head = app._wrapped(ttk.Label(right, style="Title.TLabel"))
-        self.head.pack(fill="x", pady=(0, 4))
+        first = ttk.Frame(right)
+        first.pack(fill="x", pady=(0, 4))
+        self.btn_next = tip(ttk.Button(first, text="Nächster ▶", command=self.next), "Der nächste Bericht in dieser Liste.")
+        self.btn_next.pack(side="right", anchor="n", padx=(near, 0))      # immer an derselben Stelle, auch im schmalen Fenster
+        self.head = app._wrapped(ttk.Label(first, style="Title.TLabel"))
+        self.head.pack(side="left", fill="x", expand=True)
         row = ttk.Frame(right)
         row.pack(fill="x", pady=(0, 4))
         self.btn_take = tip(ttk.Button(row, text="🙋 Übernehme ich", command=self.take), "Schreibt öffentlich, dass du daran arbeitest, und stellt den Bericht auf „To be Fixed“.")
         self.btn_ask = tip(ttk.Button(row, text="❓ Rückfrage …", command=lambda: self.put(cs.ASKS)), "Stellt öffentlich eine Frage unter dem Bericht.")
         self.btn_done = tip(ttk.Button(row, text="✔ In Entwicklung behoben", command=lambda: self.put("in Entwicklung behoben")), "Stellt den Bericht öffentlich auf „Fixed in Dev“.")
         self.btn_not = tip(ttk.Button(row, text="So gewollt", command=lambda: self.put("so gewollt")), "Kein Fehler: schließt den Bericht öffentlich ab, nach einer Rückfrage.")
-        self.btn_next = tip(ttk.Button(row, text="Nächster ▶", command=self.next), "Der nächste Bericht in dieser Liste.")
         self.btns = (self.btn_take, self.btn_ask, self.btn_done, self.btn_not)
-        for b in (*self.btns, self.btn_next):
+        for b in self.btns:
             b.pack(side="left", padx=(0, near))
         more = ttk.Frame(right)
         more.pack(fill="x", pady=(0, 6))
@@ -267,7 +270,7 @@ class Page(signwin.Signing, ttk.Frame):
         n, who = self.cmb_area.current(), (ALL, FREE, MINE)[max(0, self.cmb_who.current())]
         rows = tasks(self.app.repo.rows, (*KINDS, OTHER)[n - 1] if n > 0 else "", who, self.me, self.var_done.get(), self.now)
         self.shown = {str(r["number"]): r for r in rows}
-        value = lambda r: (r["number"], online.title(r), area(r), heavy(r), tr(reposync.status(r)), taker(r), reposync.day(r.get("created")))
+        value = lambda r: (r["number"], online.title(r), tr(reposync.status(r)), area(r), heavy(r), taker(r), reposync.day(r.get("created")))
         rows.sort(key=lambda r: (-weight(r), r["number"]))   # Abstürze zuerst, sonst der Reihe nach, wie sie gemeldet wurden. Andere Spalten sortiert die Tabelle selbst
         self.tree.delete(*self.tree.get_children())
         for r in rows:
@@ -310,6 +313,8 @@ class Page(signwin.Signing, ttk.Frame):
         super().look()
         r, by = self.row, taker(self.row)
         me = bool(self.account.login)
+        if not me:
+            self.lbl_me.configure(text="Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.")
         self.line.pack_forget() if me else self.line.pack(fill="x", pady=(0, 6), before=self.pan)
         mine = bool(by) and by.lower() == self.me.lower()
         self.btn_take.configure(text="↩ Wieder freigeben" if mine else "🙋 Übernehme ich", style="TButton" if by else "Accent.TButton")
@@ -372,8 +377,9 @@ class Page(signwin.Signing, ttk.Frame):
         seenmark.show(app, no, raw)                          # auch in „Meldungen“
         self.fill()
         said = f"Bericht Nr. {no} steht jetzt im Berichte-Repo auf „{tr(status)}“."
-        self.lbl.configure(text=said)
-        if was in cs.REPO and was not in statuspush.NEEDS and was != status:
+        if was not in cs.REPO or was in statuspush.NEEDS or was == status:
+            self.lbl.configure(text=said)
+        else:                                                # sonst steht der Satz oben neben „Rückgängig“
             seenmark.bar(app, said, f"Stellt den Bericht im Berichte-Repo wieder auf „{tr(was)}“. Auch das ist dort zu sehen.", lambda: self._undo(no, was))
 
     def _undo(self, no: int, was: str):

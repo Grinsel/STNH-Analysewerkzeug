@@ -4622,5 +4622,7 @@
  "Kein Bericht gewählt": "Ningún informe elegido",
  "auch betroffen": "también afectados",
  "Versuch: Entwickler als eigene Stufe": "Prueba: Desarrollador como nivel propio",
- "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Desarrollador» aparece entonces entre los niveles del menú superior. Es la misma vista que el rol, solo otro camino."
+ "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Desarrollador» aparece entonces entre los niveles del menú superior. Es la misma vista que el rol, solo otro camino.",
+ "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Muestra también informes en los que ya no hay nada que hacer en el código.",
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Para asumir, preguntar y cerrar, inicia sesión en GitHub."
 }

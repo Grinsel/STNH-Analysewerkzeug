@@ -4622,5 +4622,7 @@
  "Kein Bericht gewählt": "Aucun rapport choisi",
  "auch betroffen": "aussi touchés",
  "Versuch: Entwickler als eigene Stufe": "Essai : Développeur comme niveau à part",
- "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "« Développeur » figure alors parmi les niveaux dans le menu du haut. C’est la même vue que le rôle, juste un autre chemin."
+ "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "« Développeur » figure alors parmi les niveaux dans le menu du haut. C’est la même vue que le rôle, juste un autre chemin.",
+ "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Montre aussi les rapports qui ne demandent plus de travail dans le code.",
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Pour prendre en charge, demander et clore, connecte-toi à GitHub."
 }
