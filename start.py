@@ -251,7 +251,7 @@ class Page:
 def _plan(folder, edition: str) -> str:
     import testplan
     points = testplan.Plan(folder / "testplan.json").points if (folder / "testplan.json").is_file() else []
-    return f"{sum(bool(p['state']) for p in points)} von {len(points)} Punkten erledigt" if points else ""
+    return f"{sum(p['state'] not in testplan.TODO for p in points)} von {len(points)} Punkten erledigt" if points else ""
 
 
 def _midas(folder, edition: str) -> str:

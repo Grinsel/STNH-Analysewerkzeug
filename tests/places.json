@@ -945,6 +945,16 @@
    "📂 Ordner öffnen"
   ]
  },
+ "start.Adjust": {
+  "place": "Start",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "Zurücksetzen",
+   "▲",
+   "▼"
+  ]
+ },
  "statusnow.Ask": {
   "place": "Meldungen",
   "kind": "Fenster",
