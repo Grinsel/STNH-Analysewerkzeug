@@ -17782,5 +17782,13 @@
  "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": {
   "en": "What would you like to know about report no. {}? The question will be public below it, ideally in English.",
   "fi": "Mitä haluat tietää raportista nro {}? Kysymys näkyy sen alla julkisesti, mieluiten englanniksi."
+ },
+ "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": {
+  "en": "The case has not been reported yet. It only gets a status after that.",
+  "fi": "Tapausta ei ole vielä ilmoitettu. Tilan se saa vasta sen jälkeen."
+ },
+ "Klick: Status ändern": {
+  "en": "Click: change status",
+  "fi": "Napsauta: muuta tila"
  }
 }

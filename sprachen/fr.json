@@ -4444,5 +4444,7 @@
  "Status ändern": "Changer le statut",
  "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Passer le rapport n° {} à « {} » ? Il sera alors clos pour tous dans le dépôt des rapports.",
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Le rapport n° {} est un doublon. Quel est le numéro du premier rapport ?",
- "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Que veux-tu savoir sur le rapport n° {} ? La question apparaîtra publiquement en dessous, de préférence en anglais."
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Que veux-tu savoir sur le rapport n° {} ? La question apparaîtra publiquement en dessous, de préférence en anglais.",
+ "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "Le cas n’est pas encore signalé. Il n’a de statut qu’après.",
+ "Klick: Status ändern": "Clic : changer le statut"
 }

@@ -153,7 +153,7 @@ class CasesPage:
         self.tree.bind("<<TreeviewSelect>>", lambda e: (self._show_hint(), self._show_bar()))
         self.tree.bind("<Button-3>", self._menu)
         self.tree.bind("<Button-1>", self._sign_clicked)
-        CellTip(self.tree, "status", lambda i: "\n".join(x for x in (cs.in_forum(self.shown[i].status), retested.each(self.shown[i].tally)) if x) if i in self.shown else "")
+        CellTip(self.tree, "status", lambda i: "\n".join(x for x in (cs.in_forum(self.shown[i].status), retested.each(self.shown[i].tally), tr(self.NOT_YET if self._shut(self.shown[i]) else "Klick: Status ändern")) if x) if i in self.shown else "")
         self.skin = skin.Skin(app, self.tree, ("result", int(10 * app.scale), self._light), ("status", self._sign))
         self.var_hint = tk.StringVar()
         app._wrapped(ttk.Label(page, textvariable=self.var_hint)).pack(side="bottom", fill="x", pady=(4, 0), before=page.pack_slaves()[-1])      # vor der Tabelle: Wird es eng, gibt sie nach
@@ -261,7 +261,7 @@ class CasesPage:
         """Der Status als Schild: (Fläche, Schrift, Text)"""
         c = self.shown.get(row)
         colours = look.pill(statusnow.there(self.app, c) or c.status) if c else None
-        return (*colours, self._shown_status(c)) if colours else None
+        return (*colours, self._shown_status(c) + ("" if self._shut(c) else " ▾")) if colours else None
 
     def _shown_status(self, c: cs.Case) -> str:
         """Hat ihn jemand im Berichte-Repo geändert, steht der von dort da."""
@@ -661,8 +661,40 @@ class CasesPage:
                           state="disabled" if busy else "normal")
         return m
 
+    def _shut(self, c: cs.Case) -> bool:
+        """Vor dem Melden hat ein Fall noch keinen Status zum Weiterstellen."""
+        return not c.kind and c.status in ("", cs.STATUS[0])
+
+    def _status_clicked(self, e) -> bool:
+        """Ein Klick auf das Schild klappt dieselbe Auswahl auf wie der Rechtsklick. Mit Umschalt oder Strg wird markiert."""
+        t = self.tree
+        row = t.identify_row(e.y) if t.identify_region(e.x, e.y) == "cell" and t.table.column_at(e.x) == "status" else ""
+        if row not in self.shown or e.state & 0x5:
+            return False
+        if self._shut(self.shown[row]):
+            self.app.var_info.set(self.NOT_YET)
+        elif not self.app.locked:
+            t.after_idle(lambda: self.pick_status(row))      # erst nach dem Klick, der die Zeile markiert
+        return True
+
+    NOT_YET = "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach."
+
+    def pick_status(self, row: str) -> tk.Menu | None:
+        t = self.tree
+        if row not in self.shown or not (box := t.bbox(row, "status")):
+            return None
+        m = self._states = tables.new_menu(t)
+        statusnow.fill(self.app, m, [self.shown[row]])
+        try:
+            m.tk_popup(t.winfo_rootx() + box[0], t.winfo_rooty() + box[1] + box[3])
+        finally:
+            m.grab_release()
+        return m
+
     def _sign_clicked(self, e):
         """Das Zeichen vor dem Titel öffnet gleich den Verlauf."""
+        if self._status_clicked(e):
+            return
         t = self.tree
         c = self.shown.get(t.identify_row(e.y)) if t.identify_region(e.x, e.y) == "cell" and t.table.column_at(e.x) == "title" else None
         if not c or not c.talks or e.state & 0x5:            # mit Umschalt oder Strg wird markiert

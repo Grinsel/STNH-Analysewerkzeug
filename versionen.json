@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.312.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„Meldungen“: Ein Klick auf den Status klappt die Auswahl auf, der kleine Pfeil ▾ zeigt es. Bei einem Entwurf bleibt sie zu."
+  ],
+  "en": [
+   "“Reports”: a click on the status opens the list, the small arrow ▾ shows it. For a draft it stays closed."
+  ],
+  "fi": [
+   "”Ilmoitukset”: tilan napsautus avaa luettelon, pieni nuoli ▾ kertoo siitä. Luonnoksella se pysyy kiinni."
+  ]
+ },
+ {
   "version": "1.311.0",
   "datum": "31.12.2026",
   "de": [

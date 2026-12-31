@@ -4444,5 +4444,7 @@
  "Status ändern": "Newid statws",
  "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Gosod adroddiad rhif {} i “{}”? Mae hynny’n ei gau i bawb yn y repo adroddiadau.",
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Mae adroddiad rhif {} yn ddyblygiad. Beth yw rhif yr adroddiad cyntaf?",
- "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Beth hoffet ti ei wybod am adroddiad rhif {}? Bydd y cwestiwn yn gyhoeddus oddi tano, yn Saesneg os oes modd."
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Beth hoffet ti ei wybod am adroddiad rhif {}? Bydd y cwestiwn yn gyhoeddus oddi tano, yn Saesneg os oes modd.",
+ "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "Dydy’r achos ddim wedi’i adrodd eto. Dim ond wedyn y caiff statws.",
+ "Klick: Status ändern": "Clic: newid statws"
 }

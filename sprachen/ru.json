@@ -4444,5 +4444,7 @@
  "Status ändern": "Изменить статус",
  "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Поставить отчёту № {} статус «{}»? Тогда он будет закрыт для всех в репозитории отчётов.",
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Отчёт № {} — дубликат. Какой номер у первого отчёта?",
- "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Что ты хочешь узнать об отчёте № {}? Вопрос появится под ним публично, лучше на английском."
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Что ты хочешь узнать об отчёте № {}? Вопрос появится под ним публично, лучше на английском.",
+ "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "Случай ещё не отправлен. Статус появится только после этого.",
+ "Klick: Status ändern": "Щелчок: изменить статус"
 }

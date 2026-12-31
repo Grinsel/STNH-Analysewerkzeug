@@ -4444,5 +4444,7 @@
  "Status ändern": "Cambia stato",
  "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Impostare la segnalazione n. {} su «{}»? Così è chiusa per tutti nel repo segnalazioni.",
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "La segnalazione n. {} è un duplicato. Che numero ha la prima segnalazione?",
- "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Che cosa vuoi sapere sulla segnalazione n. {}? La domanda comparirà sotto in pubblico, meglio in inglese."
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Che cosa vuoi sapere sulla segnalazione n. {}? La domanda comparirà sotto in pubblico, meglio in inglese.",
+ "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "Il caso non è ancora segnalato. Avrà uno stato solo dopo.",
+ "Klick: Status ändern": "Clic: cambia stato"
 }

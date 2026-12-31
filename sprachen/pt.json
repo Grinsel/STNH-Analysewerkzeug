@@ -4444,5 +4444,7 @@
  "Status ändern": "Mudar status",
  "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Colocar o relatório nº {} em “{}”? Assim ele fica encerrado para todos no repo de relatórios.",
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "O relatório nº {} é um duplicado. Qual é o número do primeiro relatório?",
- "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "O que você quer saber sobre o relatório nº {}? A pergunta aparece abaixo em público, de preferência em inglês."
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "O que você quer saber sobre o relatório nº {}? A pergunta aparece abaixo em público, de preferência em inglês.",
+ "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "O caso ainda não foi relatado. Só depois ele ganha um status.",
+ "Klick: Status ändern": "Clique: mudar status"
 }

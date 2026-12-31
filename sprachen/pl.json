@@ -4444,5 +4444,7 @@
  "Status ändern": "Zmień status",
  "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Ustawić zgłoszenie nr {} na „{}”? Zamknie je to dla wszystkich w repo zgłoszeń.",
  "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Zgłoszenie nr {} to duplikat. Jaki numer ma pierwsze zgłoszenie?",
- "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Co chcesz wiedzieć o zgłoszeniu nr {}? Pytanie pojawi się pod nim publicznie, najlepiej po angielsku."
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Co chcesz wiedzieć o zgłoszeniu nr {}? Pytanie pojawi się pod nim publicznie, najlepiej po angielsku.",
+ "Der Fall ist noch nicht gemeldet. Einen Status bekommt er erst danach.": "Przypadek nie jest jeszcze zgłoszony. Status dostanie dopiero potem.",
+ "Klick: Status ändern": "Kliknięcie: zmień status"
 }

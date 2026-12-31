@@ -130,6 +130,25 @@ class InTheTool(AppCase):
         self.look(row(2))                                                        # die Seite zeigt noch den alten: kein Rückfall
         self.assertEqual((self.case(2).status, sn.there(self.app, self.case(2))), ("angenommen", ""))
 
+    def test_a_click_on_the_status_opens_the_same_list(self):
+        self.make(2)
+        self.make(3, "Entwurf", link=False)
+        self.ready(row(2))
+        page = self.app.cases_page
+        ids = [self.case(i).id for i in (2, 3)]
+        self.assertEqual([page._sign(i)[2].endswith("▾") for i in ids], [True, False])
+        click = lambda i, col="status", state=0: page._status_clicked(SimpleNamespace(x=5, y=5, state=state))
+        for i, col, state, want in ((ids[0], "status", 0, True), (ids[0], "title", 0, False), (ids[0], "status", 4, False), (ids[1], "status", 0, True)):
+            with mock.patch.object(page.tree, "identify_row", return_value=i), mock.patch.object(page.tree, "identify_region", return_value="cell"), \
+                    mock.patch.object(page.tree.table, "column_at", return_value=col), mock.patch.object(page, "pick_status") as pick:
+                self.assertEqual(click(i, col, state), want)
+                self.app.update()
+            self.assertEqual(pick.call_count, int(want and i == ids[0]))
+        self.assertIn("noch nicht gemeldet", self.app.var_info.get())
+        with mock.patch("tkinter.Menu.tk_popup"), mock.patch.object(page.tree, "bbox", return_value=(0, 0, 10, 10)):
+            m = page.pick_status(ids[0])
+        self.assertEqual(self.labels(m), self.labels(self.pick(2)))
+
     def test_undo_says_so_there_too(self):
         self.make(2)
         g = GitHub()
