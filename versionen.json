@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.310.0",
+  "datum": "31.12.2026",
+  "de": [
+   "„Meldungen“, Rechtsklick: „🏷 Status ändern“ stellt einen Fall mit einem Klick um und schreibt den Status gleich ins Berichte-Repo, wenn du dort Rechte hast. „Rückgängig“ geht auch.",
+   "Hat jemand anderes den Status im Berichte-Repo geändert, steht er in „Meldungen“ mit 🌐 da. Nachgesehen wird alle 30 Minuten und beim Öffnen von „Meldungen“, höchstens alle fünf Minuten."
+  ],
+  "en": [
+   "“Reports”, right click: “🏷 Change status” changes a case with one click and writes the status straight into the report repo if you have rights there. “Undo” works too.",
+   "If somebody else changed the status in the report repo, “Reports” shows it with 🌐. The tool looks every 30 minutes and when you open “Reports”, at most every five minutes."
+  ],
+  "fi": [
+   "”Ilmoitukset”, oikea painike: ”🏷 Muuta tila” muuttaa tapauksen yhdellä napsautuksella ja kirjoittaa tilan heti raporttirepoon, jos sinulla on siellä oikeudet. Myös kumoaminen onnistuu.",
+   "Jos joku muu muutti tilan raporttirepossa, ”Ilmoitukset” näyttää sen merkillä 🌐. Työkalu katsoo 30 minuutin välein ja kun avaat ilmoitukset, enintään viiden minuutin välein."
+  ]
+ },
+ {
   "version": "1.309.2",
   "datum": "31.12.2026",
   "de": [

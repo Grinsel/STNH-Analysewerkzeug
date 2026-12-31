@@ -256,6 +256,7 @@ class Store:
         self.published = [v for v in d.get("published") or [] if isinstance(v, str)] if isinstance(d.get("published"), list) else []      # Versionen der öffentlichen Fassung
         self.me = str(d.get("me") or "")                     # Name bei GitHub von der letzten Anmeldung, damit eigene Kommentare auch ohne sie erkannt werden
         self.heard = {str(x) for x in d["heard"]} if isinstance(d.get("heard"), list) else set()      # Kommentare, die erledigt sind
+        self.sent = {str(k): v for k, v in part("sent").items() if isinstance(v, (int, float))}      # Fall-ID -> wann der eigene Status zuletzt hinausging, siehe statusnow.calm
         self.pool = {str(k): v for k, v in part("pool").items() if isinstance(v, dict) and isinstance(v.get("at"), (int, float)) and isinstance(v.get("what"), str)}      # eben in den Testpool Gesendetes, siehe pool.known
         self.listed = {n for n in d["listed"] if isinstance(n, int)} if isinstance(d.get("listed"), list) else {v["no"] for v in self.links.values()}      # alles, wofür es eine Seite gibt, auch Testpläne
         self.gone = vanished.Memory(part("gone"))            # im Repo gelöschte Berichte
@@ -266,7 +267,7 @@ class Store:
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
-            new.write_text(json.dumps({"when": self.when, "published": self.published, "tested": self.tested, "links": self.links, "decided": self.decided, "last": self.last, "base": self.base, "gone": self.gone.rows, "pool": self.pool, "me": self.me, "heard": sorted(self.heard), "listed": sorted(self.listed)}, ensure_ascii=False, indent=1), encoding="utf-8")
+            new.write_text(json.dumps({"when": self.when, "published": self.published, "tested": self.tested, "links": self.links, "decided": self.decided, "last": self.last, "base": self.base, "gone": self.gone.rows, "sent": self.sent, "pool": self.pool, "me": self.me, "heard": sorted(self.heard), "listed": sorted(self.listed)}, ensure_ascii=False, indent=1), encoding="utf-8")
             new.replace(self.file)
         except OSError:                                      # dann gilt es nur bis zum Schließen
             pass
@@ -304,6 +305,8 @@ class Store:
         return _told(self.decided, case, mine, theirs)
 
     def decide(self, case: str, mine: str, theirs: str, sent: str = ""):
+        if sent == SENT and not case.endswith(f" {KIND}"):
+            self.sent[case] = time.time()
         sent = sent or (SENT if self.told(case, mine, theirs) == SENT else "")      # was hinausging, bleibt gemerkt
         self.decided[case] = {"mine": mine, "theirs": theirs} | ({"sent": sent} if sent else {})
         if not case.endswith(f" {KIND}") and sent != UNSURE:
@@ -360,8 +363,18 @@ def at_start(app, get=fetch):
             rows, when = get()
         except online.NotThere:
             return
-        app.q.put(("callback", lambda: (app.repo.take(rows, when), vanished.at_start(app, rows), app.cases_page.fill(), app.cases_page.show_news(compare(rows, app.known_cases, app.repo.decided, app.repo.base).news + len(answers(rows, app.known_cases, app.repo.heard, app.repo.me, own_ideas(app))) + len(app.repo.gone.open(app.known_cases))))))
+        app.q.put(("callback", lambda: _quietly(app, rows, when)))
     threading.Thread(target=work, daemon=True).start()
+
+
+def _quietly(app, rows: list[dict], when: str) -> None:
+    import statusnow
+    app.repo.take(rows, when)
+    vanished.at_start(app, rows)
+    statusnow.adopt(app)
+    app.repo.seen(rows, app.known_cases)                     # ab hier ist bekannt, was als gleich galt. Nur so fällt die nächste Änderung dort auf
+    app.cases_page.fill()
+    app.cases_page.show_news(compare(rows, app.known_cases, app.repo.decided, app.repo.base).news + len(answers(rows, app.known_cases, app.repo.heard, app.repo.me, own_ideas(app))) + len(app.repo.gone.open(app.known_cases)))
 
 
 class Part(ttk.Frame):
@@ -573,8 +586,10 @@ class Window(tk.Toplevel):
         d = self.data
         self.app.activity.note("Fall", f"Abgleich mit dem Berichte-Repo: {len(self.rows)} Berichte, {len(d.new)} neu, {len(d.newer) + len(d.differs) + len(d.ahead)} mit anderem Status, {len(d.only)} nur hier")
         self.app.repo.seen(self.rows, self.app.known_cases)
-        if self.var_auto.get() and self.data.newer and not self.app.locked:
-            self.adopt(quiet=True)
+        import statusnow
+        newer = [x for x in self.data.newer if not statusnow.calm(self.app, x.case.id)]      # eben selbst geschickt: Die Seite hinkt nach, ihr alter Stand ist nicht neuer
+        if self.var_auto.get() and newer and not self.app.locked:
+            self.adopt(newer, quiet=True)
         if not any(p.open for p in self.parts.values()):     # das Erste, wozu etwas zu tun ist, steht offen da. „Nur bei dir“ bleibt zu
             if first := next((k for k in ("ask", "newer", "talk", "lost", "new") if self.parts[k].n), ""):
                 self.parts[first].turn(True)

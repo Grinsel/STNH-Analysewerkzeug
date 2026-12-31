@@ -139,7 +139,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.309.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.310.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -5629,6 +5629,8 @@ class App(tk.Tk):
         if hasattr(self, "cases_page") and sel == str(self.page_cases):
             self.refresh_cases()
             self.cases_page.fill()
+            if getattr(self, "clock", None):
+                self.clock.visit()
         if hasattr(self, "log_page") and sel == str(self.page_log):
             self.log_page.refresh()
         if sel == str(self.page_rep):
@@ -5693,7 +5695,8 @@ def main():
             app.after(1500, lambda: level.moved(app))
         if app.mode != "anfaenger":
             app.after(6000, lambda: app._busy or app.news_page.lbl_game.cget("text") and app.var_info.set(app.news_page.lbl_game.cget("text")))
-        autosync.Clock(app).start()
+        app.clock = autosync.Clock(app)
+        app.clock.start()
         if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start
             app.after(3000, lambda: newversion.started(app))
         app.mainloop()
