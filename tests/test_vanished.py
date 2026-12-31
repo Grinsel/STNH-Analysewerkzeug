@@ -123,7 +123,7 @@ class InTheTool(AppCase):
     def test_the_group_and_letting_go(self):
         f, g = self.make(1, URL + "5"), self.make(2, URL + "6", POST)
         w = self.window([row(9)])
-        self.assertEqual((sorted(self.asked), w.nb.tab(w.lost, "state"), len(w.lost.rows)), ([5, 6], "normal", 2))
+        self.assertEqual((sorted(self.asked), bool(w.parts["lost"].winfo_manager()), len(w.lost.rows)), ([5, 6], True, 2))
         self.assertEqual({x.case.id: x.sure for x in w.lost.rows}, {f.stem: True, g.stem: True})
         before = f.read_bytes(), g.read_bytes()
         self.assertEqual(before, (f.read_bytes(), g.read_bytes()))      # von selbst ändert sich nichts
@@ -135,7 +135,7 @@ class InTheTool(AppCase):
         d, e = self.read(f), self.read(g)
         self.assertEqual((d["status"], d["link"], d.get("report", "")), ("Entwurf", "", ""))
         self.assertEqual((e["status"], e["link"], e.get("report", "")), ("gemeldet", POST, ""))      # in Discord gilt er weiter
-        self.assertEqual(w.nb.tab(w.lost, "state"), "hidden")
+        self.assertFalse(w.parts["lost"].winfo_manager())
         self.assertEqual(self.app.repo.gone.rows, {})
 
     def test_the_case_too(self):

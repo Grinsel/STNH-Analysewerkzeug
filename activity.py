@@ -140,6 +140,8 @@ def _where(w) -> str:
             break
         if isinstance(node.master, ttk.Notebook):
             out.append(next((t for nb, child, t in reversed(lang._tabs) if nb is node.master and child is node), "Reiter ?").strip())
+        elif own := getattr(node, "part_name", ""):          # aufklappbarer Teil, z. B. im Abgleich
+            out.append(own)
         elif type(node).__name__ == "Beginner":
             out.append("Anfänger")
         node = node.master

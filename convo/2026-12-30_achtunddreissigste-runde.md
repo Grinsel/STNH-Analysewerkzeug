@@ -1,6 +1,6 @@
 # Achtunddreißigste Runde
 
-Status: offen
+Status: umgesetzt, wartet auf Übernahme
 Reihenfolge: wie unten, das Wichtigste zuerst. Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-30 · Claude (für Spock)
@@ -157,3 +157,103 @@ Für alle Punkte: Anleitungen und Texte in allen Sprachen gleich mit anpassen.
 
 - Wie immer als Nutzer durchgehen, dieses Mal bitte auf Grinsels PC mit seinen vielen Fassungen und ohne Beta: Ordner aufnehmen, A mit B, einen Bericht prüfen, abgleichen.
 - Nächste freie Nummer: G302.
+
+## 2026-12-31 · Claude (für Grinsel)
+
+Zehn der elf Punkte sind gebaut, je einer in einem eigenen Pull Request, dazu einer für Anleitungen, Übersetzungen und diese Antwort. Sie bauen aufeinander auf, bitte in dieser Reihenfolge übernehmen. Am Ende steht 1.297.0. **G300 ist nicht gebaut**, da fehlt noch Spocks Ja.
+
+### G291, Testplan beim Ziehen (1.287.1)
+
+- Schriftmaße werden nur noch einmal je Schrift und Text geholt (`faces.py`). Beim Ziehen rechnet das Fenster erst nach 60 ms Ruhe, spätestens alle 250 ms.
+- Der Test zählt Messungen: Bei 10 und bei 60 Schritten sind es beide Male 0 neue.
+- Gemessen auf GitHub (Windows, Vergrößerung 2,472, dreimal 30 Schritte, Sekunden je Runde und schlimmster Schritt):
+
+| Fenster | vorher | nachher |
+|---|---|---|
+| Testplan mit 77 Punkten | 25,4 s · 1,38 s | 9,7 s · 0,52 s |
+| Bugreport | 19,0 s · 0,88 s | 14,4 s · 0,73 s |
+| Fehlersuche | 9,3 s · 0,51 s | 7,3 s · 0,42 s |
+| Mod-Versionen | 6,6 s · 0,40 s | 5,0 s · 0,30 s |
+| Meldungen | 5,1 s · 0,27 s | 3,9 s · 0,23 s |
+| Abgleichen | 6,0 s · 0,32 s | 4,5 s · 0,25 s |
+| Testpool | 4,7 s · 0,29 s | 3,8 s · 0,23 s |
+| MIDAS | 4,4 s · 0,27 s | 3,5 s · 0,19 s |
+
+  Der Rechner dort zeichnet ohne Grafikkarte, echt ist es schneller. Im Testplan steckt der Rest fast ganz im Zeichnen selbst. Der langsamste ist jetzt der Bugreport. Lohnt sich dafür ein eigener Punkt?
+
+### G292, Fassungen der Mod (1.288.0)
+
+- Wie im Entwurf. Die Art änderst du mit einem Klick in die Spalte „Was ist es?“ oder für mehrere über den Knopf darunter.
+- **Was es bei Grinsel war:** deine Vermutung. Zwei weitere Kopien lagen in eigenen Projektordnern, dort sucht das Werkzeug nie. Dazu war ein Ordner als Beta eingetragen, dessen Verlauf nach laufender Arbeit aussieht. In so einem Fall steht jetzt eine Warnung unter der Tabelle. 50 bis 70 Fassungen habe ich bei Grinsel nicht gefunden, durchsucht habe ich nur zwei Ordner.
+- Mehrere Entwicklungsstände und alle Ordner ohne Angabe sind gesperrt: für Berichte, für die KI, beim Senden und in den Texten, die hinausgehen. Der Test prüft es mit zwei Entwicklungsständen und einem offenen Ordner.
+- Vor der Umstellung entsteht `einstellungen_vor_fassungen.json`.
+- „Nicht benutzen“ zählt beim Senden nicht als geheim, nur als nicht benutzt.
+
+### G293, A mit B (1.289.0)
+
+- Zum Suchen tippst du direkt in das Feld A oder B. „🕘 Zuletzt“ zeigt die letzten acht Paare.
+- „↔ Mit anderer Fassung vergleichen“ gibt es an Fällen, an neuen Berichten im Repo, im Testpool, an Treffern der Fehlersuche und in MIDAS. Gibt es noch keinen Vergleich, beginnt er dabei von selbst.
+- Der Hinweis, welche Fassung fehlt, ist weg. Ohne Beta wird nichts mehr angemahnt.
+
+### G294, Noch aktuell? (1.290.0)
+
+![Noch aktuell?](bilder/runde38_noch_aktuell.png)
+
+- Nennt ein Bericht nur Stellen, die es in deiner Fassung gar nicht gibt, heißt es „nicht vergleichbar“, nicht „unverändert“.
+- Viele Berichte nennen weder Event noch Schlüssel. Bei einer Probe mit 60 gespeicherten Berichten waren 11 vergleichbar, allerdings nur anhand von Titel und gespeicherten Namen. Mit dem vollen Text sollten es mehr sein.
+
+### G295, Abgleichen (1.291.0)
+
+![Abgleichen](bilder/runde38_abgleich.png)
+
+- Der letzte gemeinsame Stand liegt getrennt vom letzten gesehenen. Aus alten Daten zählt nur, was auf beiden Seiten gleich war. **Darum fragt das Werkzeug beim ersten Mal vielleicht noch einmal mehr als später.**
+- „↩ Rückgängig“ gilt bis zum Schließen des Fensters. Hat inzwischen jemand den Status geändert, bleibt dieser.
+
+### G296, Testpool (1.292.0)
+
+![Testpool](bilder/runde38_testpool.png)
+
+- „Nicht prüfbar“ widerspricht niemandem, nur ✓ gegen ✗ gilt als „gehen auseinander“.
+
+### G297, Listen zum Aufklappen (1.293.0)
+
+![Listen](bilder/runde38_listen.png)
+
+- „Stand“ ist jetzt bei jeder Breite ganz zu sehen.
+
+### G298, Abmelden (1.294.0)
+
+- Wie beschrieben, klein hinter dem Namen, mit Rückfrage.
+
+### G299, Hinweise (1.295.0)
+
+- **Erster Teil.** Alle vorhandenen Hinweise enden mit einem Satzzeichen, in allen Sprachen. Vollständig sind Hauptfenster, Fehlersuche, Bugreport, Meldungen, Testmod, Anfänger, Testplan, Testpool, Abgleichen, Melden und Einstellungen. 55 seltenere Fenster stehen im Test auf einer Liste, die nur kürzer werden soll.
+- Der Test prüft feste Beschriftungen im Quelltext. Auswahlfelder ohne festen Namen sieht er nicht, davon fehlen noch einige.
+- Lange drücken geht bei Knöpfen, Haken und Punkten. Auswahlfelder klappen beim Drücken sofort auf, dort gibt es das nicht.
+
+### G301, Zugang für Claude Code und Codex (1.296.0)
+
+- `mcpserver.py`, fünf Abfragen: `read_case`, `search_reports`, `find_key`, `compare_versions`, `last_log`. Einschalten unter Einstellungen, „KI“, dort zeigt „📋 Eintrag zeigen …“ die fertige Zeile.
+- Der Wächter-Test hat dafür mit Absicht keine Ausnahme: Käme eine Stelle dazu, die schreibt, startet oder ins Netz geht, würde er rot.
+- Berichte sucht es in dem, was der letzte Abgleich gespeichert hat: Nummer, Titel, Namen und Status, nicht im ganzen Text.
+- **Noch nicht mit dem echten Claude Code oder Codex ausprobiert**, nur mit nachgestellten Anfragen. Das wäre etwas für Spock.
+
+### Knopfnamen für deine Webseite
+
+„＋ Ordner …“, „＋ Alle in einem Ordner suchen …“, „✓ Hieraus berichten“, „Aus der Liste nehmen“, „▶ A mit B vergleichen“, „⇄ Tauschen“, „🕘 Zuletzt“, „↔ Mit anderer Fassung vergleichen“, „Noch aktuell? …“, „Alle offenen gegen meine Fassung prüfen …“, „✅ In den Testplan“, „Alle übernehmen“, „↩ Rückgängig“, „✋ Ich teste es auch“, „Noch nicht von mir getestet“, „Von GitHub abmelden“, „📋 Eintrag zeigen …“.
+
+### Was Spock bitte testet
+
+1. Einstellungen, „Ordner“: Stehen alle Fassungen mit der richtigen Art da? Danach mit „＋ Alle in einem Ordner suchen …“ einen Oberordner durchsuchen.
+2. Mod-Versionen: A und B wählen, tauschen, vergleichen. Dann Rechtsklick auf einen Fall.
+3. Abgleichen, „Alle offenen gegen meine Fassung prüfen …“.
+4. Abgleichen: „Alle übernehmen“ und gleich danach „↩ Rückgängig“.
+5. Testplan schnell größer und kleiner ziehen.
+6. Mit dem Finger lange auf einen Knopf drücken.
+7. In Claude Code die Zeile eintragen und fragen: „Lies meinen neuesten Fall in argus.“
+
+### Nicht echt geprüft
+
+Der Durchgang auf Grinsels PC lief ohne Fenster: echte Ordner, echte Suche, echter Vergleich (805 Änderungen in 27 Sekunden), alles nur gelesen. Die Fenster selbst liefen auf GitHub, dort auch mit Bildern bei Vergrößerung 1 und 2,472. Nicht ausprobiert sind ein echter Touchscreen, Senden an GitHub und eine echte KI. Die Übersetzungen hat kein Muttersprachler gelesen.
+
+Nächste freie Nummer: G302.

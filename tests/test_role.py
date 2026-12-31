@@ -15,6 +15,7 @@ import setupwin  # noqa: E402
 import signin  # noqa: E402
 import standfolder  # noqa: E402
 import tellrepo  # noqa: E402
+import whichmod  # noqa: E402
 import trouble  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -139,23 +140,29 @@ class InTheTool(AppCase):
         self.app.update()
         return self.app._settings
 
-    def test_developers_get_two_more_folders(self):
-        app, w = self.app, self.settings()
-        w._choose_role(0)
-        self.assertFalse(w.dev.winfo_manager())
-        w._choose_role(list(role.ROLES).index(role.DEV))
-        app.update()
-        self.assertTrue(w.dev.winfo_ismapped())
-        w.rows["dev_root"][0].set(str(self.dev))
-        w.apply("dev_root")
-        self.assertEqual((w.rows["dev_root"][1].cget("text"), w.rows["release_root"][1].cget("text")), ("✓", "–"))
+    def test_a_development_state_stays_secret(self):
+        app = self.app
+        app.set_mods({str(self.dev): role.DEV})
         saved = json.loads(gui.CONFIG_FILE.read_text(encoding="utf-8"))
-        self.assertEqual((saved["role"], saved["dev_root"]), (role.DEV, str(self.dev)))
-        self.assertTrue(guard.near(self.dev / "common"))
-        w._choose_role(0)                                                       # Eingetragenes bleibt sichtbar und geheim
-        self.assertTrue(w.dev.winfo_manager() and role.told("hidden-mod-dev"))
+        self.assertEqual(saved["dev_root"], str(self.dev))
+        self.assertTrue(guard.near(self.dev / "common") and role.told("hidden-mod-dev"))
         app.copy_str("steht in hidden-mod-dev")
         self.assertIn("nicht öffentlich", app.var_info.get())
+
+    def test_every_development_state_and_every_unknown_folder_counts(self):
+        """Nicht nur der erste, siehe G292."""
+        app = self.app
+        two, open_ = repo(self.dev.parent / "ZweiterStand", "https://git.example.org/team/second-hidden-repo.git"), repo(self.dev.parent / "WerWeissEs", "https://git.example.org/team/third-hidden-repo.git")
+        app.set_mods({str(self.dev): role.DEV, str(two): role.DEV, str(open_): ""})
+        for text in ("hidden-mod-dev", "second-hidden-repo", "third-hidden-repo", "ZweiterStand", "WerWeissEs"):
+            self.assertTrue(role.told(f"siehe {text}, danke"), text)
+        for path in (self.dev, two, open_, two / "common"):
+            self.assertTrue(whichmod.set_apart(path), path)
+            self.assertTrue(role.misfit("mod_root", str(path), app.cfg), path)
+            self.assertFalse(app.set_folder("mod_root", str(path)))
+        self.assertFalse({str(self.dev), str(two), str(open_)} & set(app.editions().values()))
+        app.set_mods({str(open_): "public"})
+        self.assertFalse(role.told("third-hidden-repo"))
 
     def test_the_form_in_the_browser_is_barred_too(self):
         role.keep({"dev_root": str(self.dev)})

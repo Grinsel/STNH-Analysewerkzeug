@@ -66,7 +66,38 @@ class Rules(unittest.TestCase):
     def test_both_sides_changed(self):
         known = [case(2, "angenommen", f"{LINK}2")]
         for before, want in (({}, False), ({known[0].id: {"mine": "gemeldet", "theirs": "gemeldet"}}, True), ({known[0].id: {"mine": "angenommen", "theirs": "gemeldet"}}, False)):
-            self.assertEqual(rs.compare([row(2, "fixed")], known, {}, before).differs[0].both, want)
+            got = rs.compare([row(2, "fixed")], known, {}, before)
+            self.assertEqual((got.differs + got.newer)[0].both, want)
+
+    def test_which_side_changed(self):
+        """Grundlage ist der letzte gemeinsame Stand (G295)."""
+        for mine, theirs, base, want in (("gemeldet", "fixed", ("gemeldet", "gemeldet"), "newer"), ("angenommen", None, ("gemeldet", "gemeldet"), "ahead"), ("angenommen", "fixed", ("gemeldet", "gemeldet"), "differs"), ("angenommen", "fixed", None, "differs")):
+            known = [case(2, mine, f"{LINK}2")]
+            rows = [row(2, theirs) if theirs else row(2)]
+            got = rs.compare(rows, known, {}, {known[0].id: dict(zip(("mine", "theirs"), base))} if base else {})
+            self.assertEqual({k: len(getattr(got, k)) for k in ("newer", "ahead", "differs")}, {"newer": 0, "ahead": 0, "differs": 0} | {want: 1}, (mine, theirs, base))
+
+    def test_loading_twice_decides_nothing(self):
+        """Bis 1.290 galt ein offener Unterschied nach dem zweiten Laden als gemeinsamer Stand."""
+        with tempfile.TemporaryDirectory() as d:
+            s = rs.Store(Path(d) / "repo.json")
+            known = [case(2, "gemeldet", f"{LINK}2")]
+            s.seen([row(2)], known)                                             # beide gleich
+            for _ in range(3):
+                s.seen([row(2, "fixed")], known)
+                s = rs.Store(s.file)
+                got = rs.compare([row(2, "fixed")], known, s.decided, s.base)
+                self.assertEqual((len(got.newer), len(got.differs), s.last[known[0].id]["theirs"]), (1, 0, "behoben"))
+            s.decide(known[0].id, "gemeldet", "behoben")                        # der Mensch behält seinen
+            self.assertEqual(s.base[known[0].id], {"mine": "gemeldet", "theirs": "behoben"})
+            self.assertEqual(len(rs.compare([row(2, "fixed")], known, s.decided, s.base).settled), 1)
+            self.assertEqual(len(rs.compare([row(2, "to be fixed")], known, s.decided, s.base).newer), 1)
+
+    def test_a_store_from_before(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "repo.json"
+            f.write_text(json.dumps({"last": {"a": {"mine": "gemeldet", "theirs": "gemeldet"}, "b": {"mine": "gemeldet", "theirs": "behoben"}}}), encoding="utf-8")
+            self.assertEqual(set(rs.Store(f).base), {"a"})                       # ein offener Unterschied war nie gemeinsam
 
     def test_every_status_the_repo_listens_to(self):
         self.assertEqual({v.lower() for v in rs.SHOWN.values()} - {"open"}, set(pullcase.STATUS))
@@ -178,11 +209,9 @@ class InTheTool(AppCase):
         w = self.window([row(2), row(3)])
         self.assertEqual((len(w.new.get_children()), len(w.differs.get_children())), (1, 1))
         self.assertIn("2 Berichte, 1 neu, 1 mit anderem Status, 0 nur hier", "".join(line for _, line in self.app.activity.since(0)[0]))
-        w.nb.select(0)
-        w.nb.select(1)
-        self.app.update()
-        self.assertTrue(activity._where(w.pages[1]).endswith("Anderer Status (1)"), activity._where(w.pages[1]))      # im Protokoll stand nur „–“
-        self.assertIn("(1)", w.nb.tab(0, "text"))
+        self.assertTrue(activity._where(w.pages[1]).endswith("Auf beiden Seiten anders"), activity._where(w.pages[1]))
+        self.assertEqual((w.parts["ask"].open, w.parts["new"].btn.cget("text")), (True, "▸ Neue Berichte im Repo: 1"))      # was zu entscheiden ist, steht offen da
+        self.assertFalse(w.blocks["own"].winfo_manager() or w.lbl_even.winfo_manager())         # leere Blöcke fehlen
         self.assertEqual(f.read_bytes(), before)
         self.assertIn("(2)", self.app.cases_page.btn_sync.cget("text"))
         w.differs.selection_set("2026-12-01_100002")
@@ -205,6 +234,40 @@ class InTheTool(AppCase):
         w.load()
         self.wait(lambda: not w.busy)
         self.assertEqual(w.differs.get_children(), ())       # schon entschieden
+        w.destroy()
+
+    def test_newer_states_with_one_click_and_back(self):
+        a, b, c = (self.make(n, "gemeldet", f"{LINK}{n}") for n in (2, 3, 4))
+        self.window([row(2), row(3), row(4)]).destroy()                         # hier waren sich alle einig
+        read = lambda: [json.loads(f.read_text(encoding="utf-8"))["status"] for f in (a, b, c)]
+        c.write_text(c.read_text(encoding="utf-8").replace("gemeldet", "angenommen"), encoding="utf-8")
+        w = self.window([row(2, "fixed"), row(3, "fixed"), row(4)])
+        self.assertEqual((len(w.newer.get_children()), len(w.ahead.get_children()), len(w.differs.get_children()), read()), (2, 1, 0, ["gemeldet", "gemeldet", "angenommen"]))
+        self.assertTrue(w.parts["newer"].open and w.blocks["own"].winfo_manager() and not w.parts["ahead"].open)
+        before = json.loads(a.read_text(encoding="utf-8"))
+        w.btn_adopt.invoke()
+        self.assertEqual((read(), len(w.newer.get_children())), (["behoben", "behoben", "angenommen"], 0))
+        after = json.loads(a.read_text(encoding="utf-8"))
+        self.assertEqual({k: v for k, v in after.items() if k != "status"}, {k: v for k, v in before.items() if k != "status"})      # nur der Status
+        self.assertIn("2 Stände", w.lbl_undo.cget("text"))
+        w.btn_undo.invoke()
+        self.assertEqual((read(), len(w.newer.get_children()), w.row_undo.winfo_manager()), (["gemeldet", "gemeldet", "angenommen"], 2, ""))
+        w.destroy()
+
+    def test_by_itself_only_when_switched_on(self):
+        a = self.make(2, "gemeldet", f"{LINK}2")
+        read = lambda: json.loads(a.read_text(encoding="utf-8"))["status"]
+        self.window([row(2)]).destroy()
+        self.app.cfg[rs.AUTO] = True
+        w = self.window([row(2, "fixed")])
+        self.assertEqual((read(), bool(w.row_undo.winfo_manager())), ("behoben", True))
+        w.destroy()
+
+    def test_all_the_same(self):
+        self.make(2, "gemeldet", f"{LINK}2")
+        w = self.window([row(2)])
+        self.assertIn("Alles auf demselben Stand", w.lbl_even.cget("text"))
+        self.assertFalse(any(b.winfo_manager() for b in w.blocks.values()))
         w.destroy()
 
     def account(self, may=True, fail=None):
@@ -327,7 +390,7 @@ class InTheTool(AppCase):
         rows = [row(n, notes=[{"by": "Dev", "team": True, "date": "2026-12-26", "text": f"Fixed {n}"}, {"by": "Tester", "team": True, "date": "2026-12-27", "text": "Mein eigener"}]) for n in (2, 3)]
         w = rs.Window(app, lambda: (rows, ""), mock.Mock(login="Tester"))
         self.wait(lambda: not w.busy)
-        self.assertEqual((len(w.talk.get_children()), w.nb.index("current")), (2, 3))
+        self.assertEqual((len(w.talk.get_children()), w.parts["talk"].n), (2, 2))
         self.assertNotIn("dialog", json.loads(f.read_text(encoding="utf-8")))   # von selbst passiert nichts
         w.talk.selection_set(w.talk.get_children())
         app.update()

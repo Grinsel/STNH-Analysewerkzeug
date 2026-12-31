@@ -215,6 +215,10 @@ Jeśli wybrany model potrafi używać narzędzi, może szukać i czytać w modzi
 - Bez AI narzędzie najpierw wyszukuje, a potem sprawdza: klasę gatunku, archetyp, etyki i rząd z zapisu gry, pełną tabelę etapów sytuacji, długość plików. Jeśli AI twierdzi, że coś jest źle zapisane albo źle zagnieżdżone, a w podstawowej grze jest tak samo, uznaje się to za obalone, a nie za przyczynę. Wyłączanie: **Więcej wyszukiwania i sprawdzania dla AI** w tej samej sekcji.
 - Modele myślące (np. `qwen3.8:27b`): pasek stanu pokazuje „myśli …”, a tok myślenia nie trafia do odpowiedzi. Żeby było na niego miejsce, przy długich sprawach dostają mniej dopasowań. Pominięte są wymienione jako wiersz „weitere Fundstelle”.
 
+### Claude Code i Codex mogą zaglądać (próba)
+
+Jeśli pracujesz z Claude Code lub Codex na tym samym PC, mogą one zaglądać do narzędzia: przeczytać sprawę, przeszukać zgłoszenia, znaleźć wydarzenie lub klucz, porównać dwie wersje w jednym miejscu i przeczytać ostatni log. Włączysz to przez **⚙ Ustawienia** → **AI**, potem **📋 Pokaż wpis …** pokazuje gotowy wiersz do skopiowania. Narzędzie nigdy samo nie zmienia ustawień Claude Code ani Codex. AI może tylko czytać, nie może niczego zmieniać, usuwać ani wysyłać. Nie dostaje stanu rozwojowego, zapisów gry, nazw ani pełnych ścieżek. To, o co pyta, trafia do jej dostawcy i zużywa limit.
+
 ## 4. Zgłoszenie błędu z AI i tłumaczenie
 
 Pola opisuje [instrukcja dla zaawansowanych](fortgeschritten.md#3-zgłoszenie-błędu). Na tym poziomie wypełniasz je w swoim języku i na końcu tłumaczysz.

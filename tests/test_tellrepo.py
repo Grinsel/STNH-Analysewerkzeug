@@ -13,6 +13,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import report as rp  # noqa: E402
 import signin  # noqa: E402
+import signwin  # noqa: E402
 import tellrepo as t  # noqa: E402
 from appcase import AppCase  # noqa: E402
 from online import NotThere  # noqa: E402
@@ -390,7 +391,12 @@ class InTheTool(AppCase):
                 time.sleep(.01)
             self.wait(w)
         self.assertEqual((w.lbl_code.cget("text"), str(w.btn.cget("state"))), ("AB12-CD34", "normal"))
-        w.sign()
+        with mock.patch.object(signwin.messagebox, "askyesno", return_value=False):
+            w.sign()
+        self.assertTrue(w.account.login)                     # ohne Ja bleibt man angemeldet
+        self.assertEqual((w.btn_sign.cget("text"), w.btn_sign.pack_info()["side"]), ("Von GitHub abmelden", "left"))
+        with mock.patch.object(signwin.messagebox, "askyesno", return_value=True):
+            w.sign()
         self.assertEqual((self.account.vault.kept, str(w.btn.cget("state"))), (None, "disabled"))
         w.close()
 

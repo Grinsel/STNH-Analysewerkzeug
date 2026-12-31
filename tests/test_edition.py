@@ -101,11 +101,12 @@ class SwitchEdition(AppCase):
         app = self.app
         app.show_settings()
         win = app._settings
-        self.assertEqual(win.cmb_what.current(), 0)
-        win.cmb_what.current(1)
-        win.cmb_what.event_generate("<<ComboboxSelected>>")
+        p, k = win.mods, locate.key(app.cfg["mod_root"])
+        self.assertEqual(p.tree.set(k, "kind"), "Beta")
+        p.tree.selection_set(k)
         app.update()
-        self.assertEqual((app.edition, win.cmb_what.current()), (locate.PUBLIC, 1))
+        p.set_kind(locate.PUBLIC)
+        self.assertEqual((app.edition, p.tree.set(k, "kind"), p.tree.set(k, "used")), (locate.PUBLIC, "Veröffentlicht", "✓"))
         win.close()
 
     def test_stands_of_the_other_edition_are_ignored(self):

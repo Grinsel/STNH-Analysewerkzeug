@@ -56,11 +56,15 @@ class TwoFolders(Temp, unittest.TestCase):
         self.assertEqual(names(sides.Folder(b), sides.Folder(a)), {("STH_a.1", "geändert"), ("added", "entfernt")})
         self.assertEqual(names(sides.Folder(a), sides.Folder(a)), set())
 
-    def test_what_is_missing(self):
+    def test_every_folder_of_the_list_counts(self):
         d = self.folder()
-        got = sides.found({"public": str(fill(d / "a", "x"))}, {"dev_root": str(fill(d / "b", "x")), "release_root": str(d / "weg")})
-        self.assertEqual([(s.key, s.public) for s in got], [(sides.WORKSHOP, True), (sides.DEV, False)])
-        self.assertEqual((sides.missing(got, False), sides.missing(got, True)), ([sides.BETA], [sides.RELEASE, sides.BETA]))
+        rows = [{"path": str(fill(d / n, "x")), "name": n, "kind": k} for n, k in (("a", "public"), ("b", "dev"), ("c", ""), ("e", "beta"), ("f", "beta"), ("g", "-"))] + [{"path": str(d / "weg"), "name": "weg", "kind": "release"}]
+        got = sides.found({"mods": rows})
+        self.assertEqual([(s.name, s.key, s.public) for s in got], [("a", sides.WORKSHOP, True), ("b", sides.DEV, False), ("c", sides.DEV, False), ("e", sides.BETA, False), ("f", sides.BETA, False)])
+        rows[3]["name"] = rows[4]["name"] = "gleich"
+        got = sides.look(sides.found({"mods": rows}))
+        self.assertEqual(len({s.label() for s in got}), 5)
+        got = sides.found({"mods": rows[:1]})
         self.assertEqual([(s.sha, s.short) for s in got[0].stands()], [("", "")])
 
 
@@ -170,13 +174,12 @@ class InTheTool(Temp, AppCase):
 
     def open(self, **found):
         app, page = self.app, self.app.news_page
-        p = mock.patch.object(type(app), "editions", lambda s: {k: str(v) for k, v in found.items()})
-        p.start()
-        self.addCleanup(p.stop)
+        app.cfg["mods"] = [{"path": str(v), "name": v.name, "kind": k.split("_")[0]} for k, v in found.items()]
+        app.cfg.update(mod_beta="", mod_public="", dev_root="", release_root="", edition_of={})
         app.main.select(app.page_news)
         page.sources = []
         page.refresh()
-        self.wait(lambda: page.sources)
+        self.wait(lambda: page.sources and all(len(page.stands.get(x.id, ())) > (x.repo is not None) for x in page.now.values()))
         return page
 
     def test_workshop_against_development(self):
@@ -186,13 +189,11 @@ class InTheTool(Temp, AppCase):
         git(dev, "init", "-q", "-b", "main")
         fill(dev, "new")
         commit(dev, "Fix for the secret thing")
-        app.cfg.update(role=role.DEV, dev_root=str(dev))
-        role.keep(app.cfg)
         app.repo.links = {"x": {"no": 7, "title": "Event broken", "names": ["sth_a.1"], "status": "behoben", "kind": "bug"}}
-        page = self.open(public=fill(self.d / "workshop", "old"))
+        page = self.open(public=fill(self.d / "workshop", "old"), dev=dev)
+        role.keep(app.cfg)
         self.assertEqual([page._chosen(k)[0].key for k in ("old", "new")], [sides.WORKSHOP, sides.DEV])
-        self.assertTrue(page.gone.winfo_ismapped())
-        self.assertIn("Beta", page.lbl_gone.cget("text"))
+        self.assertFalse(page.gone.winfo_manager())                            # ohne Beta geht es genauso, und niemand mahnt sie an
         page.run()
         self.wait(lambda: not app._busy)
         self.assertEqual([(c.name, c.state) for c in page.changes], [("STH_a.1", "geändert")])
@@ -229,28 +230,87 @@ class InTheTool(Temp, AppCase):
     def test_nothing_to_compare_says_which_folder_is_missing(self):
         app = self.app
         page = self.open(public=fill(self.d / "workshop", "old"))
-        self.assertIn("Beta", page.lbl_gone.cget("text"))
+        self.assertNotIn("Beta", page.lbl_gone.cget("text"))
         self.assertIn("zwei Fassungen", page.lbl_gone.cget("text"))
         with mock.patch.object(app, "show_settings") as shown:
             next(w for w in page.gone.winfo_children() if w.winfo_class() == "TButton").invoke()
         shown.assert_called_once_with("folders")
 
-    def test_the_beta_is_set_as_before(self):
+    def betas(self):
         beta = self.d / "beta"
         beta.mkdir()
         git(beta, "init", "-q", "-b", "main")
         for n in range(1, 4):
             fill(beta, f"t{n}")
             commit(beta, f"{n}" * 8)
-        page = self.open(beta=beta)
+        return beta
+
+    def test_one_folder_with_a_history_is_enough(self):
+        page = self.open(beta=self.betas())
         self.assertFalse(page.gone.winfo_manager())
-        self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["22222222", "33333333"])
-        page.cmb_old.current(0)
-        page.cmb_new.current(2)                                                 # verkehrt herum gewählt
+        self.assertEqual([page._chosen(k)[1].sha for k in ("old", "new")], ["", ""])             # voreingestellt ist der Ordner, wie er ist
+        self.assertTrue(page.row_stand.winfo_manager())
+        page.cmb_old.current(2)
+        page.cmb_new.current(0)
         page.run()
         self.wait(lambda: not self.app._busy)
         self.assertEqual([page._chosen(k)[1].short for k in ("old", "new")], ["11111111", "33333333"])
+        self.assertTrue(page.changes)
         self.assertEqual(len(list((self.app.journal.base / "versionen").glob("*.txt"))), 1)
+
+    def test_many_versions_a_with_b(self):
+        app = self.app
+        rows = {f"beta_{n}": fill(self.d / f"beta_{n}", f"t{n}") for n in range(12)}
+        page = self.open(public=fill(self.d / "shop", "alt"), **rows)
+        self.assertEqual(page._chosen("old")[0].key, sides.WORKSHOP)
+        a = page.pick["old"][0]
+        a.set("beta_7")
+        page._typed("old", mock.Mock(keysym="7"))
+        self.assertEqual(len(a.cget("values")), 1)
+        page._entered("old")                                                                    # genau eine passt
+        self.assertEqual(page.now["old"].name, "beta_7")
+        a.set("gibt es nicht")
+        page._entered("old")
+        self.assertEqual((page.now["old"].name, len(a.cget("values"))), ("beta_7", 13))
+        page._set("new", page._by(sides.locate.key(rows["beta_3"])))
+        page.swap()
+        self.assertEqual((page.now["old"].name, page.now["new"].name), ("beta_3", "beta_7"))
+        page.run()
+        self.wait(lambda: not app._busy)
+        self.assertEqual([(c.name, c.state) for c in page.changes], [("STH_a.1", "geändert")])
+        page.refresh()
+        self.wait(lambda: page.now["old"])
+        self.assertEqual((page.now["old"].name, page.now["new"].name), ("beta_3", "beta_7"))     # das Paar wird gemerkt
+        page._fill_pairs()
+        self.assertIn("beta_3", page.btn_pairs.menu.entrycget(0, "label"))
+
+    def test_the_older_one_belongs_left_but_nothing_is_locked(self):
+        import os
+        old, new = fill(self.d / "alt", "a"), fill(self.d / "neu", "b")
+        for p, at in ((old, 1_700_000_000), (new, 1_750_000_000)):
+            (p / "interface").mkdir()
+            (p / "interface" / "frontend.gui").write_text("x", encoding="utf-8")
+            os.utime(p / "interface" / "frontend.gui", (at, at))
+        page = self.open(beta_a=old, beta_b=new)
+        page._set("old", page._by(sides.locate.key(new)))
+        page._set("new", page._by(sides.locate.key(old)))
+        page._tell()
+        self.assertIn("A ist neuer als B", page.lbl_tell.cget("text"))
+        page.swap()
+        self.assertNotIn("neuer", page.lbl_tell.cget("text"))
+
+    def test_from_a_case_straight_to_its_places(self):
+        app = self.app
+        page = self.open(public=fill(self.d / "a", "alt"), beta=fill(self.d / "b", "neu", {"common/buildings/n.txt": "added = { }\n"}))
+        app.compare_at("Mein Fall", ("sth_a.1",))
+        self.wait(lambda: page.compared and not app._busy)
+        self.assertEqual([c.name for c in page.shown], ["STH_a.1"])
+        self.assertIn("Mein Fall", page.lbl_only.cget("text"))
+        self.assertIn("nicht behoben", page.lbl_only.cget("text"))
+        app.compare_at("Anderer", ("sth_z.9",))
+        self.assertIn("nichts geändert", page.lbl_only.cget("text"))
+        page.point("")
+        self.assertEqual((len(page.shown), page.row_only.winfo_manager()), (len(page.changes), ""))
 
 
 if __name__ == "__main__":

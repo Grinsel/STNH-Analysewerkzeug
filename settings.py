@@ -19,9 +19,11 @@ import costs
 import debugclean
 import editors
 import flow
-import foldersfound
 import lang
 import locate
+import mcpserver
+import mcpwin
+import modpanel
 import look
 import newversion
 import outlets
@@ -43,7 +45,8 @@ EDITIONS = {locate.BETA: "Beta", locate.PUBLIC: "Öffentliche Fassung (Steam-Wor
 ARCHIVE = {"hide": "ausblenden", "show": "immer anzeigen"}
 
 # Name, Einstellung, woran man den richtigen Ordner erkennt
-FOLDERS = (("STNH (Ordner mit common, events, localisation)", "mod_root", "localisation"), ("Stellaris", "game_root", "common"),
+MOD = ("STNH (Ordner mit common, events, localisation)", "mod_root", "localisation")      # gewählt wird er in „Meine Fassungen der Mod“
+FOLDERS = (("Stellaris", "game_root", "common"),
            ("Logs (error.log, game.log)", "log_dir", ""), ("Spielstände", "save_root", ""))
 
 
@@ -170,7 +173,7 @@ class Settings(tk.Toplevel):
         self.at_lang = ttk.Frame(page)                       # hält den Platz: Die Zeile steht nur da, wenn es etwas zu sagen gibt
         self.at_lang.pack(fill="x")
         self._lang_note()
-        place = self.item(page, "Ich bin", "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Entwickler bekommen unter „Ordner“ zwei Zeilen mehr.")
+        place = self.item(page, "Ich bin", "Ändert nicht, wie viel das Werkzeug zeigt, das tut die Stufe oben im Fenster. Welche Fassungen der Mod du hast, trägst du unter „Ordner“ ein.")
         self.cmb_role = self._box(place, 34, self._choose_role)
         place = self.item(page, "Fassung der Mod", "Welche du gerade spielst und prüfst")
         self.cmb_edition = self._box(place, 34, lambda i: self._choose_edition())
@@ -242,9 +245,9 @@ class Settings(tk.Toplevel):
         line = ttk.Frame(side)
         line.pack(fill="x")
         ttk.Label(line, text="Icon").pack(side="left")
-        self.btn_link = tip(ttk.Button(line, text="🔗 Verknüpfung anlegen", style="Small.TButton", command=self._shortcut), "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat")
+        self.btn_link = tip(ttk.Button(line, text="🔗 Verknüpfung anlegen", style="Small.TButton", command=self._shortcut), "Verknüpfung mit dem gewählten Icon, startet wie Starten.bat.")
         low = ttk.Frame(page)                                # ganz unten, neben der Rückmeldung: Oben wäre das Fenster damit zu breit
-        self.btn_pin = tip(ttk.Button(low, text=pinwin.BUTTON, style="Small.TButton", command=lambda: pinwin.Window(app, self)), "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm")
+        self.btn_pin = tip(ttk.Button(low, text=pinwin.BUTTON, style="Small.TButton", command=lambda: pinwin.Window(app, self)), "Legt eine Verknüpfung ins Startmenü und zeigt dir Schritt für Schritt, wie du sie anheftest. Den letzten Klick erlaubt Windows keinem Programm.")
         if sys.platform == "win32":
             self.btn_link.pack(side="right")                 # in derselben Zeile, sonst passt das Fenster bei 1080 Zeilen und 150 % nicht mehr
             self.btn_pin.pack(side="right", anchor="n", padx=(12, 0))
@@ -271,40 +274,29 @@ class Settings(tk.Toplevel):
         self.app.cfg["role"] = list(role.ROLES)[n]
         self.app.save_cfg()
         self.app.role_changed()
-        self._show_dev()
         self._fit()
-
-    def _show_dev(self):
-        """Die Ordner der Entwickler. Ist dort etwas eingetragen, bleiben sie auch nach einem Wechsel zu sehen, sonst wüsste man nicht mehr davon."""
-        if role.of(self.app.cfg) == role.DEV or role.folders(self.app.cfg):
-            self.dev.pack(fill="x")
-        else:
-            self.dev.pack_forget()
 
     def _page_folders(self, page):
         app = self.app
         self.rows: dict[str, tuple[tk.StringVar, ttk.Label, str]] = {}
-        self.at_dev = ttk.Frame(page)                        # hält den Platz
-        self.dev = ttk.Frame(self.at_dev)
-        for text, key, sub in (*FOLDERS, *role.FOLDERS):
-            var = {"mod_root": app.var_mod, "game_root": app.var_game}.get(key) or tk.StringVar(self, app.cfg[key])
-            place = self.item(self.dev if key in role.KEYS else page, text, under=True)
-            mark = ttk.Label(place, width=3)
-            mark.pack(side="left")
-            tip(ttk.Button(place, text="…", width=3, command=lambda k=key: self.pick(k)), "Ordner wählen").pack(side="right", padx=(6, 0))
-            e = ttk.Entry(place, textvariable=var, width=70)
+        self.mods = modpanel.Panel(self.item(page, "Meine Fassungen der Mod", under=True), app, self.relabel)
+        self.mods.pack(fill="both", expand=True)
+        table = ttk.Frame(page)
+        table.pack(fill="x")
+        table.columnconfigure(2, weight=1)
+        for n, (text, key, sub) in enumerate(FOLDERS):
+            var = {"game_root": app.var_game}.get(key) or tk.StringVar(self, app.cfg[key])
+            ttk.Label(table, text=text).grid(row=n, column=0, sticky="w", padx=(0, 12), pady=2)
+            mark = ttk.Label(table, width=3)
+            mark.grid(row=n, column=1)
+            e = ttk.Entry(table, textvariable=var, width=50)
             e.log_name = text
-            e.pack(side="left", fill="x", expand=True)
+            e.grid(row=n, column=2, sticky="we")
+            tip(ttk.Button(table, text="…", width=3, command=lambda k=key: self.pick(k)), "Ordner wählen.").grid(row=n, column=3, padx=(6, 0))
             for ev in ("<Return>", "<FocusOut>"):
                 e.bind(ev, lambda _, k=key: self.apply(k))
             self.rows[key] = (var, mark, sub)
-        app._wrapped(ttk.Label(self.dev, style="Muted.TLabel", text="Beide sind nicht öffentlich. Ihr Inhalt kommt in keinen Bericht, und Texte mit Namen oder Adresse des Entwicklungsstands schickt das Werkzeug nicht ab.")).pack(fill="x", pady=(0, 8))
-        ttk.Frame(self.at_dev, height=1).pack()              # sonst behielte der leere Platz seine alte Höhe
-        self.at_dev.pack(fill="x")
-        self._show_dev()
-        place = self.item(page, "Was liegt im Ordner der Mod?", "Danach richten sich Bericht, Forum und Vergleich. Das Werkzeug schlägt es nach dem Ort vor.")
-        tip(ttk.Button(place, text="🔍 Gefundene Ordner der Mod …", style="Small.TButton", command=lambda: foldersfound.show(app)), "Zeigt alle Kopien von STNH auf diesem PC, mit einem Vorschlag, was sie sind.").pack(side="bottom", anchor="e", pady=(4, 0))
-        self.cmb_what = self._box(place, 34, lambda n: (app.declare(list(EDITIONS)[n]), self.relabel()))
+        ttk.Separator(page).pack(fill="x", pady=(8, 8))
         self.stands = standfolder.Place(self.item(page, "Gesicherte Stellaris-Stände", under=True), app, self._stands_moved)
         self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
@@ -341,6 +333,9 @@ class Settings(tk.Toplevel):
         self.var_more = self._switch(page, "Mehr für die KI nachschlagen und nachprüfen", "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.", "look_more")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
         self.var_costs_gpt = self._switch(page, "Vor jeder Anfrage an ChatGPT fragen", "Gilt für den Weg über Codex. Jede Anfrage zählt auf das Kontingent deines ChatGPT-Kontos.", costs.OPTIONS[ais.CHATGPT])
+        self.var_mcp = self._switch(page, "Claude Code und Codex dürfen hier nachsehen (Versuch)", "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.", mcpserver.ON, False)
+        self.btn_mcp = tip(ttk.Button(page, text="📋 Eintrag zeigen …", style="Small.TButton", command=lambda: mcpwin.Window(self.app, self)), "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.")
+        self.btn_mcp.pack(anchor="e", pady=(0, 8))
         ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
         self.clouds: dict[str, dict] = {}
         for p in cloud.PROVIDERS.values():
@@ -458,7 +453,7 @@ class Settings(tk.Toplevel):
         ttk.Button(row, text="Speichern", command=lambda: self._cloud_key(p)).pack(side="left")
         drop = ttk.Button(row, text="Schlüssel löschen", style="Stop.TButton", command=lambda: self._cloud_drop(p))
         drop.pack(side="left", padx=(6, 0))
-        tip(ttk.Button(row, text="↗ Schlüssel holen", command=lambda: webbrowser.open(p.key_page)), "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren").pack(side="left", padx=(6, 0))
+        tip(ttk.Button(row, text="↗ Schlüssel holen", command=lambda: webbrowser.open(p.key_page)), "Öffnet die Seite des Anbieters im Browser. Mit dem Google-Konto anmelden, „Create API key“ wählen und den Schlüssel hierher kopieren.").pack(side="left", padx=(6, 0))
         row = ttk.Frame(place)
         row.pack(fill="x", pady=(6, 0))
         ttk.Label(row, text="Modell:").pack(side="left")
@@ -590,7 +585,7 @@ class Settings(tk.Toplevel):
         for w in self.nicks.winfo_children():
             w.destroy()
         for name in got:
-            b = tip(ttk.Button(self.nicks, text=f"{name}  ✕", style="Small.TButton", command=lambda n=name: self._drop_nick(n)), "Diesen Namen wieder herausnehmen")
+            b = tip(ttk.Button(self.nicks, text=f"{name}  ✕", style="Small.TButton", command=lambda n=name: self._drop_nick(n)), "Diesen Namen wieder herausnehmen.")
             b.log_name = "Name aus älteren Berichten"
             b.pack(anchor="e", pady=(4, 0))
         self.nicks.pack(anchor="e") if got else self.nicks.pack_forget()
@@ -734,8 +729,7 @@ class Settings(tk.Toplevel):
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))
-        self.cmb_what.configure(values=[tr(x) for x in EDITIONS.values()])
-        self.cmb_what.current(list(EDITIONS).index(self.app.edition))
+        self.mods.fill()
         self.cmb_role.configure(values=[tr(x) for x in role.ROLES.values()])
         self.cmb_role.set(tr(role.ROLES[role.of(cfg)]))
         self.lbl_misfit.configure(text=self.app.misfit(), foreground=self.app.pal["warn"])

@@ -215,6 +215,10 @@ Jos valittu malli osaa käyttää työkaluja, se saa etsiä ja lukea modista, St
 - Työkalu hakee tietoja etukäteen ja tarkistaa jälkikäteen ilman tekoälyä: lajiluokka, arkkityyppi, etiikat ja hallinto tallennuksesta, täydellinen taulukko tilanteen vaiheista, tiedostojen pituus. Jos tekoäly sanoo jonkin olevan väärin kirjoitettu tai väärin sisäkkäin, vaikka se on peruspelissä samoin, väite on kumottu eikä kelpaa syyksi. Pois päältä: **Hae ja tarkista tekoälylle enemmän** samassa osiossa.
 - Ajattelevat mallit (esim. `qwen3.8:27b`): tilarivi näyttää, että malli miettii, eikä ajatusketju ole vastauksessa. Jotta sille jää tilaa, ne saavat pitkissä tapauksissa vähemmän löytöjä mukaansa. Pois jätetyt näkyvät rivinä ”weitere Fundstelle” (muu löytö).
 
+### Anna Claude Coden ja Codexin katsoa (kokeilu)
+
+Jos käytät Claude Codea tai Codexia samalla tietokoneella, ne voivat katsoa asioita työkalusta: lukea tapauksen, etsiä raportteja, löytää tapahtuman tai avaimen, verrata kahta versiota yhdessä kohdassa ja lukea viimeisimmän lokin. Ota käyttöön kohdassa **⚙ Asetukset** → **Tekoäly**, niin **📋 Näytä merkintä …** näyttää valmiin rivin kopioitavaksi. Työkalu ei koskaan itse muuta Claude Coden tai Codexin asetuksia. Tekoäly voi vain lukea, ei muuttaa, poistaa eikä lähettää mitään. Kehitysversiota, tallennuksia, nimiä tai kokonaisia polkuja se ei saa. Se, mitä se hakee, menee sen palveluntarjoajalle ja kuluttaa kiintiötä.
+
 ## 4. Vikaraportti tekoälyllä ja kääntäminen
 
 Kentät kerrotaan [edistyneen ohjeessa](fortgeschritten.md#3-vikaraportti). Tällä tasolla täytät ne omalla kielelläsi ja käännät lopuksi.

@@ -215,6 +215,10 @@ Os gall y model a ddewiswyd ddefnyddio offer, caiff chwilio a darllen yn y mod, 
 - Heb AI, mae'r offeryn yn chwilio ymlaen llaw ac yn gwirio wedyn: dosbarth rhywogaeth, archdeip, moesegau a llywodraeth o'r gêm a gadwyd, tabl llawn o gamau sefyllfa, hyd y ffeiliau. Os yw'r AI yn dweud bod rhywbeth wedi'i sillafu neu ei nythu'n anghywir, ond ei fod yr un fath yn y gêm sylfaenol, mae hynny wedi'i wrthbrofi ac nid yw'n cyfrif fel yr achos. I'w ddiffodd: **Chwilio a gwirio mwy i'r AI** yn yr un adran.
 - Modelau sy'n meddwl (e.e. `qwen3.8:27b`): mae'r llinell statws yn dangos “yn meddwl …”, ac nid yw'r meddwl yn yr ateb. Er mwyn gadael lle iddo, maen nhw'n cael llai o leoedd gydag achosion hir. Mae'r rhai a adawyd allan yno fel llinell “lle arall”.
 
+### Gadael i Claude Code a Codex edrych (arbrawf)
+
+Os wyt ti'n gweithio gyda Claude Code neu Codex ar yr un cyfrifiadur, gallan nhw edrych ar bethau yn yr offeryn: darllen achos, chwilio adroddiadau, canfod digwyddiad neu allwedd, cymharu dau argraffiad mewn un lle a darllen y log diwethaf. Rho fe ymlaen o dan **⚙ Gosodiadau** → **AI**, yna mae **📋 Dangos y cofnod …** yn dangos y llinell barod i'w chopïo. Dydy'r offeryn byth yn newid gosodiadau Claude Code neu Codex ei hun. Dim ond darllen y gall yr AI, nid newid, dileu nac anfon dim. Dydy e ddim yn cael y cyflwr datblygu, ffeiliau cadw, enwau na llwybrau llawn. Mae'r hyn mae'n gofyn amdano yn mynd at ei ddarparwr ac yn defnyddio cwota.
+
 ## 4. Adroddiad nam gydag AI a chyfieithu
 
 Mae'r meysydd yn y [canllaw ar gyfer y lefel uwch](fortgeschritten.md#3-adroddiad-nam). Ar y lefel hon rwyt ti'n eu llenwi yn dy iaith di ac yn cyfieithu ar y diwedd.

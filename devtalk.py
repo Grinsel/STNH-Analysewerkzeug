@@ -342,7 +342,7 @@ class Window(tk.Toplevel):
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self.set_status(cs.STATUS[self.cmb_status.current()]))
         ttk.Label(row, text="derselbe Status wie im Bugreport", style="Muted.TLabel").pack(side="left")
         self.var_new = tk.BooleanVar(self, False)
-        tip(ttk.Checkbutton(row, text="Braucht ein neues Spiel", variable=self.var_new, command=lambda: self.set_new_game(self.var_new.get())), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte").pack(side="left", padx=(12, 0))
+        tip(ttk.Checkbutton(row, text="Braucht ein neues Spiel", variable=self.var_new, command=lambda: self.set_new_game(self.var_new.get())), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte.").pack(side="left", padx=(12, 0))
 
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))
@@ -380,7 +380,7 @@ class Window(tk.Toplevel):
             top.pack(fill="x", pady=(6 if self.boxes else 0, 1))
             ttk.Label(top, text=label, style="Head.TLabel").pack(side="left")
             if key == "explain":
-                self.btn_side = tip(ttk.Button(top, text="＋ Nebenbefund als neuer Fall", style="Small.TButton", command=self.side_finding), "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI")
+                self.btn_side = tip(ttk.Button(top, text="＋ Nebenbefund als neuer Fall", style="Small.TButton", command=self.side_finding), "Macht aus dem markierten Text der Erklärung einen eigenen Entwurf, ohne KI.")
                 self.btn_side.pack(side="right")
             if key == "q":
                 self.btn_drop = tip(ttk.Button(top, text="🗑 Löschen", style="SmallStop.TButton", command=self.drop), "Diese eine Nachricht mit Erklärung und Antwort löschen. Der Status des Falls bleibt.")
@@ -402,13 +402,13 @@ class Window(tk.Toplevel):
         self.hint.loose = True
         self.btn_take = ttk.Button(self.hint, text="Status übernehmen", style="Accent.TButton", command=lambda: self.set_status(self.fitting))
         self.btn_take.pack(side="right")
-        self.btn_only = tip(ttk.Button(self.hint, text="Nur Vorschlag anlegen", command=lambda: self.as_idea(False)), "Der Status bleibt. Wenn nur ein Teil des Falls ein Vorschlag ist")
+        self.btn_only = tip(ttk.Button(self.hint, text="Nur Vorschlag anlegen", command=lambda: self.as_idea(False)), "Der Status bleibt. Wenn nur ein Teil des Falls ein Vorschlag ist.")
         self.btn_idea = ttk.Button(self.hint, text="💡 Als Vorschlag weiterführen", style="Accent.TButton", command=lambda: self.as_idea(True))
         self.lbl_fit = ttk.Label(self.hint)
         self.lbl_fit.pack(side="left")
         self.row_kind = ttk.Frame(r)                         # kommt und geht
         self.row_kind.loose = True
-        tip(ttk.Button(self.row_kind, text="🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …", command=self.tell_kind), "Öffentlich, mit einer Vorschau. Abgeschickt wird erst dort").pack(side="right")
+        tip(ttk.Button(self.row_kind, text="🌐 Auch im Berichte-Repo als Vorschlag kennzeichnen …", command=self.tell_kind), "Öffentlich, mit einer Vorschau. Abgeschickt wird erst dort.").pack(side="right")
         self.may = self.asked_may = False
         self.line = line
         self.lbl_next = app._wrapped(ttk.Label(r))

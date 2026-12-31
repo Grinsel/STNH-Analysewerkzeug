@@ -215,6 +215,10 @@ Si le modèle choisi sait utiliser des outils, il peut chercher et lire dans le 
 - Sans IA, l’outil cherche avant et vérifie après : classe d’espèce, archétype, éthiques et gouvernement dans la sauvegarde, un tableau complet des étapes d’une situation, la longueur des fichiers. Si l’IA dit qu’une chose est mal écrite ou mal imbriquée alors qu’elle est écrite pareil dans le jeu de base, c’est réfuté et ne compte pas comme cause. Pour désactiver : **Chercher et vérifier plus pour l’IA** au même endroit.
 - Modèles qui réfléchissent (p. ex. `qwen3.8:27b`) : la barre d’état montre « réfléchit … », le raisonnement n’est pas dans la réponse. Pour lui laisser de la place, ils reçoivent moins d’occurrences pour les longs cas. Celles qui sont omises apparaissent sous la ligne « autre occurrence ».
 
+### Laisser Claude Code et Codex consulter (essai)
+
+Si tu travailles avec Claude Code ou Codex sur le même PC, ils peuvent consulter des choses dans l’outil : lire un cas, chercher des rapports, trouver un événement ou une clé, comparer deux éditions à un endroit et lire le dernier journal. Active cela sous **⚙ Réglages** → **IA**, puis **📋 Afficher l’entrée …** affiche la ligne toute prête à copier. L’outil ne modifie jamais lui-même les réglages de Claude Code ou de Codex. L’IA peut seulement lire, elle ne peut rien modifier, supprimer ou envoyer. Elle ne reçoit ni l’état de développement, ni les sauvegardes, ni les noms, ni les chemins complets. Ce qu’elle demande va à son fournisseur et consomme du quota.
+
 ## 4. Rapport de bug avec IA et traduction
 
 Les champs sont décrits dans le [guide pour utilisateurs avancés](fortgeschritten.md#3-rapport-de-bug). À ce niveau, tu les remplis dans ta langue et tu traduis à la fin.

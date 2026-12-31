@@ -215,6 +215,10 @@ Se il modello scelto sa usare strumenti, può cercare e leggere nella mod, in St
 - Senza IA, lo strumento cerca prima e controlla dopo: classe di specie, archetipo, etiche e governo dal salvataggio, una tabella completa delle fasi di una situazione, la lunghezza dei file. Se l’IA dice che qualcosa è scritto male o annidato male, ma nel gioco base è scritto allo stesso modo, vale come confutato e non come causa. Per disattivarlo: **Cercare e controllare di più per l’IA** nella stessa sezione.
 - Modelli che ragionano (per es. `qwen3.8:27b`): la barra di stato mostra «sta pensando …», il ragionamento non è nella risposta. Per lasciargli spazio, nei casi lunghi ricevono meno riscontri. Quelli omessi compaiono come riga «altro riscontro».
 
+### Far consultare Claude Code e Codex (esperimento)
+
+Se lavori con Claude Code o Codex sullo stesso PC, possono consultare lo strumento: leggere un caso, cercare segnalazioni, trovare un evento o una chiave, confrontare due edizioni in un punto e leggere l’ultimo log. Lo attivi in **⚙ Impostazioni** → **IA**, poi **📋 Mostra la voce …** mostra la riga pronta da copiare. Lo strumento non modifica mai da solo le impostazioni di Claude Code o Codex. L’IA può solo leggere, non può modificare, eliminare né inviare nulla. Stato di sviluppo, salvataggi, nomi e percorsi completi non li riceve. Quello che consulta va al suo fornitore e consuma la tua quota.
+
 ## 4. Segnalazione bug con IA e traduzione
 
 I campi sono spiegati nella [guida per avanzati](fortgeschritten.md#3-segnalazione-bug). A questo livello li compili nella tua lingua e alla fine traduci.

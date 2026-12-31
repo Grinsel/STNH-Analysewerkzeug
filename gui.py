@@ -62,20 +62,23 @@ import deps
 import devtalk
 import depspage
 import errorlog
+import faces
 import flow
-import foldersfound
 import followup
 import ingame
 import journal
 import lang
 import glance
 import guard
+import hints
 import guide
 import langgaps
 import level
 import localtools
 import locate
+import modlist
 import modnews
+import modpanel
 import newversion
 import panes
 import refuse
@@ -131,7 +134,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.287.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.297.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -229,9 +232,9 @@ MODES = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "expert
 
 
 def load_config() -> dict:
-    cfg = dict(DEFAULTS)
+    cfg, old = dict(DEFAULTS), None
     try:
-        saved = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        old = saved = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
         if "theme" not in saved and "dark" in saved:    # bis 1.23 gab es nur Hell und Dunkel
             saved["theme"] = "black" if saved["dark"] else "light"
         cfg.update(saved)
@@ -260,14 +263,23 @@ def load_config() -> dict:
     if "ask_edition" not in cfg and cfg.get("choose_level"):
         cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
+    if modlist.MODS not in cfg:                         # bis 1.287 gab es je Art nur einen Ordner
+        if old and any(old.get(k) for k in ("mod_root", *whichmod.FOLDER.values())) and not (keep := CONFIG_FILE.with_name("einstellungen_vor_fassungen.json")).exists():
+            try:
+                shutil.copyfile(CONFIG_FILE, keep)
+            except OSError:
+                pass                                        # dann geht es ohne Kopie weiter, die alten Felder bleiben ja stehen
+        cfg[modlist.MODS] = modlist.rows(cfg)
     _trust(cfg)
     return cfg
 
 
 def _trust(cfg: dict) -> None:
+    if isinstance(cfg.get(modlist.MODS), list):
+        cfg[modlist.MODS] = modlist.absorb(cfg)
     locate.choose(cfg.get("edition_of"))
     whichmod.keep(cfg)
-    guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir", *role.KEYS)))
+    guard.trust(APP_DIR, *(cfg.get(k) for k in ("mod_root", "mod_beta", "mod_public", "game_root", "log_dir", "save_root", "stands_dir", "last_save_dir", *role.KEYS)), *(x["path"] for x in modlist.rows(cfg)))
     role.keep(cfg)
 
 
@@ -538,6 +550,7 @@ class App(tk.Tk):
         lang.current = self.cfg.get("lang", "de") if self.cfg.get("lang") in lang.LANGS else "de"
         super().__init__()
         cleaner.start(self)                                  # vor dem ersten Hintergrund-Thread
+        hints.install(self)
         self.activity = activity.install(self, APP_DIR / "debug" / "_laeufe")     # was wurde bedient? Je Programmlauf
         tabkey.install(self)
         self.bind("<Destroy>", lambda e: e.widget is self and self.activity.close(), add="+")
@@ -716,6 +729,8 @@ class App(tk.Tk):
             if locate.key(self.cfg.get(f"mod_{before}") or "?") == locate.key(path):      # sonst stünde derselbe Ordner für beide Fassungen
                 self.cfg[f"mod_{before}"] = ""
             self.cfg[f"mod_{ed}"] = path
+            if x := modlist.find(self.cfg.get(modlist.MODS) or [], path):
+                x["kind"] = ed
             self.cfg["edition_log"] = (self.cfg.get("edition_log") or [[0, before]]) + [[time.time(), ed]]
         save_config(self.cfg)
         if ed != before:
@@ -820,7 +835,7 @@ class App(tk.Tk):
         self.cfg["choose_level"] = False
         self.cards.destroy()
         self.set_mode(mode)
-        foldersfound.at_start(self)
+        modpanel.at_start(self)
 
     def _ai_tabs(self):
         """„KI-Analyse“ und „Fehleranalyse“: außerhalb von „Experte“ nur, wenn darin schon etwas steht. Eine vorhandene Analyse bleibt immer lesbar."""
@@ -1078,7 +1093,7 @@ class App(tk.Tk):
 
     def reset_look(self):
         """Farbe, Form, Icon, Größe und Fensterplätze wie beim ersten Start. Alles andere bleibt."""
-        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_monitor", "testplan_note", "testplan_list", "testplan_wide", "testplan_lists", "testplan_lists_wide", "testplan_lists_open", "tab_widths"):
+        for key in ("zoom", "testplan_window", "testplan_scale", "testplan_zoomed", "testplan_monitor", "testplan_note", "testplan_list", "testplan_wide", "tab_widths"):
             self.cfg.pop(key, None)
         if isinstance(self.cfg.get("windows"), dict):
             self.cfg["windows"].clear()                      # dasselbe Verzeichnis, offene Fenster schreiben weiter hinein
@@ -1138,14 +1153,14 @@ class App(tk.Tk):
         ttk.Label(top, text="Stufe:").pack(side="right", padx=(far, near))
         self.shelf = level.Shelf()                           # was es nur in „Experte“ gibt
         self.outlets = level.Shelf()                         # was es nur mit Discord gibt
-        bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung")
+        bench_ = tip(ttk.Button(top, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung.")
         bench_.pack(side="right")
-        again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen")
+        again = tip(ttk.Button(top, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen.")
         again.pack(side="right", padx=near)
         self.cmb_model = ttk.Combobox(top, width=20, values=[self.cfg["ollama_model"]])
         self.cmb_model.set(self.cfg["ollama_model"])
         self.cmb_model.pack(side="right")
-        tip(self.cmb_model, "Lokales Modell")
+        tip(self.cmb_model, "Lokales Modell.")
         self.cmb_model.bind("<Button-1>", self._model_clicked, add="+")
         name = ttk.Label(top, text="Modell:")
         name.pack(side="right", padx=(far, near))
@@ -1176,13 +1191,13 @@ class App(tk.Tk):
         self.log_windows: dict[str, logwin.Window] = {}
         self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
         self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.trace(self)),
-                             "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden")
+                             "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.")
         self.btn_trace.pack(side="right")
         tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
             "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
         self.help_button(logf, style="Small.TButton").pack(side="right", padx=(6, 0))      # oben ist im kleinsten Fenster kein Platz mehr
         tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=lambda: logwin.show(self, "log")),
-            "Alle Meldungen seit dem Start").pack(side="right", padx=6)
+            "Alle Meldungen seit dem Start.").pack(side="right", padx=6)
         self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
         for a in reversed(list(ais.table().values())):
             self.badges[a.id] = lbl = ttk.Label(logf, text=f"{'Ollama' if ais.local(a.id) else a.name}: ?", style="Badge.TLabel")
@@ -1324,12 +1339,12 @@ class App(tk.Tk):
         return pair.first, pair.second, badge
 
     def _more_ai(self, row):
-        self.btn_paste = tip(ttk.Button(row, text="📥 KI-Antwort einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen")
+        self.btn_paste = tip(ttk.Button(row, text="📥 KI-Antwort einfügen …", command=self.paste_answer), "Eine Antwort aus dem Browser in diesen Fall holen und ohne KI prüfen.")
         row.add(self.btn_paste)
         self.ai_row = row
         self.btn_cloud = {}
         for p in (a for a in ais.table().values() if a.id not in (ais.LOCAL, ais.CLAUDE)):      # zu sehen erst, wenn sie eingerichtet ist
-            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, fixed=True, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur" if ais.online(p.id) else "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur")
+            b = self.btn_cloud[p.id] = tip(aibutton.Button(row, self, p.id, fixed=True, text=f"☁  Mit {p.name} analysieren", command=lambda e=p.id: self.analyse_bug(e)), "Mit deinem eigenen Schlüssel. Sieht selbst in Mod und Grundspiel nach, liest nur." if ais.online(p.id) else "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur.")
             b.bind("<Configure>", lambda e: row.later(), add="+")
             if self._own_button(p.id):
                 row.groups.insert(2, (b,))
@@ -1386,8 +1401,8 @@ class App(tk.Tk):
         cr = ttk.Frame(left)
         cr.pack(fill="x", pady=(0, 6))
         ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
-        tip(ttk.Button(cr, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard_case), "Offenen Fall verwerfen (Papierkorb)").pack(side="right", padx=(4, 0))
-        tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben").pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard_case), "Offenen Fall verwerfen (Papierkorb).").pack(side="right", padx=(4, 0))
+        tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben.").pack(side="right", padx=(4, 0))
         ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
         ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
         ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
@@ -1409,7 +1424,7 @@ class App(tk.Tk):
         ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
         self.btn_to_suggestion = ttk.Button(head, text="💡 Aus diesem Fall …", command=lambda: digest.to_suggestion(self))
         self.btn_to_suggestion.pack(side="right", padx=6)
-        self.btn_hints = tip(ttk.Button(head, text="ⓘ", width=3, command=lambda: self._fold("hints")), "Hinweistexte zeigen oder ausblenden")
+        self.btn_hints = tip(ttk.Button(head, text="ⓘ", width=3, command=lambda: self._fold("hints")), "Hinweistexte zeigen oder ausblenden.")
         self.btn_hints.pack(side="right")
         self._hints: list[tuple[ttk.Label, dict]] = []       # Hinweistext und wo er hinkommt
 
@@ -1439,13 +1454,13 @@ class App(tk.Tk):
         self.btn_read_img = aibutton.Button(img_row, self, aibutton.PICTURE, text="👁 Bild lesen", command=self.read_image)
         self.btn_read_img.pack(side="left")
         self.shelf.add(self.btn_read_img)
-        tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen").pack(side="left", padx=6)
+        tip(ttk.Button(img_row, text="✕", width=3, command=self.clear_image), "Bild entfernen.").pack(side="left", padx=6)
         self.images: list[Path] = []                         # alle Bilder des Falls, var_image ist das gezeigte
         self.var_image, self.var_image_no = tk.StringVar(value=""), tk.StringVar(value="")
-        self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor"),
-                           tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild")]
+        self.btns_image = [tip(ttk.Button(img_row, text="◀", width=3, command=lambda: self.next_image(-1)), "Bild davor."),
+                           tip(ttk.Button(img_row, text="▶", width=3, command=lambda: self.next_image(1)), "Nächstes Bild.")]
         ttk.Label(img_row, textvariable=self.var_image_no, style="Muted.TLabel").pack(side="right")
-        self.btn_thumb = tip(ttk.Button(img_row, text="▾ Vorschau", command=lambda: self._fold("thumb")), "Vorschau des Bildes zeigen oder ausblenden")
+        self.btn_thumb = tip(ttk.Button(img_row, text="▾ Vorschau", command=lambda: self._fold("thumb")), "Vorschau des Bildes zeigen oder ausblenden.")
         self._img_row, self.box_thumb = img_row, ttk.Frame(left)      # Vorschau, ohne Bild ausgeblendet: spart Platz
         self.lbl_thumb = ttk.Label(self.box_thumb)
         self.lbl_thumb.pack(anchor="w", pady=(4, 0))
@@ -1473,7 +1488,7 @@ class App(tk.Tk):
         self._typo_row = row
         hint("Leer lassen = Begriffe werden aus Beschreibung und Auftrag gezogen. Mit Komma trennen.", row)
         self.var_complex = tk.BooleanVar(value=False)
-        hard = tip(ttk.Checkbutton(left, text="Komplexes Thema", variable=self.var_complex, command=self._complex_changed), "Direkt mit Claude, ohne lokale KI")
+        hard = tip(ttk.Checkbutton(left, text="Komplexes Thema", variable=self.var_complex, command=self._complex_changed), "Direkt mit Claude, ohne lokale KI.")
         hard.pack(side="bottom", anchor="w", pady=(6, 4))
         trow = ttk.Frame(left)
         trow.pack(fill="both", expand=True, pady=(4, 0))
@@ -1483,7 +1498,7 @@ class App(tk.Tk):
         line.loose = True                                    # gibt die Breite daneben vor
         line.pack(anchor="w", fill="x")
         ttk.Label(line, text="Auftrag an die KI:").pack(side="left")
-        tip(ttk.Button(line, text="ⓘ", width=2, style="Small.TButton", command=self.show_always), "Was bei Textfehlern von selbst geprüft wird").pack(side="right", padx=(6, 0))
+        tip(ttk.Button(line, text="ⓘ", width=2, style="Small.TButton", command=self.show_always), "Was bei Textfehlern von selbst geprüft wird.").pack(side="right", padx=(6, 0))
         ttk.Button(side, text="⤢ Großes Fenster", command=self.task_window).pack(anchor="w", pady=(4, 0))
         self.txt_task = self._textbox(trow, height=3, mono=False)
         self.txt_task.configure(width=30)
@@ -1502,6 +1517,7 @@ class App(tk.Tk):
                                           ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)], name="hits", picks=("art",))
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
         self.bug_tree.bind("<ButtonRelease-1>", lambda e: self.bug_tree.identify_row(e.y) in self.bug_tree.selection() and self.show_bug_hit(), add="+")      # auch ein zweiter Klick auf denselben Treffer
+        self.bug_tree.table.extra = lambda m, row: m.add_command(label=tr(self.COMPARE), command=lambda h=self.bug_hits[int(row)]: self.compare_at(h.key, (h.key,), (h.file,)))
         self.bug_tree.configure(height=4)                    # so viele Zeilen sind immer zu sehen, meist sind es mehr
         line = lambda t: tkfont.Font(font=t.cget("font")).metrics("linespace")
         self.column.wish = lambda least: [least[0] + 3 * line(self.txt_desc), least[1], least[2]]
@@ -1540,7 +1556,7 @@ class App(tk.Tk):
         six.pack(side="bottom", fill="x", pady=(2, 0), before=last)
         six.loose = True                                     # Knopf und „als Nächstes“ kommen und gehen
         self.lbl_talk = self._wrapped(ttk.Label(six, style="Muted.TLabel"))
-        self.btns_talk = [tip(ttk.Button(six, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")]      # der zweite steht im Bugreport
+        self.btns_talk = [tip(ttk.Button(six, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten.")]      # der zweite steht im Bugreport
         self.lbl_talk.pack(side="right", padx=(6, 0), fill="x", expand=True)
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
@@ -1561,17 +1577,17 @@ class App(tk.Tk):
         self.txt_ask.master.pack(side="left", fill="x", expand=True, padx=6)
         self.bug_nb = ttk.Notebook(right)
         self.bug_nb.pack(fill="both", expand=True)
-        tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor").place(
+        tip(ttk.Button(right, text="⧉", width=3, command=self.own_window), "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.").place(
             in_=self.bug_nb, relx=1, y=0, anchor="ne")
         self.btn_gaps = ttk.Button(right, text="🌐 Sprachlücken …", style="Small.TButton", command=lambda: langgaps.Window(self))      # erst zu sehen, wenn es welche gibt
         self.btn_comment = tip(aibutton.Button(right, self, "ollama", other="Kommentar übersetzen", text="💬 Kommentar übersetzen", style="Small.TButton", command=self.translate_comments),
-                               "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen")      # nur zu sehen, wenn es welche gibt
+                               "Kommentare der Entwickler aus den Fundstellen lokal übersetzen, das Original bleibt stehen.")      # nur zu sehen, wenn es welche gibt
         self.btn_marked = tip(ttk.Button(right, text="＋ Neuer Fall aus Markierung", style="Small.TButton", command=self.side_case), "Macht aus dem markierten Text einen eigenen Entwurf, ohne KI. Der offene Fall bleibt offen.")      # nur bei „KI-Analyse“
         self.btn_side_open = ttk.Button(right, text="↗ Fall öffnen", style="Small.TButton", command=self.open_side_case)
         self._side_file: Path | None = None
         self._side_shown = None
         self.txt_bug_ctx = self._textbox(self.bug_nb)
-        self.btn_counted = tip(ttk.Button(self.txt_bug_ctx.master, style="Small.TButton", command=self.show_counted), "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig")      # nur zu sehen, wenn es eine gibt
+        self.btn_counted = tip(ttk.Button(self.txt_bug_ctx.master, style="Small.TButton", command=self.show_counted), "Diese Tabelle hat das Werkzeug ohne KI erstellt, sie ist vollständig.")      # nur zu sehen, wenn es eine gibt
         self._counted_in = ""
         self.btn_all_hits = tip(ttk.Button(self.txt_bug_ctx.master, text="← Alle Fundstellen", command=self.show_all_hits), "Zurück zum ganzen Text der Fundstellen, dorthin, wo du zuletzt gelesen hast. Esc tut dasselbe.")      # nur bei einem einzelnen Treffer
         self._read_at = ""                                   # wo der ganze Text stand, solange ein einzelner Treffer zu sehen ist
@@ -1856,44 +1872,46 @@ class App(tk.Tk):
             self.beginner.go(0)                              # Hinweis auf fehlende Ordner nachführen
         return True
 
-    def take_folders(self, got: dict[str, str], unused: list[str] | tuple = ()) -> bool:
-        """Vom Menschen bestätigt (foldersfound.py): Art -> Ordner. unused: „Nicht benutzen“, auch nicht als der gerade benutzte. Was nirgends steht, bleibt, wie es war."""
-        if self._busy:
+    def set_mods(self, kinds: dict[str, str], out=(), names: dict[str, str] | None = None) -> bool:
+        """„Meine Fassungen der Mod“ ändern. kinds: Ordner -> Art, neu oder schon da. out: aus der Liste nehmen, am Ordner selbst ändert sich nichts. names: Ordner -> eigener Name."""
+        cfg, now = self.cfg, self.cfg["mod_root"]
+        got, gone = [x for x in modlist.rows(cfg) if not any(locate.key(p) == locate.key(x["path"]) for p in out)], {locate.key(p) for p in out}
+        for path, kind in kinds.items():
+            modlist.put(got, path, kind)
+        for path, name in (names or {}).items():
+            if (x := modlist.find(got, path)) and name.strip():
+                x["name"] = name.strip()[:60]
+        used = modlist.find(got, now)
+        want = now if used and used["kind"] in modlist.USED or not now else next((x["path"] for kind in modlist.USED for x in got if x["kind"] == kind and settings.folder_ok(x["path"], "localisation")), "")
+        if now and not want and settings.folder_ok(now, "localisation") and (modlist.find(modlist.rows(cfg), now) or {}).get("kind") in modlist.USED and locate.key(now) not in {locate.key(p) for p, k in kinds.items() if k == whichmod.DEV}:
+            refuse.why(self, "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlicht“.")
+            return False
+        if not now:                                          # noch keiner eingestellt: der erste, der feststeht
+            want = next((x["path"] for kind in modlist.USED for x in got if x["kind"] == kind and settings.folder_ok(x["path"], "localisation")), "")
+        moved = locate.key(want or "?") != locate.key(now or "?")
+        touched = moved or locate.edition(now or "?") != (used or {}).get("kind")
+        if self._busy and touched:
             refuse.why(self, "Ordner lassen sich erst ändern, wenn MIDAS fertig ist." if self._beside else "Ordner lassen sich erst ändern, wenn die laufende Arbeit fertig ist.")
             return False
-        cfg, same = self.cfg, lambda a, b: bool(a and b) and locate.key(a) == locate.key(b)
-        unused = [p for p in unused if not any(same(p, x) for x in got.values())]
-        hidden = [*(got[k] for k in (whichmod.DEV, whichmod.RELEASE) if k in got), *unused]
-        left = {k: "" if any(same(cfg.get(k), p) for p in hidden) else str(cfg.get(k) or "") for k in ("mod_beta", "mod_public")}      # aus einem Ordner, der nicht öffentlich ist, soll nichts mehr entstehen
-        now, others = cfg["mod_root"], got.get(locate.BETA) or got.get(locate.PUBLIC) or left["mod_public"] or left["mod_beta"]
-        if not others and any(same(now, p) for p in unused):
-            refuse.why(self, "Dann bliebe kein Ordner der Mod übrig. Bitte stelle zuerst einen anderen auf „Beta“ oder „Veröffentlichte Fassung“.")
+        same = not moved and used and used["kind"] in modlist.USED and locate.edition(now) != used["kind"]
+        if same and not self.declare(used["kind"]):          # derselbe Ordner, jetzt als andere Fassung
             return False
-        cfg.update(left)
-        for key in (whichmod.FOLDER[whichmod.DEV], whichmod.FOLDER[whichmod.RELEASE]):
-            if any(same(cfg.get(key), p) for p in unused):
-                cfg[key] = ""
-        rows = dict(cfg.get("edition_of") or {})
-        for kind, path in got.items():
-            cfg[whichmod.FOLDER[kind]] = path
-            rows.pop(locate.key(path), None)
-            if kind in (locate.BETA, locate.PUBLIC):
-                rows[locate.key(path)] = kind
-        cfg["edition_of"] = rows
-        want = now if settings.folder_ok(now, "localisation") and not any(same(now, p) for p in hidden) else others
-        cfg["ask_edition"] = bool(got.get(locate.BETA) and got.get(locate.PUBLIC) and cfg.get("ask_edition"))
+        cfg[modlist.OUT] = sorted({k for k in cfg.get(modlist.OUT) or [] if isinstance(k, str) and k not in {locate.key(p) for p in kinds}} | gone)
+        cfg.update(modlist.derive({**cfg, "mod_root": want}, got))
+        cfg["mod_root"] = want
+        cfg["ask_edition"] = False
         save_config(cfg)
-        if not same(want, now):
-            self.set_folder("mod_root", want)
-        else:                                                # derselbe Ordner, vielleicht jetzt als andere Fassung
-            self._show_mod()
-            self.header.show(self._header_line())
-            self._show_edition()
-        if self._settings and self._settings.winfo_exists():
-            for key, (var, *_) in self._settings.rows.items():
-                var.set(cfg[key])
-            self._settings._show_dev()
-            self._settings.relabel()
+        if moved:
+            cfg["mod_root"] = now                            # set_folder räumt auf, was zum alten gehört
+            if want:
+                self.set_folder("mod_root", want)
+            else:                                            # was benutzt wurde, war der Entwicklungsstand, und sonst gibt es nichts
+                cfg["mod_root"] = ""
+                self.var_mod.set("")
+                save_config(cfg)
+                self._show_mod()
+        elif self.main.select() == str(self.page_news):
+            self.news_page.refresh()
         return True
 
     def _show_edition(self):
@@ -3135,6 +3153,14 @@ class App(tk.Tk):
         self.bug_tree.selection_set(())
         if held:                                             # der Knopf ist weg, die Tastatur soll nicht ins Leere gehen
             self.txt_bug_ctx.focus_set()
+
+    COMPARE = "↔ Mit anderer Fassung vergleichen"
+
+    def compare_at(self, title: str, names=(), files=()):
+        """Zu „Mod-Versionen“, dort stehen nur die Änderungen an diesen Stellen. A und B sind die zuletzt benutzten."""
+        self.main.select(self.page_news)
+        self.lift()
+        self.news_page.point(title, names, files)
 
     def show_place(self, file: str, line: int, name: str = ""):
         """Eine Stelle im Skript der Mod in der Fehlersuche zeigen, nur zum Lesen. Der offene Fall ändert sich nicht."""
@@ -4954,8 +4980,7 @@ class App(tk.Tk):
         if not shown or not self.log_row.winfo_ismapped():
             return
         others = sum(w.winfo_reqwidth() + int(6 * self.scale) for w in self.log_row.pack_slaves() if w not in self.badges.values() and isinstance(w, ttk.Button))
-        face = tkfont.Font(self, ("Segoe UI", 10, "bold"))
-        need = sum(face.measure(tr(self.badge_said[e])) + int(20 * self.scale) for e in shown)
+        need = sum(faces.wide(self, ("Segoe UI", 10, "bold"), tr(self.badge_said[e])) + int(20 * self.scale) for e in shown)
         short = need + others + int(260 * self.scale) > self.log_row.winfo_width()
         for e in shown:
             text = self.badge_said[e]

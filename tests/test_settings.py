@@ -68,7 +68,7 @@ class InTheTool(AppCase):
         w = self.window()
         for name in ("picker", "btn_looks", "btn_icons", "btn_link", "cmb_edition", "var_look", "var_costs", "var_after", "var_spell", "var_tags", "cmb_archive"):
             self.assertTrue(hasattr(w, name), name)
-        self.assertEqual(set(w.rows), {key for _, key, _ in (*settings.FOLDERS, *settings.role.FOLDERS)})
+        self.assertEqual(set(w.rows), {key for _, key, _ in settings.FOLDERS})
         texts = [str(x.cget("text")) for x in self.app._widgets(w) if isinstance(x, ttk.Button)]
         for name in ("Problem melden", "Debug-Ordner aufräumen", "Gleiche Spielstände", "was ist neu"):
             self.assertTrue(any(name in t for t in texts), name)

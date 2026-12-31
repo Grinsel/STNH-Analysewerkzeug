@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import threading
 import webbrowser
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 import signin
 from online import NotThere
+from tips import tip
 
 
 class Signing:
@@ -18,9 +19,24 @@ class Signing:
     def sign_line(self, f) -> None:
         line = self.line = ttk.Frame(f)
         self.lbl_me = self.app._wrapped(ttk.Label(line, style="Muted.TLabel" if self.LESS else "TLabel"))
-        self.btn_sign = ttk.Button(line, command=self.sign, style="Small.TButton" if self.LESS else "TButton")
-        self.btn_sign.pack(side="right", anchor="n")
-        self.lbl_me.pack(side="left", fill="x", expand=True, padx=(0, 8))
+        self.btn_sign = tip(ttk.Button(line, command=self.sign), "")
+        self._placed = None
+
+    def _place_sign(self, me: bool) -> None:
+        """Anmelden steht rechts und gut sichtbar. Abmelden steht klein und links hinter dem Namen, weit weg von „Schließen“ und „Senden“ darunter."""
+        if me == self._placed:
+            return
+        self._placed = me
+        self.lbl_me.pack_forget()
+        self.btn_sign.pack_forget()
+        self.btn_sign.configure(style="Small.TButton" if me or self.LESS else "TButton")
+        self.btn_sign._tip.text = "Löscht den Zugang zu GitHub von diesem PC. Deine Fälle bleiben." if me else "Zeigt dir einen Code, den du im Browser bei GitHub eingibst. Dein Passwort sieht das Werkzeug nie."
+        if me:
+            self.lbl_me.pack(side="left", padx=(0, 8))
+            self.btn_sign.pack(side="left")
+        else:
+            self.btn_sign.pack(side="right", anchor="n")
+            self.lbl_me.pack(side="left", fill="x", expand=True, padx=(0, 8))
 
     def sign_code(self, f) -> None:
         """Kommt nur beim Anmelden zum Vorschein."""
@@ -37,9 +53,10 @@ class Signing:
 
     def look(self) -> None:
         me = self.account.login
+        self._place_sign(bool(me))
         self.lbl_me.configure(text=f"Angemeldet als {me}." if me else "Mit einer Anmeldung bei GitHub geht es ohne Browser." if self.LESS else
                               "Nicht angemeldet. Das Werkzeug zeigt dir einen Code, den gibst du im Browser bei GitHub ein. Dein Passwort sieht es nie.")
-        self.btn_sign.configure(text="Abmelden" if me else "Bei GitHub anmelden", state="disabled" if self.busy else "normal")
+        self.btn_sign.configure(text="Von GitHub abmelden" if me else "Bei GitHub anmelden", state="disabled" if self.busy else "normal")
 
     def _work(self, job, done) -> None:
         self.busy = True
@@ -61,6 +78,8 @@ class Signing:
 
     def sign(self) -> None:
         if self.account.login:
+            if not messagebox.askyesno("GitHub", "Von GitHub abmelden?\n\nDer Zugang wird von diesem PC gelöscht, zum Senden musst du dich dann neu anmelden. Deine Fälle bleiben.", default="no", parent=self):
+                return
             self.account.sign_out()
             self.lbl.configure(text="Abgemeldet. Der Zugang ist von diesem PC gelöscht. Bei GitHub lässt er sich unter Settings → Applications widerrufen.")
             self.look()

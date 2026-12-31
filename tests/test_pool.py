@@ -37,14 +37,30 @@ def row(**more):
 class Reckoning(unittest.TestCase):
     def test_who_has_what(self):
         got = {p.no: pool.state(p, "Tester", TODAY) for p in pool.points(row())}
-        self.assertEqual({k: v[0] for k, v in got.items()}, {"1.1": pool.FREE, "1.2": pool.TAKEN, "1.3": pool.FREE, "1.4": pool.DONE, "1.5": pool.FREE, "1.6": pool.CLOSED, "1.7": pool.MINE})
-        self.assertIn("Kira", got["1.2"][1])
-        self.assertEqual(pool.state(pool.points(row())[2], "", "2026-12-29")[0], pool.TAKEN)      # 13 Tage: noch vergeben
+        self.assertEqual({k: v.kind for k, v in got.items()}, {"1.1": pool.FREE, "1.2": pool.TESTING, "1.3": pool.FREE, "1.4": pool.DONE, "1.5": pool.FREE, "1.6": pool.CLOSED, "1.7": pool.TESTING})
+        self.assertEqual((got["1.2"].testing, got["1.7"].testing, got["1.7"].mine, got["1.4"].results), ("Kira", "tester (du)", True, "✓ Kira"))
+        self.assertEqual(pool.state(pool.points(row())[2], "", "2026-12-29").kind, pool.TESTING)      # 13 Tage: noch dabei
+
+    def test_several_test_the_same_point(self):
+        """Grinsel und Spock hatten denselben Punkt genommen, zu sehen war nur „du“ (G296)."""
+        p = lambda takers=(), results=(): pool.points(row(points=[row()["points"][0] | {"takers": [{"by": n, "since": "2026-12-29", "last": "2026-12-29"} for n in takers],
+                                                                                         "results": [{"by": n, "state": s, "note": f"Notiz {n}", "date": "2026-12-29", "mod": "7e555e79", "old": False} for n, s in results]}]))[0]
+        x = pool.state(p(("Grinsel", "Spock")), "Spock", TODAY)
+        self.assertEqual((x.kind, x.testing, x.others), (pool.TESTING, "Grinsel, Spock (du)", ("Grinsel",)))
+        x = pool.state(p(("Spock",), (("Grinsel", "ok"),)), "Spock", TODAY)
+        self.assertEqual((x.kind, x.testing, x.results, x.tested), (pool.TESTING, "Spock (du)", "✓ Grinsel", False))      # beides zugleich
+        x = pool.state(p((), (("Grinsel", "ok"), ("Spock", "ok"))), "Spock", TODAY)
+        self.assertEqual((x.kind, x.results, x.tested), (pool.DONE, "✓ Grinsel · ✓ Spock (du)", True))
+        q = p((), (("Grinsel", "ok"), ("Spock", "bug")))
+        self.assertEqual((pool.state(q, "Spock", TODAY).kind, pool.state(q, "", TODAY).results), (pool.APART, "✓ Grinsel · ✗ Spock"))
+        self.assertEqual(pool.each(q), "✓ Grinsel, 29.12.2026, Mod 7e555e79: Notiz Grinsel\n✗ Spock, 29.12.2026, Mod 7e555e79: Notiz Spock")
+        self.assertEqual(pool.state(p((), (("Grinsel", "ok"),)), "Spock", TODAY, {"what": pool.BUG}).kind, pool.APART)      # eben gesendet
+        self.assertEqual(pool.state(p((), (("Grinsel", "ok"), ("Spock", "skip"))), "Spock", TODAY).kind, pool.DONE)      # nicht prüfbar widerspricht niemandem
 
     def test_what_was_just_sent_counts_at_once(self):
         by = {p.no: p for p in pool.points(row())}
-        for no, what, want in (("1.1", pool.TAKE, pool.MINE), ("1.7", pool.BACK, pool.FREE), ("1.7", pool.OK, pool.DONE), ("1.1", pool.CLOSE, pool.CLOSED), ("1.6", pool.REOPEN, pool.FREE)):
-            self.assertEqual(pool.state(by[no], "Tester", TODAY, {"what": what})[0], want, (no, what))
+        for no, what, want in (("1.1", pool.TAKE, pool.TESTING), ("1.7", pool.BACK, pool.FREE), ("1.7", pool.OK, pool.DONE), ("1.1", pool.CLOSE, pool.CLOSED), ("1.6", pool.REOPEN, pool.FREE)):
+            self.assertEqual(pool.state(by[no], "Tester", TODAY, {"what": what}).kind, want, (no, what))
         with tempfile.TemporaryDirectory() as d:
             s = reposync.Store(Path(d) / "repo.json")
             s.pool = {"10 1.1": {"what": "take", "at": 1000.0}}
@@ -55,7 +71,7 @@ class Reckoning(unittest.TestCase):
         bad = row(points=[{"no": "1", "title": "A", "takers": "x", "results": [5, {"by": "", "state": "ok"}, {"by": "Q", "state": "böse"}], "closed": 7}, "x", {"title": ""}, {"no": "2", "title": "B", "takers": [{"by": "K\nira", "since": "gestern", "last": None}]}])
         got = pool.points(bad)
         self.assertEqual([(p.no, p.closed, p.results) for p in got], [("1", "", []), ("2", "", [])])
-        self.assertEqual((got[1].takers[0]["by"], pool.state(got[1], "", TODAY)[0]), ("K ira", pool.TAKEN))
+        self.assertEqual((got[1].takers[0]["by"], pool.state(got[1], "", TODAY).kind), ("K ira", pool.TESTING))
         self.assertEqual(pool.points({"number": 3}), [])
 
     def test_the_repo_understands_every_line(self):
@@ -165,6 +181,7 @@ class InTheTool(AppCase):
         self.assertIn("Taking: 1.1 ", w.box.get("1.0", "end"))
         with mock.patch.object(pool.messagebox, "askyesno", return_value=False):
             w.btn.invoke()
+            self.wait(w)
         self.account.comment.assert_not_called()             # erst nach dem Ja
         with mock.patch.object(pool.messagebox, "askyesno", return_value=True) as asked:
             w.btn.invoke()
@@ -174,7 +191,51 @@ class InTheTool(AppCase):
         self.assertEqual([p["title"] for p in self.win.plan.points], ["Frei"])      # steht jetzt im eigenen Testplan
         w.var_free.set(False)
         w.fill()
-        self.assertEqual((w.tree.set("10 1.1", "state"), w.todo), ("du", {}))
+        self.assertEqual((w.tree.set("10 1.1", "who"), w.tree.set("10 1.1", "state"), w.todo), ("Tester (du)", pool.TESTING, {}))
+        w.close()
+
+    def test_signing_out_is_far_from_the_other_buttons(self):
+        w = self.open()
+        w.deiconify()
+        for _ in range(8):
+            w.update()
+        out = w.btn_sign
+        self.assertLess(out.winfo_rootx() + out.winfo_width(), min(b.winfo_rootx() for b in (w.btn, *(x for x in w.btn.master.winfo_children() if x.cget("text") == "Schließen"))))
+        w.close()
+
+    def test_someone_began_in_the_meantime(self):
+        """Vor dem Senden wird noch einmal nachgesehen. Es sagt es, hält aber nicht auf."""
+        rows = [row()]
+        w = self.open(rows)
+        w.tree.selection_set("10 1.2")
+        self.app.update()
+        self.assertEqual(w.btns[pool.TAKE].cget("text"), "✋ Ich teste es auch")
+        w.tree.selection_set("10 1.1")
+        self.app.update()
+        self.assertEqual(w.btns[pool.TAKE].cget("text"), "✋ Ich teste das")
+        w.btns[pool.TAKE].invoke()
+        points = [dict(p) for p in row()["points"]]
+        points[0]["takers"] = [{"by": "Grinsel", "since": pool.Window.today(), "last": pool.Window.today()}]
+        rows[:] = [row(points=points)]
+        with mock.patch.object(pool.messagebox, "askyesno", return_value=True) as asked:
+            w.btn.invoke()
+            self.wait(w)
+        self.assertIn("1.1: Grinsel", asked.call_args[0][1])
+        self.assertEqual(self.account.comment.call_count, 1)
+        w.close()
+
+    def test_not_yet_tested_by_me(self):
+        points = [dict(p) for p in row()["points"]]
+        points[3]["results"] = points[3]["results"] + [{"by": "Tester", "state": "bug", "note": "Bei mir nicht", "date": "2026-12-29", "mod": "", "report": 0, "old": False}]
+        w = self.open([row(points=points)])
+        self.assertIn(pool.APART, w.tree.set("10 1.4", "state"))
+        w.tree.selection_set("10 1.4")
+        self.app.update()
+        self.assertIn("Bei mir nicht", w.lbl_each.cget("text"))
+        self.assertIn("kein Fehler", w.lbl_each.cget("text"))
+        w.var_new.set(True)
+        w.fill()
+        self.assertEqual({w.tree.set(i, "no") for i in w.tree.get_children()}, {"1.1", "1.2", "1.3", "1.5", "1.7"})
         w.close()
 
     def test_empty_says_why(self):
@@ -208,18 +269,18 @@ class InTheTool(AppCase):
         app, p = self.app, row()["points"][0]
         w = self.open([row(points=[p | {"steps": "Do it\nSee #35"}, p | {"no": "2"}])])
         state = lambda: [str(b.cget("state")) for b in w.ways.values()]
-        self.assertEqual((state(), "genau einen" in w.lbl_way.cget("text")), (["disabled"] * 3, True))
+        self.assertEqual((state(), "genau einen" in w.lbl_way.cget("text")), (["disabled"] * 4, True))
         w.tree.selection_set("10 2")
         app.update()
-        self.assertEqual((state(), w.ways["report"]._tip.text), (["disabled", "normal", "disabled"], "Dieser Punkt stammt aus keinem Bericht."))
+        self.assertEqual((state(), w.ways["report"]._tip.text), (["disabled", "normal", "disabled", "disabled"], "Dieser Punkt stammt aus keinem Bericht."))
         w.tree.selection_set("10 1.1")
         app.update()
-        self.assertEqual((state(), w.ways["case"]._tip.text), (["normal", "normal", "disabled"], "Du hast keinen Fall zu diesem Bericht."))
+        self.assertEqual((state(), w.ways["case"]._tip.text), (["normal", "normal", "normal", "disabled"], "Du hast keinen Fall zu diesem Bericht."))
         f = app.CASES / "2026-12-01_100001.json"
         f.write_text(json.dumps({"title": "Meiner", "desc": "x", "status": "gemeldet", "report": "https://github.com/Spock55000/stnh-reports/issues/35", "sent": True}), encoding="utf-8")
         app.refresh_cases()
         w.look()
-        self.assertEqual(state(), ["normal"] * 3)
+        self.assertEqual(state(), ["normal"] * 4)
         app.repo.listed = {10, 35}
         with mock.patch("postlink.webbrowser.open") as opened:
             w.ways["report"].invoke()

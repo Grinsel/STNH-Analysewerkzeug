@@ -1,5 +1,169 @@
 [
  {
+  "version": "1.297.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Anleitungen und alle neuen Texte in zehn Sprachen: Fassungen der Mod, A mit B, „Noch aktuell?“, Abgleichen, Testpool, Listen im Testplan und der Zugang für Claude Code und Codex."
+  ],
+  "en": [
+   "Guides and all new texts in ten languages: versions of the mod, A with B, “Still current?”, comparing, test pool, lists in the test plan and the access for Claude Code and Codex."
+  ],
+  "fi": [
+   "Ohjeet ja kaikki uudet tekstit kymmenellä kielellä: modin versiot, A ja B, ”Vieläkö ajankohtainen?”, vertailu, testipooli, testisuunnitelman listat ja pääsy Claude Codelle ja Codexille."
+  ]
+ },
+ {
+  "version": "1.296.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Für Experten, als Versuch: Claude Code und Codex können im Werkzeug nachsehen, fünf Abfragen, nur lesend. Aus, bis du es unter Einstellungen, „KI“ einschaltest."
+  ],
+  "en": [
+   "For experts, as a trial: Claude Code and Codex can look things up in the tool, five queries, read-only. Off until you switch it on under Settings, “AI”."
+  ],
+  "fi": [
+   "Asiantuntijoille, kokeiluna: Claude Code ja Codex voivat katsoa tietoja työkalusta, viisi kyselyä, vain luku. Pois päältä, kunnes kytket sen päälle kohdassa Asetukset, ”Tekoäly”."
+  ]
+ },
+ {
+  "version": "1.295.0",
+  "datum": "31.12.2026",
+  "de": [
+   "In den meistbenutzten Fenstern sagt jetzt jeder Knopf in einem Satz, was passiert. Ist er grau, steht dabei, warum.",
+   "Mit dem Finger: Lange drücken zeigt den Hinweis, ohne den Knopf auszulösen."
+  ],
+  "en": [
+   "In the most used windows every button now says in one sentence what happens. If it is grey, it also says why.",
+   "With your finger: a long press shows the hint without triggering the button."
+  ],
+  "fi": [
+   "Eniten käytetyissä ikkunoissa jokainen painike kertoo nyt yhdellä lauseella, mitä tapahtuu. Jos se on harmaa, syykin kerrotaan.",
+   "Sormella: pitkä painallus näyttää vihjeen laukaisematta painiketta."
+  ]
+ },
+ {
+  "version": "1.294.0",
+  "datum": "30.12.2026",
+  "de": [
+   "GitHub: Der Knopf heißt jetzt „Von GitHub abmelden“ und steht klein hinter deinem Namen, nicht mehr über „Schließen“. Vor dem Abmelden fragt das Werkzeug."
+  ],
+  "en": [
+   "GitHub: the button is now called “Sign out of GitHub” and sits small behind your name, no longer above “Close”. The tool asks before signing you out."
+  ],
+  "fi": [
+   "GitHub: painikkeen nimi on nyt ”Kirjaudu ulos GitHubista”, ja se on pienenä nimesi perässä, ei enää ”Sulje”-painikkeen yllä. Työkalu kysyy ennen uloskirjautumista."
+  ]
+ },
+ {
+  "version": "1.293.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: Die Listen stehen in einer Auswahl zum Aufklappen, mit „Alle“, „Keine“ und ab acht Listen einem Suchfeld. Die Tabelle hat dadurch das ganze Fenster.",
+   "Testplan: Die Spalte „Stand“ ist immer ganz zu sehen."
+  ],
+  "en": [
+   "Test plan: the lists are in a fold-out selection, with “All”, “None” and a search field from eight lists on. This gives the table the whole window.",
+   "Test plan: the status column is always fully visible."
+  ],
+  "fi": [
+   "Testisuunnitelma: listat ovat avattavassa valikossa, jossa on ”Kaikki”, ”Ei mitään” ja kahdeksasta listasta alkaen hakukenttä. Taulukko saa näin koko ikkunan.",
+   "Testisuunnitelma: tilasarake näkyy aina kokonaan."
+  ]
+ },
+ {
+  "version": "1.292.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Testpool: Testen mehrere denselben Punkt, stehen alle Namen da, daneben jedes Ergebnis. Gehen die Ergebnisse auseinander, ist das hervorgehoben.",
+   "Testpool: „Noch nicht von mir getestet“ blendet aus, was du schon geprüft hast. Vor dem Senden siehst du, ob inzwischen jemand anderes angefangen hat."
+  ],
+  "en": [
+   "Test pool: when several people test the same point, all names are shown, with each result next to them. Results that differ stand out.",
+   "Test pool: “Not tested by me yet” hides what you have already checked. Before sending you see whether someone else has started in the meantime."
+  ],
+  "fi": [
+   "Testipooli: kun useampi testaa samaa kohtaa, kaikki nimet näkyvät ja niiden vieressä jokainen tulos. Eroavat tulokset korostetaan.",
+   "Testipooli: ”En ole vielä testannut” piilottaa jo tarkistamasi. Ennen lähettämistä näet, onko joku muu aloittanut sillä välin."
+  ]
+ },
+ {
+  "version": "1.291.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Abgleichen: eine Übersicht statt fünf Reitern. „Neu für dich“, „Bitte entscheiden“ und „Nur bei dir“, und Leeres fehlt.",
+   "Hat sich nur im Repo etwas geändert, übernimmst du alle neueren Stände mit einem Klick, mit „Rückgängig“. Gefragt wird nur noch, wenn sich beide Seiten geändert haben."
+  ],
+  "en": [
+   "Comparing with the report repo: one overview instead of five tabs. “New for you”, “Please decide” and “Only on your PC”, and empty parts are left out.",
+   "If only the repo has changed, you take all newer statuses with one click, with “Undo”. You are only asked when both sides have changed."
+  ],
+  "fi": [
+   "Vertailu raporttirepon kanssa: yksi yleiskuva viiden välilehden sijaan. ”Uutta sinulle”, ”Päätä nämä” ja ”Vain sinulla”, ja tyhjät osat jäävät pois.",
+   "Jos vain repo on muuttunut, otat kaikki uudemmat tilat yhdellä napsautuksella, ja sen voi kumota. Sinulta kysytään vain, kun molemmat puolet ovat muuttuneet."
+  ]
+ },
+ {
+  "version": "1.290.0",
+  "datum": "30.12.2026",
+  "de": [
+   "„Noch aktuell? …“ prüft einen Bericht gegen deine Fassung der Mod: Haben sich die Stellen geändert, die er nennt? Es steht in „Meldungen“ (Rechtsklick), im Testpool und unter „Abgleichen“.",
+   "Für Entwickler: „Alle offenen gegen meine Fassung prüfen …“ macht das für alle offenen Berichte auf einmal. Ohne KI, und nichts geht hinaus."
+  ],
+  "en": [
+   "“Still current? …” checks a report against your version of the mod: have the places it names changed? You find it in “Messages” (right-click), in the test pool and in the window for comparing with the report repo.",
+   "For developers: “Check all open ones against my version …” does this for all open reports at once. Without AI, and nothing is sent."
+  ],
+  "fi": [
+   "”Vieläkö ajankohtainen? …” tarkistaa raportin omaa modiversiotasi vasten: ovatko sen mainitsemat kohdat muuttuneet? Se löytyy kohdasta ”Viestit” (hiiren oikea painike), testipoolista ja vertailuikkunasta.",
+   "Kehittäjille: ”Tarkista kaikki avoimet omaa versiotani vasten …” tekee sen kaikille avoimille raporteille kerralla. Ilman tekoälyä, eikä mitään lähetetä."
+  ]
+ },
+ {
+  "version": "1.289.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Mod-Versionen: A und B sind jetzt zwei beliebige Fassungen aus „Meine Fassungen der Mod“, mit Suche, „⇄ Tauschen“ und den zuletzt benutzten Paaren.",
+   "Rechtsklick auf einen Fall, einen Bericht, eine Fundstelle oder einen Verdacht in MIDAS: „↔ Mit anderer Fassung vergleichen“ zeigt gleich, ob sich dort etwas geändert hat."
+  ],
+  "en": [
+   "Mod versions: A and B are now any two versions from “My versions of the mod”, with search, “⇄ Swap” and the pairs you used last.",
+   "Right-click a case, a report, a hit or a suspicion in MIDAS: “↔ Compare with another version” shows at once whether anything changed there."
+  ],
+  "fi": [
+   "Modiversiot: A ja B ovat nyt mitkä tahansa kaksi versiota kohdasta ”Omat versioni modista”, haulla, painikkeella ”⇄ Vaihda” ja viimeksi käytetyillä pareilla.",
+   "Napsauta hiiren oikealla tapausta, raporttia, osumaa tai MIDASin epäilyä: ”↔ Vertaa toiseen versioon” näyttää heti, onko siellä muuttunut jotain."
+  ]
+ },
+ {
+  "version": "1.288.0",
+  "datum": "30.12.2026",
+  "de": [
+   "Einstellungen, „Ordner“: „Meine Fassungen der Mod“ nimmt beliebig viele Ordner auf, jeden mit eigenem Namen und Art. Sie lassen sich auch gesammelt unter einem Ordner suchen.",
+   "Woraus Berichte entstehen, wählst du in derselben Liste. Ein Ordner ohne Angabe gilt als nicht öffentlich."
+  ],
+  "en": [
+   "Settings, “Folders”: “My versions of the mod” takes as many folders as you like, each with its own name and kind. You can also search a folder for all of them at once.",
+   "You choose in the same list what reports are made from. A folder without an answer counts as not public."
+  ],
+  "fi": [
+   "Asetukset, ”Kansiot”: ”Omat versioni modista” ottaa niin monta kansiota kuin haluat, jokaisen omalla nimellä ja lajilla. Voit myös etsiä ne kaikki kerralla yhden kansion alta.",
+   "Samasta listasta valitset, mistä raportit syntyvät. Kansio ilman valintaa ei ole julkinen."
+  ]
+ },
+ {
+  "version": "1.287.1",
+  "datum": "30.12.2026",
+  "de": [
+   "Testplan: Das Fenster hängt beim schnellen Größerziehen nicht mehr. Schriften werden nur noch einmal gemessen."
+  ],
+  "en": [
+   "Test plan: the window no longer hangs when you resize it quickly. Fonts are only measured once."
+  ],
+  "fi": [
+   "Testisuunnitelma: ikkuna ei enää jumitu, kun sen kokoa muuttaa nopeasti. Kirjasimet mitataan vain kerran."
+  ]
+ },
+ {
   "version": "1.287.0",
   "datum": "30.12.2026",
   "de": [

@@ -200,8 +200,8 @@ class Out(signwin.Signing, tk.Toplevel):
         self.copies = ttk.Frame(self.bar)
         self.copies.pack(side="left")
         self.btns: list[ttk.Button] = []
-        self.btn_files = tip(ttk.Button(self.bar, text="📎 Anhänge kopieren", command=self.copy_files), "In Discord mit Strg + V einfügen. Spielstände gehen als Kopie ohne Spielernamen mit")
-        self.btn_repo = tip(ttk.Button(self.bar, text="🌐 Ins Berichte-Repo", command=self.send), "Öffentlich, als Kommentar unter deinem Bericht auf GitHub")
+        self.btn_files = tip(ttk.Button(self.bar, text="📎 Anhänge kopieren", command=self.copy_files), "In Discord mit Strg + V einfügen. Spielstände gehen als Kopie ohne Spielernamen mit.")
+        self.btn_repo = tip(ttk.Button(self.bar, text="🌐 Ins Berichte-Repo", command=self.send), "Öffentlich, als Kommentar unter deinem Bericht auf GitHub.")
 
     def preview(self, f):
         app = self.app
@@ -209,10 +209,10 @@ class Out(signwin.Signing, tk.Toplevel):
         top.loose = True                                     # „Vorschau neu“ kommt und geht
         top.pack(fill="x", pady=(8, 2))
         ttk.Label(top, text="So geht es hinaus, auf Englisch", style="Head.TLabel").pack(side="left")
-        self.btn_tr = tip(aibutton.Button(top, app, "ollama", other="Ins Englische", text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind")
+        self.btn_tr = tip(aibutton.Button(top, app, "ollama", other="Ins Englische", text="🌐 Ins Englische", style="Small.TButton", command=self.translate), "Übersetzt mit der lokalen KI. Code und Spieltexte in „…“ bleiben, wie sie sind.")
         if app.expert:                                       # sonst übersetzt man selbst, der Hinweis darunter sagt es
             self.btn_tr.pack(side="right")
-        self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.show), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben")
+        self.btn_again = tip(ttk.Button(top, text="↻ Vorschau neu", style="Small.TButton", command=self.show), "Verwirft deine Änderungen an der Vorschau und nimmt den Text von oben.")
         self.lbl_hint = app._wrapped(ttk.Label(f))
         self.lbl_hint.pack(side="bottom", fill="x", pady=(4, 0))
         self.box = app._textbox(f, height=7, mono=False)

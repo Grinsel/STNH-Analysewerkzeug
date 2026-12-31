@@ -82,7 +82,7 @@ def has(models: list[str], name: str) -> bool:
 
 
 def folders(s: Setup):
-    for name, key, sub in settings.FOLDERS:
+    for name, key, sub in (settings.MOD, *settings.FOLDERS):
         path = str(s.cfg.get(key) or "")
         yield Row(GOOD, name, path) if settings.folder_ok(path, sub) else Row(
             BAD, name, path or "nicht eingetragen", "Einmal das Spiel starten, dann legt es den Ordner an. Sonst unter ⚙ Einstellungen, „Ordner“ wählen." if key in ("log_dir", "save_root") else

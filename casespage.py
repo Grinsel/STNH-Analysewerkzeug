@@ -37,6 +37,7 @@ import suggest
 import tables
 import tags
 import triage
+import uptodate
 from lang import tr
 from tips import CellTip, tip
 
@@ -76,8 +77,8 @@ class CasesPage:
         self.var_search.trace_add("write", lambda *_: self.fill())
         self.away_shown = False                              # Archiv bis zum nächsten Start zeigen, auch wenn es sonst ausgeblendet ist
         find.add(ttk.Button(find, text="💡 Neuer Vorschlag", command=app.new_suggestion))
-        find.add(tip(ttk.Button(find, text="🌐 Fall holen …", command=lambda: pullcase.Window(app)), "Einen Fall aus dem Berichte-Repo holen, nur lesend"))
-        self.btn_sync = tip(ttk.Button(find, text="🔄 Abgleichen", command=lambda: reposync.Window(app)), "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend")
+        find.add(tip(ttk.Button(find, text="🌐 Fall holen …", command=lambda: pullcase.Window(app)), "Einen Fall aus dem Berichte-Repo holen, nur lesend."))
+        self.btn_sync = tip(ttk.Button(find, text="🔄 Abgleichen", command=lambda: reposync.Window(app)), "Was ist neu im Berichte-Repo, wo ist der Status anders? Nur lesend.")
         find.add(self.btn_sync)
         # Was sich auf markierte Zeilen bezieht. Der Platz bleibt frei, damit die Tabelle nicht springt
         many = self.bar = flow.Flow(page, app.scale)
@@ -89,15 +90,15 @@ class CasesPage:
         self.cmb_set.bind("<<ComboboxSelected>>", lambda e: self.set_status())
         many.add(ttk.Label(many, textvariable=self.var_marked, style="Head.TLabel"))
         many.add(ttk.Label(many, text="Status setzen:"), self.cmb_set)
-        many.add(tip(ttk.Button(many, text="🏷 Tags …", command=self.pick_tags), "Tags für alle markierten Fälle setzen oder wegnehmen"))
-        self.btn_talk = tip(ttk.Button(many, text=devtalk.button(0), command=self.dev_talk, state="disabled"), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten")
+        many.add(tip(ttk.Button(many, text="🏷 Tags …", command=self.pick_tags), "Tags für alle markierten Fälle setzen oder wegnehmen."))
+        self.btn_talk = tip(ttk.Button(many, text=devtalk.button(0), command=self.dev_talk, state="disabled"), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten.")
         many.add(self.btn_talk)
-        self.btn_add = tip(ttk.Button(many, text=followup.BUTTON, command=self.add_more, state="disabled"), "Neues zu einem gemeldeten Fall festhalten und weitergeben, ohne den Bericht zu ändern")
+        self.btn_add = tip(ttk.Button(many, text=followup.BUTTON, command=self.add_more, state="disabled"), "Neues zu einem gemeldeten Fall festhalten und weitergeben, ohne den Bericht zu ändern.")
         many.add(self.btn_add)
-        self.btn_again = tip(ttk.Button(many, text=retested.BUTTON, command=self.tested, state="disabled"), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit")
+        self.btn_again = tip(ttk.Button(many, text=retested.BUTTON, command=self.tested, state="disabled"), "Ergebnis eines Nachtests festhalten, ohne KI. Der Status ändert sich mit.")
         many.add(self.btn_again)
         self.many_ai = aibutton.Pair(many, app, "🖥  Lokal analysieren", "☁  Mit Claude analysieren", self.analyse)
-        self.btn_many_local, self.btn_many_claude = self.many_ai.first, tip(self.many_ai.second, "Ohne Prüfer")
+        self.btn_many_local, self.btn_many_claude = self.many_ai.first, tip(self.many_ai.second, "Ohne Prüfer.")
         self.model = ""                                     # leer = wie oben eingestellt
         self.cmb_model = ttk.Combobox(many, state="readonly", width=20)
         self.cmb_model.log_name = "Modell"
@@ -626,8 +627,12 @@ class CasesPage:
         if one and (no := followup.issue(self.app, sel[0].link, sel[0].report)):
             m.add_command(label=tr("↗ Bericht ansehen"), command=lambda: postlink.report(self.app, no))
             m.add_command(label=tr("↗ Auf GitHub öffnen"), command=lambda: postlink.report(self.app, no, True))
+        if nos := [n for c in sel if (n := followup.issue(self.app, c.link, c.report))]:
+            m.add_command(label=tr(uptodate.BUTTON) + (f" ({len(nos)})" if len(nos) > 1 else ""), command=lambda: uptodate.Window(self.app, numbers=nos))
             m.add_command(label=tr("🌐 Punkt für andere Tester …"), command=lambda: newpoint.from_case(self.app, sel[0]))
         m.add_command(label="🏷 " + tr("Tags …"), command=self.pick_tags, state="normal" if any(not c.kind for c in sel) else "disabled")
+        if one and not sel[0].kind and (names := self.app.news_page.names_of(sel[0].file)):
+            m.add_command(label=tr(self.app.COMPARE), command=lambda: self.app.compare_at(self.app.label(sel[0]), names))
         idea = one and not sel[0].kind and suggest.find(self.app.SUGGESTIONS, self._idea_of(sel[0]))
         m.add_command(label=tr("↗ Vorschlag dazu öffnen" if idea else "💡 Vorschlag daraus machen …"), command=(lambda: self.app.open_suggestion(idea)) if idea else self.to_suggestion,
                       state="normal" if one and not sel[0].kind and not busy else "disabled")

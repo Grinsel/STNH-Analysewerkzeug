@@ -279,7 +279,7 @@ class Window(tk.Toplevel):
         low.pack(side="bottom", fill="x", pady=(10, 0))
         self.btn_case = ttk.Button(low, text="＋ Fall aus markierten Treffern", command=self.make, state="disabled")
         self.btn_case.pack(side="left")
-        self.btn_midas = tip(ttk.Button(low, text="🔬 In MIDAS weiter prüfen", command=self.midas, state="disabled"), "Dort stehen die wahrscheinlich kaputten Stellen als Karten, für dich, die lokale KI oder Claude")
+        self.btn_midas = tip(ttk.Button(low, text="🔬 In MIDAS weiter prüfen", command=self.midas, state="disabled"), "Dort stehen die wahrscheinlich kaputten Stellen als Karten, für dich, die lokale KI oder Claude.")
         self.btn_midas.pack(side="left", padx=(6, 0))
         ttk.Button(low, text="Schließen", command=self.destroy).pack(side="right")
         self.lbl = app._wrapped(ttk.Label(low, style="Muted.TLabel"))
