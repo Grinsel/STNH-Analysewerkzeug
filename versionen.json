@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.301.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Einstellungen: Das Fenster lässt sich größer ziehen und merkt sich seine Größe. Die Liste der Fassungen rollt auch zur Seite und zeigt bei langen Pfaden das Ende.",
+   "Anfänger werden nie nach einem Ordner gefragt. Das Werkzeug nimmt die Fassung, die im Launcher eingeschaltet ist. Fehlt STNH, sagt es, wie man sie bekommt."
+  ],
+  "en": [
+   "Settings: the window can be made larger and remembers its size. The list of versions also scrolls sideways and shows the end of long paths.",
+   "Beginners are never asked for a folder. The tool takes the version that is switched on in the launcher. If STNH is missing, it says how to get it."
+  ],
+  "fi": [
+   "Asetukset: ikkunaa voi suurentaa ja se muistaa kokonsa. Versioluettelo vierii myös sivulle ja näyttää pitkistä poluista lopun.",
+   "Aloittelijoilta ei koskaan kysytä kansiota. Työkalu ottaa version, joka on käytössä käynnistimessä. Jos STNH puuttuu, se kertoo, miten sen saa."
+  ]
+ },
+ {
   "version": "1.300.0",
   "datum": "31.12.2026",
   "de": [

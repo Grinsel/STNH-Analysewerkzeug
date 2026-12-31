@@ -66,8 +66,6 @@ class Settings(tk.Toplevel):
         self.app, s = app, app.scale
         self.title("Einstellungen")
         self.transient(app)
-        self.resizable(False, False)
-        places.remember(app, self, "settings")
         f = ttk.Frame(self, padding=(14, 14))
         f.pack(fill="both", expand=True)
         low = ttk.Frame(f)
@@ -97,6 +95,8 @@ class Settings(tk.Toplevel):
         self.open(page if page in self.keys else app.cfg.get("settings_page") if app.cfg.get("settings_page") in self.keys else "general")
         app.apply_theme()                                    # ruft auch relabel
         self.relabel()
+        self.update_idletasks()
+        places.remember(app, self, "settings_size", (self.winfo_reqwidth(), self.winfo_reqheight()))
         self._watch()
         self.nav.focus_set()
 
@@ -126,6 +126,8 @@ class Settings(tk.Toplevel):
                 w.grid_remove()
         self.stage.configure(width=wide, height=high)
         self.stage.grid_propagate(False)
+        self.update_idletasks()
+        self.minsize(min(self.winfo_reqwidth(), self.winfo_screenwidth()), min(self.winfo_reqheight(), self.winfo_screenheight() - places.bar(self.app)))
 
     def item(self, page: ttk.Frame, title: str, note: str = "", under: bool = False) -> ttk.Frame:
         """Eine Zeile: links Name und Erklärung, rechts (oder darunter) Platz für die Bedienung. Ergebnis: dieser Platz."""
@@ -281,6 +283,8 @@ class Settings(tk.Toplevel):
         self.rows: dict[str, tuple[tk.StringVar, ttk.Label, str]] = {}
         self.mods = modpanel.Panel(self.item(page, "Meine Fassungen der Mod", under=True), app, self.relabel)
         self.mods.pack(fill="both", expand=True)
+        for w in (self.mods.master, self.mods.master.master):      # wird das Fenster größer, bekommt die Tabelle den Platz
+            w.pack_configure(fill="both", expand=True)
         table = ttk.Frame(page)
         table.pack(fill="x")
         table.columnconfigure(2, weight=1)

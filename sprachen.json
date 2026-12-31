@@ -2663,10 +2663,6 @@
   "en": "＋ New report",
   "fi": "＋ Uusi raportti"
  },
- "Einrichtung: Diese Ordner wurden nicht gefunden": {
-  "en": "Setup: these folders were not found",
-  "fi": "Käyttöönotto: näitä kansioita ei löytynyt"
- },
  "Ordner wählen …": {
   "en": "Choose folder …",
   "fi": "Valitse kansio …"
@@ -16882,5 +16878,53 @@
  "Prüfen …": {
   "en": "Check …",
   "fi": "Tarkista …"
+ },
+ "Es fehlt noch etwas": {
+  "en": "Something is still missing",
+  "fi": "Jotakin puuttuu vielä"
+ },
+ "Aus dem Steam-Workshop": {
+  "en": "From the Steam Workshop",
+  "fi": "Steam Workshopista"
+ },
+ "Beta vom Team": {
+  "en": "Beta from the team",
+  "fi": "Tiimin beta"
+ },
+ "Die Fassung, die jeder im Workshop abonnieren kann.": {
+  "en": "The version everyone can subscribe to in the Workshop.",
+  "fi": "Versio, jonka kuka tahansa voi tilata Workshopista."
+ },
+ "Die Testfassung, zu der dich das Team eingeladen hat.": {
+  "en": "The test version the team invited you to.",
+  "fi": "Testiversio, johon tiimi on kutsunut sinut."
+ },
+ "Öffnet die Seite der Mod im Browser.": {
+  "en": "Opens the mod's page in the browser.",
+  "fi": "Avaa modin sivun selaimessa."
+ },
+ "Sieht noch einmal nach, ob STNH jetzt da ist.": {
+  "en": "Checks again whether STNH is there now.",
+  "fi": "Katsoo uudelleen, onko STNH nyt paikalla."
+ },
+ "STNH ist auf diesem PC nicht zu finden. Abonniere die Mod im Steam-Workshop und warte, bis Steam sie geladen hat.": {
+  "en": "STNH cannot be found on this PC. Subscribe to the mod in the Steam Workshop and wait until Steam has downloaded it.",
+  "fi": "STNH:ta ei löydy tältä koneelta. Tilaa modi Steam Workshopista ja odota, että Steam on ladannut sen."
+ },
+ "Stellaris ist auf diesem PC nicht zu finden. Melden geht trotzdem.": {
+  "en": "Stellaris cannot be found on this PC. You can still report.",
+  "fi": "Stellarista ei löydy tältä koneelta. Ilmoittaa voi silti."
+ },
+ "Woher hast du deine Fassung von STNH?": {
+  "en": "Where did you get your version of STNH?",
+  "fi": "Mistä sait STNH-versiosi?"
+ },
+ "↗ Im Steam-Workshop ansehen": {
+  "en": "↗ View in the Steam Workshop",
+  "fi": "↗ Katso Steam Workshopissa"
+ },
+ "↻ Noch einmal suchen": {
+  "en": "↻ Search again",
+  "fi": "↻ Hae uudelleen"
  }
 }

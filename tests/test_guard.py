@@ -95,7 +95,7 @@ PLACES = {
     "zoom.again": (START, "das Werkzeug selbst: dasselbe Python, dieselbe Datei neben dem Programm, keine weiteren Angaben"),
     # Netz
     "backups.remove": (GONE, "alte Sicherungen mit genau dem Namen, den newversion.put vergibt, nur ausgewählte, nie die neueste, nur in den Papierkorb"),
-    "beginner.BeginnerPage.__init__": (START, "feste Einladung zum Discord-Server der Mod (report.INVITE), auf Klick"),
+    "beginner.BeginnerPage.__init__": (START, "feste Einladung zum Discord-Server der Mod (report.INVITE) und ihre feste Seite im Steam-Workshop, je auf Klick"),
     "bench.ask_json": (NET, "Ollama, Adresse aus den eigenen Einstellungen"),
     "cloud.connect": (NET, "KI im Internet, nur die festen Adressen aus cloud.PROVIDERS, verschlüsselt, ohne Weiterleitung. Gefragt wird vorher (costs.py)"),
     "checkup.tags": (NET, "Ollama, nur die Liste der Modelle"),

@@ -19,6 +19,7 @@ import devtalk
 import flow
 import followup
 import locate
+import modpanel
 import myreports
 import nature
 import newversion
@@ -28,6 +29,7 @@ import refuse
 import report as rp
 import settings
 import tellrepo
+import whichmod
 import whose
 from lang import tr
 from tips import tip
@@ -35,6 +37,8 @@ from tips import tip
 EXAMPLE = "https://discord.com/channels/265897918752489472/1234567890123456789"      # so eine Nummer hat dort kein Beitrag
 UNSENT = "Dieser Bericht ist noch nicht gemeldet. Trag den Link zu deinem Beitrag ein, oder melde ohne Discord nur ins Berichte-Repo."
 STEPS = ("Was ist passiert?", "Das wurde gefunden", "Bericht prüfen", "Nach Discord")
+SHOP = f"https://steamcommunity.com/sharedfiles/filedetails/?id={whichmod.SHOP}"
+
 
 class BeginnerPage(ttk.Frame):
     def __init__(self, app):
@@ -87,14 +91,24 @@ class BeginnerPage(ttk.Frame):
         for ed, text in settings.EDITIONS.items():
             ttk.Button(self.row_edition, text=text, command=lambda e=ed: self._edition(e)).pack(side="left", padx=4)
         self.needs["edition"] = self.row_edition.winfo_children()[0], self.row_edition.winfo_children()[1]
-        self.lbl_missing = ttk.Label(self.box_setup, style="Head.TLabel", text="Einrichtung: Diese Ordner wurden nicht gefunden")
+        self.lbl_missing = ttk.Label(self.box_setup, style="Head.TLabel", text="Es fehlt noch etwas")
         self.lbl_anyway = ttk.Label(self.box_setup, style="Muted.TLabel", wraplength=wrap, justify="left", text="Ist die Mod nicht auf diesem Rechner? Dann schreib einfach weiter, melden geht auch so.")
         self._setup_rows = []
-        for var, text in ((app.var_mod, "STNH (Ordner mit common, events, localisation)"), (app.var_game, "Stellaris")):
-            row = ttk.Frame(self.box_setup)
-            ttk.Label(row, text=text).pack(side="left")
-            ttk.Button(row, text="Ordner wählen …", command=lambda v=var: self._pick(v)).pack(side="left", padx=8)
-            self._setup_rows.append((var, row))
+        row = ttk.Frame(self.box_setup)                      # nach einem Ordner fragt es hier nie
+        ttk.Label(row, wraplength=wrap, justify="left", text="STNH ist auf diesem PC nicht zu finden. Abonniere die Mod im Steam-Workshop und warte, bis Steam sie geladen hat.").pack(anchor="w")
+        ways = ttk.Frame(row)
+        ways.pack(anchor="w", pady=(4, 0))
+        tip(ttk.Button(ways, text="↗ Im Steam-Workshop ansehen", command=lambda: webbrowser.open(SHOP)), "Öffnet die Seite der Mod im Browser.").pack(side="left")
+        tip(ttk.Button(ways, text="↻ Noch einmal suchen", command=lambda: modpanel.at_start(app)), "Sieht noch einmal nach, ob STNH jetzt da ist.").pack(side="left", padx=8)
+        self._setup_rows.append((app.var_mod, row))
+        row = ttk.Frame(self.box_setup)
+        ttk.Label(row, wraplength=wrap, justify="left", text="Stellaris ist auf diesem PC nicht zu finden. Melden geht trotzdem.").pack(anchor="w")
+        self._setup_rows.append((app.var_game, row))
+        self.unclear: list[str] = []                         # Ordner der Mod, von denen nicht feststeht, was sie sind, und sonst keiner (modpanel.settle)
+        self.row_which = ttk.Frame(self.box_setup)
+        ttk.Label(self.row_which, text="Woher hast du deine Fassung von STNH?", style="Head.TLabel").pack(anchor="w", pady=(0, 6))
+        for text, kind, hint in (("Aus dem Steam-Workshop", whichmod.PUBLIC, "Die Fassung, die jeder im Workshop abonnieren kann."), ("Beta vom Team", whichmod.BETA, "Die Testfassung, zu der dich das Team eingeladen hat.")):
+            tip(ttk.Button(self.row_which, text=text, style="Accent.TButton", command=lambda k=kind: self._which(k)), hint).pack(side="left", padx=(0, 8), ipadx=int(20 * s), ipady=int(8 * s))
 
         # --- 1 Was ist passiert?
         p = self.pages[0]
@@ -294,10 +308,11 @@ class BeginnerPage(ttk.Frame):
             self.needs[self._needed][0].configure(text=self._said, foreground="")
         self._needed = ""
 
-    def _pick(self, var: tk.StringVar):
-        self.app._pick(var)
-        self.app._paths()                               # merkt sich die Ordner
-        self.go(0)
+    def _which(self, kind: str):
+        """Eine Antwort genügt für den Ordner, der im Launcher eingeschaltet ist, sonst für den neuesten."""
+        if self.unclear and self.app.set_mods({self.unclear[0]: kind}):
+            self.unclear = []
+        self.go(self.step)
 
     def _edition(self, ed: str):
         if self.app.set_edition(ed):
@@ -395,15 +410,19 @@ class BeginnerPage(ttk.Frame):
         missing = self.missing()
         ask = self.app.cfg.get("ask_edition")
         if (missing or ask) and self.step == 0:
-            for row in (self.row_edition, self.lbl_missing, self.lbl_anyway, *(row for _, row in self._setup_rows)):
+            for row in (self.row_edition, self.row_which, self.lbl_missing, self.lbl_anyway, *(row for _, row in self._setup_rows)):
                 row.pack_forget()
             if ask:
                 self.row_edition.pack(anchor="w", pady=2)
+            which = bool(self.unclear) and not self.has_mod
+            if which:                                        # sie ist ja da, es fehlt nur eine Antwort
+                self.row_which.pack(anchor="w", pady=2)
+                missing = [r for r in missing if r is not self._setup_rows[0][1]]
             if missing:
                 self.lbl_missing.pack(anchor="w")
             for row in missing:
                 row.pack(anchor="w", pady=2)
-            if not self.has_mod:
+            if not self.has_mod and not which:
                 self.lbl_anyway.pack(anchor="w", pady=(2, 0))
             self.box_setup.pack(fill="x", pady=(0, 14))
         self.pages[self.step].pack(fill="both", expand=True)

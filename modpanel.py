@@ -3,7 +3,8 @@
 
   Panel     die Tabelle mit ihren Knöpfen. Jede Änderung wirkt sofort
   Search    alle Kopien von STNH unter einem Ordner, mit Haken. Läuft neben dem Fenster und lässt sich abbrechen
-  at_start  nach dem ersten Start: Was feststeht, kommt von selbst in die Liste. Ist etwas offen, geht der Bereich auf
+  at_start  nach dem ersten Start: Was feststeht, kommt von selbst in die Liste. Ist etwas offen, geht der Bereich auf. Anfänger bekommen davon nichts zu sehen
+  settle    für Anfänger: die Fassung nehmen, die im Launcher eingeschaltet ist, sonst Beta, sonst Workshop
 """
 from __future__ import annotations
 
@@ -21,7 +22,12 @@ import refuse
 import tables
 import whichmod
 from lang import tr
-from tips import tip
+from tips import CellTip, tip
+
+
+def tail(path: str, most: int = 60) -> str:
+    """Das Ende eines langen Pfads, daran sind die Ordner zu unterscheiden."""
+    return path if len(path) <= most else "…" + path[-most:]
 
 
 def new_ones(cfg: dict, found: list[whichmod.Found]) -> dict[str, str]:
@@ -30,14 +36,32 @@ def new_ones(cfg: dict, found: list[whichmod.Found]) -> dict[str, str]:
     return {str(f.root): f.kind if f.sure else whichmod.UNKNOWN for f in found if not modlist.find(have, f.root) and locate.key(f.root) not in out}
 
 
+def settle(app, found: list[whichmod.Found], active: list[Path]) -> list[str]:
+    """Ergebnis: Ordner, zu denen es eine Frage braucht, weil sonst keine Fassung übrig ist. Was nach dem Entwicklungsstand aussieht, ist nie dabei."""
+    on = {locate.key(p) for p in active}
+    used = [x["path"] for x in modlist.rows(app.cfg) if x["kind"] in modlist.USED and locate.is_mod(Path(x["path"]))]
+    if used:
+        now = app.cfg.get("mod_root") or ""
+        if (want := next((p for p in used if locate.key(p) in on), "")) and locate.key(now or "?") not in on:
+            app.set_folder("mod_root", want)
+        return []
+    open_ = [f for f in found if not f.sure and f.kind != whichmod.DEV and not whichmod.set_apart(f.root) in (whichmod.DEV, whichmod.RELEASE)]
+    return [str(f.root) for f in sorted(open_, key=lambda f: (locate.key(f.root) not in on, -f.when))]
+
+
 def at_start(app, look=whichmod.look) -> None:
     def work():
-        found = look(locate.documents())
-        app.q.put(("callback", lambda: done(found)))
+        docs = locate.documents()
+        found, active = look(docs), locate.active(docs)
+        app.q.put(("callback", lambda: done(found, active)))
 
-    def done(found):
+    def done(found, active):
         if new := new_ones(app.cfg, found):
             app.set_mods(new)
+        if app.mode == "anfaenger":
+            app.beginner.unclear = settle(app, found, active)
+            app.beginner.go(app.beginner.step)
+            return
         if any(not x["kind"] for x in modlist.rows(app.cfg)):
             app.show_settings("folders")
     threading.Thread(target=work, daemon=True).start()
@@ -78,9 +102,14 @@ class Panel(ttk.Frame):
         flow.Wrap(low, s)
         self.lbl = app._wrapped(ttk.Label(self, style="Muted.TLabel"))
         self.lbl.pack(side="bottom", fill="x", pady=(4, 0))
-        self.tree = app._tree(self, self.COLUMNS, name="mods", picks=("kind",), wide=False)
+        self.tree = app._tree(self, self.COLUMNS, name="mods", picks=("kind",))
         self.tree.log_ids = True                             # Pfade und Namen gehören nicht ins Protokoll
         self.tree.configure(height=4)
+        CellTip(self.tree, "root", lambda k: next((x["path"] for x in self.rows if locate.key(x["path"]) == k), ""))
+        frame = self.tree.master                             # eine breite Tabelle soll nicht das ganze Fenster breit machen, sie hat ihren Rollbalken
+        frame.update_idletasks()
+        frame.configure(width=int(690 * s), height=frame.winfo_reqheight() + int(18 * s))
+        frame.pack_propagate(False)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.tree.bind("<ButtonRelease-1>", self._clicked, add="+")
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_column(e.x) == "#2" and self.tree.identify_row(e.y) and self.name_it(), add="+")
@@ -101,8 +130,8 @@ class Panel(ttk.Frame):
         t.delete(*t.get_children())
         for x in sorted(self.rows, key=lambda x: -self.fact(x).when):
             k, f = locate.key(x["path"]), self.fact(x)
-            cells = ("✓" if k == now else "", x["name"], self.kind_name(x["kind"]), f.version or "–", time.strftime("%d.%m.%Y", time.localtime(f.when)) if f.when else "–", x["path"])
-            if not want or want in " ".join(cells).lower():
+            cells = ("✓" if k == now else "", x["name"], self.kind_name(x["kind"]), f.version or "–", time.strftime("%d.%m.%Y", time.localtime(f.when)) if f.when else "–", tail(x["path"]))
+            if not want or want in " ".join((*cells, x["path"])).lower():
                 t.insert("", "end", iid=k, values=cells)
         t.selection_set([k for k in chosen if t.exists(k)])
         self.look()

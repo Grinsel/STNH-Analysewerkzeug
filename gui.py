@@ -136,7 +136,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.300.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.301.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -677,6 +677,8 @@ class App(tk.Tk):
         self.after(300, self._show_ai_line)
         self.after(2000, aftergame.Watch(self).run)
         self.after(1200, self.check_mod_version)
+        if self.mode == "anfaenger" and not self.cfg.get("choose_level") and not self.beginner.has_mod:      # vielleicht ist die Mod inzwischen da
+            self.after(900, lambda: modpanel.at_start(self))
         self.after(400, lambda: self.mode != "anfaenger" and logwin.reopen(self))
         self.show_note()
         self.show_offer()
@@ -1986,11 +1988,6 @@ class App(tk.Tk):
         self.tip_mod.text = path
         self.lbl_mod.configure(text=f"Mod: {Path(path).name}{me}" if ok else "⚠ Mod-Ordner nicht gefunden. Bitte unter ⚙ Einstellungen wählen.",
                                foreground=self.pal["muted" if ok else "warn"])
-
-    def _pick(self, var: tk.StringVar):
-        d = filedialog.askdirectory(initialdir=var.get() or None)
-        if d:
-            var.set(str(Path(d)))
 
     # ======================================================================
     # Hintergrundarbeit
