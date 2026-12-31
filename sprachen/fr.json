@@ -4484,5 +4484,10 @@
  "Mehr in „Experte“": "Plus en « Expert »",
  "In dieser Stufe fehlt hier:": "Il manque ici à ce niveau :",
  "Ein Klick wechselt zu „Experte“.": "Un clic passe à « Expert ».",
- "Stufe „Experte“. Zurück geht es oben rechts.": "Niveau « Expert ». Le retour se trouve en haut à droite."
+ "Stufe „Experte“. Zurück geht es oben rechts.": "Niveau « Expert ». Le retour se trouve en haut à droite.",
+ "Rolle und Stufe": "Rôle et niveau",
+ "Wer du bist und wie viel du siehst. Die Orte bleiben in jeder Stufe dieselben.": "Qui tu es et ce que tu vois. Les emplacements restent les mêmes à chaque niveau.",
+ "Nichts gefunden. Die Suche kennt Orte im Werkzeug und deine Fälle.": "Rien trouvé. La recherche connaît les emplacements de l’outil et tes cas.",
+ "„{}“ gibt es nur in „Experte“. Die Stufe stellst du oben rechts um.": "« {} » n’existe qu’en « Expert ». Le niveau se change en haut à droite.",
+ "nur in „Experte“": "seulement en « Expert »"
 }

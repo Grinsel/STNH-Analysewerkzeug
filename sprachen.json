@@ -17942,5 +17942,25 @@
  "Stufe „Experte“. Zurück geht es oben rechts.": {
   "en": "Level “Expert”. You can go back at the top right.",
   "fi": "Taso ”Asiantuntija”. Takaisin pääset oikealta ylhäältä."
+ },
+ "Rolle und Stufe": {
+  "en": "Role and level",
+  "fi": "Rooli ja taso"
+ },
+ "Wer du bist und wie viel du siehst. Die Orte bleiben in jeder Stufe dieselben.": {
+  "en": "Who you are and how much you see. The places stay the same at every level.",
+  "fi": "Kuka olet ja kuinka paljon näet. Paikat pysyvät samoina joka tasolla."
+ },
+ "Nichts gefunden. Die Suche kennt Orte im Werkzeug und deine Fälle.": {
+  "en": "Nothing found. The search knows places in the tool and your cases.",
+  "fi": "Mitään ei löytynyt. Haku tuntee työkalun paikat ja tapauksesi."
+ },
+ "„{}“ gibt es nur in „Experte“. Die Stufe stellst du oben rechts um.": {
+  "en": "“{}” is only available in “Expert”. You change the level at the top right.",
+  "fi": "”{}” on vain tasolla ”Asiantuntija”. Tason vaihdat oikealta ylhäältä."
+ },
+ "nur in „Experte“": {
+  "en": "only in “Expert”",
+  "fi": "vain tasolla ”Asiantuntija”"
  }
 }

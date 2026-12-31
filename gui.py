@@ -1182,7 +1182,7 @@ class App(tk.Tk):
         self.ent_find = ttk.Entry(top, textvariable=self.var_find, width=20)
         self.ent_find.log_name = "Suche oben"
         self.ent_find.pack(side="right", padx=near)
-        fieldgrid.hint(self.ent_find, self.var_find, "🔍 Suchen")
+        pages.ReportPage._placeholder(self.ent_find, self.var_find, "🔍 Suchen")
         self.find_box = suggestbox.Box(self, self.ent_find, lambda text: finder.find(self, text), lambda key: finder.go(self, key), least=2)
         self.lbl_mod = ttk.Label(top, cursor="hand2", style="Sky.TLabel")        # Ordner ändern: ⚙ Einstellungen, ein Klick öffnet gleich den Bereich
         self.lbl_mod.bind("<Button-1>", lambda e: self.show_settings("folders"))
