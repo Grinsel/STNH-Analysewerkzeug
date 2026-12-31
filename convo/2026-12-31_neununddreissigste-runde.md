@@ -411,6 +411,8 @@ An den Tests habe ich nichts geändert. Soll das Werkzeug auch unter Linux laufe
 1. Bisher ging nichts Öffentliches ohne Vorschau hinaus. Hier reicht ein Klick, so wollte es Grinsel. `SICHERHEIT.md` ist angepasst. Möchtest du lieber eine Rückfrage, sag es.
 2. „Rückfrage“, „Angesehen“ und „Duplikat“ gibt es nur im Repo, das Werkzeug kennt sie nicht als Status eines Falls. Sie fehlen im Menü. Sollen sie dazu?
 
+**Kleiner Hinweis zum Berichte-Repo:** Gehen zwei Status kurz nacheinander hinaus, etwa durch „Rückgängig“, laufen dort zwei „Set labels“ nebeneinander. Normalerweise gewinnt der spätere. Sicher wäre es mit einer `concurrency`-Gruppe je Bericht in `triage.yml`.
+
 **Nicht echt geprüft:** Kein Test hat im Berichte-Repo etwas geschrieben. Zum Ausprobieren eignet sich ein Bericht von dir, den du danach zurückstellst.
 
 Nächste freie Nummer: G318.

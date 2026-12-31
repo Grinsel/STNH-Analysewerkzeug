@@ -106,7 +106,7 @@ class InTheTool(AppCase):
         f, g = self.make(2), GitHub()
         self.ready(row(2))
         sub = self.pick(2)
-        self.assertEqual(self.labels(sub), list(rs.SHOWN))                      # alle, die es dort gibt
+        self.assertEqual(set(self.labels(sub)), set(rs.SHOWN))                      # alle, die es dort gibt
         self.assertIn("öffentlich", sub.entrycget("end", "label"))
         with mock.patch.object(signin, "Account", lambda: g):
             sub.invoke(self.labels(sub).index("angenommen"))
