@@ -4435,5 +4435,14 @@
  "Schreibe den Status in den Bericht Nr. {} …": "Escrevendo o status no relatório nº {} …",
  "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Coloca o relatório de novo em “{}” aqui e no repo de relatórios. Isso também aparece lá.",
  "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ “{}” vale só para você. Não está claro se chegou ao relatório nº {}, veja lá.",
- "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ “{}” vale só para você, nada mudou no relatório nº {}."
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ “{}” vale só para você, nada mudou no relatório nº {}.",
+ "Duplikat": "duplicado",
+ "Nummer des ersten Berichts": "Número do primeiro relatório",
+ "🌐 Öffentlich schreiben": "🌐 Publicar",
+ "⚠ Bitte die Nummer eines anderen Berichts eintragen, zum Beispiel 12.": "⚠ Digite o número de outro relatório, por exemplo 12.",
+ "⚠ Bitte die Frage eintragen.": "⚠ Escreva a pergunta.",
+ "Status ändern": "Mudar status",
+ "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Colocar o relatório nº {} em “{}”? Assim ele fica encerrado para todos no repo de relatórios.",
+ "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "O relatório nº {} é um duplicado. Qual é o número do primeiro relatório?",
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "O que você quer saber sobre o relatório nº {}? A pergunta aparece abaixo em público, de preferência em inglês."
 }

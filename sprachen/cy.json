@@ -4435,5 +4435,14 @@
  "Schreibe den Status in den Bericht Nr. {} …": "Yn ysgrifennu’r statws yn adroddiad rhif {} …",
  "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Yn gosod yr adroddiad yn ôl i “{}” yma ac yn y repo adroddiadau. Mae hynny i’w weld yno hefyd.",
  "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ Dim ond i ti mae “{}” yn cyfrif. Nid yw’n glir a gyrhaeddodd adroddiad rhif {}, edrycha yno.",
- "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ Dim ond i ti mae “{}” yn cyfrif, newidiodd dim yn adroddiad rhif {}."
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ Dim ond i ti mae “{}” yn cyfrif, newidiodd dim yn adroddiad rhif {}.",
+ "Duplikat": "dyblygiad",
+ "Nummer des ersten Berichts": "Rhif yr adroddiad cyntaf",
+ "🌐 Öffentlich schreiben": "🌐 Ysgrifennu’n gyhoeddus",
+ "⚠ Bitte die Nummer eines anderen Berichts eintragen, zum Beispiel 12.": "⚠ Rho rif adroddiad arall, er enghraifft 12.",
+ "⚠ Bitte die Frage eintragen.": "⚠ Ysgrifenna’r cwestiwn.",
+ "Status ändern": "Newid statws",
+ "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Gosod adroddiad rhif {} i “{}”? Mae hynny’n ei gau i bawb yn y repo adroddiadau.",
+ "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Mae adroddiad rhif {} yn ddyblygiad. Beth yw rhif yr adroddiad cyntaf?",
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Beth hoffet ti ei wybod am adroddiad rhif {}? Bydd y cwestiwn yn gyhoeddus oddi tano, yn Saesneg os oes modd."
 }

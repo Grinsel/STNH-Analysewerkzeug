@@ -17746,5 +17746,41 @@
  "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": {
   "en": "⚠ “{}” counts only on your side, nothing changed in report no. {}.",
   "fi": "⚠ ”{}” koskee vain sinua, raportissa nro {} ei muuttunut mitään."
+ },
+ "Duplikat": {
+  "en": "duplicate",
+  "fi": "kaksoiskappale"
+ },
+ "Nummer des ersten Berichts": {
+  "en": "Number of the first report",
+  "fi": "Ensimmäisen raportin numero"
+ },
+ "🌐 Öffentlich schreiben": {
+  "en": "🌐 Write publicly",
+  "fi": "🌐 Kirjoita julkisesti"
+ },
+ "⚠ Bitte die Nummer eines anderen Berichts eintragen, zum Beispiel 12.": {
+  "en": "⚠ Please enter the number of another report, for example 12.",
+  "fi": "⚠ Anna toisen raportin numero, esimerkiksi 12."
+ },
+ "⚠ Bitte die Frage eintragen.": {
+  "en": "⚠ Please enter the question.",
+  "fi": "⚠ Kirjoita kysymys."
+ },
+ "Status ändern": {
+  "en": "Change status",
+  "fi": "Muuta tila"
+ },
+ "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": {
+  "en": "Set report no. {} to “{}”? That closes it in the report repo for everybody.",
+  "fi": "Asetetaanko raportin nro {} tilaksi ”{}”? Se sulkee raportin raporttirepossa kaikilta."
+ },
+ "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": {
+  "en": "Report no. {} is a duplicate. What is the number of the first report about it?",
+  "fi": "Raportti nro {} on kaksoiskappale. Mikä on ensimmäisen raportin numero?"
+ },
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": {
+  "en": "What would you like to know about report no. {}? The question will be public below it, ideally in English.",
+  "fi": "Mitä haluat tietää raportista nro {}? Kysymys näkyy sen alla julkisesti, mieluiten englanniksi."
  }
 }

@@ -1,5 +1,24 @@
 [
  {
+  "version": "1.311.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Neue Status wie im Berichte-Repo: „angesehen“, „Rückfrage“ und „Duplikat“. „Rückfrage“ fragt nach dem Text, „Duplikat“ nach der Nummer des ersten Berichts.",
+   "Jede Auswahl zeigt dieselben Status, auf Deutsch und mit dem Namen im Berichte-Repo. „Status ändern“ gibt es auch beim Vergleichen eines Berichts.",
+   "„Status ändern“ fragt nur noch nach, wenn der Status den Bericht abschließt: behoben, so gewollt, Bedienfehler, abgelehnt."
+  ],
+  "en": [
+   "New statuses as in the report repo: “seen”, “Follow-up question” and “duplicate”. The question asks for its text, the duplicate for the number of the first report.",
+   "Every list shows the same statuses, in your language and with the name in the report repo. “Change status” is also there when comparing a report.",
+   "“Change status” only asks when the status closes the report: fixed, works as intended, user error, rejected."
+  ],
+  "fi": [
+   "Uudet tilat kuten raporttirepossa: ”nähty”, ”Jatkokysymys” ja ”kaksoiskappale”. Kysymys pyytää tekstin, kaksoiskappale ensimmäisen raportin numeron.",
+   "Jokainen luettelo näyttää samat tilat omalla kielelläsi ja raporttirepon nimellä. ”Muuta tila” löytyy myös raporttia verrattaessa.",
+   "”Muuta tila” kysyy vain, kun tila sulkee raportin: korjattu, toimii tarkoitetusti, käyttäjän virhe, hylätty."
+  ]
+ },
+ {
   "version": "1.310.1",
   "datum": "31.12.2026",
   "de": [

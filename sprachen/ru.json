@@ -4435,5 +4435,14 @@
  "Schreibe den Status in den Bericht Nr. {} …": "Записываю статус в отчёт № {} …",
  "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Возвращает отчёту статус «{}» здесь и в репозитории отчётов. Это там тоже видно.",
  "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ «{}» действует только у тебя. Неясно, дошло ли это до отчёта № {}, посмотри там.",
- "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ «{}» действует только у тебя, в отчёте № {} ничего не изменилось."
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ «{}» действует только у тебя, в отчёте № {} ничего не изменилось.",
+ "Duplikat": "дубликат",
+ "Nummer des ersten Berichts": "Номер первого отчёта",
+ "🌐 Öffentlich schreiben": "🌐 Написать публично",
+ "⚠ Bitte die Nummer eines anderen Berichts eintragen, zum Beispiel 12.": "⚠ Укажи номер другого отчёта, например 12.",
+ "⚠ Bitte die Frage eintragen.": "⚠ Напиши вопрос.",
+ "Status ändern": "Изменить статус",
+ "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Поставить отчёту № {} статус «{}»? Тогда он будет закрыт для всех в репозитории отчётов.",
+ "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Отчёт № {} — дубликат. Какой номер у первого отчёта?",
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Что ты хочешь узнать об отчёте № {}? Вопрос появится под ним публично, лучше на английском."
 }

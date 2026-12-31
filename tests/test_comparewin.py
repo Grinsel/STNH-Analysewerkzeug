@@ -163,7 +163,8 @@ class InTheTool(Temp, AppCase):
             self.until(lambda: w._placed and not w.busy)
         self.assertEqual(w.lbl_result.cget("text"), "1 Stelle geändert")
         w.fill_states()
-        w.set_state("bitte nachtesten")
+        m = w.btn_state.menu
+        m.invoke(next(i for i in range(m.index("end") + 1) if m.type(i) == "radiobutton" and m.entrycget(i, "label") == cs.with_forum("bitte nachtesten")))
         self.assertIn('"bitte nachtesten"', f.read_text(encoding="utf-8"))
         w.destroy()
 

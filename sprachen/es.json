@@ -4435,5 +4435,14 @@
  "Schreibe den Status in den Bericht Nr. {} …": "Escribiendo el estado en el informe n.º {} …",
  "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Vuelve a poner el informe en «{}» aquí y en el repo de informes. Eso también se ve allí.",
  "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ «{}» solo vale para ti. No está claro si llegó al informe n.º {}, míralo allí.",
- "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ «{}» solo vale para ti, en el informe n.º {} no ha cambiado nada."
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ «{}» solo vale para ti, en el informe n.º {} no ha cambiado nada.",
+ "Duplikat": "duplicado",
+ "Nummer des ersten Berichts": "Número del primer informe",
+ "🌐 Öffentlich schreiben": "🌐 Publicar",
+ "⚠ Bitte die Nummer eines anderen Berichts eintragen, zum Beispiel 12.": "⚠ Escribe el número de otro informe, por ejemplo 12.",
+ "⚠ Bitte die Frage eintragen.": "⚠ Escribe la pregunta.",
+ "Status ändern": "Cambiar estado",
+ "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "¿Poner el informe n.º {} en «{}»? Así queda cerrado para todos en el repo de informes.",
+ "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "El informe n.º {} es un duplicado. ¿Qué número tiene el primer informe?",
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "¿Qué quieres saber sobre el informe n.º {}? La pregunta aparecerá debajo en público, mejor en inglés."
 }

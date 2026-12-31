@@ -29,6 +29,7 @@ import reposync
 import seenmark
 import sides
 import standpick
+import statusnow
 import tables
 import uptodate
 from lang import tr
@@ -383,15 +384,11 @@ class Window(tk.Toplevel):
         return next((c for c in self.app.known_cases if not c.kind and followup.issue(self.app, c.link, c.report) == self.no), None) if self.no else None
 
     def fill_states(self):
+        """Dieselbe Auswahl wie in „Meldungen“."""
         m, c = self.btn_state.menu, self.own_case()
         m.delete(0, "end")
-        for st in cs.STATUS if c else ():
-            m.add_command(label=("✓ " if st == c.status else "") + tr(st), command=lambda st=st: self.set_state(st))
-
-    def set_state(self, status: str):
-        if c := self.own_case():
-            self.app.cases_page.apply_status(status, [c])
-            self.lbl_more.configure(text=self.app.var_info.get())
+        if c:
+            statusnow.fill(self.app, m, [c], after=lambda: self.winfo_exists() and self.lbl_more.configure(text=self.app.var_info.get()))
 
     def to_plan(self):
         """Nur Nummer und Titel. Welche Stellen sich geändert haben, kommt nicht hinein, sie könnten aus dem Entwicklungsstand sein."""

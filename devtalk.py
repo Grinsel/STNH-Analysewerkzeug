@@ -59,7 +59,7 @@ Nur wenn sich durch deine Antwort die Ursache oder die Lösung ändert, gib dana
 QUESTION, IDEA = "question", "idea"
 ARTS = {QUESTION: ("Frage", ""), "bug": ("Fehler bestätigt", "bestätigt"), "fix": ("Lösung bestätigt", "angenommen"), "built": ("Ist eingebaut", "in Entwicklung behoben"), "gone": ("Entfernt", "in Entwicklung behoben"),
         "test": ("Bitte testen", cs.RETEST), "intended": ("So gewollt", "so gewollt"), IDEA: ("Kein Fehler, ein Vorschlag", "so gewollt"), "info": ("Nur zur Kenntnis", "")}
-WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", cs.PARTLY, "in Entwicklung behoben", cs.RETEST, cs.TESTED)      # was hier fehlt, ist abgeschlossen. „teilweise“ steht vor „in Entwicklung behoben“: Baut das Team den Rest ein, geht es dort weiter
+WAY = ("", "Entwurf", "bereit", "gemeldet", cs.SEEN, "bestätigt", cs.ASKS, "angenommen", cs.PARTLY, "in Entwicklung behoben", cs.RETEST, cs.TESTED)      # was hier fehlt, ist abgeschlossen. „teilweise“ steht vor „in Entwicklung behoben“: Baut das Team den Rest ein, geht es dort weiter
 
 
 # Wie geht es nach dieser Nachricht weiter?
@@ -111,7 +111,7 @@ def standing(v, status: str, reported: bool) -> str:
         return "Du hast es nachgetestet, jetzt ist das Team dran."
     if status == cs.PARTLY and not waiting(items):
         return "Ein Teil ist behoben, der Rest wartet auf das Team."
-    if status in (cs.RETEST, "in Entwicklung behoben") or items and items[-1]["art"] in ("test", "built", "gone") and status not in (cs.TESTED, "behoben", "abgelehnt", "so gewollt", "Bedienfehler"):
+    if status in (cs.RETEST, "in Entwicklung behoben") or items and items[-1]["art"] in ("test", "built", "gone") and status not in (cs.TESTED, *cs.CLOSED):
         return "Bitte nachtesten: Eine Lösung ist da." if status == cs.RETEST or items and items[-1]["art"] == "test" else "Nach dem nächsten Update nachtesten."
     if n := waiting(items):
         return "1 Nachricht wartet auf Antwort." if n == 1 else f"{n} Nachrichten warten auf Antwort."

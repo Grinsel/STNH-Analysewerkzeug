@@ -39,14 +39,12 @@ from lang import num, tr
 from tips import tip
 
 # Weiter ist, was später kommt. Was hier fehlt (so gewollt, Bedienfehler, abgelehnt), schließt sich mit den anderen aus: Dann schlägt das Werkzeug nichts vor
-WAY = ("", "Entwurf", "bereit", "gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", cs.RETEST, cs.PARTLY, cs.TESTED, "behoben")
+WAY = ("", "Entwurf", "bereit", "gemeldet", cs.SEEN, "bestätigt", cs.ASKS, "angenommen", "in Entwicklung behoben", cs.RETEST, cs.PARTLY, cs.TESTED, "behoben")
 MINE, THEIRS = "meiner", "der vom Repo"
 KIND, BUG, SUGGESTION = "Kind: Suggestion", "Fehler", "Vorschlag"      # so schreibt es tools/triage.py im Berichte-Repo
 SENT, UNSURE = "yes", "?"                         # steht bei einer Entscheidung, wenn der eigene Status als Kommentar hinausging, oder wenn das unklar ist
 BOTH = "beide geändert"
-# Status hier -> Name, auf den das Repo in einem Kommentar „Status: …“ hört (labels.json dort). Was fehlt, lässt sich dort nicht setzen
-SHOWN = {"gemeldet": "Open", "bestätigt": "Confirmed", "angenommen": "To be Fixed", "in Entwicklung behoben": "Fixed in Dev", cs.RETEST: "Pending Beta Testing", cs.PARTLY: "Partly Fixed", cs.TESTED: "Tester Says Fixed", "behoben": "Fixed", "so gewollt": "Working as Intended",
-         "Bedienfehler": "User Error", "abgelehnt": "Rejected"}
+SHOWN = cs.REPO                                  # Status hier -> Name dort. Was fehlt, lässt sich dort nicht setzen
 EDITIONS = {"beta": "Beta", "release": "Öffentliche Fassung"}
 
 
@@ -59,7 +57,6 @@ def status(r: dict) -> str:
 
 
 def shown_status(r: dict) -> str:
-    """Zum Anzeigen: „Angesehen“ gibt es nur im Repo. Beim Vergleichen zählt es wie „gemeldet“ und ist nie ein Konflikt."""
     return f"👀 {tr('angesehen')}" if r.get("status") == "seen" else tr(status(r))
 
 
@@ -212,7 +209,7 @@ def compare(rows: list[dict], known: list[cs.Case], decided: dict[str, dict] | N
         mine, theirs = c.status, status(r)
         if mine != theirs and _told(decided, f"{c.id} {KIND}", SUGGESTION, BUG) != SENT:      # eben erst dort als Vorschlag gekennzeichnet, die Seite zeigt es noch nicht
             was, how = (before or {}).get(c.id) or {}, _told(decided, c.id, mine, theirs)
-            here, there = bool(was) and was.get("mine") != mine, bool(was) and was.get("theirs") != theirs
+            here, there = bool(was) and was.get("mine") != mine, was.get("theirs") != theirs if was else (mine, theirs) == ("gemeldet", cs.SEEN)      # „angesehen“ ist nie ein Konflikt
             x = Differs(r, c, mine, theirs, here and there, how or "", how is not None and how != UNSURE, REPO if there and not here else HERE if here and not there else "")
             (out.settled if x.settled else out.differs if x.how == UNSURE else {REPO: out.newer, HERE: out.ahead}.get(x.side, out.differs)).append(x)
     for c in known:

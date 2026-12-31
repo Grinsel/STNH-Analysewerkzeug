@@ -4435,5 +4435,14 @@
  "Schreibe den Status in den Bericht Nr. {} …": "Écriture du statut dans le rapport n° {} …",
  "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Remet le rapport sur « {} » ici et dans le dépôt des rapports. Cela aussi y est visible.",
  "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ « {} » ne vaut que chez toi. On ne sait pas si c’est arrivé dans le rapport n° {}, regarde là-bas.",
- "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ « {} » ne vaut que chez toi, rien n’a changé dans le rapport n° {}."
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ « {} » ne vaut que chez toi, rien n’a changé dans le rapport n° {}.",
+ "Duplikat": "doublon",
+ "Nummer des ersten Berichts": "Numéro du premier rapport",
+ "🌐 Öffentlich schreiben": "🌐 Publier",
+ "⚠ Bitte die Nummer eines anderen Berichts eintragen, zum Beispiel 12.": "⚠ Indique le numéro d’un autre rapport, par exemple 12.",
+ "⚠ Bitte die Frage eintragen.": "⚠ Écris la question.",
+ "Status ändern": "Changer le statut",
+ "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Passer le rapport n° {} à « {} » ? Il sera alors clos pour tous dans le dépôt des rapports.",
+ "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Le rapport n° {} est un doublon. Quel est le numéro du premier rapport ?",
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Que veux-tu savoir sur le rapport n° {} ? La question apparaîtra publiquement en dessous, de préférence en anglais."
 }

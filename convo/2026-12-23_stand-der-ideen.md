@@ -405,6 +405,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G316 | Fehlender Mod- oder Spielordner wird nicht mehr zu einem Punkt | 1.309.2 |
 | G317 | „Status ändern“ im Rechtsklick-Menü von „Meldungen“: ein Klick, gleich ins Berichte-Repo, bei allen anderen mit 🌐 zu sehen (Wunsch von Grinsel) | 1.310.0 |
 | G318 | „Mod: …“ nur noch auf dem Text anklickbar | 1.310.1 |
+| G319 | „angesehen“, „Rückfrage“ und „Duplikat“ als Status, überall dieselbe Auswahl, Nachfrage nur beim Abschließen | 1.311.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

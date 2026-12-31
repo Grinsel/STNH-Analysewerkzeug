@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 import modnews
 
-OPEN = ("gemeldet", "bestätigt", "angenommen", "in Entwicklung behoben", "bitte nachtesten", "teilweise behoben", "Tester sagt: behoben")      # auch das letzte: Ändert sich die Datei wieder, soll der Fall noch einmal auftauchen
+OPEN = ("gemeldet", "angesehen", "bestätigt", "Rückfrage", "angenommen", "in Entwicklung behoben", "bitte nachtesten", "teilweise behoben", "Tester sagt: behoben")      # auch das letzte: Ändert sich die Datei wieder, soll der Fall noch einmal auftauchen
 
 
 @dataclass

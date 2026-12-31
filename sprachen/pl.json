@@ -4435,5 +4435,14 @@
  "Schreibe den Status in den Bericht Nr. {} …": "Zapisuję status w zgłoszeniu nr {} …",
  "Stellt den Bericht hier und im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": "Przywraca zgłoszeniu status „{}” tutaj i w repo zgłoszeń. To też będzie tam widać.",
  "⚠ „{}“ gilt nur bei dir. Ob es im Bericht Nr. {} ankam, ist unklar, bitte dort nachsehen.": "⚠ „{}” dotyczy tylko ciebie. Nie wiadomo, czy dotarło do zgłoszenia nr {}, sprawdź tam.",
- "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ „{}” dotyczy tylko ciebie, w zgłoszeniu nr {} nic się nie zmieniło."
+ "⚠ „{}“ gilt nur bei dir, im Bericht Nr. {} hat sich nichts geändert.": "⚠ „{}” dotyczy tylko ciebie, w zgłoszeniu nr {} nic się nie zmieniło.",
+ "Duplikat": "duplikat",
+ "Nummer des ersten Berichts": "Numer pierwszego zgłoszenia",
+ "🌐 Öffentlich schreiben": "🌐 Napisz publicznie",
+ "⚠ Bitte die Nummer eines anderen Berichts eintragen, zum Beispiel 12.": "⚠ Wpisz numer innego zgłoszenia, na przykład 12.",
+ "⚠ Bitte die Frage eintragen.": "⚠ Wpisz pytanie.",
+ "Status ändern": "Zmień status",
+ "Bericht Nr. {} auf „{}“ stellen? Damit ist er im Berichte-Repo für alle abgeschlossen.": "Ustawić zgłoszenie nr {} na „{}”? Zamknie je to dla wszystkich w repo zgłoszeń.",
+ "Bericht Nr. {} ist ein Duplikat. Welche Nummer hat der erste Bericht dazu?": "Zgłoszenie nr {} to duplikat. Jaki numer ma pierwsze zgłoszenie?",
+ "Was möchtest du zum Bericht Nr. {} wissen? Die Frage steht danach öffentlich darunter, am besten auf Englisch.": "Co chcesz wiedzieć o zgłoszeniu nr {}? Pytanie pojawi się pod nim publicznie, najlepiej po angielsku."
 }
