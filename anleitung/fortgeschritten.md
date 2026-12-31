@@ -306,7 +306,7 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 
 ### Ist ein Bericht noch aktuell?
 
-**Noch aktuell? …** vergleicht die Fassung, zu der gemeldet wurde, mit deiner. Haben sich die Stellen geändert, die der Bericht nennt? Den Knopf gibt es beim Abgleichen, im Testpool und mit einem Rechtsklick auf Fälle mit Bericht. Es ist nur ein Vergleich, ohne KI, und das Ergebnis bleibt auf deinem PC. Geändert heißt nicht behoben: Ob ein Fehler wirklich weg ist, zeigt nur das Spiel, dafür gibt es **✅ In den Testplan**. Für Entwickler: **Alle offenen gegen meine Fassung prüfen …** im Fenster zum Abgleichen macht das für alle offenen Berichte auf einmal, auch für nicht geholte und ganz ohne Beta. Liegt die gemeldete Fassung nicht auf deinem PC, nimmt das Werkzeug eine andere und schreibt es dazu.
+**Noch aktuell? …** vergleicht die Fassung, zu der gemeldet wurde, mit deiner. Haben sich die Stellen geändert, die der Bericht nennt? Den Knopf gibt es beim Abgleichen, im Testpool und mit einem Rechtsklick auf Fälle mit Bericht. Es ist nur ein Vergleich, ohne KI, und das Ergebnis bleibt auf deinem PC. Geändert heißt nicht behoben: Ob ein Fehler wirklich weg ist, zeigt nur das Spiel, dafür gibt es **✅ In den Testplan**. Für Entwickler: **Welche Berichte betrifft die neue Beta? …** im Fenster zum Abgleichen macht das für alle offenen Berichte auf einmal, auch für nicht geholte und ganz ohne Beta. Liegt die gemeldete Fassung nicht auf deinem PC, nimmt das Werkzeug eine andere und schreibt es dazu.
 
 ### Einen Fall holen
 

@@ -306,7 +306,7 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 
 ### ¿Sigue vigente un informe?
 
-**¿Sigue vigente? …** compara la edición para la que se hizo el informe con la tuya. ¿Han cambiado los puntos que menciona el informe? El botón está al comparar, en el grupo de pruebas y, con clic derecho, en los casos con informe. Es solo una comparación, sin IA, y el resultado se queda en tu PC. Cambiado no significa corregido: solo el juego muestra si un error ha desaparecido de verdad, para eso está **✅ Al plan de pruebas**. Para desarrolladores: **Comprobar todos los abiertos con mi edición …** en la ventana de comparación lo hace para todos los informes abiertos de una vez, también para los que no has traído y sin ninguna beta. Si la edición informada no está en tu PC, la herramienta usa otra y lo indica.
+**¿Sigue vigente? …** compara la edición para la que se hizo el informe con la tuya. ¿Han cambiado los puntos que menciona el informe? El botón está al comparar, en el grupo de pruebas y, con clic derecho, en los casos con informe. Es solo una comparación, sin IA, y el resultado se queda en tu PC. Cambiado no significa corregido: solo el juego muestra si un error ha desaparecido de verdad, para eso está **✅ Al plan de pruebas**. Para desarrolladores: **¿A qué informes afecta la nueva beta? …** en la ventana de comparación lo hace para todos los informes abiertos de una vez, también para los que no has traído y sin ninguna beta. Si la edición informada no está en tu PC, la herramienta usa otra y lo indica.
 
 ### Traer un caso
 

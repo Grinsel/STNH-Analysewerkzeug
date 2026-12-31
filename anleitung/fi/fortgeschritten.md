@@ -306,7 +306,7 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
 
 ### Onko raportti vielä ajan tasalla?
 
-**Vieläkö ajankohtainen? …** vertaa versiota, josta ilmoitettiin, omaasi. Ovatko raportissa mainitut kohdat muuttuneet? Painike löytyy vertailun yhteydestä, testipoolista ja napsauttamalla hiiren oikealla tapauksia, joilla on raportti. Se on pelkkä vertailu ilman tekoälyä, ja tulos jää tietokoneellesi. Muuttunut ei tarkoita korjattua: vain peli näyttää, onko vika todella poissa, ja sitä varten on **✅ Testisuunnitelmaan**. Kehittäjille: **Tarkista kaikki avoimet omaa versiotani vasten …** vertailuikkunassa tekee tämän kaikille avoimille raporteille kerralla, myös noutamattomille ja kokonaan ilman betaa. Jos ilmoitettu versio ei ole tietokoneellasi, työkalu käyttää toista ja mainitsee sen.
+**Vieläkö ajankohtainen? …** vertaa versiota, josta ilmoitettiin, omaasi. Ovatko raportissa mainitut kohdat muuttuneet? Painike löytyy vertailun yhteydestä, testipoolista ja napsauttamalla hiiren oikealla tapauksia, joilla on raportti. Se on pelkkä vertailu ilman tekoälyä, ja tulos jää tietokoneellesi. Muuttunut ei tarkoita korjattua: vain peli näyttää, onko vika todella poissa, ja sitä varten on **✅ Testisuunnitelmaan**. Kehittäjille: **Mitä raportteja uusi beta koskee? …** vertailuikkunassa tekee tämän kaikille avoimille raporteille kerralla, myös noutamattomille ja kokonaan ilman betaa. Jos ilmoitettu versio ei ole tietokoneellasi, työkalu käyttää toista ja mainitsee sen.
 
 ### Tapauksen hakeminen
 
