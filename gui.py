@@ -820,7 +820,7 @@ class App(tk.Tk):
         first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.log_row, self.area_bar, self.strip, self.case_bar, self.hold)
+        full = (self.top_row, self.log_row, self.area_bar, self.second, self.strip, self.case_bar, self.hold)
         for w in (*full, self.beginner):
             w.pack_forget()
         if self.cfg.get("choose_level"):
@@ -1302,6 +1302,9 @@ class App(tk.Tk):
                                                                "news": self.page_news}.items()})
         self.area_bar = tabstrip.Strip(self, self.areas, style="Area.TLabel")
         self.strip = tabstrip.Strip(self, areas.Inside(self.areas))      # was im offenen Bereich liegt
+        self.second = ttk.Frame(self)                        # feste Höhe, siehe _second_high
+        self.second.pack_propagate(False)
+        self.case_bar.bind("<Configure>", lambda e: e.widget is self.case_bar and self._second_high(), add="+")      # im schmalen Fenster bricht sie um
         self.main.bind("<<NotebookTabChanged>>", lambda e: self.show_inside(), add="+")
         self.show_inside()
 
@@ -1428,20 +1431,28 @@ class App(tk.Tk):
         self.role_changed()
 
     def show_inside(self):
-        """Die zweite Zeile steht nur da, wenn es im Bereich mehr als eines gibt."""
-        near = (int(4 * self.scale) if self.look.modern else 0, 0)
-        case = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.areas.now().key == "case"
-        if case and not self.case_bar.winfo_manager():       # im Fall steht hier der nächste Schritt
-            self.case_bar.pack(fill="x", padx=10, pady=near, after=self.area_bar)
-        elif not case:
-            self.case_bar.pack_forget()
-        on = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.strip.book.needed()
-        if on and not self.strip.winfo_manager():
-            self.strip.pack(fill="x", padx=10, pady=near, after=self.area_bar)
-        elif not on:
-            self.strip.pack_forget()
+        """Was in der zweiten Zeile steht: die Einträge des Bereichs, oder im Fall der nächste Schritt."""
+        there = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager())
+        if there and not self.second.winfo_manager():
+            self.second.pack(fill="x", padx=10, pady=(int(4 * self.scale) if self.look.modern else 0, 0), after=self.area_bar)
+        elif not there:
+            self.second.pack_forget()
+        case = there and self.areas.now().key == "case"      # im Fall steht hier der nächste Schritt
+        for w, on in ((self.case_bar, case), (self.strip, there and self.strip.book.needed())):
+            if on and not w.winfo_manager():
+                w.pack(in_=self.second, fill="x")
+                w.lift(self.second)
+            elif not on:
+                w.pack_forget()
+        self._second_high()
         self.area_bar.later()
         self.strip.later()
+
+    def _second_high(self):
+        """Die Zeile ist überall gleich hoch, auch wo nichts darin steht. Sonst bekäme jede Seite beim Wechsel zweimal eine neue Größe, und auf einem großen Bildschirm kostet das jedes Mal fast eine Sekunde."""
+        high = max(*(x.winfo_reqheight() for x in self.strip.labels.values()), self.case_bar.winfo_reqheight() if self.case_bar.winfo_manager() else 0, *(x.winfo_reqheight() for x in self.case_bar.winfo_children()))
+        if self.winfo_pixels(self.second.cget("height")) != high:
+            self.second.configure(height=high)
 
     def strip_german(self, page: str) -> str:
         return next((t for nb, child, t in reversed(lang._tabs) if nb is self.main and str(child) == page), "")
@@ -4766,6 +4777,7 @@ class App(tk.Tk):
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
         self._cases_stamp = self.known.stamp()               # vor dem Lesen: Was danach noch kommt, fällt beim nächsten Mal auf
+        self._cases_lang = lang.current
         self.known_cases = self.known.all()
         self.same_title = cases.suffixes(self.known_cases)
         # zuletzt bearbeitete Fälle oben; angezeigt werden Anlage- und Änderungszeit
@@ -5857,12 +5869,12 @@ class App(tk.Tk):
         if hasattr(self, "news_page") and sel == str(self.page_news):
             self.news_page.refresh()
         if hasattr(self, "start_page") and sel == str(self.page_start):
-            self.refresh_cases()
+            self.look_again()
             self.start_page.fill()
             if getattr(self, "clock", None):
                 self.clock.visit()
         if hasattr(self, "cases_page") and sel == str(self.page_cases):
-            self.refresh_cases()
+            self.look_again()
             self.cases_page.fill()
             if getattr(self, "clock", None):
                 self.clock.visit()
@@ -5876,10 +5888,15 @@ class App(tk.Tk):
             self.report_page.refresh_logs()
             self.report_page.bring_shots()
             self.report_page.preview()
-        if hasattr(self, "testmod_page"):
+        if hasattr(self, "testmod_page") and sel == str(self.page_test):      # nur die Seite, die aufgeht
             self.testmod_page.refresh()
-        if hasattr(self, "text_page"):
+        if hasattr(self, "text_page") and sel == str(self.page_text):
             self.text_page.refresh()
+
+    def look_again(self):
+        """Die Fälle neu lesen, wenn sich im Ordner oder am offenen Fall etwas geändert hat."""
+        if (self.known.stamp(), getattr(self, "_case_id", ""), lang.current) != (self._cases_stamp, getattr(self, "_case_shown", ""), self._cases_lang):
+            self.refresh_cases()
 
     def copy_text(self, t: tk.Text):
         self.clipboard_clear()

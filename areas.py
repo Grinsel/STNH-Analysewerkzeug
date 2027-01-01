@@ -132,7 +132,7 @@ class Areas:
 
 
 class Inside:
-    """Die Einträge des offenen Bereichs. Nur einer: Dann braucht es die Zeile nicht."""
+    """Die Einträge des offenen Bereichs."""
 
     def __init__(self, areas: Areas):
         self.areas, self.app = areas, areas.app
@@ -140,7 +140,7 @@ class Inside:
 
     def needed(self) -> bool:
         a = self.areas.now()
-        return len(self.areas.inside(a)) + len(self.areas.lacks(a)) > 1 and a.key != "case"           # im Fall führt die Leiste links, siehe caseview.py
+        return a.key not in ("start", "case")                # im Fall führt die Leiste links, siehe caseview.py
 
     def tabs(self) -> list[str]:
         return [*self.items, MORE]
