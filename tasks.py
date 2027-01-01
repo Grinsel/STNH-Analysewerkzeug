@@ -336,10 +336,10 @@ class Page(signwin.Signing, flow.Back):
         if not me:
             self.lbl_me.configure(text="Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.")
         self.line.pack_forget() if me else self.line.pack(fill="x", pady=(0, 6), before=self.pan)
-        mine = bool(by) and by.lower() == self.me.lower()
+        mine = bool(by) and by.lower() == self.me.lower() and r.get("status") == "to be fixed"      # was behoben ist, gibt niemand mehr frei
         self.btn_take.configure(text="↩ Wieder freigeben" if mine else "🙋 Übernehme ich", style="TButton" if by else "Accent.TButton")
         self.btn_take._tip.text = "Schreibt öffentlich, dass du nicht mehr daran arbeitest, und stellt den Bericht auf „Confirmed“." if mine else "Schreibt öffentlich, dass du daran arbeitest, und stellt den Bericht auf „To be Fixed“."
-        self.btn_done.configure(style="Accent.TButton" if mine and r.get("status") == "to be fixed" else "TButton")      # je Bericht ein Hauptknopf
+        self.btn_done.configure(style="Accent.TButton" if mine else "TButton")      # je Bericht ein Hauptknopf
         for b in self.btns:
             b.configure(state="normal" if r and me and not self.busy else "disabled")
         self.btn_next.configure(state="normal" if len(self.tree.get_children()) > 1 else "disabled")
@@ -397,7 +397,7 @@ class Page(signwin.Signing, flow.Back):
     # ---------- Schreiben ----------
     def take(self):
         by, mine = taker(self.row), self.btn_take.cget("text").startswith("↩")
-        if by and not mine and not messagebox.askyesno("Übernehmen", f"{by} arbeitet schon daran.\n\nTrotzdem übernehmen?", parent=self, default="no"):
+        if by and not mine and by.lower() != self.me.lower() and not messagebox.askyesno("Übernehmen", f"{by} arbeitet schon daran.\n\nTrotzdem übernehmen?", parent=self, default="no"):
             return
         self.put("bestätigt" if mine else "angenommen", "I am not working on this any more." if mine else WORKING)
 

@@ -758,7 +758,6 @@
  "{} Fälle bitte mit Version {} nachtesten. {} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf.": "{} cas : à retester avec la version {}. {} ignorés : version du mod du rapport absente de l’historique Git.",
  "Nachtesten: {} Fälle betroffen.": "À retester : {} cas concernés.",
  "Geändert seit {}: {}": "Modifié depuis {} : {}",
- "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": "Nouvelle version bêta {} (auparavant {}) – l’onglet « Versions du mod » montre les nouveautés, l’onglet « Rapports » ce qu’il faut retester.",
  "🧩 Events & Flags": "🧩 Événements et flags",
  "▶  Prüfen": "▶  Vérifier",
  "auch Reste aus Vanilla": "inclure les restes de vanilla",
@@ -4640,5 +4639,6 @@
  "„Meine Meldungen“ zeigt den Stand": "« Mes rapports » montre l’état",
  "Alle offenen Berichte sind übernommen.": "Tous les rapports ouverts sont pris en charge.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Quelqu’un a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé.",
- "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé."
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé.",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nouvelle version bêta {} (auparavant {}). Ce qui t’attend se trouve sur « Début »."
 }

@@ -758,7 +758,6 @@
  "{} Fälle bitte mit Version {} nachtesten. {} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf.": "{} achos: ailbrofa gyda fersiwn {}. Hepgorwyd {}: dydy fersiwn mod yr adroddiad ddim yn hanes Git.",
  "Nachtesten: {} Fälle betroffen.": "Ailbrofi: {} achos wedi'i effeithio.",
  "Geändert seit {}: {}": "Newidiwyd ers {}: {}",
- "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": "Fersiwn beta newydd {} (cynt {}) – mae'r tab “Fersiynau'r mod” yn dangos beth sy'n newydd, a'r tab “Adroddiadau” beth i'w ailbrofi.",
  "🧩 Events & Flags": "🧩 Digwyddiadau a fflagiau",
  "▶  Prüfen": "▶  Gwirio",
  "auch Reste aus Vanilla": "gan gynnwys gweddillion vanilla",
@@ -4640,5 +4639,6 @@
  "„Meine Meldungen“ zeigt den Stand": "Mae “Fy adroddiadau” yn dangos y statws",
  "Alle offenen Berichte sind übernommen.": "Mae pob adroddiad agored wedi'i gymryd.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd rhywun yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim.",
- "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd {} yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim."
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd {} yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim.",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Fersiwn beta newydd {} (cynt {}). Mae'r hyn sy'n aros amdanat ar “Dechrau”."
 }

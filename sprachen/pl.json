@@ -758,7 +758,6 @@
  "{} Fälle bitte mit Version {} nachtesten. {} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf.": "Sprawy: {} – przetestuj ponownie z wersją {}. Pominięte: {} (wersji moda ze zgłoszenia nie ma w historii Git).",
  "Nachtesten: {} Fälle betroffen.": "Ponowny test: dotyczy spraw: {}.",
  "Geändert seit {}: {}": "Zmiany od {}: {}",
- "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": "Nowa wersja beta {} (poprzednio {}) – karta „Wersje moda” pokazuje nowości, a karta „Zgłoszenia” to, co przetestować ponownie.",
  "🧩 Events & Flags": "🧩 Wydarzenia i flagi",
  "▶  Prüfen": "▶  Sprawdź",
  "auch Reste aus Vanilla": "z pozostałościami vanilla",
@@ -4640,5 +4639,6 @@
  "„Meine Meldungen“ zeigt den Stand": "„Moje zgłoszenia” pokazuje stan",
  "Alle offenen Berichte sind übernommen.": "Wszystkie otwarte zgłoszenia są przejęte.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Ktoś był szybszy: zgłoszenie nr {} ma teraz status „{}”. Nic nie wysłano.",
- "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – szybciej: zgłoszenie nr {} ma teraz status „{}”. Nic nie wysłano."
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – szybciej: zgłoszenie nr {} ma teraz status „{}”. Nic nie wysłano.",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nowa wersja beta {} (poprzednio {}). To, co na ciebie czeka, jest na stronie „Start”."
 }

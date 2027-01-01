@@ -758,7 +758,6 @@
  "{} Fälle bitte mit Version {} nachtesten. {} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf.": "{} casos: reteste com a versão {}. {} ignorados: a versão do mod do relatório não está no histórico Git.",
  "Nachtesten: {} Fälle betroffen.": "Reteste: {} casos afetados.",
  "Geändert seit {}: {}": "Alterado desde {}: {}",
- "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": "Nova versão beta {} (antes {}) – a aba “Versões do mod” mostra o que há de novo, a aba “Relatórios” o que retestar.",
  "🧩 Events & Flags": "🧩 Eventos e flags",
  "▶  Prüfen": "▶  Verificar",
  "auch Reste aus Vanilla": "incl. sobras do vanilla",
@@ -4640,5 +4639,6 @@
  "„Meine Meldungen“ zeigt den Stand": "“Meus relatórios” mostra a situação",
  "Alle offenen Berichte sind übernommen.": "Todos os relatórios abertos foram assumidos.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Alguém foi mais rápido: o relatório nº {} está agora em “{}”. Nada foi enviado.",
- "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} foi mais rápido: o relatório nº {} está agora em “{}”. Nada foi enviado."
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} foi mais rápido: o relatório nº {} está agora em “{}”. Nada foi enviado.",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nova versão beta {} (antes {}). O que espera por você está em “Início”."
 }

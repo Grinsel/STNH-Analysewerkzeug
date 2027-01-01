@@ -10,6 +10,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import cases as cs  # noqa: E402
 import lang  # noqa: E402
+import look  # noqa: E402
 import online  # noqa: E402
 import reposync  # noqa: E402
 import role  # noqa: E402
@@ -72,6 +73,33 @@ class Player(Way):
         (title, _, go), = start.waiting(app)
         with mock.patch.object(reposync, "Window", side_effect=AssertionError("nichts für Anfänger")):
             go()
+        self.assertEqual(app.easy_at(), "cases")
+
+
+    def test_after_reporting_nothing_asks_for_the_first_step_again(self):
+        app, b = self.app, self.app.beginner
+        case = self.case(1, link=REPORT, report=REPORT, sent=True)
+        app.set_mode("anfaenger")
+        app.refresh_cases()
+        app.open_case_file(app.CASES / f"{case}.json")
+        app.show_easy("case")
+        b.go(3)
+        b._tick()
+        self.assertIn("77", b.lbl_done.cget("text"))
+        self.assertEqual((str(b.btn_step.cget("style")), str(b.btn_tell.cget("state"))), ("TButton", "disabled"))
+        app.new_case() if hasattr(app, "new_case") else b.new()
+        b._tick()
+        self.assertEqual((str(b.btn_step.cget("style")), str(b.btn_tell.cget("state"))), ("Accent.TButton", "normal"))
+
+    def test_the_bar_follows_to_my_reports(self):
+        app = self.app
+        app.deiconify()
+        app.set_mode("anfaenger")
+        app.show_easy("case")
+        self.settle()
+        with mock.patch.object(app.area_bar, "later", wraps=app.area_bar.later) as later:
+            app.beginner.show_list()                                                        # so endet „✓ Bericht abschließen“
+        self.assertTrue(later.called)
         self.assertEqual(app.easy_at(), "cases")
 
 
@@ -159,6 +187,26 @@ class Uncomfortable(Way):
         import gui
         again = gui.load_config()
         self.assertEqual((again["bug_column"], again["etwas_von_frueher"]), ([200, 180], [1, 2]))
+
+    def test_the_smallest_window_cuts_off_no_main_button(self):
+        """In jeder Form und im Design für wenig Sehkraft, auch mit einem langen Hinweis in der Zeile."""
+        app, b = self.app, self.app.beginner
+        app.set_mode("anfaenger")
+        app.geometry("{}x{}".format(*app.minsize()))
+        app.deiconify()
+        app.show_easy("case")
+        for theme in ("contrast", "starnight", "light"):
+            for form in look.FORMS:
+                app.set_theme(theme, form)
+                app.var_info.set("Dieser Bericht ist noch nicht gemeldet. Trag den Link zu deinem Beitrag ein, oder melde ohne Discord nur ins Berichte-Repo.")
+                self.settle(.2)
+                right, low = app.winfo_rootx() + app.winfo_width(), app.winfo_rooty() + app.winfo_height()
+                for w in (b.btn_back, b.btn_next, b.btn_discard, *b.nav.winfo_children()):
+                    with self.subTest(theme=theme, form=form, w=str(w.cget("text"))):
+                        self.assertTrue(w.winfo_viewable())
+                        self.assertLessEqual(w.winfo_rootx() + w.winfo_width(), right)
+                        self.assertLessEqual(w.winfo_rooty() + w.winfo_height(), low)
+                        self.assertGreaterEqual(w.winfo_height(), w.winfo_reqheight())
 
     def test_every_language_opens_every_page(self):
         app = self.app

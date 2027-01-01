@@ -3035,10 +3035,6 @@
   "en": "Changed since {}: {}",
   "fi": "Muuttunut version {} jälkeen: {}"
  },
- "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": {
-  "en": "New beta version {} (previously {}) – the ‘Mod versions’ tab shows what is new, the ‘Reports’ tab what to retest.",
-  "fi": "Uusi beetaversio {} (aiemmin {}) – välilehti ”Modin versiot” näyttää, mitä uutta on, ja ”Ilmoitukset”, mitä testata uudelleen."
- },
  "🧩 Events & Flags": {
   "en": "🧩 Events & flags",
   "fi": "🧩 Tapahtumat ja liput"
@@ -18566,5 +18562,9 @@
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": {
   "en": "{} was faster: report no. {} is now “{}”. Nothing was sent.",
   "fi": "{} ehti ensin: raportti nro {} on nyt tilassa ”{}”. Mitään ei lähetetty."
+ },
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": {
+  "en": "New beta version {} (previously {}). What is waiting for you is on “Start”.",
+  "fi": "Uusi beetaversio {} (aiemmin {}). Sinua odottavat asiat näkyvät kohdassa ”Alku”."
  }
 }

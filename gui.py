@@ -4753,8 +4753,7 @@ class App(tk.Tk):
             if last and public:
                 self.var_info.set(f"Neue Version {ver} der öffentlichen Fassung (vorher {last}).")
             elif last:
-                self.var_info.set(f"Neue Beta-Version {ver} (vorher {last}) – Reiter „Mod-Versionen“ zeigt, was neu ist, "
-                                  "Reiter „Meldungen“, was du bitte nachtestest.")
+                self.var_info.set(f"Neue Beta-Version {ver} (vorher {last}). Was dazu auf dich wartet, steht auf „Start“.")
 
     # ---------- Fälle speichern / laden ----------
     CASES = APP_DIR / "faelle"

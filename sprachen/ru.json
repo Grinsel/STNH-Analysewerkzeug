@@ -758,7 +758,6 @@
  "{} Fälle bitte mit Version {} nachtesten. {} übersprungen: Mod-Version der Meldung nicht im Git-Verlauf.": "Случаев: {}, перепроверь их с версией {}. Пропущено: {}, версии мода из отчёта нет в истории Git.",
  "Nachtesten: {} Fälle betroffen.": "Перепроверка: затронуто случаев: {}.",
  "Geändert seit {}: {}": "Изменено с {}: {}",
- "Neue Beta-Version {} (vorher {}) – Reiter „Mod-Versionen“ zeigt, was neu ist, Reiter „Meldungen“, was du bitte nachtestest.": "Новая версия беты {} (раньше {}) – вкладка «Версии мода» показывает, что нового, вкладка «Отчёты» – что перепроверить.",
  "🧩 Events & Flags": "🧩 События и флаги",
  "▶  Prüfen": "▶  Проверить",
  "auch Reste aus Vanilla": "с остатками Vanilla",
@@ -4640,5 +4639,6 @@
  "„Meine Meldungen“ zeigt den Stand": "«Мои отчёты» показывают состояние",
  "Alle offenen Berichte sind übernommen.": "Все открытые отчёты уже взяты.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Кто-то успел раньше: отчёт № {} теперь «{}». Ничего не отправлено.",
- "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – раньше тебя: отчёт № {} теперь «{}». Ничего не отправлено."
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – раньше тебя: отчёт № {} теперь «{}». Ничего не отправлено.",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Новая версия беты {} (раньше {}). Всё, что ждёт тебя, – на странице «Начало»."
 }

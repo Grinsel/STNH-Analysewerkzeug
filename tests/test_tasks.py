@@ -239,6 +239,16 @@ class InTheTool(AppCase):
         self.wait(lambda: not page.busy)
         self.assertEqual((asked.call_count, len(self.github.sent)), (1, 1))
 
+    def test_what_is_fixed_is_not_given_back(self):
+        """„Wieder freigeben“ stellte einen behobenen Bericht zurück auf „Confirmed“."""
+        page = self.open()
+        page.btn_take.invoke()
+        self.wait(lambda: not page.busy)
+        self.assertTrue(page.btn_take.cget("text").startswith("↩"))
+        page.row["status"] = "fixed in dev"
+        page.look()
+        self.assertFalse(page.btn_take.cget("text").startswith("↩"))
+
     def test_a_double_click_sends_once(self):
         page = self.open()
         real = self.github.comment
