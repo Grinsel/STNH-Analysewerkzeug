@@ -10,11 +10,11 @@ A.R.G.U.S. hilft beim Finden, Testen und Melden von Fehlern in Star Trek: New Ho
 | selbst in der Mod suchen und viele Meldungen verwalten, ohne weitere Programme | [Fortgeschritten](anleitung/fortgeschritten.md) |
 | mit KI im Code suchen, Korrekturen ausprobieren, Texte und Skripte der ganzen Mod prüfen | [Experte](anleitung/experte.md), vorn steht die Einrichtung |
 
-Welche Stufe eingestellt ist, siehst du rechts oben im Werkzeug bei „Stufe:“. Die Stufe Anfänger erkennst du an der Überschrift „Fehler melden“. Umschalten geht jederzeit, deine Fälle bleiben.
+Welche Stufe eingestellt ist, steht oben rechts im Werkzeug auf dem Knopf mit deiner Rolle. Umschalten geht dort jederzeit, deine Fälle bleiben.
 
 ## Versionen
 
-Die Versionsgeschichte steht im Werkzeug hinter der Versionsnummer rechts oben (Datei `versionen.json`).
+Die Versionsgeschichte steht im Werkzeug hinter der Versionsnummer unten rechts (Datei `versionen.json`).
 Ältere Programmstände liegen in `_sicherung_1.2` bis `_sicherung_1.5`, ab 1.6 im Git-Verlauf.
 
 Aufbau der Nummer, z. B. 1.7.2:

@@ -4123,7 +4123,7 @@
  "Deine Eingaben bleiben für das nächste Mal stehen.": "Mae'r hyn a deipiaist ti yn aros ar gyfer y tro nesaf.",
  "Leert die Felder. Das lässt sich nicht zurücknehmen.": "Yn gwagio'r meysydd. Ni ellir dadwneud hyn.",
  "Zugang für Claude Code und Codex": "Mynediad ar gyfer Claude Code a Codex",
- "Damit kann deine KI fünf Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": "Gyda hyn gall dy AI edrych ar bum peth: achos, adroddiadau, allwedd neu ddigwyddiad, y gwahaniaeth rhwng dau argraffiad, a'r log diwethaf. Ni all newid, dileu nac anfon dim. Mae'r hyn mae'n edrych arno yn mynd at ei ddarparwr. Mae'r cyflwr datblygu, ffeiliau cadw ac enwau wedi'u cloi.",
+ "Damit kann deine KI sieben Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen, Funde aus MIDAS, was auf dich wartet und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": "Gyda hyn gall dy AI edrych ar saith peth: achos, adroddiadau, allwedd neu ddigwyddiad, y gwahaniaeth rhwng dau argraffiad, canfyddiadau MIDAS, yr hyn sy'n aros amdanat a'r log diwethaf. Ni all newid, dileu nac anfon dim. Mae'r hyn mae'n edrych arno yn mynd at ei ddarparwr. Mae'r cyflwr datblygu, ffeiliau cadw ac enwau wedi'u cloi.",
  "Claude Code: im Terminal eingeben": "Claude Code: teipia yn y derfynell",
  "Codex: in die Datei config.toml im Ordner .codex einfügen": "Codex: gluda yn y ffeil config.toml yn y ffolder .codex",
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Yn rhoi'r cofnod ar y clipfwrdd. Rhaid i ti ei ludo dy hun.",
@@ -4640,7 +4640,7 @@
  "Alle offenen Berichte sind übernommen.": "Mae pob adroddiad agored wedi'i gymryd.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd rhywun yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd {} yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Fersiwn beta newydd {} (cynt {}). Mae'r hyn sy'n aros amdanat ar “Dechrau”.",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Fersiwn beta newydd {} (cynt {}). Mae'r hyn sy'n aros amdanat ar “Cychwyn”.",
  "Was ist jetzt wo?": "Beth sydd ble nawr?",
  "🧭 Was ist jetzt wo?": "🧭 Beth sydd ble nawr?",
  "Was früher dort war, ist jetzt hier": "Mae'r hyn a oedd yno gynt yma nawr",
@@ -4648,7 +4648,7 @@
  "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Mae dy achosion, dy gynlluniau prawf a'th osodiadau heb newid.",
  " Eine Sicherung liegt in „{}“.": " Mae copi wrth gefn yn “{}”.",
  "Früher": "Cyn",
- "Auch als Karte auf „Start“.": "Hefyd fel cerdyn ar “Dechrau”.",
+ "Auch als Karte auf „Start“.": "Hefyd fel cerdyn ar “Cychwyn”.",
  "Das Modell wählst du bei „Analysieren“.": "Rwyt ti'n dewis y model wrth ymyl “Dadansoddi”.",
  "früher umzug reiter alt neu": "cynt symud tab hen newydd"
 }

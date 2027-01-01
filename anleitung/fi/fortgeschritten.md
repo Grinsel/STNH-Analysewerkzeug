@@ -4,7 +4,7 @@ Kaikille, jotka etsivät itse vikoja modista Star Trek: New Horizons (STNH) ja h
 
 Kansiot, asetukset, tapaukset ja käynnistystiedosto ovat A.R.G.U.S.-nimenkin alla entisellään. Työkalu ei koskaan muuta modia. Fork (ohjelma, jolla beta haetaan) ja Steam eivät siis huomaa mitään. Periaate: kaikki, mitä raportissa sanotaan, on joko testattu pelissä tai todennettu tiedostoista.
 
-Kirjoita heti englanniksi, sillä tällä tasolla mitään ei käännetä. Pelistä ”…”-merkkeihin kopioidut tekstit saavat olla omalla kielelläsi. Lihavoidut sanat ovat tässä painikkeita, välilehtiä, kenttiä ja valintaruutuja.
+Kirjoita heti englanniksi, sillä tällä tasolla mitään ei käännetä. Pelistä ”…”-merkkeihin kopioidut tekstit saavat olla omalla kielelläsi. Lihavoidut sanat ovat tässä painikkeita, osioita, kenttiä ja valintaruutuja.
 
 - [1. Ikkuna](#1-ikkuna)
 - [2. Vianetsintä](#2-vianetsintä)
@@ -26,12 +26,15 @@ Kirjoita heti englanniksi, sillä tällä tasolla mitään ei käännetä. Pelis
 
 ## 1. Ikkuna
 
-- Ylärivi: vasemmalla modin kansio (vie hiiri päälle, niin näet koko polun), oikealla **Taso:**, **✅ Testaussuunnitelma**, **⚙ Asetukset** ja versionumero. Numero näkyy myös otsikkopalkissa. Numeron napsautus näyttää kaikki versiot ja niiden muutokset. Jos tila loppuu, jokainen painikerivi rivittyy. Mitään ei koskaan jää puuttumaan.
+- Ylhäällä vasemmalla on modi (vie hiiri päälle, niin näet koko polun), oikealla haku, painike, jossa ovat roolisi ja tasosi, **❓ Opas** ja **⚙ Asetukset**. Versionumero on aivan alhaalla oikealla ja otsikkopalkissa. Numeron napsautus näyttää kaikki versiot ja niiden muutokset.
+- Haku löytää työkalun kohtia ja tapauksesi. Kirjoita sana, vaikka vanha, kuten ”Vikaraportti”, ja napsautus vie perille.
 - Onko painikkeessa pelkkä kuvake? Pidä hiirtä hetki sen päällä, niin näet, mitä se tekee.
-- Välilehdet ovat työjärjestyksessä: **🔎 Vianetsintä**, **📄 Lokivirheet**, **📝 Vikaraportti** sekä **📋 Ilmoitukset** (yleiskuva kaikista tapauksista) ja **🔄 Modin versiot**.
-- Välilehteä levennät tai kavennat vetämällä sen oikeasta reunasta, kaksoisnapsautus palauttaa sen. Kun tila käy vähiin, viimeiset näyttävät vain symbolinsa, ja nimi näkyy hiiren kohdalla.
+- Niiden alla ovat osiot: **🏠 Alku**, **🐞 Tapaus**, **📋 Ilmoitukset** (yleiskuva kaikista tapauksista), **🔬 Tarkista modi** (tällä tasolla: Lokivirheet), **🧪 Testaa** (testaussuunnitelma ja pelikerrat) ja **🔄 Versiot**. Osion sisältö näkyy riviä alempana.
+- Osiot voi järjestää uudelleen hiirellä. Kun tila käy vähiin, viimeiset näyttävät vain symbolinsa, ja nimi näkyy hiiren kohdalla.
+- **🏠 Alku** näyttää kortteja asioille, joita teet usein, ja niiden alla vasemmalla aloitetut tapaukset ja oikealla sen, mikä odottaa sinua: kysymykset, uudelleen testattavat raportit ja uutiset raporttirepositoriosta. **Muokkaa …** valitsee kortit.
+- Muistatko vielä aiemmat yhdeksän välilehteä? ”Mikä on nyt missä?” haussa näyttää, minne kaikki on siirtynyt.
 - Aivan alhaalla näkyy, mitä työkalu juuri tekee (tilarivi). **⏹ Keskeytä** näkyy ylhäällä niin kauan kuin käynnissä on jotain pysäytettävää.
-- **Taso:** vaihdetaan milloin tahansa, ja avoin tapaus säilyy. Jos painike vie johonkin ”Asiantuntija”-tason toimintoon, työkalu tarjoaa tason vaihtoa. Valmis analyysi on luettavissa joka tasolla.
+- Roolin ja tason voit vaihtaa milloin tahansa oikean yläkulman painikkeella, ja avoin tapaus säilyy. Rooli (pelaaja, betatestaaja, kehittäjä) määrää ”Alku”-näkymän kortit ja osioiden järjestyksen. Jos painike vie johonkin ”Asiantuntija”-tason toimintoon, työkalu tarjoaa tason vaihtoa. Valmis analyysi on luettavissa joka tasolla.
 
 ### Beta vai julkinen versio
 
@@ -50,9 +53,11 @@ Kun ohjeissa lukee ”beta”, muuten tarkoitetaan valittua versiota.
 
 ## 2. Vianetsintä
 
-Välilehti **🔎 Vianetsintä**. Vaiheet on numeroitu, ja seuraava järkevä vaihe on korostettu (”← seuraavaksi”). Valinnaiseksi merkityn voit jättää väliin. Mitään ei lukita, voit hypätä mihin vaiheeseen tahansa milloin tahansa.
+Osio **🐞 Tapaus**. Vasemmalla ovat kolme vaihetta **Kuvaile**, **Hae** ja **Raportti**, niiden alla se, mitä on jo (✓) ja mitä puuttuu. Napsautus vie kyseiseen kohtaan. Niiden yläpuolella on ”Seuraavaksi” ja sopiva painike. Mitään ei lukita, voit hypätä mihin vaiheeseen tahansa milloin tahansa. Tämä ja seuraava otsikko ovat vielä entisillä nimillään: ”Vianetsintä” tarkoittaa kahta ensimmäistä vaihetta ja ”Vikaraportti” kolmatta.
 
-### Vaihe 1: Kuvaile
+![Osio ”Tapaus”, vaihe 2 ”Hae”: vasemmalla kolme vaihetta väkäsineen, keskellä osumat, oikealla löydöt ja koodi](../en/bilder/fortgeschritten_1.png)
+
+### Kuvaile
 
 - **＋ Uusi tapaus**: jokainen vika saa oman tapauksensa, vaikka se olisi samassa tapahtumassa (event) kuin toinen. Esimerkki: puuttuva nimi ja puuttuvat teknologiat tapahtumassa STH_borg.1007 ovat kaksi tapausta ja kaksi raporttia.
 - Kuvaile vika tai sanele se painamalla Win + H. Sanelu ei ehkä toimi kaikissa kentissä. Tästä tekstistä tulee myöhemmin raportin ”Ongelma”, joten yksi hyvä kuvaus riittää.
@@ -60,7 +65,7 @@ Välilehti **🔎 Vianetsintä**. Vaiheet on numeroitu, ja seuraava järkevä va
 - Oikeinkirjoitus: tuntemattomat sanat otsikossa, kuvauksessa ja vikaraportissa alleviivataan punaisella, kun kirjoittamiseen tulee tauko. Napsautus hiiren oikealla näyttää ehdotukset ja kohdan **Muista sana**. Mitään ei muuteta itsestään. Avaimia, tapahtumatunnuksia, polkuja, tekstikomentoja, lainausmerkeissä olevaa tekstiä ja modin teksteissä esiintyviä sanoja ei alleviivata. Saksan tarkistaa Windowsin sanakirja, samoin englannin, jos sanakirja on asennettu, muuten pelin sanasto. Kaikki toimii ilman nettiä.
 - ”Onko jo ilmoitettu?” Haun jälkeen ja latauksen yhteydessä tapausluettelon alle tulee huomautus, jos jokin toinen tapaus (myös arkistosta) mainitsee saman tapahtumatunnuksen tai avaimen. Vain omat tapauksesi tarkistetaan, ei foorumia.
 
-### Vaihe 2: Kuvat ja tallennukset (valinnainen)
+### Kuvat ja tallennukset (valinnainen)
 
 - Paina pelissä Win + Shift + S ja sitten **📋 Kuva leikepöydältä** tai **🖼 Tiedosto …**. Ota oikea kuvakaappaus: sellainen, jossa vika näkyy, siis esimerkiksi työkaluvihje (pieni ikkuna hiiren alla) teknologioineen eikä vanha tapahtumaikkuna. Kytke pelin konsolista ensin `debugtooltip` päälle, niin kuvaan tulevat myös tapahtumatunnus ja sisäinen avain. Kirjoita kuvan tärkeimmät asiat kuvaukseen.
 - Jokainen uusi kuva lisätään muiden joukkoon. ◀ ▶ selaa, ✕ poistaa näkyvissä olevan.
@@ -72,7 +77,7 @@ Välilehti **🔎 Vianetsintä**. Vaiheet on numeroitu, ja seuraava järkevä va
 
 Kerää pelatessasi: tallennus, kuvakaappaus `debugtooltip` päällä ja yhden lauseen muistiinpano. Ota lokit talteen ennen pelin seuraavaa käynnistystä, sillä Stellaris kirjoittaa niiden päälle. Moninpelissä konsoli on pois päältä, joten `debugtooltip` ei toimi siellä. Silloin ratkaisevat `error.log` ja `game.log`.
 
-### Vaihe 3: Hae modista
+### Hae modista
 
 **🔎 Hae modista** kestää muutaman sekunnin. Työkalu poimii **Hakusanat:** kuvauksesta, ja voit muuttaa niitä. Sen jälkeen kohdassa **Löydöt** näkyy, mitä löytyi:
 
@@ -95,13 +100,13 @@ Vähän tilaa: pienillä näytöillä ensin ohjetekstit ja sitten kuvan esikatse
 
 Osuman napsautus näyttää vain sen kohdan. Sen yläpuolella oleva **← Kaikki löydöt** (tai Esc) vie takaisin koko tekstiin, siihen kohtaan, jota luit.
 
-### Vaiheet 4 ja 5: Vikaraportti ja vastaus
+### Jatka raporttiin
 
-Jatka ylhäällä välilehdellä **📝 Vikaraportti**. Kun tapaus on ilmoitettu, viimeisenä vaiheena näkyy **💬 Kehittäjä …** ja sen perässä, odottaako viesti tai pitäisikö sinun testata uudelleen ([kohta 8](#8-kehittäjien-vastaukset)).
+**Jatka raporttiin** vie kolmanteen vaiheeseen. Kun tapaus on ilmoitettu, ylhäällä näkyy **💬 Kehittäjä …** ja sen perässä, odottaako viesti tai pitäisikö sinun testata uudelleen ([kohta 8](#8-kehittäjien-vastaukset)).
 
 ### Etsi samanlaisia vikoja
 
-**🔁 Etsi samanlaisia vikoja** (oikealla alhaalla) etsii koko modista lisää samanlaisia vikoja. Tällä hetkellä lajeja on yksi: tekstien paikkamerkit, joiden kohdetta ei koskaan tallenneta, esimerkiksi `[ziel_x.GetName]` ilman riviä `save_event_target_as = ziel_x`.
+**🔁 Etsi samanlaisia vikoja** (osumien yläpuolella) etsii koko modista lisää samanlaisia vikoja. Tällä hetkellä lajeja on yksi: tekstien paikkamerkit, joiden kohdetta ei koskaan tallenneta, esimerkiksi `[ziel_x.GetName]` ilman riviä `save_event_target_as = ziel_x`.
 
 - Tämä on epäily, ei todiste. Harmaalla näkyy se, mikä on luultavasti harmitonta tai mistä on jo tapaus.
 - Löydöt, joilla on sama syy, ovat yksi rivi, ja niistä tulee yksi luonnos. Alhaalla näkyy, montako luonnosta syntyy. Jo tunnetuista ei synny yhtään.
@@ -110,7 +115,7 @@ Jatka ylhäällä välilehdellä **📝 Vikaraportti**. Kun tapaus on ilmoitettu
 
 ## 3. Vikaraportti
 
-Välilehti **📝 Vikaraportti**. Vasemmalla kentät ovat neljässä ryhmässä: ”Tapaus”, ”Missä ja milloin”, ”Peli” ja ”Tietokone”. Kapeassa ikkunassa sarakkeita on vähemmän.
+Osio **🐞 Tapaus**, vaihe **Raportti**. Keskellä kentät ovat neljässä ryhmässä: ”Tapaus”, ”Missä ja milloin”, ”Peli” ja ”Tietokone”. Kapeassa ikkunassa sarakkeita on vähemmän. Oikealla näet, mitä vielä puuttuu, sekä valmiin viestin.
 
 1. **⇦ Tuo vianetsinnästä** hakee otsikon, tapahtuman, ongelman (tekstisi), tallennuksen ja kuvakaappauksen. Varmistetut havainnot jäävät täällä kohtaan **Löydöt**, sillä ne ovat saksaksi.
 2. Täytä kentät englanniksi.
@@ -172,7 +177,7 @@ Jos Discord-sovellus ei tee mitään viestiä avattaessa, napsauta painiketta hi
 
 ## 5. Lokivirheet
 
-Välilehti **📄 Lokivirheet**. **▶ Arvioi** lukee virheet, jotka Stellaris itse kirjoittaa tiedostoon `error.log`. Luettelossa ovat myös varmuuskopiot kansiosta `logs\backup`.
+Osio **🔬 Tarkista modi**, **📄 Lokivirheet**. **▶ Arvioi** lukee virheet, jotka Stellaris itse kirjoittaa tiedostoon `error.log`. Luettelossa ovat myös varmuuskopiot kansiosta `logs\backup`.
 
 - Samanlaiset viestit ovat yhdellä rivillä: lukumäärä, tiedosto ja rivi. Avaamalla rivin näet ne yksitellen.
 - **Vain uudet** (punainen): näitä ei ollut vielä modin edellisessä versiossa. Vertailu toimii vasta, kun työkalu tuntee lokeja kahdesta modiversiosta. Rivinumeroita, lukuja sekä imperiumien ja laivastojen nimiä ei oteta huomioon. Jos luettelo on tyhjä vain tämän rastin takia, siellä kerrotaan se ja näkyy painike **Näytä kaikki**.
@@ -183,11 +188,11 @@ Välilehti **📄 Lokivirheet**. **▶ Arvioi** lukee virheet, jotka Stellaris i
 
 ## 6. Ilmoitusten hallinta
 
-Kaikki tallentuu itsestään: hetki kirjoittamisen jälkeen, haun jälkeen, pakettia tehtäessä, toista tapausta ladattaessa ja suljettaessa. Vianetsinnän luettelo näyttää ”viimeksi” ja ”luotu”, ja ladattu tapaus on merkitty ”◀ nykyinen”. Voit vaihtaa tapausta, vaikka haku on kesken: tulos menee siihen tapaukseen, jota varten haku aloitettiin.
+Kaikki tallentuu itsestään: hetki kirjoittamisen jälkeen, haun jälkeen, pakettia tehtäessä, toista tapausta ladattaessa ja suljettaessa. Tapausluettelo ”Tapaus”-osion yläosassa näyttää ”viimeksi” ja ”luotu”, ja ladattu tapaus on merkitty ”◀ nykyinen”. Voit vaihtaa tapausta, vaikka haku on kesken: tulos menee siihen tapaukseen, jota varten haku aloitettiin.
 
 ### Yleiskuva
 
-Välilehti **📋 Ilmoitukset** näyttää kaikki tapaukset taulukossa.
+Osio **📋 Ilmoitukset** näyttää kaikki tapaukset taulukossa. Roolissa ”Kehittäjä” sen nimi on **✅ Tehtävät**, katso [Tehtävät kehittäjille](#tehtävät-kehittäjille).
 
 - Suodata ylhäällä tilan tai tagin mukaan tai hae. Jokaisesta sopivasta sarakeotsikosta **▾** suodattaa myös usealla arvolla kerralla. Ylhäällä olevat valintaluettelot näyttävät saman, ja jos arvot eivät mahdu, niissä lukee ”useita”. Avoimet kysymykset voi suodattaa myös sarakkeesta ”Otsikko”. Otsikon napsautus lajittelee.
 - Kaksoisnapsautus avaa tapauksen. Arkistoitu tapaus palaa samalla luetteloon.
@@ -203,7 +208,19 @@ Suluissa on tilan nimi foorumilla, ja se näkyy myös, kun viet hiiren päälle:
 - osittain korjattu (violetti, foorumilla ei ole tätä), testaaja: korjattu (vaaleanvihreä, foorumilla myös Pending Beta Testing)
 - toimii tarkoitetusti (Working as Intended), käyttövirhe (User Error), korjattu ja hylätty (Closed)
 
-”Valmis” tarkoittaa: raportti on valmis ja se pitää enää liittää Discordiin. Yhdistäminen ei muuta sitä, ja linkin myötä siitä tulee ”ilmoitettu”. ”Korjattu” on tiimin lopullista päätöstä varten, ja sen voi yhä valita käsin. Vanhemmilla tapauksilla ei ole tilaa ennen kuin valitset sen Vikaraportti-välilehdellä.
+”Valmis” tarkoittaa: raportti on valmis ja se pitää enää liittää Discordiin. Yhdistäminen ei muuta sitä, ja linkin myötä siitä tulee ”ilmoitettu”. ”Korjattu” on tiimin lopullista päätöstä varten, ja sen voi yhä valita käsin. Vanhemmilla tapauksilla ei ole tilaa ennen kuin valitset sen ”Raportti”-vaiheessa.
+
+### Tehtävät kehittäjille
+
+Työskenteletkö modin parissa? Valitse oikeasta yläkulmasta rooli ”Kehittäjä”, niin **✅ Tehtävät** näyttää raporttirepositorion avoimet raportit järjestyksessä: pahin ylimpänä, sitten kaatumiset. Ylhäällä voit suodattaa alueen mukaan ja sen mukaan, kuka työstää raporttia.
+
+![”Tehtävät” kehittäjän roolissa: vasemmalla avoimet raportit tiloineen ja vakavuuksineen, oikealla valittu raportti, sen kohta koodissa ja painikkeet](../en/bilder/fortgeschritten_2.png)
+
+- Oikealla on valittu raportti: kohta koodissa, toistamisohje, tallennus ja ongelma. **Seuraava ▶** siirtyy eteenpäin.
+- **🙋 Otan tämän** kertoo kaikille, että työstät sitä. Jos joku oli nopeampi, mitään ei lähetetä, ja näkyviin tulee, kuka. **↩ Vapauta taas** peruu varauksen.
+- **❓ Kysymys …**, **✔ Korjattu kehitysversiossa** ja **Tarkoituksellista** asettavat vastaavan tilan. Valinta **Vakavuus** kertoo, kuinka paha vika on. **↩ Kumoa** näkyy sen jälkeen hetken ikkunan yläosassa.
+- Kaikki tämä on julkinen kommentti GitHub-nimelläsi. Sitä varten sinun pitää olla kirjautunut ja sinulla pitää olla oikeudet raporttirepositorioon. Katselu onnistuu ilmankin.
+- **🌐 Hae tapaukseksi …** luo siitä oman tapauksen, **↔ Vertaa kohtaa** näyttää kohdan kahdessa modin versiossa.
 
 ### Tagit monelle tapaukselle
 
@@ -227,7 +244,7 @@ Jokaisella tapauksella on tiedosto `faelle\<Anlagezeit>.json` ja kansio `fallord
 
 ### Mitä minun pitäisi testata uudelleen?
 
-**🔁 Testaa uudelleen?** (Ilmoitukset-välilehti, vain beta, jokaisen uuden version jälkeen) näyttää ilmoitetut ja vahvistetut tapaukset, joiden tiedostot ovat muuttuneet ilmoittamisen jälkeen. ”Itse muuttunut” tarkoittaa: juuri tämä tapahtuma, kohde tai teksti. ”Vain tiedosto muuttui” tarkoittaa: jokin muu samassa tiedostossa. Tilassa ”testaa uudelleen” olevat tapaukset ovat itsestään alla: jos vika on poissa, ”Testattu uudelleen” muuttaa tilaksi ”testaaja: korjattu”, muuten taas ”vahvistettu”. Tapaus näkyy uudelleen vasta, kun jokin muuttuu vielä uudelleentestin jälkeen.
+**🔁 Testaa uudelleen?** (Ilmoitukset-osio, vain beta, jokaisen uuden version jälkeen) näyttää ilmoitetut ja vahvistetut tapaukset, joiden tiedostot ovat muuttuneet ilmoittamisen jälkeen. ”Itse muuttunut” tarkoittaa: juuri tämä tapahtuma, kohde tai teksti. ”Vain tiedosto muuttui” tarkoittaa: jokin muu samassa tiedostossa. Tilassa ”testaa uudelleen” olevat tapaukset ovat itsestään alla: jos vika on poissa, ”Testattu uudelleen” muuttaa tilaksi ”testaaja: korjattu”, muuten taas ”vahvistettu”. Tapaus näkyy uudelleen vasta, kun jokin muuttuu vielä uudelleentestin jälkeen.
 
 ### Kirjaa tulos
 
@@ -250,7 +267,7 @@ Jokaisella tapauksella on tiedosto `faelle\<Anlagezeit>.json` ja kansio `fallord
 
 ## 8. Kehittäjien vastaukset
 
-Jos kehittäjä kirjoittaa foorumilla viestisi alle, liitä hänen tekstinsä kohtaan **💬 Kehittäjä …**. Painike on vianetsinnässä viimeisenä vaiheena heti, kun tapaus on ilmoitettu, vikaraportissa kohdan ”Tapauksen tila” vieressä ja Ilmoitukset-välilehdellä valitulle tapaukselle, siellä myös oikealla painikkeella. Suluissa on viestien määrä. Tapaus saa näin historian: vasemmalla kaikki viestit, oikealla valittu.
+Jos kehittäjä kirjoittaa foorumilla viestisi alle, liitä hänen tekstinsä kohtaan **💬 Kehittäjä …**. Painike on ”Tapaus”-osion yläosassa heti, kun tapaus on ilmoitettu, ”Raportti”-vaiheessa kohdan ”Tapauksen tila” vieressä ja Ilmoitukset-osiossa valitulle tapaukselle, siellä myös oikealla painikkeella. Jos tiimi kysyy jotain raporttirepositoriossa, ”Alku”-näkymässä lukee ”1 kysymys”: napsautus tuo kysymyksen historiaan. Suluissa on viestien määrä. Tapaus saa näin historian: vasemmalla kaikki viestit, oikealla valittu.
 
 - **Tämä on:** valitse, millainen viesti on: Kysymys, Virhe vahvistettu, Korjaus vahvistettu, On lisätty, Poistettu, Testaa, Tarkoituksellista, Ei virhe vaan ehdotus tai Vain tiedoksi. Alla lukee, miten jatketaan. Jos viesti mainitsee vain osan tapauksen avaimista, sekin näkyy siinä, ennen kuin vaihdat tilaa.
 - Jos viestiin sopii toinen tila, se näkyy alla, ja **Käytä tätä tilaa** vaihtaa sen. Tila ei koskaan muutu itsestään. Voit nähdä ja muuttaa tilaa myös ikkunan yläosassa, se on sama kuin vikaraportissa. Perässä lukee tilan nimi foorumilla, esimerkiksi ”testaa uudelleen · Pending Beta Testing”.
@@ -319,7 +336,7 @@ Valintaruutu **Myös raporttivarastoon** on kohdan ”Vaatii uuden pelin” vier
 
 ## 11. Modin versiot
 
-Välilehti **🔄 Modin versiot** näyttää, mikä kahdessa modin versiossa on erilaista. **A**:lla ja **B**:llä on kummallakin yksi valinta, joka avaa luettelon: kaikki asetustesi versiot ja niiden alla tilat versioineen ja päivämäärineen. Ylhäällä kirjoitat osan nimestä, versiosta tai päiväyksestä hakeaksesi. **▶ Vertaa A:ta B:hen** näyttää, mikä B:ssä on toisin kuin A:ssa, vain lukien. **⇄ Vaihda** vaihtaa ne keskenään, **🕘 Viimeksi** palauttaa aiemman parin. Betaa siihen ei tarvita.
+Osio **🔄 Versiot** näyttää, mikä kahdessa modin versiossa on erilaista. **A**:lla ja **B**:llä on kummallakin yksi valinta, joka avaa luettelon: kaikki asetustesi versiot ja niiden alla tilat versioineen ja päivämäärineen. Ylhäällä kirjoitat osan nimestä, versiosta tai päiväyksestä hakeaksesi. **▶ Vertaa A:ta B:hen** näyttää, mikä B:ssä on toisin kuin A:ssa, vain lukien. **⇄ Vaihda** vaihtaa ne keskenään, **🕘 Viimeksi** palauttaa aiemman parin. Betaa siihen ei tarvita.
 
 - Jos kansiolla on Git-historia, sen viisi viimeisintä tilaa ovat luettelossa, **Näytä vanhemmat …** näyttää lisää. Kun uusi beta on saapunut, sitä verrataan itsestään siihen, jonka jo tunnet. Jos olet itse muuttanut kansiossa jotakin, se on mukana merkinnällä ”omilla muutoksilla”. Ilman Gitiä on vain kansio, ja työkalu vertaa tiedosto kerrallaan.
 - Jos A on uudempi kuin B, työkalu kertoo sen mutta ei estä. Jos molemmat ovat samat, painike on harmaa. Jos valittavaa ei ole, **⚙ Anna kansiot …** vie luetteloon.
@@ -334,7 +351,7 @@ Välilehti **🔄 Modin versiot** näyttää, mikä kahdessa modin versiossa on 
 
 ## 12. Testaussuunnitelma
 
-**✅ Testaussuunnitelma** oikealla ylhäällä avaa oman ikkunan kohdille, jotka haluat tarkistaa tällä kierroksella. Ikkuna voi olla toisella näytöllä, vaikka työkalu olisi pienennetty.
+**✅ Testaussuunnitelma** osiossa **🧪 Testaa** avaa oman ikkunan kohdille, jotka haluat tarkistaa tällä kierroksella. Ikkuna voi olla toisella näytöllä, vaikka työkalu olisi pienennetty.
 
 ### Kohtien hakeminen
 
@@ -387,13 +404,13 @@ Sen alla näkyy, montako sekuntia pelivuosi kesti ja mistä alkaen se kestää k
 **⚙ Asetukset** oikealla ylhäällä on joka tasolla. Valitse vasemmalta osio, ja kaikki vaikuttaa heti.
 
 - **Yleiset**: modin versio, oikeinkirjoitus (**Alleviivaa tuntemattomat sanat**), yhteenveto pelaamisen jälkeen ja **Kieli**. Lipullinen valinta (saksa, englanti, suomi) vaihtaa koko käyttöliittymän heti (englanti on brittienglantia), ja foorumiviesti pysyy englanniksi. Debug-loki, tallennusten arviointi ja CSV pysyvät saksaksi. Käännösten parantaminen: `sprachen.json` (saksankielinen teksti → `en`, `fi`) ja sitten työkalun uudelleenkäynnistys.
-- **Olen** (kohdassa ”Yleiset”): pelaaja, betatestaaja tai kehittäjä. Kehittäjät saavat kohtaan ”Kansiot” kaksi riviä lisää, kehitysversiolle ja julkaisukansiolle. Kumpikaan ei ole julkinen, eikä niistä tule mitään raporttiin. Valintasi näkyy ikkunan yläreunassa. Vain sinä näet sen.
+- **Olen** (kohdassa ”Yleiset”): pelaaja, betatestaaja tai kehittäjä. Kehittäjät saavat kohtaan ”Kansiot” kaksi riviä lisää, kehitysversiolle ja julkaisukansiolle. Kumpikaan ei ole julkinen, eikä niistä tule mitään raporttiin. Saman valinnan voit tehdä oikean yläkulman painikkeella. Vain sinä näet sen.
 - **Ulkoasu**: väri, muoto, koko, värisokeus, kuvake ja kiinnittäminen tehtäväpalkkiin. Vaihtoehdot kerrotaan kohdassa [Ulkoasu yksityiskohtaisesti](experte.md#ulkoasu-yksityiskohtaisesti).
-- **Kansiot**: modi, Stellaris, lokit, tallennukset ja talteen otetut Stellaris-versiot. ✓ tarkoittaa löytynyttä. Jos ”Kansiot”-sanan perässä on ⚠, jotakin kansiota ei löytynyt. Pääikkunan vasemmassa yläkulmassa olevan modikansion napsautus avaa suoraan tämän osion.
+- **Kansiot**: modi, Stellaris, lokit, tallennukset ja talteen otetut Stellaris-versiot. ✓ tarkoittaa löytynyttä. Jos ”Kansiot”-sanan perässä on ⚠, jotakin kansiota ei löytynyt. Pääikkunan vasemmassa yläkulmassa olevan modin napsautus avaa suoraan tämän osion.
 - **Viestit**: arkisto, tunnisteet, **Käytä Discordia** ja kuinka usein työkalu katsoo raporttirepoon.
 - **Ylläpito**: **🔎 Tarkista asetukset** näyttää merkeillä ✓ ja ✗, toimiiko kaikki, ja kertoo, mitä puuttuu. **🧹 Siivoa debug-kansio** luetteloi kaikki kansiot otsikoineen, päivämäärineen ja kokoineen. ”⚠ tapausta ei enää ole” tarkoittaa, että kansion tapausta ei enää ole. Valitut siirretään vahvistuksen jälkeen roskakoriin. Avoin tapaus ja `fehler.log` säilyvät aina.
   **⬆ Tarkista uusi versio …** on vain paketissa, jossa ei tarvita Python-asennusta, muuten Fork hakee uuden version. Ennen asennusta työkalu varmuuskopioi vanhan tilan tapauksineen, ehdotuksineen, testaussuunnitelmineen ja asetuksineen kansioon `_sicherung_…`. Kuviin ja tallennuksiin se ei koske. Ennen kuin napsautat **⬆ Asenna ja käynnistä uudelleen**, ikkunassa lukee, mitä uutta on.
-  **Tarkista uusi versio kerran päivässä**: paketti kysyy tätä kerran toisella käynnistyksellä. Ilman myöntävää vastausta mitään ei mene nettiin. Jos uusi versio on tarjolla, oikealla ylhäällä on versionumeron tilalla nuoli ja uusi numero, ja napsautus avaa saman ikkunan.
+  **Tarkista uusi versio kerran päivässä**: paketti kysyy tätä kerran toisella käynnistyksellä. Ilman myöntävää vastausta mitään ei mene nettiin. Jos uusi versio on tarjolla, versionumeron tilalla on nuoli ja uusi numero, ja napsautus avaa saman ikkunan.
   **🧹 Siivoa vanhat varmuuskopiot** näyttää `_sicherung_…`-kansiot päivämäärineen ja kokoineen. Valitut siirretään vahvistuksen jälkeen roskakoriin, ja uusin säilyy aina.
 - **Tietoja: A.R.G.U.S.**: versio ja ongelman ilmoittaminen.
 
@@ -419,7 +436,7 @@ Sama sääntö kaikkialla. Mukana on aina sana tai merkki.
 
 ## 16. Loki ja työkalun ongelmat
 
-Oikealla alhaalla on kolme pientä painiketta:
+Oikealla alhaalla ovat **Loki**, **🛠 Ilmoita ongelmasta** ja versionumero. Debug-lokin avaat kohdasta ”Ilmoita ongelmasta” tai haun kautta:
 
 - **Loki**: kaikki tilaviestit käynnistyksestä lähtien.
 - **Virheenjäljitysloki**: mitä olet tehnyt työkalussa ja mitä taustalla tapahtuu, reaaliajassa ja vain luettavana. ”Näytä” valitsee lajin, esim. tapaus, ja virheet näkyvät aina. Ctrl + F hakee, **📂 Avaa kansio** vie tiedostoihin. Kun vierität ylös, voit lukea rauhassa. Molemmat ikkunat muistavat paikkansa ja avautuvat seuraavalla käynnistyksellä uudelleen, jos ne olivat auki suljettaessa. Valinta ”Virhe” näyttää vain sen, mikä työkalussa meni vikaan, yksityiskohtineen. Virheen jälkeen punainen painike vie suoraan sinne.
@@ -430,7 +447,7 @@ Oikealla alhaalla on kolme pientä painiketta:
   - **🤖 Kopioi tila tekoälylle …** kuvaa tekstinä, mitä työkalu näyttää juuri nyt, tekoälylle, joka auttaa sinua. Näet sen ensin. Tapaukset, kirjoitettu teksti, avaimet ja polut eivät ole mukana.
   - Kaatumisen jälkeen työkalu kysyy asiasta seuraavalla käynnistyksellä. Näin käy myös, jos Windows sulkee sen koneen sammuttamisen yhteydessä. Jos työkalu ei käynnisty ollenkaan, raportti on tiedostossa `debug/startfehler.md`.
 
-**📂 Debug** vianetsinnässä avaa kansion, jossa ovat nykyisen tapauksen kaikki vaiheet. Mitä tässä kansiossa on ja mitä työkalu kirjaa jumiutumisista ja kaatumisista, kerrotaan [asiantuntijan hakuosassa](experte.md#debug-kansio).
+**📂 Debug** ”Tapaus”-osion kohdassa ”Lisää” avaa kansion, jossa ovat nykyisen tapauksen kaikki vaiheet. Mitä tässä kansiossa on ja mitä työkalu kirjaa jumiutumisista ja kaatumisista, kerrotaan [asiantuntijan hakuosassa](experte.md#debug-kansio).
 
 ## 17. Tunnetut rajoitukset
 

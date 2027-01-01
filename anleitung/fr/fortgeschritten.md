@@ -4,7 +4,7 @@ Pour tous ceux qui cherchent eux-mêmes dans le mod Star Trek: New Horizons (STN
 
 Les dossiers, les réglages, les cas et le fichier de démarrage gardent leurs noms, même sous le nom A.R.G.U.S. L’outil ne modifie jamais le mod. Fork (un programme avec lequel on récupère la Bêta) et Steam ne remarquent donc rien. Principe : ce qui figure dans le rapport est soit testé en jeu, soit prouvé par les fichiers.
 
-Écris directement en anglais, à ce niveau rien n’est traduit. Les textes du jeu entre « … » peuvent rester dans ta langue. Sont en gras ici les boutons, les onglets, les champs et les cases à cocher.
+Écris directement en anglais, à ce niveau rien n’est traduit. Les textes du jeu entre « … » peuvent rester dans ta langue. Sont en gras ici les boutons, les espaces, les champs et les cases à cocher.
 
 - [1. La fenêtre](#1-la-fenêtre)
 - [2. Chasse aux bugs](#2-chasse-aux-bugs)
@@ -26,12 +26,15 @@ Les dossiers, les réglages, les cas et le fichier de démarrage gardent leurs n
 
 ## 1. La fenêtre
 
-- Rangée du haut : à gauche le dossier du mod (souris dessus : chemin complet), à droite **Niveau :**, **✅ Plan de test**, **⚙ Réglages** et le numéro de version. Ce numéro figure aussi dans la barre de titre. Un clic dessus affiche toutes les versions et leurs changements. Si la place manque, chaque rangée de boutons passe à la ligne. Rien ne disparaît.
+- En haut se trouve à gauche le mod (souris dessus : chemin complet), à droite la recherche, le bouton avec ton rôle et ton niveau, **❓ Guide** et **⚙ Réglages**. Le numéro de version est tout en bas à droite et dans la barre de titre. Un clic dessus affiche toutes les versions et leurs changements.
+- La recherche trouve des endroits dans l’outil et tes cas. Tape un mot, même un ancien comme « Rapport de bug », et un clic t’y mène.
 - Un bouton avec seulement un symbole ? Laisse la souris un instant dessus, et ce qu’il fait s’affiche.
-- Les onglets suivent l’ordre du travail : **🔎 Chasse aux bugs**, **📄 Erreurs du log**, **📝 Rapport de bug**, puis **📋 Rapports** (vue d’ensemble de tous les cas) et **🔄 Versions du mod**.
-- Tire un onglet par son bord droit pour l’élargir ou le rétrécir, un double-clic à cet endroit le remet comme avant. S’il y a peu de place, les derniers ne montrent que leur symbole, le nom apparaît sous la souris.
+- En dessous se trouvent les espaces : **🏠 Accueil**, **🐞 Cas**, **📋 Rapports** (vue d’ensemble de tous les cas), **🔬 Vérifier le mod** (à ce niveau : erreurs du log), **🧪 Tester** (plan de test et parties) et **🔄 Versions**. Ce que contient un espace est une ligne plus bas.
+- Les espaces peuvent être réordonnés à la souris. S’il y a peu de place, les derniers ne montrent que leur symbole, le nom apparaît sous la souris.
+- **🏠 Accueil** montre des cartes pour ce que tu fais souvent, en dessous à gauche les cas commencés et à droite ce qui t’attend : questions, rapports à retester, nouveautés du dépôt des rapports. **Adapter …** choisit les cartes.
+- Tu connais encore les neuf onglets d’avant ? « Qu’est-ce qui est où maintenant ? », dans la recherche, montre où tout est passé.
 - Tout en bas s’affiche ce que l’outil est en train de faire (barre d’état). **⏹ Annuler** apparaît en haut tant que tourne quelque chose qui peut être arrêté.
-- **Niveau :** peut être changé à tout moment, le cas ouvert reste. Si un bouton mène à quelque chose du niveau « Expert », l’outil propose de changer de niveau. Une analyse existante reste lisible à tous les niveaux.
+- Tu changes de rôle et de niveau à tout moment avec le bouton en haut à droite, le cas ouvert reste. Le rôle (joueur, testeur de la bêta, développeur) détermine les cartes sur « Accueil » et l’ordre des espaces. Si un bouton mène à quelque chose du niveau « Expert », l’outil propose de changer de niveau. Une analyse existante reste lisible à tous les niveaux.
 
 ### Bêta ou version publique
 
@@ -50,9 +53,11 @@ Partout où les guides disent « Bêta », c’est sinon la version choisie qui 
 
 ## 2. Chasse aux bugs
 
-Onglet **🔎 Chasse aux bugs**. Les étapes sont numérotées, la prochaine utile est mise en évidence (« ← ensuite »). Ce qui est « facultatif », tu peux le sauter. Rien n’est verrouillé, tu peux aller à tout moment à n’importe quelle étape.
+Espace **🐞 Cas**. À gauche se trouvent les trois étapes **Décrire**, **Chercher** et **Rapport**, et en dessous ce qui est déjà là (✓) et ce qui manque. Un clic mène à l’endroit. Au-dessus s’affiche « Ensuite » avec le bouton adapté. Rien n’est verrouillé, tu peux aller à tout moment à n’importe quelle étape. Ce titre et le suivant portent encore les anciens noms : « Chasse aux bugs » désigne les deux premières étapes, « Rapport de bug » la troisième.
 
-### Étape 1 : décrire
+![Espace « Cas », étape 2 « Chercher » : à gauche les trois étapes avec des coches, au milieu les résultats, à droite les endroits avec le code](../en/bilder/fortgeschritten_1.png)
+
+### Décrire
 
 - **＋ Nouveau cas** : chaque bug a son propre cas, même s’il se trouve dans le même événement du jeu. Exemple : un nom manquant et des technologies manquantes dans STH_borg.1007 font deux cas et deux rapports.
 - Décris le bug ou dicte-le avec Win + H. Cela ne marche peut-être pas dans tous les champs. Ce texte deviendra plus tard le « Problème » du rapport, il suffit de bien le décrire une fois.
@@ -60,7 +65,7 @@ Onglet **🔎 Chasse aux bugs**. Les étapes sont numérotées, la prochaine uti
 - Orthographe : les mots inconnus dans le titre, la description et le rapport de bug sont soulignés en rouge dès que tu fais une pause en tapant. Un clic droit propose des corrections et **Mémoriser le mot**. Rien n’est modifié automatiquement. Les clés, les ID d’événement, les chemins, les commandes de texte, le texte entre guillemets et tous les mots des textes du mod ne sont pas soulignés. L’allemand est vérifié par le dictionnaire de Windows, l’anglais aussi s’il est installé, sinon par le vocabulaire du jeu. Le tout sans Internet.
 - « Déjà signalé ? » Après la recherche et au chargement, une remarque apparaît sous la liste des cas si un autre cas (même archivé) cite le même ID d’événement ou la même clé. Seuls tes propres cas sont vérifiés, pas le forum.
 
-### Étape 2 : images et sauvegardes (facultatif)
+### Images et sauvegardes (facultatif)
 
 - Dans le jeu, Win + Shift + S, puis **📋 Image du presse-papiers** ou **🖼 Fichier …**. Prends la bonne capture : celle qui montre le bug, par exemple l’infobulle (la petite fenêtre sous la souris) avec les technologies et non une vieille fenêtre d’événement. Active d’abord `debugtooltip` dans la console du jeu, on voit alors aussi l’ID d’événement et la clé interne. Recopie dans la description l’essentiel de l’image.
 - Chaque nouvelle image s’ajoute. ◀ ▶ fait défiler, ✕ retire celle affichée.
@@ -72,7 +77,7 @@ Onglet **🔎 Chasse aux bugs**. Les étapes sont numérotées, la prochaine uti
 
 À collecter pendant la partie : une sauvegarde, une capture d’écran avec `debugtooltip`, une phrase de notes. Mets les logs de côté avant le prochain lancement du jeu, Stellaris les écrase. En multijoueur la console est désactivée, `debugtooltip` n’y fonctionne pas. Ce sont alors `error.log` et `game.log` qui comptent.
 
-### Étape 3 : chercher dans le mod
+### Chercher dans le mod
 
 **🔎 Chercher dans le mod** dure quelques secondes. L’outil tire les **Termes de recherche :** de la description, tu peux les modifier. Sous **Occurrences** apparaît ensuite ce qui a été trouvé :
 
@@ -95,13 +100,13 @@ Peu de place : sur les petits écrans, les textes d’aide puis l’aperçu de l
 
 Un clic sur un résultat ne montre que cet endroit. **← Toutes les occurrences** au-dessus (ou Échap) ramène au texte complet, là où tu lisais.
 
-### Étapes 4 et 5 : rapport de bug et réponse
+### Continuer vers le rapport
 
-La suite est en haut dans l’onglet **📝 Rapport de bug**. Quand le cas est signalé, la dernière étape est **💬 Développeur …**, et derrière, l’indication qu’un message attend ou que tu dois retester ([section 8](#8-réponses-des-développeurs)).
+**Continuer vers le rapport** mène à la troisième étape. Quand le cas est signalé, **💬 Développeur …** figure en haut, et derrière, l’indication qu’un message attend ou que tu dois retester ([section 8](#8-réponses-des-développeurs)).
 
 ### Chercher des bugs similaires
 
-**🔁 Chercher des bugs similaires** (en bas à droite) cherche dans tout le mod d’autres bugs du même genre. Il n’y en a actuellement qu’un : des variables de texte dont la cible n’est jamais enregistrée, p. ex. `[ziel_x.GetName]` sans `save_event_target_as = ziel_x`.
+**🔁 Chercher des bugs similaires** (au-dessus des résultats) cherche dans tout le mod d’autres bugs du même genre. Il n’y en a actuellement qu’un : des variables de texte dont la cible n’est jamais enregistrée, p. ex. `[ziel_x.GetName]` sans `save_event_target_as = ziel_x`.
 
 - C’est un soupçon, pas une preuve. En gris : ce qui est probablement sans danger, ou ce qui a déjà un cas.
 - Les trouvailles de même cause tiennent sur une ligne et deviennent un seul brouillon. En bas, on voit combien il y en aura. Aucun n’est créé pour ce qui est connu.
@@ -110,7 +115,7 @@ La suite est en haut dans l’onglet **📝 Rapport de bug**. Quand le cas est s
 
 ## 3. Rapport de bug
 
-Onglet **📝 Rapport de bug**. À gauche, les champs sont en quatre blocs : « Cas », « Où et quand », « Partie » et « PC ». Dans une fenêtre étroite, il y a moins de colonnes.
+Espace **🐞 Cas**, étape **Rapport**. Au milieu, les champs sont en quatre blocs : « Cas », « Où et quand », « Partie » et « PC ». Dans une fenêtre étroite, il y a moins de colonnes. À droite, tu vois ce qui manque encore et le post terminé.
 
 1. **⇦ Reprendre de la chasse aux bugs** reprend le titre, l’événement, le problème (ton texte), la sauvegarde et la capture d’écran. Les constats certains restent ici sous **Occurrences**, car ils sont en allemand.
 2. Remplis les champs en anglais.
@@ -172,7 +177,7 @@ Si l’application Discord ne fait rien à l’ouverture d’un message, fais un
 
 ## 5. Erreurs du log
 
-Onglet **📄 Erreurs du log**. **▶ Évaluer** lit les erreurs que Stellaris écrit lui-même dans `error.log`. La liste contient aussi les sauvegardes de `logs\backup`.
+Espace **🔬 Vérifier le mod**, **📄 Erreurs du log**. **▶ Évaluer** lit les erreurs que Stellaris écrit lui-même dans `error.log`. La liste contient aussi les sauvegardes de `logs\backup`.
 
 - Les messages du même genre tiennent sur une ligne avec leur nombre, le fichier et la ligne. En dépliant, on voit chacun.
 - **Nouvelles seulement** (rouge) : n’existaient pas encore avec la version précédente du mod. La comparaison n’est possible que lorsque l’outil connaît des logs de deux versions du mod. Les numéros de ligne, les nombres et les noms d’empires et de flottes ne comptent pas. Si la liste est vide seulement à cause de cette case, c’est indiqué, avec le bouton **Tout afficher**.
@@ -183,11 +188,11 @@ Onglet **📄 Erreurs du log**. **▶ Évaluer** lit les erreurs que Stellaris �
 
 ## 6. Gérer les rapports
 
-L’enregistrement est automatique : peu après la saisie, après la recherche, à la création du paquet, au chargement d’un autre cas et à la fermeture. La liste de la chasse aux bugs montre « dernier » et « créé », le cas chargé est marqué « ◀ actuelle ». Tu peux changer de cas pendant que la recherche tourne : le résultat va dans le cas pour lequel elle a été lancée.
+L’enregistrement est automatique : peu après la saisie, après la recherche, à la création du paquet, au chargement d’un autre cas et à la fermeture. La liste des cas, en haut de l’espace « Cas », montre « dernier » et « créé », le cas chargé est marqué « ◀ actuelle ». Tu peux changer de cas pendant que la recherche tourne : le résultat va dans le cas pour lequel elle a été lancée.
 
 ### La vue d’ensemble
 
-L’onglet **📋 Rapports** montre tous les cas dans un tableau.
+L’espace **📋 Rapports** montre tous les cas dans un tableau. Avec le rôle « Développeur », il s’appelle **✅ Tâches**, voir [Tâches pour les développeurs](#tâches-pour-les-développeurs).
 
 - En haut, filtre par statut ou tag, ou cherche ; sur chaque en-tête adapté, avec **▾**, aussi selon plusieurs valeurs à la fois. Les listes déroulantes du haut montrent la même chose ; si cela ne tient pas, « plusieurs » s’affiche. Les questions ouvertes se filtrent aussi sur « Titre ». Un clic sur un en-tête trie.
 - Un double-clic ouvre le cas. Un cas archivé revient alors dans la liste.
@@ -203,7 +208,19 @@ Entre parenthèses, le nom sur le forum, qui apparaît aussi au survol :
 - corrigé en partie (violet, n’existe pas sur le forum), testeur : corrigé (vert clair, aussi Pending Beta Testing sur le forum)
 - comportement voulu (Working as Intended), erreur d’utilisation (User Error), corrigé et rejeté (Closed)
 
-« prêt » veut dire : le rapport est terminé et il ne reste qu’à le coller. La fusion ne change pas cela ; avec le lien, il devient « signalé ». « corrigé » sert à la clôture par l’équipe et peut toujours être choisi à la main. Les anciens cas n’ont pas de statut tant que tu n’en choisis pas un dans l’onglet du rapport de bug.
+« prêt » veut dire : le rapport est terminé et il ne reste qu’à le coller. La fusion ne change pas cela ; avec le lien, il devient « signalé ». « corrigé » sert à la clôture par l’équipe et peut toujours être choisi à la main. Les anciens cas n’ont pas de statut tant que tu n’en choisis pas un à l’étape « Rapport ».
+
+### Tâches pour les développeurs
+
+Tu travailles sur le mod ? Choisis en haut à droite le rôle « Développeur » : **✅ Tâches** montre alors, l’un après l’autre, les rapports ouverts du dépôt des rapports : le pire en haut, puis les plantages. En haut, tu filtres par domaine et selon la personne qui y travaille.
+
+![« Tâches » avec le rôle de développeur : à gauche les rapports ouverts avec statut et gravité, à droite celui choisi avec l’endroit dans le code et les boutons](../en/bilder/fortgeschritten_2.png)
+
+- À droite se trouve le rapport choisi : endroit dans le code, comment reproduire, sauvegarde et problème. **Suivant ▶** passe au suivant.
+- **🙋 Je m’en charge** dit à tout le monde que tu y travailles. Si quelqu’un a été plus rapide, rien n’est envoyé, et son nom s’affiche. **↩ Libérer** annule la prise en charge.
+- **❓ Question …**, **✔ Corrigé en développement** et **Voulu** mettent le statut correspondant. La liste **Gravité** dit à quel point le bug est grave. **↩ Annuler l’action** s’affiche ensuite un court instant en haut de la fenêtre.
+- Tout cela est un commentaire public sous ton nom GitHub. Pour cela, tu dois être connecté et avoir des droits sur le dépôt des rapports. Consulter est possible sans.
+- **🌐 Récupérer comme cas …** en fait un cas à toi, **↔ Comparer l’endroit** montre l’endroit dans deux éditions du mod.
 
 ### Tags pour plusieurs cas
 
@@ -227,7 +244,7 @@ Chaque cas a un fichier `faelle\<Anlagezeit>.json` et un dossier `fallordner\<Fa
 
 ### Que dois-je retester ?
 
-**🔁 À retester ?** (onglet des rapports, Bêta seulement, après chaque nouvelle version) montre les cas signalés et confirmés dont les fichiers ont changé depuis le signalement. « modifié lui-même » veut dire : précisément cet événement, cet objet ou ce texte. « seulement le fichier modifié » veut dire : autre chose dans le même fichier. Les cas au statut « à retester » y figurent d’office : si le bug a disparu, « Retesté » les met sur « testeur : corrigé », sinon de nouveau sur « confirmé ». Un cas ne réapparaît que si quelque chose change encore après le retest.
+**🔁 À retester ?** (espace Rapports, Bêta seulement, après chaque nouvelle version) montre les cas signalés et confirmés dont les fichiers ont changé depuis le signalement. « modifié lui-même » veut dire : précisément cet événement, cet objet ou ce texte. « seulement le fichier modifié » veut dire : autre chose dans le même fichier. Les cas au statut « à retester » y figurent d’office : si le bug a disparu, « Retesté » les met sur « testeur : corrigé », sinon de nouveau sur « confirmé ». Un cas ne réapparaît que si quelque chose change encore après le retest.
 
 ### Noter le résultat
 
@@ -250,7 +267,7 @@ Chaque cas a un fichier `faelle\<Anlagezeit>.json` et un dossier `fallordner\<Fa
 
 ## 8. Réponses des développeurs
 
-Quand un développeur écrit sous ton post sur le forum, colle son texte sous **💬 Développeur …**. Le bouton se trouve dans la chasse aux bugs comme dernière étape dès que le cas est signalé, dans le rapport de bug à côté de « Statut du cas » et dans « Rapports » pour le cas sélectionné, là aussi par clic droit. Le nombre de messages est entre parenthèses. Le cas a ainsi des échanges : à gauche tous les messages, à droite celui choisi.
+Quand un développeur écrit sous ton post sur le forum, colle son texte sous **💬 Développeur …**. Le bouton se trouve en haut de l’espace « Cas » dès que le cas est signalé, à l’étape « Rapport » à côté de « Statut du cas » et dans « Rapports » pour le cas sélectionné, là aussi par clic droit. Si l’équipe pose une question dans le dépôt des rapports, « 1 question » s’affiche sur « Accueil » : un clic fait entrer la question dans les échanges. Le nombre de messages est entre parenthèses. Le cas a ainsi des échanges : à gauche tous les messages, à droite celui choisi.
 
 - **C’est :** Choisis de quel genre de message il s’agit : question, bug confirmé, correction confirmée, est intégré, retiré, à tester, voulu, pas un bug, une suggestion, ou juste pour information. En dessous, on voit la suite. Si le message ne cite qu’une partie des clés du cas, c’est indiqué aussi avant que tu changes le statut.
 - Si un autre statut convient, il est affiché en dessous, et **Utiliser ce statut** le change. Il ne change jamais tout seul. En haut de la fenêtre, tu le vois et le modifies aussi, c’est le même que dans le rapport de bug. Derrière figure son nom sur le forum, par exemple « à retester · Pending Beta Testing ».
@@ -319,7 +336,7 @@ La case **Aussi au dépôt des rapports** se trouve à côté de « Nécessite u
 
 ## 11. Versions du mod
 
-L’onglet **🔄 Versions du mod** montre ce qui diffère entre deux éditions du mod. **A** et **B** ont chacun leur choix, qui ouvre une liste : toutes les éditions de tes réglages, et sous chacune ses états avec version et date. En haut, tu tapes une partie du nom, de la version ou de la date pour chercher. **▶ Comparer A avec B** montre ce qui est différent dans B par rapport à A, en lecture seule. **⇄ Échanger** les intervertit, **🕘 Récents** ramène une paire précédente. Il ne faut pas de bêta pour cela.
+L’espace **🔄 Versions** montre ce qui diffère entre deux éditions du mod. **A** et **B** ont chacun leur choix, qui ouvre une liste : toutes les éditions de tes réglages, et sous chacune ses états avec version et date. En haut, tu tapes une partie du nom, de la version ou de la date pour chercher. **▶ Comparer A avec B** montre ce qui est différent dans B par rapport à A, en lecture seule. **⇄ Échanger** les intervertit, **🕘 Récents** ramène une paire précédente. Il ne faut pas de bêta pour cela.
 
 - Si un dossier a un historique Git, ses cinq derniers états sont dans la liste, **Afficher les anciennes …** en montre plus. Quand une nouvelle bêta est là, elle est placée d’elle-même face à celle que tu connais déjà. Si tu as toi-même modifié quelque chose dans le dossier, il figure « avec tes propres modifications ». Sans Git, il n’y a que le dossier, et l’outil compare fichier par fichier.
 - Si A est plus récent que B, l’outil le dit, mais ne t’arrête pas. Si les deux sont identiques, le bouton est grisé. S’il n’y a rien à choisir, **⚙ Indiquer les dossiers …** mène à la liste.
@@ -334,7 +351,7 @@ L’onglet **🔄 Versions du mod** montre ce qui diffère entre deux éditions 
 
 ## 12. Plan de test
 
-**✅ Plan de test** en haut à droite ouvre une fenêtre à part avec les points que tu veux vérifier pendant ce passage. Elle peut être sur un autre écran, même quand l’outil est réduit.
+**✅ Plan de test** dans l’espace **🧪 Tester** ouvre une fenêtre à part avec les points que tu veux vérifier pendant ce passage. Elle peut être sur un autre écran, même quand l’outil est réduit.
 
 ### Récupérer des points
 
@@ -387,13 +404,13 @@ En dessous, tu vois combien de secondes une année de jeu a pris et à partir de
 **⚙ Réglages** en haut à droite existe à tous les niveaux. À gauche tu choisis la rubrique, tout prend effet aussitôt.
 
 - **Général** : version du mod, orthographe (**Souligner les mots inconnus**), vue d’ensemble après la partie et **Langue**. Le choix avec drapeau (allemand, anglais, finnois) change aussitôt toute l’interface (anglais = britannique), le post du forum reste en anglais. Le journal de débogage, l’évaluation des sauvegardes et le CSV restent en allemand. Pour améliorer les traductions : `sprachen.json` (texte allemand → `en`, `fi`), puis redémarre l’outil.
-- **Je suis** (sous « Général ») : joueur, testeur de la bêta ou développeur. Les développeurs ont deux lignes de plus sous « Dossiers », pour l’état de développement et pour le dossier de publication. Aucun des deux n’est public, rien n’en passe dans un rapport. Ton choix s’affiche en haut de la fenêtre. Toi seul le vois.
+- **Je suis** (sous « Général ») : joueur, testeur de la bêta ou développeur. Les développeurs ont deux lignes de plus sous « Dossiers », pour l’état de développement et pour le dossier de publication. Aucun des deux n’est public, rien n’en passe dans un rapport. Tu choisis la même chose avec le bouton en haut à droite. Toi seul le vois.
 - **Apparence** : couleur, forme, taille, daltonisme, icône et l’épinglage à la barre des tâches. Ce qui existe est décrit sous [apparence en détail](experte.md#apparence-en-détail).
-- **Dossiers** : mod, Stellaris, logs, sauvegardes et états de Stellaris conservés. ✓ veut dire trouvé. Si ⚠ suit « Dossiers », l’un n’a pas été trouvé. Un clic sur le dossier du mod en haut à gauche de la fenêtre principale ouvre directement cette rubrique.
+- **Dossiers** : mod, Stellaris, logs, sauvegardes et états de Stellaris conservés. ✓ veut dire trouvé. Si ⚠ suit « Dossiers », l’un n’a pas été trouvé. Un clic sur le mod en haut à gauche de la fenêtre principale ouvre directement cette rubrique.
 - **Messages** : archives, tags, **Utiliser Discord** et la fréquence à laquelle l’outil regarde dans le dépôt des rapports.
 - **Maintenance** : **🔎 Vérifier la configuration** montre avec ✓ et ✗ si tout fonctionne et dit ce qui manque. **🧹 Nettoyer le dossier de débogage** liste tous les dossiers avec titre, date et taille. « ⚠ cas inexistant » veut dire que le cas correspondant n’existe plus. Les sélectionnés vont à la corbeille après confirmation. Le cas ouvert et `fehler.log` restent toujours.
   **⬆ Chercher une nouvelle version …** n’existe que dans le paquet sans installation de Python, sinon c’est Fork qui récupère la nouvelle version. Avant l’installation, l’outil sauvegarde l’ancien état, avec les cas, suggestions, plan de test et réglages, dans un dossier `_sicherung_…`. Il ne touche pas aux images ni aux sauvegardes. Avant le clic sur **⬆ Installer et redémarrer**, la fenêtre indique ce qui est nouveau.
-  **Chercher une nouvelle version une fois par jour** : au deuxième démarrage, le paquet pose une fois la question. Sans un oui, rien ne va sur Internet. S’il y a une nouvelle version, une flèche avec la nouvelle remplace en haut à droite le numéro de version, un clic ouvre la même fenêtre.
+  **Chercher une nouvelle version une fois par jour** : au deuxième démarrage, le paquet pose une fois la question. Sans un oui, rien ne va sur Internet. S’il y a une nouvelle version, une flèche avec la nouvelle remplace le numéro de version, un clic ouvre la même fenêtre.
   **🧹 Nettoyer les anciennes copies** montre les dossiers `_sicherung_…` avec date et taille. Les sélectionnés vont à la corbeille après confirmation, le plus récent reste toujours.
 - **À propos de A.R.G.U.S.** : version et signaler un problème.
 
@@ -419,7 +436,7 @@ La même règle partout. Il y a toujours un mot ou un signe.
 
 ## 16. Journal et problèmes avec l’outil
 
-Trois petits boutons se trouvent en bas à droite :
+En bas à droite se trouvent **Journal**, **🛠 Signaler un problème** et le numéro de version. Tu ouvres l’historique de débogage depuis « Signaler un problème » ou par la recherche :
 
 - **Journal** : tous les messages d’état depuis le démarrage.
 - **Journal de débogage** : ce que tu as manipulé dans l’outil et ce qui tourne en arrière-plan, en direct et en lecture seule. « Afficher » choisit un genre, p. ex. les cas ; les erreurs sont toujours incluses. Ctrl + F cherche, **📂 Ouvrir le dossier** mène aux fichiers. Si tu remontes, tu peux lire tranquillement. Les deux fenêtres retiennent leur place et se rouvrent au prochain démarrage si elles étaient ouvertes à la fermeture. Le choix « Erreur » montre seulement ce qui a mal tourné dans l’outil, avec les détails. Après une erreur, le bouton rouge y mène directement.
@@ -430,7 +447,7 @@ Trois petits boutons se trouvent en bas à droite :
   - **🤖 Copier l’état pour une IA …** décrit en texte ce que l’outil montre en ce moment, pour une IA qui t’aide. Tu le vois avant. Les cas, ce que tu as tapé, les clés et les chemins n’y sont pas.
   - Après un plantage, l’outil pose la question au prochain démarrage. Cela arrive aussi si Windows le ferme à l’extinction. S’il ne démarre pas du tout, le rapport se trouve sous `debug/startfehler.md`.
 
-**📂 Debug** dans la chasse aux bugs ouvre le dossier avec toutes les étapes du cas actuel. Ce que contient ce dossier et ce que l’outil enregistre en cas de blocage ou de plantage se trouve dans la [partie à consulter pour experts](experte.md#le-dossier-de-débogage).
+**📂 Debug** sous « Plus », dans l’espace « Cas », ouvre le dossier avec toutes les étapes du cas actuel. Ce que contient ce dossier et ce que l’outil enregistre en cas de blocage ou de plantage se trouve dans la [partie à consulter pour experts](experte.md#le-dossier-de-débogage).
 
 ## 17. Limites connues
 

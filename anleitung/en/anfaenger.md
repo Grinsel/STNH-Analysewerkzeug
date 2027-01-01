@@ -8,7 +8,7 @@ The easiest way is the ready-made package, which means you don't have to install
 
 1. Open [the page with the ready-made packages](https://github.com/Spock55000/STNH-ARGUS/releases/latest) and download `ARGUS_….zip`.
 2. Right-click the file and choose “Extract All …”. Pick a folder in your Documents, not “Program Files”: the tool isn't allowed to save anything there.
-3. In the ARGUS folder, double-click `_ARGUS_START.bat`, the first file below the folders. If Windows asks whether the file may be run, that's because it isn't signed.
+3. In the ARGUS folder, double-click `_ARGUS_START.bat`, the first file below the folders. Windows may ask, because it isn't signed.
 
 Later you get new versions under **⚙ Settings** at “Maintenance” with **⬆ Check for a new version …**. Your reports stay.
 
@@ -29,13 +29,17 @@ When you start it for the first time, you see three cards:
 
 ![First start: “Welcome to A.R.G.U.S.” with the three cards Beginner, Advanced and Expert, the button “Start here” is highlighted](bilder/anfaenger_1.png)
 
-You can switch at any time, and your report stays: **More features …** at the top right takes you to Advanced, and there **Level:** brings you back.
+You can switch at any time with the button at the top right that shows your level. Your report stays. The language is the one Windows uses, and you can change it at the top right.
 
-The tool looks for the mod and Stellaris itself and never asks you for a folder. It takes the version that is switched on in the Stellaris launcher, otherwise the beta, otherwise the one from the Steam Workshop. If it is not clear what your folder is, it asks once, with two buttons: **From the Steam Workshop** or **Beta from the team**. If STNH is missing altogether, subscribe to the mod in the Steam Workshop and then click **↻ Search again**. In the bug report, the version is shown at “Mod Edition”.
+Then you see **🏠 Start** with three cards: **🐞 Report a bug**, **📋 My reports** and **❓ Briefly explained**. Below them is what is waiting for you.
+
+![Start page for beginners: three cards, below them “Carry on” and “Waiting for you” with a question](bilder/anfaenger_7.png)
+
+The tool looks for the mod and Stellaris itself and never asks you for a folder. It takes the version that is switched on in the Stellaris launcher, otherwise the beta, otherwise the one from the Steam Workshop. If it is not clear what your folder is, it asks once, with two buttons: **From the Steam Workshop** or **Beta from the team**. If STNH is missing altogether, subscribe to the mod in the Steam Workshop and then click **↻ Search again**.
 
 ## 3. Your first report
 
-**Next ▶** goes to the next of the four steps, **◀ Back** to the previous one.
+Click **🐞 Report a bug**. **Next ▶** goes to the next of the four steps, **◀ Back** to the previous one.
 
 ### Step 1: What happened?
 
@@ -49,13 +53,13 @@ The tool looks for the mod and Stellaris itself and never asks you for a folder.
 
 ### Step 2: This was found
 
-The tool looks for the event, the newest save, the versions and `error.log`, Stellaris's list of errors. The first time, this takes longer. If several events match, click one. If it finds none, that's not a problem. Wrong save? Use **Choose another save …**.
+The tool looks for the event, the newest save, the versions and `error.log`, Stellaris's list of errors. If several events match, click one. If it finds none, that's not a problem. Wrong save? Use **Choose another save …**.
 
 ![Step 2 after the search: ticked lines for event, save game, versions, error.log and screenshot, below them the list with two matching events](bilder/anfaenger_3.png)
 
 ### Step 3: Check the report
 
-Add empire, year and map if they are missing. The post is shown at the bottom, with a traffic light above it. Orange: something necessary is missing, or the post still contains German text. Grey: something useful is missing. Green: done. If the mod version is missing, a field appears for it. It is shown in the game's main menu. Use **◀ Back** to make changes. The tool doesn't check what can be seen in your picture.
+Add empire, year and map if they are missing. The post is shown at the bottom, with a traffic light above it. Orange: something necessary is missing, or the post still contains German text. Grey: something useful is missing. Green: done. If the mod version is missing, a field appears for it. It is shown in the game's main menu. The tool doesn't check what can be seen in your picture.
 
 ![Step 3 with a green light: empire, year and map are filled in, below them the finished English post](bilder/anfaenger_4.png)
 
@@ -64,7 +68,7 @@ Add empire, year and map if they are missing. The post is shown at the bottom, w
 1. Open the bug forum with the button at the top of the window. New to the mod's Discord server? Start with **↗ Invitation to the Discord server** ([discord.gg/pdg](https://discord.gg/pdg)).
 2. Press the big button and paste the search words into Discord with Ctrl + V. If the bug has already been reported, reply there instead of posting it again.
 3. Press the button again and paste: first the title, then the text, then the attachments. The button always tells you what comes next.
-4. In Discord, choose the tags that the button names at the end, and send the post. Any further messages go underneath as replies.
+4. In Discord, choose the tags that the button names at the end, and send the post.
 5. Right-click your post and choose “Copy Link”. Paste the link into the tool and click **✓ Finish report**.
 
 ![Step 4: at the top the buttons for the forum and the invitation, then the big button for the next step, below it the field with the link entered, the tick at “Also report to the public report repo” is set](bilder/anfaenger_5.png)
@@ -83,7 +87,7 @@ This is the public collection of reports on GitHub. The tick at **Also report to
 
 ![Window “Report to the reports repo”, signed in: preview of the report, at the bottom the button “🌐 Report publicly”](bilder/anfaenger_6.png)
 
-**＋ New report** starts the next one, **💡 New suggestion** is for ideas. If a developer writes to you, **💬 Developer …** in step 4 helps.
+**＋ New report** starts the next one, **💡 New suggestion** is for ideas. If the team has a question, “Start” shows “1 question”. A click shows the question: write an answer, copy it and paste it into the post.
 
 ## 4. Where is my data?
 

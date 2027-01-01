@@ -229,6 +229,30 @@ class Uncomfortable(Way):
         self.assertIn("Anfänger", app.btn_role.cget("text"))
 
 
+class Everybody(Way):
+    def test_every_role_at_every_level_opens_everything(self):
+        app = self.app
+        case = self.case(1)
+        app.refresh_cases()
+        before = (app.CASES / f"{case}.json").read_bytes()
+        app.deiconify()
+        for who in role.ROLES:
+            for mode in ("anfaenger", "fortgeschritten", "experte"):
+                with self.subTest(role=who, mode=mode):
+                    app.set_role(who)
+                    app.set_mode(mode)
+                    for key in [k for k in app.areas.tabs() if app.areas.tab(k, "state") == "normal"]:
+                        app.areas.select(key)
+                        self.settle(.05)
+                        self.assertEqual(app.areas.select(), key)
+                        for i in app.areas.inside(app.areas.now()) if mode != "anfaenger" else ():
+                            if not i.window:
+                                app.go_to(i.key)
+                                app.update()
+                                self.assertEqual(str(app.main.select()), app.areas.pages[i.key])
+        self.assertEqual((app.CASES / f"{case}.json").read_bytes(), before)                 # vom Ansehen ändert sich kein Fall
+
+
 class Language(Way):
     def test_the_first_start_speaks_the_language_of_windows(self):
         import gui

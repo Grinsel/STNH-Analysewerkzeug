@@ -6,7 +6,7 @@ Für die Fehlersuche im Code der Mod, auf Wunsch mit KI.
 
 Grundsatz: Was im Bericht steht, ist entweder im Spiel getestet oder in den Dateien belegt. Die KI hilft beim Suchen und Erklären, sie entscheidet nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert, die Mod selbst bleibt unverändert.
 
-In dieser Stufe kannst du auf Deutsch schreiben, der Bericht wird am Ende übersetzt. Fett gedruckt sind Knöpfe, Reiter, Felder und Haken.
+In dieser Stufe kannst du auf Deutsch schreiben, der Bericht wird am Ende übersetzt. Fett gedruckt sind Knöpfe, Bereiche, Felder und Haken.
 
 - [1. Experte einrichten](#1-experte-einrichten)
 - [2. Das Fenster in dieser Stufe](#2-das-fenster-in-dieser-stufe)
@@ -129,8 +129,8 @@ Für ChatGPT gilt dasselbe, der Haken heißt dort **Vor jeder Anfrage an ChatGPT
 
 ## 2. Das Fenster in dieser Stufe
 
-- Oben kommen das lokale Modell (**Modell:**) und **📊 Benchmarks** dazu.
-- Reiter in der Reihenfolge der Arbeit: Fehlersuche → **🌐 Lokalisierung** → Log-Fehler → **🧩 Events & Flags** → **👁 Texte & Vorschau** → **🧪 Testmod** → Bugreport, dazu Meldungen und Mod-Versionen.
+- Im Bereich „Fall“ kommen bei „Suchen“ die Knöpfe zum Analysieren dazu. Die kleine Zeile „Einstellungen“ darunter klappt auf: lokales Modell (**Modell:**), **📊 Benchmarks** und Gegenprüfung.
+- In **🔬 Mod prüfen** stehen zusätzlich **🌐 Lokalisierung**, **🧩 Events & Flags** und **🔬 MIDAS**, in **🧪 Testen** die **🧪 Testmod** und **👁 Texte & Vorschau**, in **🔄 Versionen** der Vergleich zweier Stellaris-Fassungen.
 - In den Einstellungen kommt der Bereich **KI** dazu. Die KI erklärt in der Sprache, die unter „Allgemein“ eingestellt ist.
 - Während Stellaris läuft, ist die lokale KI sehr langsam (das Spiel belegt Grafikspeicher). Zum Analysieren das Spiel schließen oder Claude nehmen. Die Statuszeile zeigt nach jeder Analyse Token/s (wie schnell sie schreibt, ein Token ist ein Stück Wort) und den Anteil im Grafikspeicher.
 - **⏹ Abbrechen** stoppt eine laufende KI-Anfrage und gibt die Oberfläche wieder frei.
@@ -145,7 +145,7 @@ Dasselbe gilt für „☁ Mit Claude prüfen“ im Verlauf mit dem Entwickler, f
 
 ## 3. Analyse mit KI
 
-In der Fehlersuche kommt „4. Analysieren (optional)“ dazu, Bugreport und Antwort der Entwickler sind darum die Schritte 5 und 6. Beschreiben kannst du hier auf Deutsch.
+Im Bereich „Fall“, Schritt „Suchen“, kommt „Analysieren (optional)“ dazu. Beschreiben kannst du hier auf Deutsch.
 
 ### Bild lesen lassen
 
@@ -205,7 +205,7 @@ Der Haken **Komplexes Thema** (über den Treffern) ist z. B. für Rechenfehler:
 
 ### Die lokale KI sieht selbst nach
 
-Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fallordner suchen und lesen. Jeder Schritt erscheint mit 🔍 im Reiter KI-Analyse, das Gelesene liegt im Debug-Protokoll (`…_nachgesehen.txt`).
+Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fallordner suchen und lesen. Jeder Schritt erscheint mit 🔍 unter „KI-Analyse“, das Gelesene liegt im Debug-Protokoll (`…_nachgesehen.txt`).
 
 - Erst nachsehen, dann behaupten: Nennt es eine Ursache ohne einen einzigen Suchschritt, wird es einmal zum Nachsehen aufgefordert. Danach heißt es „Belege fehlen“. Ausgenommen sind Textfehler, deren Beleg schon in den Fundstellen steht. „Es fehlt …“ gilt nur, wenn es danach gesucht hat.
 - Das eigene „BESTÄTIGT“ zählt nur, wenn für die Analyse nachgesehen wurde. Sonst prüft Claude (Prüfer „automatisch“) oder es steht „kein klares Urteil“ da.
@@ -217,7 +217,7 @@ Kann das gewählte Modell Werkzeuge benutzen, darf es in Mod, Stellaris und Fall
 
 ### Claude Code und Codex nachsehen lassen (Versuch)
 
-Arbeitest du mit Claude Code oder Codex auf demselben PC, können sie im Werkzeug nachsehen: einen Fall lesen, Berichte suchen, ein Event oder einen Schlüssel finden, zwei Fassungen an einer Stelle vergleichen und das letzte Protokoll lesen. Einschalten unter **⚙ Einstellungen** → **KI**, dann zeigt **📋 Eintrag zeigen …** die fertige Zeile zum Kopieren. Die Einstellungen von Claude Code oder Codex ändert das Werkzeug nie selbst. Die KI kann nur lesen, nichts ändern, löschen oder senden. Entwicklungsstand, Spielstände, Namen und volle Pfade bekommt sie nicht. Was sie abfragt, geht an ihren Anbieter und kostet Kontingent.
+Arbeitest du mit Claude Code oder Codex auf demselben PC, können sie im Werkzeug nachsehen: einen Fall lesen, Berichte suchen, ein Event oder einen Schlüssel finden, zwei Fassungen an einer Stelle vergleichen, das letzte Protokoll lesen, Funde aus MIDAS ansehen und nachsehen, was auf dich wartet. Einschalten unter **⚙ Einstellungen** → **KI**, dann zeigt **📋 Eintrag zeigen …** die fertige Zeile zum Kopieren. Die Einstellungen von Claude Code oder Codex ändert das Werkzeug nie selbst. Die KI kann nur lesen, nichts ändern, löschen oder senden. Entwicklungsstand, Spielstände, Namen und volle Pfade bekommt sie nicht. Was sie abfragt, geht an ihren Anbieter und kostet Kontingent.
 
 **Abgleichen üben:** Unter **⚙ Einstellungen** → **Wartung** öffnet **🎓 Übung öffnen …** das Fenster zum Abgleichen mit erfundenen Berichten. Du kannst alles ausprobieren: Nichts wird gespeichert, nichts geht ins Repo, deine Fälle bleiben, wie sie sind.
 
@@ -227,7 +227,7 @@ Die Felder stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md#3-
 
 1. **⇦ Aus Fehlersuche übernehmen** trägt zusätzlich die mögliche Ursache ein (KI und gesicherte Befunde). Prüfe sie: Ist die KI-Erklärung falsch, durch den belegten Text ersetzen. Nach einer KI-Analyse steht in der Kurzfassung ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
 2. **Σ Aus dem ganzen Fall …** (neben „Problem“) nimmt alle Runden statt nur die letzte Antwort: lokal oder mit Claude zusammenfassen, in der Vorschau lesen und ändern, ankreuzen, übernehmen. Unten steht, was weggelassen wurde. Wo schon etwas steht, ist der Haken aus. Was dort vorher stand, liegt danach im Debug-Protokoll des Falls (`bugreport_vorher.json`).
-3. Die Lösung kommt aus dem Reiter Testmod, siehe [Abschnitt 7](#7-testmod).
+3. Die Lösung kommt aus der Testmod, siehe [Abschnitt 7](#7-testmod).
 4. **🌐 Felder ins Englische (lokal)**: Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert. Dein Titel bleibt stehen, der englische kommt in das Feld **Titel im Forum (englisch)**. Er gilt im Beitrag, deine Listen zeigen weiter deinen. **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste. Mit **Andere KI** daneben nimmst du eine andere, die eingerichtet ist.
 
 Bei einer [Nachmeldung](fortgeschritten.md#nachmeldung) übersetzt **🌐 Ins Englische** mit der lokalen KI. Ohne lokale KI steht dein Text unübersetzt da.
@@ -249,7 +249,7 @@ In „Meldungen“ hat die Leiste über der Tabelle zwei Knöpfe mehr: **🖥 Lo
 
 ### Vorsortieren
 
-- **⚖ Vorsortieren …** (Reiter Meldungen), wenn viele Entwürfe ohne Analyse daliegen: Entwürfe markieren, klicken, dann **🖥 Lokal einschätzen** oder **☁ Mit Claude einschätzen**.
+- **⚖ Vorsortieren …** (Bereich Meldungen), wenn viele Entwürfe ohne Analyse daliegen: Entwürfe markieren, klicken, dann **🖥 Lokal einschätzen** oder **☁ Mit Claude einschätzen**.
   - Die KI bekommt nur Titel, Beschreibung, Auftrag und die Zahl der Bilder. Mehrere Entwürfe gehen in eine Anfrage: lokal bis zu 8, bei Claude bis zu 20. Claude wird nur nach einer Rückfrage gefragt.
   - Ergebnis: „klein“, „mittel“, „groß“ oder „unklar“ (die Beschreibung reicht nicht), ein kurzer Grund und ein Weg: „nur lokal“, „lokal, Claude bei unklar“ oder „gleich Claude“. Das ist eine Empfehlung, keine Ursache.
   - ☑ wählt einen Entwurf ab oder an. Weg ändern: Zeilen markieren (Strg + A: alle), oben rechts wählen. Unten steht, wie viele Anfragen an Claude es höchstens werden.
@@ -285,14 +285,14 @@ Holst du einen Fall aus dem Berichte-Repo, steht im Fall dabei, dass der Text vo
 
 ## 7. Testmod
 
-Reiter **🧪 Testmod**. Einmalig: **Testmod einrichten** und im Paradox-Launcher eine Playlist (Liste der Mods) „STNH Test“ anlegen. Die Testfixes stehen unten, unten überschreibt oben.
+Bereich **🧪 Testen**, **🧪 Testmod**. Einmalig: **Testmod einrichten** und im Paradox-Launcher eine Playlist (Liste der Mods) „STNH Test“ anlegen. Die Testfixes stehen unten, unten überschreibt oben.
 
 | Fassung | Reihenfolge in der Playlist |
 |---|---|
 | Beta | 1. New Horizons Beta Testing, 2. STNH Testfixes (lokal) |
 | öffentliche Fassung | eigene Testmod: 1. Star Trek: New Horizons, 2. STNH Testfixes public (lokal) |
 
-Der Reiter führt in fünf Schritten, der nächste ist hervorgehoben:
+Die Seite führt in fünf Schritten, der nächste ist hervorgehoben:
 
 1. Datei oder Text holen: Links gibt es zwei Unterreiter, vorn steht der, zu dem der Fall etwas hat.
    - **Skriptdateien:** **Aus dem Fall** nennt Dateien aus Suche und Analyse. **✎ Kopie anlegen und bearbeiten** legt eine Kopie an und öffnet sie. **Andere Datei …** holt jede andere aus der Mod.
@@ -301,7 +301,7 @@ Der Reiter führt in fünf Schritten, der nächste ist hervorgehoben:
    - Skripte: Datei anklicken → **✎ Bearbeiten**. Sie öffnet sich im eingebauten Editor: links die Datei, rechts die Lösung der Analyse und der Unterschied zum Original, der sich beim Tippen mitbewegt.
    - Strg + F sucht und ersetzt, Strg + G springt zu einer Zeile, **⏭ Fundstelle** zu den Stellen aus dem Fall. Beim Speichern zählt er die Klammern und nennt die Zeile, wo es nicht passt. Gespeichert wird nur in der Testmod, der Stand davor liegt in `testmod_archiv/sicherung`. Ungespeichertes übersteht einen Absturz.
    - **✨ Änderung vorschlagen lassen** fragt die lokale KI, Claude oder Gemini nach der Änderung für diese Stelle. Du siehst Vorher und Nachher mit Einwänden, erst **✓ Einbauen** setzt sie in das Textfeld, gespeichert wird erst mit **💾 Speichern**. Code aus der Lösung lässt sich markieren und mit **⤵ Markiertes einfügen** ohne KI übernehmen.
-   - Lieber ein anderes Programm? **⚙ Einstellungen** → **Allgemein** → **Editor für die Testmod**, zum Beispiel Notepad++ oder Visual Studio Code. Rechts im Reiter Testmod stehen die Lösung der Analyse und der Unterschied zum Original.
+   - Lieber ein anderes Programm? **⚙ Einstellungen** → **Allgemein** → **Editor für die Testmod**, zum Beispiel Notepad++ oder Visual Studio Code. Rechts in der Testmod stehen die Lösung der Analyse und der Unterschied zum Original.
    - Texte: Schlüssel wählen oder eintippen, **Original aus STNH laden** holt immer den Text der Mod, **Textkorrektur speichern** legt sie an. Ein neuer Schlüssel wird nur nach Rückfrage angelegt.
 3. Im Spiel testen: Playlist „STNH Test“ wählen und das Spiel neu starten.
 4. Ergebnis eintragen: Datei oder Text anklicken → **✓ funktioniert** oder **✗ funktioniert nicht**, mit kurzer Notiz. Solange in der Kopie nichts geändert ist, ist „✓ funktioniert“ gesperrt. Fehlversuche bleiben gespeichert, auch wenn du die Korrektur danach herausnimmst.
@@ -309,7 +309,7 @@ Der Reiter führt in fünf Schritten, der nächste ist hervorgehoben:
 
 Steht oben rot „Veraltet“, hat ein Update das Original geändert. Dann die Datei herausnehmen, neu holen und die Änderung noch einmal eintragen, sonst ersetzt die Testmod die neue Datei durch die alte.
 
-Denselben Hinweis gibt es im Reiter Mod-Versionen („Kopie ist veraltet“).
+Denselben Hinweis gibt es im Bereich „Versionen“ („Kopie ist veraltet“).
 
 So testest du: Nach jeder Änderung Stellaris neu starten (Text-Änderungen evtl. mit der Konsole `reload_text`, für Stellaris nicht bestätigt). Am besten einen Spielstand kurz vor dem Fehler laden. Für den Bericht drei Spielstände sind ideal: davor, Fehler sichtbar, danach.
 
@@ -317,7 +317,7 @@ Zur Diagnose: Manchmal ändert man etwas nur, um eine Ursache zu beweisen (Beisp
 
 ## 8. Lokalisierung
 
-Lokalisierung heißen die Texte der Mod in allen Sprachen. Reiter **🌐 Lokalisierung**, alles ohne KI.
+Lokalisierung heißen die Texte der Mod in allen Sprachen. Bereich **🔬 Mod prüfen**, **🌐 Lokalisierung**, alles ohne KI.
 
 **▶ Scannen** dauert je nach Rechner etwa 10 bis 40 Sekunden. Klick auf einen Eintrag zeigt Fundstelle und Texte. An die KI geht auf Wunsch der markierte Befund mit seinen Texten und der Codestelle.
 
@@ -335,7 +335,7 @@ Lokalisierung heißen die Texte der Mod in allen Sprachen. Reiter **🌐 Lokalis
 - **→ Sammelbericht**: alle sichtbaren Einträge als CSV + Bericht an zoom, in einem eigenen neuen Fall.
 - **CSV-Export**: nur die Datei, z. B. für zoom.
 - Erst Englisch vollständig, dann Deutsch.
-- **👁 Vorschau** oder Doppelklick zeigt den Eintrag im Reiter „Texte & Vorschau“.
+- **👁 Vorschau** oder Doppelklick zeigt den Eintrag in „Texte & Vorschau“.
 
 **Englisch vergleichen mit:** Auswahl aller Sprachen, die es in der Mod gibt. Angezeigt wird immer nur eine, Englisch ist der Maßstab. „DE“ in der Tabelle oben steht dann für die gewählte Sprache. Daneben steht, wie viele Texte noch gleich wie Englisch sind. Namen und einzelne Wörter zählen dabei nicht, dort ist Gleichheit normal. Ob eine Übersetzung gut oder aktuell ist, sagt die Zahl nicht.
 
@@ -353,7 +353,7 @@ Ein Klick auf die Spalte sortiert. Je Scan liest das Werkzeug den neuesten Spiel
 
 ## 9. Texte & Vorschau
 
-Reiter **👁 Texte & Vorschau**. Für Texte, die dir beim Spielen auffallen, z. B. „Trace Fleet Deployments“ im Spionagemenü. Suche und Vorschau laufen ohne KI und ohne Spiel. Die erste Suche nach dem Start dauert länger, weil die Mod eingelesen wird.
+Bereich **🧪 Testen**, **👁 Texte & Vorschau**. Für Texte, die dir beim Spielen auffallen, z. B. „Trace Fleet Deployments“ im Spionagemenü. Suche und Vorschau laufen ohne KI und ohne Spiel. Die erste Suche nach dem Start dauert länger, weil die Mod eingelesen wird.
 
 1. **Suchen**: Text so eingeben, wie er im Spiel steht, oder einen Schlüssel. Beim Tippen kommen Vorschläge: mit den Pfeiltasten und Enter oder per Klick öffnen, Esc schließt die Liste. Findet das Werkzeug nichts, zeigt es ähnliche Schreibweisen. Sonst zwei, drei Wörter ohne Zahlen und Namen nehmen, die setzt das Spiel erst ein. Mit dem Haken „nur fehlende“ und leerem Feld kommen alle fehlenden Texte.
 2. **Vorschau** (rechts): was es ist, Icon oder Eventbild, wo es zu sehen ist, bei Bauteilen Slotgröße, Schiffsklassen und nötige Technologie, dazu alle zugehörigen Texte in Spielfarben und die Fundstellen. ⚠ beim Bild heißt: Das angegebene Icon ist nicht definiert oder die Datei fehlt. Ein Klick auf eine Fundstelle zeigt sie in der Fehlersuche.
@@ -366,7 +366,7 @@ Die Vorschau ist eine Nachbildung. Schriftart, Zeilenumbruch und Platz im Fenste
 
 ## 10. Events & Flags
 
-Reiter **🧩 Events & Flags**. **▶ Prüfen** liest alle Skripte der Mod und des Grundspiels, ohne KI und ohne Spiel (etwa 10 bis 20 Sekunden).
+Bereich **🔬 Mod prüfen**, **🧩 Events & Flags**. **▶ Prüfen** liest alle Skripte der Mod und des Grundspiels, ohne KI und ohne Spiel (etwa 10 bis 20 Sekunden).
 
 | Befund | Bedeutung | Sicherheit |
 |---|---|---|
@@ -384,7 +384,7 @@ Reiter **🧩 Events & Flags**. **▶ Prüfen** liest alle Skripte der Mod und d
 
 ## 11. MIDAS, die Großprüfung
 
-**🔬 MIDAS – Großprüfung …** im Reiter Events & Flags sieht einen ganzen Bereich durch. MIDAS steht für Mod Issue Detection & Analysis System. Die Bereiche:
+**🔬 MIDAS** im Bereich **🔬 Mod prüfen** sieht einen ganzen Teil der Mod durch. Dasselbe öffnet **🔬 MIDAS – Großprüfung …** in „Events & Flags“ und die Karte auf „Start“. MIDAS steht für Mod Issue Detection & Analysis System. Die Bereiche:
 
 - Alle Anführereigenschaften (rund 1.080, auch, ob es beim Stufenaufstieg immer etwas zu wählen gibt).
 - Alle Staatselemente ohne Ursprünge (rund 300).
@@ -450,7 +450,7 @@ Fälle bearbeiten und melden geht weiter, während MIDAS läuft, siehe [Abschnit
 
 ## 12. Stellaris-Fassungen vergleichen
 
-**🪐 Stellaris-Fassungen vergleichen …** im Reiter Mod-Versionen zeigt, was ein Update des Grundspiels für die Mod heißt:
+**🪐 Stellaris-Fassungen vergleichen …** im Bereich **🔄 Versionen** zeigt, was ein Update des Grundspiels für die Mod heißt:
 
 - **📦 Stand sichern** vor dem Update drücken, danach ist der alte Stand weg. Das Werkzeug erinnert mit einer Zeile daran. Gesichert werden nur Textdateien, gepackt rund 15 MB. Der Spielordner wird nur gelesen, die Datei bleibt auf deinem PC. Wo die Stände liegen, steht im selben Fenster, **Ordner ändern …** zieht sie auf Wunsch um.
 - Danach zwei Fassungen wählen und **▶ Vergleichen**. Ganz oben steht eine kurze Liste **Was ist wahrscheinlich kaputt?**, das Schwerste zuerst: Namen, die es im Grundspiel nicht mehr gibt und die die Mod noch benutzt, dann eigene Fassungen der Mod, denen etwas Neues aus dem Grundspiel fehlt, dann fehlende Texte. Darunter zugeklappt die drei vollständigen Gruppen.
@@ -461,7 +461,7 @@ Fälle bearbeiten und melden geht weiter, während MIDAS läuft, siehe [Abschnit
 
 ## 13. Benchmarks: Wie gut ist welche lokale KI?
 
-**📊 Benchmarks** oben neben dem lokalen Modell (Stufe Experte) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
+**📊 Benchmarks** neben dem lokalen Modell (im Bereich „Fall“ bei „Suchen“, sonst unter **⚙ Einstellungen** → **KI**) prüft deine lokalen Modelle mit Fällen, deren Lösung feststeht.
 
 - **Größe** wählen, Modelle ankreuzen, **▶ Start**. Die Modelle laufen nacheinander.
   - „klein“: 20 erfundene Einträge, ohne Mod. Auf jedem Rechner gleich, darum am besten zum Vergleichen.

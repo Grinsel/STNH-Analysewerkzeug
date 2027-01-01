@@ -16495,9 +16495,9 @@
   "en": "Access for Claude Code and Codex",
   "fi": "Pääsy Claude Codelle ja Codexille"
  },
- "Damit kann deine KI fünf Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": {
-  "en": "With this your AI can look up five things: a case, reports, a key or an event, the difference between two versions, and the last log. It cannot change, delete or send anything. What it looks up goes to its provider. The development state, saves and names are locked.",
-  "fi": "Tällä tekoälysi voi katsoa viittä asiaa: tapausta, raportteja, avainta tai tapahtumaa, kahden version eroa ja viimeisintä lokia. Se ei voi muuttaa, poistaa tai lähettää mitään. Se, mitä se katsoo, menee sen tarjoajalle. Kehitysversio, tallennukset ja nimet on lukittu."
+ "Damit kann deine KI sieben Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen, Funde aus MIDAS, was auf dich wartet und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": {
+  "en": "With this your AI can look up seven things: a case, reports, a key or an event, the difference between two versions, findings from MIDAS, what is waiting for you, and the last log. It cannot change, delete or send anything. What it looks up goes to its provider. The development state, saves and names are locked.",
+  "fi": "Tällä tekoälysi voi katsoa seitsemää asiaa: tapausta, raportteja, avainta tai tapahtumaa, kahden version eroa, MIDASin löydöksiä, sinua odottavia asioita ja viimeisintä lokia. Se ei voi muuttaa, poistaa tai lähettää mitään. Se, mitä se katsoo, menee sen tarjoajalle. Kehitysversio, tallennukset ja nimet on lukittu."
  },
  "Claude Code: im Terminal eingeben": {
   "en": "Claude Code: type into the terminal",
@@ -18549,7 +18549,7 @@
  },
  "„Meine Meldungen“ zeigt den Stand": {
   "en": "“My reports” shows the status",
-  "fi": "”Omat ilmoitukset” näyttää tilan"
+  "fi": "”Ilmoitukseni” näyttää tilan"
  },
  "Alle offenen Berichte sind übernommen.": {
   "en": "All open reports have been taken.",

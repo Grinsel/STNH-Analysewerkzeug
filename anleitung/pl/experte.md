@@ -6,7 +6,7 @@ Do szukania błędów w kodzie moda, na życzenie z AI.
 
 Zasada: to, co jest w zgłoszeniu, zostało albo przetestowane w grze, albo potwierdzone w plikach. AI pomaga szukać i wyjaśniać, o niczym nie decyduje. Poprawki wypróbowuje się we własnym małym modzie, a sam mod zostaje bez zmian.
 
-Na tym poziomie możesz pisać w swoim języku, a zgłoszenie jest na końcu tłumaczone. Pogrubione są przyciski, karty, pola i pola wyboru.
+Na tym poziomie możesz pisać w swoim języku, a zgłoszenie jest na końcu tłumaczone. Pogrubione są przyciski, obszary, pola i pola wyboru.
 
 - [1. Konfiguracja poziomu Ekspert](#1-konfiguracja-poziomu-ekspert)
 - [2. Okno na tym poziomie](#2-okno-na-tym-poziomie)
@@ -129,8 +129,8 @@ To samo dotyczy ChatGPT, tam opcja nazywa się **Pytaj przed każdym zapytaniem 
 
 ## 2. Okno na tym poziomie
 
-- Na górze dochodzą lokalny model (**Model:**) i **📊 Benchmarki**.
-- Karty w kolejności pracy: szukanie błędów → **🌐 Lokalizacja** → błędy z logów → **🧩 Wydarzenia i flagi** → **👁 Teksty i podgląd** → **🧪 Mod testowy** → zgłoszenie błędu, do tego zgłoszenia i wersje moda.
+- W obszarze „Przypadek” przy „Szukanie” dochodzą przyciski do analizy. Mały wiersz „Ustawienia” pod nimi rozwija: lokalny model (**Model:**), **📊 Benchmarki** i kontrolę krzyżową.
+- W **🔬 Sprawdź mod** są dodatkowo **🌐 Lokalizacja**, **🧩 Wydarzenia i flagi** i **🔬 MIDAS**, w **🧪 Testuj** są **🧪 Mod testowy** i **👁 Teksty i podgląd**, a w **🔄 Wersje** porównanie dwóch wersji Stellaris.
 - W ustawieniach dochodzi dział **AI**. AI wyjaśnia w języku ustawionym w „Ogólne”.
 - Gdy działa Stellaris, lokalna AI jest bardzo wolna (gra zajmuje pamięć karty). Do analizy zamknij grę albo użyj Claude. Pasek stanu po każdej analizie pokazuje tokeny/s (jak szybko pisze, token to kawałek słowa) i udział w pamięci karty.
 - **⏹ Anuluj** zatrzymuje trwające zapytanie do AI i odblokowuje interfejs.
@@ -145,7 +145,7 @@ To samo dotyczy „☁ Sprawdź z Claude” w historii z deweloperem, pytania do
 
 ## 3. Analiza z AI
 
-W szukaniu błędów dochodzi „4. Analizuj (opcjonalnie)”, więc zgłoszenie błędu i odpowiedź deweloperów to kroki 5 i 6. Opisywać możesz tutaj w swoim języku.
+W obszarze „Przypadek”, w kroku „Szukanie”, dochodzi „Analizuj (opcjonalnie)”. Opisywać możesz tutaj w swoim języku.
 
 ### Odczytywanie obrazu
 
@@ -205,7 +205,7 @@ Pole **Złożony temat** (nad trafieniami) jest np. na błędy w obliczeniach:
 
 ### Lokalna AI sama sprawdza
 
-Jeśli wybrany model potrafi używać narzędzi, może szukać i czytać w modzie, Stellaris i folderze sprawy. Każdy krok pojawia się ze znakiem 🔍 na karcie analizy AI, a przeczytane treści leżą w dzienniku debugowania (`…_nachgesehen.txt`).
+Jeśli wybrany model potrafi używać narzędzi, może szukać i czytać w modzie, Stellaris i folderze sprawy. Każdy krok pojawia się ze znakiem 🔍 pod „Analiza AI”, a przeczytane treści leżą w dzienniku debugowania (`…_nachgesehen.txt`).
 
 - Najpierw sprawdzić, potem twierdzić: jeśli model podaje przyczynę bez ani jednego kroku wyszukiwania, raz dostaje polecenie sprawdzenia. Potem widać „Brak dowodów”. Wyjątkiem są błędy tekstów, których dowód jest już w dopasowaniach. „Brakuje …” liczy się tylko wtedy, gdy model tego szukał.
 - Jego własne „POTWIERDZONE” liczy się tylko wtedy, gdy do analizy sprawdzał pliki. W przeciwnym razie sprawdza Claude (kontroler „automatycznie”) albo widać „brak jasnego werdyktu”.
@@ -217,7 +217,7 @@ Jeśli wybrany model potrafi używać narzędzi, może szukać i czytać w modzi
 
 ### Claude Code i Codex mogą zaglądać (próba)
 
-Jeśli pracujesz z Claude Code lub Codex na tym samym PC, mogą one zaglądać do narzędzia: przeczytać sprawę, przeszukać zgłoszenia, znaleźć wydarzenie lub klucz, porównać dwie wersje w jednym miejscu i przeczytać ostatni log. Włączysz to przez **⚙ Ustawienia** → **AI**, potem **📋 Pokaż wpis …** pokazuje gotowy wiersz do skopiowania. Narzędzie nigdy samo nie zmienia ustawień Claude Code ani Codex. AI może tylko czytać, nie może niczego zmieniać, usuwać ani wysyłać. Nie dostaje stanu rozwojowego, zapisów gry, nazw ani pełnych ścieżek. To, o co pyta, trafia do jej dostawcy i zużywa limit.
+Jeśli pracujesz z Claude Code lub Codex na tym samym PC, mogą one zaglądać do narzędzia: przeczytać sprawę, przeszukać zgłoszenia, znaleźć wydarzenie lub klucz, porównać dwie wersje w jednym miejscu, przeczytać ostatni log, obejrzeć znaleziska z MIDAS i sprawdzić, co na ciebie czeka. Włączysz to przez **⚙ Ustawienia** → **AI**, potem **📋 Pokaż wpis …** pokazuje gotowy wiersz do skopiowania. Narzędzie nigdy samo nie zmienia ustawień Claude Code ani Codex. AI może tylko czytać, nie może niczego zmieniać, usuwać ani wysyłać. Nie dostaje stanu rozwojowego, zapisów gry, nazw ani pełnych ścieżek. To, o co pyta, trafia do jej dostawcy i zużywa limit.
 
 **Poćwicz porównywanie:** W **⚙ Ustawienia** → **Konserwacja** przycisk **🎓 Otwórz ćwiczenie …** otwiera okno porównywania ze zmyślonymi zgłoszeniami. Możesz wypróbować wszystko: nic nie jest zapisywane, nic nie trafia do repo, twoje sprawy zostają takie, jakie są.
 
@@ -227,7 +227,7 @@ Pola opisuje [instrukcja dla zaawansowanych](fortgeschritten.md#3-zgłoszenie-b�
 
 1. **⇦ Pobierz z szukania błędów** dodatkowo wpisuje możliwą przyczynę (AI i potwierdzone znaleziska). Sprawdź ją: jeśli wyjaśnienie AI jest błędne, zastąp je potwierdzonym tekstem. Po analizie AI w streszczeniu jest angielska propozycja, sprawdź ją i dopasuj. Twojego własnego tekstu narzędzie nie nadpisuje.
 2. **Σ Z całej sprawy …** (obok „Problem”) bierze wszystkie rundy zamiast tylko ostatniej odpowiedzi: streść lokalnie albo z Claude, przeczytaj i popraw w podglądzie, zaznacz i przejmij. Na dole widać, co pominięto. Tam, gdzie coś już jest, pole nie jest zaznaczone. To, co było tam przedtem, leży potem w dzienniku debugowania sprawy (`bugreport_vorher.json`).
-3. Rozwiązanie pochodzi z karty moda testowego, zobacz [rozdział 7](#7-mod-testowy).
+3. Rozwiązanie pochodzi z moda testowego, zobacz [rozdział 7](#7-mod-testowy).
 4. **🌐 Przetłumacz pola na angielski (lokalnie)**: kod, `Schlüssel` i teksty z gry w „…” zostają bez zmian. Twój tytuł zostaje, a angielski trafia do pola **Tytuł na forum (po angielsku)**. Obowiązuje on w poście, a twoje listy nadal pokazują twój. **↶ Cofnij tłumaczenie** przywraca wersję niemiecką. Ostrzeżenie „Część jest nadal po niemiecku” pokazuje resztki. Przyciskiem **Inna AI** obok wybierasz inną, którą masz skonfigurowaną.
 
 Przy [uzupełnieniu](fortgeschritten.md#uzupełnienie) **🌐 Na angielski** tłumaczy lokalną AI. Bez lokalnej AI twój tekst stoi tam bez tłumaczenia.
@@ -249,7 +249,7 @@ W „Zgłoszenia” pasek nad tabelą ma o dwa przyciski więcej: **🖥 Analizu
 
 ### Selekcja
 
-- **⚖ Selekcja …** (karta zgłoszeń), gdy leży wiele szkiców bez analizy: zaznacz szkice, kliknij, potem **🖥 Oceń lokalnie** albo **☁ Oceń z Claude**.
+- **⚖ Selekcja …** (obszar zgłoszeń), gdy leży wiele szkiców bez analizy: zaznacz szkice, kliknij, potem **🖥 Oceń lokalnie** albo **☁ Oceń z Claude**.
   - AI dostaje tylko tytuł, opis, zadanie i liczbę obrazów. Kilka szkiców idzie w jednym zapytaniu: lokalnie do 8, przy Claude do 20. Claude jest pytany tylko po potwierdzeniu.
   - Wynik: „mały”, „średni”, „duży” albo „niejasne” (opis nie wystarcza), krótkie uzasadnienie i droga: „tylko lokalnie”, „lokalnie, przy niejasności Claude” albo „od razu Claude”. To zalecenie, nie przyczyna.
   - ☑ odznacza lub zaznacza szkic. Zmiana drogi: zaznacz wiersze (Ctrl + A: wszystkie) i wybierz u góry po prawej. Na dole widać, ile zapytań do Claude najwyżej będzie.
@@ -285,14 +285,14 @@ Gdy pobierasz sprawę z repozytorium zgłoszeń, jest w niej napisane, że tekst
 
 ## 7. Mod testowy
 
-Karta **🧪 Mod testowy**. Jednorazowo: **Skonfiguruj mod testowy** i w launcherze Paradox utwórz playlistę (listę modów) „STNH Test”. Poprawki testowe są na dole, dolny nadpisuje górny.
+Obszar **🧪 Testuj**, **🧪 Mod testowy**. Jednorazowo: **Skonfiguruj mod testowy** i w launcherze Paradox utwórz playlistę (listę modów) „STNH Test”. Poprawki testowe są na dole, dolny nadpisuje górny.
 
 | Wersja | Kolejność na playliście |
 |---|---|
 | Beta | 1. New Horizons Beta Testing, 2. STNH Testfixes (lokalnie) |
 | wersja publiczna | własny mod testowy: 1. Star Trek: New Horizons, 2. STNH Testfixes public (lokalnie) |
 
-Karta prowadzi w pięciu krokach, następny jest wyróżniony:
+Strona prowadzi w pięciu krokach, następny jest wyróżniony:
 
 1. Pobierz plik albo tekst: po lewej są dwie podkarty, z przodu ta, do której sprawa coś ma.
    - **Pliki skryptów:** **Ze sprawy** podaje pliki z wyszukiwania i analizy. **✎ Utwórz kopię i edytuj** tworzy kopię i ją otwiera. **Inny plik …** pobiera dowolny inny z moda.
@@ -301,7 +301,7 @@ Karta prowadzi w pięciu krokach, następny jest wyróżniony:
    - Skrypty: kliknij plik → **✎ Edytuj**. Otwiera się we wbudowanym edytorze: po lewej plik, po prawej rozwiązanie z analizy i różnica wobec oryginału, która zmienia się w trakcie pisania.
    - Ctrl + F szuka i zamienia, Ctrl + G skacze do wiersza, **⏭ Miejsce** do miejsc ze sprawy. Przy zapisie edytor liczy nawiasy i podaje wiersz, w którym się nie zgadza. Zapis trafia tylko do moda testowego, stan sprzed zmiany leży w `testmod_archiv/sicherung`. Niezapisane zmiany przetrwają awarię.
    - **✨ Poproś o propozycję zmiany** pyta lokalną AI, Claude albo Gemini o zmianę w tym miejscu. Widzisz stan przed i po z zastrzeżeniami, dopiero **✓ Wbuduj** wstawia ją do pola tekstowego, a zapisuje się dopiero przez **💾 Zapisz**. Kod z rozwiązania można zaznaczyć i przejąć bez AI przyciskiem **⤵ Wstaw zaznaczenie**.
-   - Wolisz inny program? **⚙ Ustawienia** → **Ogólne** → **Edytor dla moda testowego**, na przykład Notepad++ albo Visual Studio Code. Po prawej na karcie moda testowego jest rozwiązanie z analizy i różnica wobec oryginału.
+   - Wolisz inny program? **⚙ Ustawienia** → **Ogólne** → **Edytor dla moda testowego**, na przykład Notepad++ albo Visual Studio Code. Po prawej w modzie testowym jest rozwiązanie z analizy i różnica wobec oryginału.
    - Teksty: wybierz albo wpisz klucz, **Wczytaj oryginał z STNH** zawsze pobiera tekst moda, a **Zapisz poprawkę tekstu** ją tworzy. Nowy klucz powstaje tylko po potwierdzeniu.
 3. Przetestuj w grze: wybierz playlistę „STNH Test” i uruchom grę ponownie.
 4. Wpisz wynik: kliknij plik albo tekst → **✓ działa** albo **✗ nie działa**, z krótką notatką. Dopóki w kopii nic się nie zmieniło, „✓ działa” jest zablokowane. Nieudane próby zostają zapisane, nawet jeśli potem usuniesz poprawkę.
@@ -309,7 +309,7 @@ Karta prowadzi w pięciu krokach, następny jest wyróżniony:
 
 Jeśli u góry na czerwono jest „Veraltet”, aktualizacja zmieniła oryginał. Wtedy usuń plik, pobierz go od nowa i wpisz zmianę jeszcze raz, w przeciwnym razie mod testowy zastąpi nowy plik starym.
 
-Tę samą informację widać na karcie wersji moda („kopia jest nieaktualna”).
+Tę samą informację widać w obszarze „Wersje” („kopia jest nieaktualna”).
 
 Jak testować: po każdej zmianie uruchom Stellaris od nowa (przy zmianach tekstów może wystarczyć konsola `reload_text`, niepotwierdzone dla Stellaris). Najlepiej wczytaj zapis tuż przed błędem. Do zgłoszenia idealne są trzy zapisy: przed, z widocznym błędem i po.
 
@@ -317,7 +317,7 @@ Do diagnozy: czasem zmienia się coś tylko po to, żeby udowodnić przyczynę (
 
 ## 8. Lokalizacja
 
-Lokalizacja to teksty moda we wszystkich językach. Karta **🌐 Lokalizacja**, wszystko bez AI.
+Lokalizacja to teksty moda we wszystkich językach. Obszar **🔬 Sprawdź mod**, **🌐 Lokalizacja**, wszystko bez AI.
 
 **▶ Skanuj** trwa zależnie od komputera około 10 do 40 sekund. Kliknięcie wpisu pokazuje dopasowanie i teksty. Do AI na życzenie trafia zaznaczone znalezisko ze swoimi tekstami i fragmentem kodu.
 
@@ -335,7 +335,7 @@ Lokalizacja to teksty moda we wszystkich językach. Karta **🌐 Lokalizacja**, 
 - **→ Zgłoszenie zbiorcze**: wszystkie widoczne wpisy jako CSV + zgłoszenie dla zoom, w osobnej nowej sprawie.
 - **Eksport CSV**: tylko plik, np. dla zoom.
 - Najpierw uzupełnij angielski, potem niemiecki.
-- **👁 Podgląd** albo dwukrotne kliknięcie pokazuje wpis na karcie „Teksty i podgląd”.
+- **👁 Podgląd** albo dwukrotne kliknięcie pokazuje wpis w „Teksty i podgląd”.
 
 **Porównaj angielski z:** wybór wszystkich języków obecnych w modzie. Pokazywany jest zawsze tylko jeden, angielski jest wzorcem. „DE” w tabeli u góry oznacza wtedy wybrany język. Obok widać, ile tekstów jest nadal takich samych jak po angielsku. Nazwy i pojedyncze słowa się przy tym nie liczą, bo tam zgodność jest normalna. Liczba nie mówi, czy tłumaczenie jest dobre lub aktualne.
 
@@ -353,7 +353,7 @@ Kliknięcie kolumny sortuje. Przy każdym skanie narzędzie czyta najnowszy zapi
 
 ## 9. Teksty i podgląd
 
-Karta **👁 Teksty i podgląd**. Na teksty, które rzucają się w oczy podczas gry, np. „Trace Fleet Deployments” w menu szpiegostwa. Wyszukiwanie i podgląd działają bez AI i bez gry. Pierwsze wyszukiwanie po uruchomieniu trwa dłużej, bo wczytywany jest mod.
+Obszar **🧪 Testuj**, **👁 Teksty i podgląd**. Na teksty, które rzucają się w oczy podczas gry, np. „Trace Fleet Deployments” w menu szpiegostwa. Wyszukiwanie i podgląd działają bez AI i bez gry. Pierwsze wyszukiwanie po uruchomieniu trwa dłużej, bo wczytywany jest mod.
 
 1. **Szukanie**: wpisz tekst tak, jak jest w grze, albo klucz. Podczas pisania pojawiają się propozycje: otwórz je strzałkami i Enter albo kliknięciem, Esc zamyka listę. Jeśli narzędzie nic nie znajdzie, pokazuje podobne zapisy. W przeciwnym razie weź dwa, trzy słowa bez liczb i nazw, bo te gra wstawia dopiero później. Z polem „tylko brakujące / nieprzetłumaczone” i pustym polem wyszukiwania pojawią się wszystkie brakujące teksty.
 2. **Podgląd** (po prawej): co to jest, ikona lub obraz wydarzenia, gdzie to widać, przy częściach rozmiar slotu, klasy statków i potrzebna technologia, do tego wszystkie powiązane teksty w kolorach gry i dopasowania. ⚠ przy obrazie znaczy: podana ikona nie jest zdefiniowana albo brakuje pliku. Kliknięcie dopasowania pokazuje je w szukaniu błędów.
@@ -366,7 +366,7 @@ Podgląd to przybliżenie. Czcionkę, łamanie wierszy i miejsce w oknie widać 
 
 ## 10. Wydarzenia i flagi
 
-Karta **🧩 Wydarzenia i flagi**. **▶ Sprawdź** czyta wszystkie skrypty moda i gry podstawowej, bez AI i bez gry (około 10 do 20 sekund).
+Obszar **🔬 Sprawdź mod**, **🧩 Wydarzenia i flagi**. **▶ Sprawdź** czyta wszystkie skrypty moda i gry podstawowej, bez AI i bez gry (około 10 do 20 sekund).
 
 | Znalezisko | Znaczenie | Pewność |
 |---|---|---|
@@ -384,7 +384,7 @@ Karta **🧩 Wydarzenia i flagi**. **▶ Sprawdź** czyta wszystkie skrypty moda
 
 ## 11. MIDAS, pełny przegląd
 
-**🔬 MIDAS – Pełny przegląd …** na karcie wydarzeń i flag przegląda cały obszar. MIDAS to skrót od Mod Issue Detection & Analysis System. Obszary:
+**🔬 MIDAS** w obszarze **🔬 Sprawdź mod** przegląda całą część moda. To samo otwiera **🔬 MIDAS – Pełny przegląd …** w „Wydarzenia i flagi” i karta na „Start”. MIDAS to skrót od Mod Issue Detection & Analysis System. Obszary:
 
 - Wszystkie cechy przywódców (około 1080, także to, czy przy awansie zawsze jest coś do wyboru).
 - Wszystkie elementy ustrojowe bez pochodzeń (około 300).
@@ -450,7 +450,7 @@ Edytowanie i zgłaszanie spraw działa dalej, gdy działa MIDAS, zobacz [rozdzia
 
 ## 12. Porównywanie wersji Stellaris
 
-**🪐 Porównaj wersje Stellaris …** na karcie wersji moda pokazuje, co aktualizacja gry podstawowej oznacza dla moda:
+**🪐 Porównaj wersje Stellaris …** w obszarze **🔄 Wersje** pokazuje, co aktualizacja gry podstawowej oznacza dla moda:
 
 - Naciśnij **📦 Zabezpiecz stan** przed aktualizacją, po niej starego stanu już nie ma. Narzędzie przypomina o tym jednym wierszem. Zabezpieczane są tylko pliki tekstowe, spakowane około 15 MB. Folder gry jest tylko czytany, a plik zostaje na twoim komputerze. Gdzie leżą stany, widać w tym samym oknie, **Zmień folder …** przenosi je na życzenie.
 - Potem wybierz dwie wersje i **▶ Porównaj**. Na samej górze jest krótka lista **Co prawdopodobnie jest zepsute?**, od najpoważniejszego: nazwy, których nie ma już w grze podstawowej, a mod ich nadal używa, potem własne wersje moda, którym brakuje czegoś nowego z gry podstawowej, potem brakujące teksty. Niżej zwinięte są trzy pełne grupy.
@@ -461,7 +461,7 @@ Edytowanie i zgłaszanie spraw działa dalej, gdy działa MIDAS, zobacz [rozdzia
 
 ## 13. Benchmarki: jak dobra jest która lokalna AI?
 
-**📊 Benchmarki** na górze obok lokalnego modelu (poziom Ekspert) sprawdza twoje lokalne modele na sprawach o ustalonym rozwiązaniu.
+**📊 Benchmarki** obok lokalnego modelu (w obszarze „Przypadek” przy „Szukanie”, w przeciwnym razie w **⚙ Ustawienia** → **AI**) sprawdza twoje lokalne modele na sprawach o ustalonym rozwiązaniu.
 
 - **Rozmiar** wybierz, zaznacz modele i **▶ Start**. Modele działają po kolei.
   - „mały”: 20 zmyślonych wpisów, bez moda. Na każdym komputerze to samo, więc najlepsze do porównywania.

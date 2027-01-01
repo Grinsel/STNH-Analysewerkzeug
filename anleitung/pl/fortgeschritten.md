@@ -4,7 +4,7 @@ Dla wszystkich, którzy samodzielnie szukają błędów w modzie Star Trek: New 
 
 Foldery, ustawienia, sprawy i plik startowy nazywają się także pod nazwą A.R.G.U.S. tak jak dotąd. Narzędzie nigdy nie zmienia moda. Fork (program, którym pobiera się betę) i Steam niczego więc nie zauważą. Zasada: to, co jest w zgłoszeniu, zostało albo przetestowane w grze, albo potwierdzone w plikach.
 
-Pisz od razu po angielsku, na tym poziomie nic nie jest tłumaczone. Teksty z gry w „…” mogą zostać w twoim języku. Pogrubione są tutaj przyciski, karty, pola i pola wyboru.
+Pisz od razu po angielsku, na tym poziomie nic nie jest tłumaczone. Teksty z gry w „…” mogą zostać w twoim języku. Pogrubione są tutaj przyciski, obszary, pola i pola wyboru.
 
 - [1. Okno](#1-okno)
 - [2. Szukanie błędów](#2-szukanie-błędów)
@@ -26,12 +26,15 @@ Pisz od razu po angielsku, na tym poziomie nic nie jest tłumaczone. Teksty z gr
 
 ## 1. Okno
 
-- Górny rząd: po lewej folder moda (najedź myszą, aby zobaczyć pełną ścieżkę), po prawej **Poziom:**, **✅ Plan testów**, **⚙ Ustawienia** i numer wersji. Numer jest też na pasku tytułu. Kliknięcie go pokazuje wszystkie wersje wraz ze zmianami. Gdy robi się ciasno, każdy rząd przycisków się zawija. Nic nigdy nie znika.
+- U góry po lewej jest mod (najedź myszą, aby zobaczyć pełną ścieżkę), po prawej wyszukiwarka, przycisk z twoją rolą i poziomem, **❓ Poradnik** i **⚙ Ustawienia**. Numer wersji jest na samym dole po prawej i na pasku tytułu. Kliknięcie go pokazuje wszystkie wersje wraz ze zmianami.
+- Wyszukiwarka znajduje miejsca w narzędziu i twoje sprawy. Wpisz słowo, także stare, jak „Zgłoszenie błędu”, a kliknięcie tam zaprowadzi.
 - Przycisk z samym symbolem? Zatrzymaj na nim na chwilę mysz, a pojawi się opis działania.
-- Karty w kolejności pracy: **🔎 Szukanie błędów**, **📄 Błędy z logów**, **📝 Zgłoszenie błędu**, do tego **📋 Zgłoszenia** (przegląd wszystkich spraw) i **🔄 Wersje moda**.
-- Kartę poszerzysz lub zwęzisz, ciągnąc jej prawą krawędź, dwuklik w tym miejscu przywraca szerokość. Gdy brakuje miejsca, ostatnie pokazują tylko symbol, a nazwa pojawia się przy kursorze.
+- Pod spodem są obszary: **🏠 Start**, **🐞 Przypadek**, **📋 Zgłoszenia** (przegląd wszystkich spraw), **🔬 Sprawdź mod** (na tym poziomie: błędy z logów), **🧪 Testuj** (plan testów i rozgrywki) i **🔄 Wersje**. Zawartość obszaru widać wiersz niżej.
+- Obszary można przestawiać myszą. Gdy brakuje miejsca, ostatnie pokazują tylko symbol, a nazwa pojawia się przy kursorze.
+- **🏠 Start** pokazuje karty z tym, co robisz często, a pod nimi po lewej rozpoczęte sprawy i po prawej to, co na ciebie czeka: pytania, zgłoszenia do ponownego testu, nowości z repozytorium zgłoszeń. **Dostosuj …** pozwala wybrać karty.
+- Pamiętasz jeszcze dawne dziewięć kart? „Co jest teraz gdzie?” w wyszukiwarce pokazuje, gdzie wszystko trafiło.
 - Na samym dole widać, co narzędzie właśnie robi (pasek stanu). **⏹ Anuluj** pojawia się na górze, dopóki działa coś, co da się zatrzymać.
-- **Poziom:** można przełączyć w każdej chwili, otwarta sprawa zostaje. Jeśli przycisk prowadzi do czegoś z poziomu „Ekspert”, narzędzie proponuje przełączenie. Istniejącą analizę można czytać na każdym poziomie.
+- Rolę i poziom zmienisz w każdej chwili przyciskiem w prawym górnym rogu, otwarta sprawa zostaje. Rola (gracz, tester bety, deweloper) decyduje o kartach na „Start” i o kolejności obszarów. Jeśli przycisk prowadzi do czegoś z poziomu „Ekspert”, narzędzie proponuje przełączenie. Istniejącą analizę można czytać na każdym poziomie.
 
 ### Beta czy wersja publiczna
 
@@ -50,9 +53,11 @@ Jeśli w instrukcjach jest „beta”, poza tym chodzi o wybraną wersję.
 
 ## 2. Szukanie błędów
 
-Karta **🔎 Szukanie błędów**. Kroki są ponumerowane, a następny sensowny jest wyróżniony („← następne”). To, co jest „opcjonalne”, możesz pominąć. Nic nie jest zablokowane, w każdej chwili możesz przejść do dowolnego kroku.
+Obszar **🐞 Przypadek**. Po lewej są trzy kroki **Opisz**, **Szukanie** i **Zgłoszenie**, a pod nimi to, co już jest (✓), i to, czego brakuje. Kliknięcie prowadzi w to miejsce. Nad nimi widać „Teraz:” z odpowiednim przyciskiem. Nic nie jest zablokowane, w każdej chwili możesz przejść do dowolnego kroku. Ten i następny nagłówek nazywają się jeszcze po staremu: „Szukanie błędów” to dwa pierwsze kroki, a „Zgłoszenie błędu” to trzeci.
 
-### Krok 1: Opis
+![Obszar „Przypadek”, krok 2 „Szukanie”: po lewej trzy kroki z haczykami, pośrodku trafienia, po prawej znalezione miejsca z kodem](../en/bilder/fortgeschritten_1.png)
+
+### Opis
 
 - **＋ Nowa sprawa**: każdy błąd dostaje osobną sprawę, nawet gdy siedzi w tym samym evencie (wydarzeniu w grze). Przykład: brakująca nazwa i brakujące technologie w STH_borg.1007 to dwie sprawy i dwa zgłoszenia.
 - Opisz błąd albo podyktuj go skrótem Win + H. Możliwe, że nie działa to we wszystkich polach. Ten tekst stanie się później „Problemem” w zgłoszeniu, wystarczy opisać go dobrze raz.
@@ -60,7 +65,7 @@ Karta **🔎 Szukanie błędów**. Kroki są ponumerowane, a następny sensowny 
 - Pisownia: nieznane słowa w tytule, opisie i zgłoszeniu błędu są podkreślane na czerwono, gdy tylko zrobisz przerwę w pisaniu. Kliknięcie prawym przyciskiem pokazuje propozycje i **Zapamiętaj słowo**. Nic nie zmienia się samo. Klucze, ID wydarzeń, ścieżki, komendy tekstowe, tekst w cudzysłowie i wszystkie słowa z tekstów moda nie są podkreślane. Niemiecki sprawdza słownik Windows, angielski też, jeśli jest skonfigurowany, w przeciwnym razie słownictwo gry. Wszystko bez internetu.
 - „Już zgłoszone?” Po wyszukiwaniu i przy wczytywaniu pod listą spraw pojawia się informacja, gdy inna sprawa (także z archiwum) podaje to samo ID wydarzenia lub ten sam klucz. Sprawdzane są tylko twoje sprawy, nie forum.
 
-### Krok 2: Obrazy i zapisy (opcjonalnie)
+### Obrazy i zapisy (opcjonalnie)
 
 - W grze naciśnij Win + Shift + S, potem **📋 Obraz ze schowka** albo **🖼 Plik …**. Wybierz właściwy zrzut ekranu: ten, który pokazuje błąd, czyli na przykład dymek (małe okienko pod myszą) z technologiami, a nie stare okno wydarzenia. Przedtem włącz w konsoli gry `debugtooltip`, wtedy widać też ID wydarzenia i wewnętrzny klucz. Przepisz do opisu to, co na obrazie najważniejsze.
 - Każdy nowy obraz jest dodawany. ◀ ▶ przewija, ✕ usuwa pokazywany.
@@ -72,7 +77,7 @@ Karta **🔎 Szukanie błędów**. Kroki są ponumerowane, a następny sensowny 
 
 Co zbierać podczas gry: zapis, zrzut ekranu z `debugtooltip`, jedno zdanie notatki. Zabezpiecz logi przed następnym uruchomieniem gry, bo Stellaris je nadpisuje. W grze wieloosobowej konsola jest wyłączona, więc `debugtooltip` tam nie działa. Wtedy liczą się `error.log` i `game.log`.
 
-### Krok 3: Szukanie w modzie
+### Szukanie w modzie
 
 **🔎 Szukaj w modzie** trwa kilka sekund. **Szukane słowa:** narzędzie bierze z opisu, możesz je zmienić. Potem pod **Dopasowania** widać, co znaleziono:
 
@@ -95,13 +100,13 @@ Mało miejsca: na małych ekranach najpierw same zwijają się teksty z podpowie
 
 Kliknięcie trafienia pokazuje tylko to miejsce. **← Wszystkie dopasowania** nad nim (albo Esc) wraca do całego tekstu, tam gdzie się czytało.
 
-### Kroki 4 i 5: Zgłoszenie błędu i odpowiedź
+### Dalej do zgłoszenia
 
-Dalej idzie się u góry na karcie **📝 Zgłoszenie błędu**. Gdy sprawa jest zgłoszona, jako ostatni krok widać **💬 Deweloper …**, a za nim informację, czy czeka wiadomość albo czy trzeba przetestować ponownie ([rozdział 8](#8-odpowiedzi-deweloperów)).
+**Dalej do zgłoszenia** prowadzi do trzeciego kroku. Gdy sprawa jest zgłoszona, u góry widać **💬 Deweloper …**, a za nim informację, czy czeka wiadomość albo czy trzeba przetestować ponownie ([rozdział 8](#8-odpowiedzi-deweloperów)).
 
 ### Szukanie podobnych błędów
 
-**🔁 Znajdź podobne błędy** (na dole po prawej) przeszukuje cały mod w poszukiwaniu innych błędów tego samego rodzaju. Na razie jest jeden rodzaj: symbole zastępcze w tekstach, których cel nigdy nie jest zapisywany, np. `[ziel_x.GetName]` bez `save_event_target_as = ziel_x`.
+**🔁 Znajdź podobne błędy** (nad trafieniami) przeszukuje cały mod w poszukiwaniu innych błędów tego samego rodzaju. Na razie jest jeden rodzaj: symbole zastępcze w tekstach, których cel nigdy nie jest zapisywany, np. `[ziel_x.GetName]` bez `save_event_target_as = ziel_x`.
 
 - To podejrzenie, nie dowód. Na szaro jest to, co prawdopodobnie jest nieszkodliwe albo ma już sprawę.
 - Znaleziska o tej samej przyczynie to jeden wiersz i stają się jednym szkicem. Na dole widać, ile ich będzie. Dla znanych rzeczy szkic nie powstaje.
@@ -110,7 +115,7 @@ Dalej idzie się u góry na karcie **📝 Zgłoszenie błędu**. Gdy sprawa jest
 
 ## 3. Zgłoszenie błędu
 
-Karta **📝 Zgłoszenie błędu**. Po lewej są pola w czterech blokach: „Sprawa”, „Gdzie i kiedy”, „Rozgrywka” i „Komputer”. W wąskim oknie jest mniej kolumn.
+Obszar **🐞 Przypadek**, krok **Zgłoszenie**. Pośrodku są pola w czterech blokach: „Sprawa”, „Gdzie i kiedy”, „Rozgrywka” i „Komputer”. W wąskim oknie jest mniej kolumn. Po prawej widać, czego jeszcze brakuje, oraz gotowy post.
 
 1. **⇦ Pobierz z szukania błędów** przenosi tytuł, wydarzenie, problem (twój tekst), zapis i zrzut ekranu. Potwierdzone znaleziska zostają w **Dopasowania**, bo są po niemiecku.
 2. Wypełnij pola po angielsku.
@@ -172,7 +177,7 @@ Jeśli aplikacja Discord nic nie robi przy otwieraniu wpisu, kliknij przycisk pr
 
 ## 5. Błędy z logów
 
-Karta **📄 Błędy z logów**. **▶ Analizuj** czyta błędy, które Stellaris samo zapisuje w `error.log`. Na liście są też kopie z `logs\backup`.
+Obszar **🔬 Sprawdź mod**, **📄 Błędy z logów**. **▶ Analizuj** czyta błędy, które Stellaris samo zapisuje w `error.log`. Na liście są też kopie z `logs\backup`.
 
 - Podobne komunikaty są w jednym wierszu z liczbą, plikiem i numerem wiersza. Rozwinięcie pokazuje pojedyncze.
 - **Tylko nowe** (czerwone): nie było ich w poprzedniej wersji moda. Porównanie działa dopiero, gdy narzędzie zna logi z dwóch wersji moda. Numery wierszy, liczby oraz nazwy imperiów i flot się przy tym nie liczą. Jeśli lista jest pusta tylko przez to zaznaczenie, jest to tam napisane, z przyciskiem **Pokaż wszystkie**.
@@ -183,11 +188,11 @@ Karta **📄 Błędy z logów**. **▶ Analizuj** czyta błędy, które Stellari
 
 ## 6. Zarządzanie zgłoszeniami
 
-Zapis następuje automatycznie: chwilę po pisaniu, po wyszukiwaniu, przy tworzeniu paczki, przy wczytaniu innej sprawy i przy zamykaniu. Lista w szukaniu błędów pokazuje „ostatnio” i „utworzona”, a wczytana sprawa jest oznaczona „◀ aktualna”. Możesz zmienić sprawę w trakcie wyszukiwania: wynik trafi do sprawy, dla której je uruchomiono.
+Zapis następuje automatycznie: chwilę po pisaniu, po wyszukiwaniu, przy tworzeniu paczki, przy wczytaniu innej sprawy i przy zamykaniu. Lista spraw u góry obszaru „Przypadek” pokazuje „ostatnio” i „utworzona”, a wczytana sprawa jest oznaczona „◀ aktualna”. Możesz zmienić sprawę w trakcie wyszukiwania: wynik trafi do sprawy, dla której je uruchomiono.
 
 ### Przegląd
 
-Karta **📋 Zgłoszenia** pokazuje wszystkie sprawy w jednej tabeli.
+Obszar **📋 Zgłoszenia** pokazuje wszystkie sprawy w jednej tabeli. W roli „Deweloper” nazywa się **✅ Zadania**, zobacz [Zadania dla deweloperów](#zadania-dla-deweloperów).
 
 - Na górze filtrujesz według statusu lub tagu albo szukasz, a przy każdym pasującym nagłówku przyciskiem **▾** także według kilku wartości naraz. Listy wyboru na górze pokazują to samo, a jeśli się nie mieści, widać tam „kilka”. Otwarte pytania filtrujesz też przy „Tytuł”. Kliknięcie nagłówka sortuje.
 - Dwukrotne kliknięcie otwiera sprawę. Zarchiwizowana wraca przy tym na listę.
@@ -203,7 +208,19 @@ W nawiasie jest nazwa na forum, pojawia się też po najechaniu myszą:
 - częściowo naprawione (fioletowy, nie ma go na forum), tester: naprawione (jasnozielony, na forum również Pending Beta Testing)
 - tak ma być (Working as Intended), błąd użytkownika (User Error), naprawione i odrzucone (Closed)
 
-„gotowe” znaczy: zgłoszenie jest skończone i trzeba je już tylko wkleić. Scalanie go nie zmienia, a po wpisaniu linku dostaje status „zgłoszone”. „naprawione” służy do zamknięcia przez zespół i nadal można je wybrać ręcznie. Starsze sprawy nie mają statusu, dopóki nie wybierzesz go na karcie zgłoszenia błędu.
+„gotowe” znaczy: zgłoszenie jest skończone i trzeba je już tylko wkleić. Scalanie go nie zmienia, a po wpisaniu linku dostaje status „zgłoszone”. „naprawione” służy do zamknięcia przez zespół i nadal można je wybrać ręcznie. Starsze sprawy nie mają statusu, dopóki nie wybierzesz go w kroku „Zgłoszenie”.
+
+### Zadania dla deweloperów
+
+Pracujesz nad modem? Wybierz w prawym górnym rogu rolę „Deweloper”, a wtedy **✅ Zadania** pokaże po kolei otwarte zgłoszenia z repozytorium zgłoszeń: najpoważniejsze na górze, potem awarie. U góry filtrujesz według obszaru i według tego, kto nad czym pracuje.
+
+![„Zadania” w roli Deweloper: po lewej otwarte zgłoszenia ze statusem i wagą, po prawej wybrane z miejscem w kodzie i przyciskami](../en/bilder/fortgeschritten_2.png)
+
+- Po prawej jest wybrane zgłoszenie: miejsce w kodzie, odtworzenie, zapis i problem. **Następne ▶** przechodzi dalej.
+- **🙋 Biorę to** informuje wszystkich, że nad tym pracujesz. Jeśli ktoś był szybszy, nic nie zostaje wysłane i widać, kto to był. **↩ Zwolnij** cofa to.
+- **❓ Pytanie …**, **✔ Naprawione w wersji roboczej** i **Tak ma być** ustawiają odpowiedni status. Pole wyboru **Waga** mówi, jak poważny jest błąd. **↩ Cofnij** pojawia się potem na chwilę u góry okna.
+- Wszystko to jest publicznym komentarzem pod twoją nazwą z GitHub. Musisz być zalogowany i mieć uprawnienia w repozytorium zgłoszeń. Przeglądać można bez tego.
+- **🌐 Pobierz jako sprawę …** tworzy z niego własną sprawę, a **↔ Porównaj miejsce** pokazuje to miejsce w dwóch wersjach moda.
 
 ### Tagi dla wielu spraw
 
@@ -227,7 +244,7 @@ Każda sprawa ma plik `faelle\<Anlagezeit>.json` i folder `fallordner\<Fall-ID>`
 
 ### Co warto przetestować ponownie?
 
-**🔁 Przetestować ponownie?** (karta zgłoszeń, tylko beta, po każdej nowej wersji) pokazuje zgłoszone i potwierdzone sprawy, których pliki zmieniły się od zgłoszenia. „sam zmieniony” znaczy: dokładnie to wydarzenie, obiekt lub tekst. „zmienił się tylko plik” znaczy: coś innego w tym samym pliku. Sprawy ze statusem „do ponownego testu” są niżej bez żadnych działań: jeśli błąd zniknął, „Ponownie przetestowane” zmienia go na „tester: naprawione”, w przeciwnym razie znów na „potwierdzone”. Sprawa pojawi się ponownie dopiero, gdy po teście znów coś się zmieni.
+**🔁 Przetestować ponownie?** (obszar zgłoszeń, tylko beta, po każdej nowej wersji) pokazuje zgłoszone i potwierdzone sprawy, których pliki zmieniły się od zgłoszenia. „sam zmieniony” znaczy: dokładnie to wydarzenie, obiekt lub tekst. „zmienił się tylko plik” znaczy: coś innego w tym samym pliku. Sprawy ze statusem „do ponownego testu” są niżej bez żadnych działań: jeśli błąd zniknął, „Ponownie przetestowane” zmienia go na „tester: naprawione”, w przeciwnym razie znów na „potwierdzone”. Sprawa pojawi się ponownie dopiero, gdy po teście znów coś się zmieni.
 
 ### Zapisanie wyniku
 
@@ -250,7 +267,7 @@ Każda sprawa ma plik `faelle\<Anlagezeit>.json` i folder `fallordner\<Fall-ID>`
 
 ## 8. Odpowiedzi deweloperów
 
-Jeśli deweloper odpisze na forum pod twoim postem, wklej jego tekst w **💬 Deweloper …**. Ten przycisk jest w szukaniu błędów jako ostatni krok, gdy tylko sprawa jest zgłoszona, w zgłoszeniu błędu obok „Status sprawy” oraz w „Zgłoszenia” dla zaznaczonej sprawy, tam także pod prawym przyciskiem. W nawiasie jest liczba wiadomości. Sprawa dostaje w ten sposób historię: po lewej wszystkie wiadomości, po prawej wybrana.
+Jeśli deweloper odpisze na forum pod twoim postem, wklej jego tekst w **💬 Deweloper …**. Ten przycisk jest u góry obszaru „Przypadek”, gdy tylko sprawa jest zgłoszona, w kroku „Zgłoszenie” obok „Status sprawy” oraz w „Zgłoszenia” dla zaznaczonej sprawy, tam także pod prawym przyciskiem. Jeśli zespół dopytuje w repozytorium zgłoszeń, na „Start” widać „1 pytanie”: kliknięcie pobiera pytanie do historii. W nawiasie jest liczba wiadomości. Sprawa dostaje w ten sposób historię: po lewej wszystkie wiadomości, po prawej wybrana.
 
 - **To jest:** wybierz, jaka to wiadomość: pytanie, błąd potwierdzony, poprawka potwierdzona, jest wbudowane, usunięte, prośba o test, tak ma być, to nie błąd, tylko sugestia, albo tylko do wiadomości. Niżej widać, co dalej. Jeśli wiadomość wymienia tylko część kluczy ze sprawy, to też jest tam napisane, zanim zmienisz status.
 - Jeśli pasuje do tego inny status, widać go niżej, a przyciskiem **Użyj tego statusu** go zmieniasz. Sam nigdy się nie zmienia. Na górze okna też go widzisz i zmieniasz, to ten sam co w zgłoszeniu błędu. Za nim widać, jak nazywa się na forum, na przykład „do ponownego testu · Pending Beta Testing”.
@@ -319,7 +336,7 @@ Pole **Też do repozytorium zgłoszeń** stoi obok „Wymaga nowej gry”. Gdy j
 
 ## 11. Wersje moda
 
-Karta **🔄 Wersje moda** pokazuje, co się różni między dwiema wersjami moda. Dla **A** i **B** jest po jednym polu wyboru, które rozwija listę: wszystkie wersje z twoich ustawień, a pod nimi ich stany z numerem wersji i datą. U góry wpisujesz fragment nazwy, numeru wersji lub daty, żeby wyszukać. **▶ Porównaj A z B** pokazuje, co w B jest inne niż w A, tylko do odczytu. **⇄ Zamień** zamienia je miejscami, **🕘 Ostatnie** przywraca wcześniejszą parę. Beta nie jest do tego potrzebna.
+Obszar **🔄 Wersje** pokazuje, co się różni między dwiema wersjami moda. Dla **A** i **B** jest po jednym polu wyboru, które rozwija listę: wszystkie wersje z twoich ustawień, a pod nimi ich stany z numerem wersji i datą. U góry wpisujesz fragment nazwy, numeru wersji lub daty, żeby wyszukać. **▶ Porównaj A z B** pokazuje, co w B jest inne niż w A, tylko do odczytu. **⇄ Zamień** zamienia je miejscami, **🕘 Ostatnie** przywraca wcześniejszą parę. Beta nie jest do tego potrzebna.
 
 - Jeśli folder ma historię Git, na liście jest pięć jego ostatnich stanów, **Pokaż starsze …** pokazuje więcej. Gdy jest nowa beta, sama zostaje zestawiona z tą, którą już znasz. Jeśli w folderze są twoje własne zmiany, występuje on na liście jako „z własnymi zmianami”. Bez Git jest tylko folder, a narzędzie porównuje plik po pliku.
 - Jeśli A jest nowsza niż B, narzędzie o tym mówi, ale cię nie zatrzymuje. Jeśli obie są takie same, przycisk jest szary. Jeśli nie ma nic do wyboru, **⚙ Podaj foldery …** prowadzi do listy.
@@ -334,7 +351,7 @@ Karta **🔄 Wersje moda** pokazuje, co się różni między dwiema wersjami mod
 
 ## 12. Plan testów
 
-**✅ Plan testów** w prawym górnym rogu otwiera osobne okno z punktami, które chcesz sprawdzić w tej rundzie. Może leżeć na innym monitorze, także gdy narzędzie jest zminimalizowane.
+**✅ Plan testów** w obszarze **🧪 Testuj** otwiera osobne okno z punktami, które chcesz sprawdzić w tej rundzie. Może leżeć na innym monitorze, także gdy narzędzie jest zminimalizowane.
 
 ### Pobieranie punktów
 
@@ -387,13 +404,13 @@ Niżej widać, ile sekund zajął rok w grze i od kiedy trwa dłużej. To wskaz�
 **⚙ Ustawienia** w prawym górnym rogu są na każdym poziomie. Po lewej wybierasz dział, wszystko działa od razu.
 
 - **Ogólne**: wersja moda, pisownia (**Podkreślaj nieznane słowa**), przegląd po graniu i **Język**. Wybór z flagą (niemiecki, angielski, fiński) od razu przełącza cały interfejs (angielski = brytyjski), post na forum zostaje po angielsku. Dziennik debugowania, analiza zapisów i CSV zostają po niemiecku. Poprawianie tłumaczeń: `sprachen.json` (tekst niemiecki → `en`, `fi`), potem uruchom narzędzie ponownie.
-- **Jestem** (w „Ogólne”): gracz, tester bety albo deweloper. Deweloperzy mają w „Folderach” dwa wiersze więcej, na wersję rozwojową i na folder do publikacji. Oba nie są publiczne i nic z nich nie trafia do zgłoszenia. Twój wybór widać u góry okna. Widzisz go tylko ty.
+- **Jestem** (w „Ogólne”): gracz, tester bety albo deweloper. Deweloperzy mają w „Folderach” dwa wiersze więcej, na wersję rozwojową i na folder do publikacji. Oba nie są publiczne i nic z nich nie trafia do zgłoszenia. To samo wybierasz przyciskiem w prawym górnym rogu. Widzisz to tylko ty.
 - **Wygląd**: kolor, kształt, rozmiar, daltonizm, ikona i przypinanie do paska zadań. Co dokładnie jest dostępne, opisuje [wygląd w szczegółach](experte.md#wygląd-w-szczegółach).
-- **Foldery**: mod, Stellaris, logi, zapisy i zabezpieczone stany Stellaris. ✓ znaczy znaleziono. Jeśli za „Foldery” stoi ⚠, któregoś nie znaleziono. Kliknięcie folderu moda w lewym górnym rogu głównego okna od razu otwiera ten dział.
+- **Foldery**: mod, Stellaris, logi, zapisy i zabezpieczone stany Stellaris. ✓ znaczy znaleziono. Jeśli za „Foldery” stoi ⚠, któregoś nie znaleziono. Kliknięcie moda w lewym górnym rogu głównego okna od razu otwiera ten dział.
 - **Komunikaty**: archiwum, tagi, **Używaj Discorda** i jak często narzędzie zagląda do repozytorium zgłoszeń.
 - **Konserwacja**: **🔎 Sprawdź konfigurację** pokazuje znakami ✓ i ✗, czy wszystko działa, i mówi, czego brakuje. **🧹 Posprzątaj folder debug** wypisuje wszystkie foldery z tytułem, datą i rozmiarem. „⚠ sprawy już nie ma” znaczy, że nie istnieje już sprawa do tego folderu. Wybrane po pytaniu trafiają do Kosza. Otwarta sprawa i `fehler.log` zawsze zostają.
   **⬆ Sprawdź, czy jest nowa wersja …** jest tylko w paczce bez instalacji Pythona, w przeciwnym razie nową wersję pobiera Fork. Przed instalacją narzędzie zapisuje stary stan razem ze sprawami, sugestiami, planem testów i ustawieniami w folderze `_sicherung_…`. Obrazów i zapisów nie rusza. Przed kliknięciem **⬆ Zainstaluj i uruchom ponownie** okno pokazuje, co nowego.
-  **Raz dziennie sprawdzaj, czy jest nowa wersja**: o to paczka pyta raz przy drugim uruchomieniu. Bez zgody nic nie idzie do internetu. Jeśli jest nowa wersja, w prawym górnym rogu zamiast numeru wersji stoi strzałka z nowym numerem, a kliknięcie otwiera to samo okno.
+  **Raz dziennie sprawdzaj, czy jest nowa wersja**: o to paczka pyta raz przy drugim uruchomieniu. Bez zgody nic nie idzie do internetu. Jeśli jest nowa wersja, zamiast numeru wersji stoi strzałka z nowym numerem, a kliknięcie otwiera to samo okno.
   **🧹 Posprzątaj stare kopie zapasowe** pokazuje foldery `_sicherung_…` z datą i rozmiarem. Wybrane po pytaniu trafiają do Kosza, najnowszy zawsze zostaje.
 - **O programie A.R.G.U.S.**: wersja i zgłaszanie problemu.
 
@@ -419,7 +436,7 @@ Wszędzie ta sama zasada. Zawsze jest też słowo albo znak.
 
 ## 16. Dziennik i problemy z narzędziem
 
-Na dole po prawej są trzy małe przyciski:
+Na dole po prawej są **Dziennik**, **🛠 Zgłoś problem** i numer wersji. Dziennik debugowania otworzysz z „Zgłoś problem” albo przez wyszukiwarkę:
 
 - **Dziennik**: wszystkie komunikaty stanu od uruchomienia.
 - **Dziennik debugowania**: co zostało kliknięte w narzędziu i co działa w tle, na żywo i tylko do odczytu. „Pokaż” wybiera rodzaj, np. sprawa, błędy są zawsze widoczne. Ctrl + F szuka, **📂 Otwórz folder** prowadzi do plików. Po przewinięciu w górę można spokojnie czytać. Oba okna pamiętają swoje miejsce i otwierają się przy następnym uruchomieniu, jeśli były otwarte przy zamykaniu. Wybór „Błąd” pokazuje tylko to, co w narzędziu poszło źle, ze szczegółami. Po błędzie czerwony przycisk prowadzi od razu tam.
@@ -430,7 +447,7 @@ Na dole po prawej są trzy małe przyciski:
   - **🤖 Kopiuj stan dla AI …** opisuje tekstem, co narzędzie teraz pokazuje, dla AI, która ci pomaga. Najpierw go widzisz. Przypadków, wpisanego tekstu, kluczy i ścieżek w nim nie ma.
   - Po awarii narzędzie pyta o to przy następnym uruchomieniu. Dzieje się tak też, gdy Windows zakończy je przy zamykaniu systemu. Jeśli w ogóle się nie uruchamia, zgłoszenie leży jako `debug/startfehler.md`.
 
-**📂 Debug** w szukaniu błędów otwiera folder ze wszystkimi krokami bieżącej sprawy. Co w nim jest i co narzędzie zapisuje przy zawieszeniach i awariach, opisuje [część referencyjna dla ekspertów](experte.md#folder-debug).
+**📂 Debug** pod „Więcej” w obszarze „Przypadek” otwiera folder ze wszystkimi krokami bieżącej sprawy. Co w nim jest i co narzędzie zapisuje przy zawieszeniach i awariach, opisuje [część referencyjna dla ekspertów](experte.md#folder-debug).
 
 ## 17. Znane ograniczenia
 

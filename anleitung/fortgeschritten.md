@@ -4,7 +4,7 @@ Für alle, die in der Mod Star Trek: New Horizons (STNH) selbst suchen und viele
 
 Ordner, Einstellungen, Fälle und Startdatei heißen auch unter dem Namen A.R.G.U.S. weiter wie bisher. Das Werkzeug ändert die Mod nie. Fork (ein Programm, mit dem man die Beta holt) und Steam merken also nichts. Grundsatz: Was im Bericht steht, ist entweder im Spiel getestet oder in den Dateien belegt.
 
-Schreib gleich auf Englisch, übersetzt wird in dieser Stufe nichts. Texte aus dem Spiel in „…“ dürfen in deiner Sprache bleiben. Fett gedruckt sind hier Knöpfe, Reiter, Felder und Haken.
+Schreib gleich auf Englisch, übersetzt wird in dieser Stufe nichts. Texte aus dem Spiel in „…“ dürfen in deiner Sprache bleiben. Fett gedruckt sind hier Knöpfe, Bereiche, Felder und Haken.
 
 - [1. Das Fenster](#1-das-fenster)
 - [2. Fehlersuche](#2-fehlersuche)
@@ -26,12 +26,15 @@ Schreib gleich auf Englisch, übersetzt wird in dieser Stufe nichts. Texte aus d
 
 ## 1. Das Fenster
 
-- Obere Reihe: links der Ordner der Mod (Maus darauf: ganzer Pfad), rechts **Stufe:**, **✅ Testplan**, **⚙ Einstellungen** und die Versionsnummer. Die Nummer steht auch in der Titelleiste. Ein Klick auf sie zeigt alle Versionen mit ihren Änderungen. Wird es eng, bricht jede Reihe mit Knöpfen um. Es fehlt nie etwas.
+- Oben steht links die Mod (Maus darauf: ganzer Pfad), rechts die Suche, der Knopf mit deiner Rolle und Stufe, **❓ Anleitung** und **⚙ Einstellungen**. Die Versionsnummer steht ganz unten rechts und in der Titelleiste. Ein Klick auf sie zeigt alle Versionen mit ihren Änderungen.
+- Die Suche findet Orte im Werkzeug und deine Fälle. Tippe ein Wort, auch ein altes wie „Bugreport“, ein Klick führt hin.
 - Knopf nur mit Symbol? Maus kurz darauf stehen lassen, dann steht da, was er tut.
-- Reiter in der Reihenfolge der Arbeit: **🔎 Fehlersuche**, **📄 Log-Fehler**, **📝 Bugreport**, dazu **📋 Meldungen** (Übersicht aller Fälle) und **🔄 Mod-Versionen**.
-- Einen Reiter ziehst du am rechten Rand breiter oder schmaler, ein Doppelklick dort stellt ihn zurück. Wird es eng, zeigen die hinteren nur ihr Symbol, der Name steht beim Mauszeiger.
+- Darunter stehen die Bereiche: **🏠 Start**, **🐞 Fall**, **📋 Meldungen** (Übersicht aller Fälle), **🔬 Mod prüfen** (in dieser Stufe: Log-Fehler), **🧪 Testen** (Testplan und Partien) und **🔄 Versionen**. Was ein Bereich enthält, steht eine Zeile tiefer.
+- Die Bereiche lassen sich mit der Maus umsortieren. Wird es eng, zeigen die hinteren nur ihr Symbol, der Name steht beim Mauszeiger.
+- **🏠 Start** zeigt Karten für das, was du oft tust, darunter links angefangene Fälle und rechts, was auf dich wartet: Rückfragen, Berichte zum Nachtesten, Neues aus dem Berichte-Repo. **Anpassen …** wählt die Karten aus.
+- Kennst du noch die neun Reiter von früher? „Was ist jetzt wo?“ in der Suche zeigt, wo alles hingekommen ist.
 - Ganz unten steht, was das Werkzeug gerade tut (Statuszeile). **⏹ Abbrechen** erscheint oben, solange etwas läuft, das sich stoppen lässt.
-- **Stufe:** lässt sich jederzeit umschalten, der offene Fall bleibt. Führt ein Knopf auf etwas aus „Experte“, bietet das Werkzeug das Umschalten an. Eine vorhandene Analyse bleibt in jeder Stufe lesbar.
+- Rolle und Stufe wechselst du jederzeit mit dem Knopf oben rechts, der offene Fall bleibt. Die Rolle (Spieler, Beta-Tester, Entwickler) bestimmt die Karten auf „Start“ und die Reihenfolge der Bereiche. Führt ein Knopf auf etwas aus „Experte“, bietet das Werkzeug das Umschalten an. Eine vorhandene Analyse bleibt in jeder Stufe lesbar.
 
 ### Beta oder öffentliche Fassung
 
@@ -50,9 +53,11 @@ Wo in den Anleitungen „Beta“ steht, ist sonst die gewählte Fassung gemeint.
 
 ## 2. Fehlersuche
 
-Reiter **🔎 Fehlersuche**. Die Schritte sind nummeriert, der nächste sinnvolle ist hervorgehoben („← als Nächstes“). Was „optional“ heißt, darfst du auslassen. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen.
+Bereich **🐞 Fall**. Links stehen die drei Schritte **Beschreiben**, **Suchen** und **Bericht**, darunter, was schon da ist (✓) und was fehlt. Ein Klick führt an die Stelle. Darüber steht „Als Nächstes“ mit dem passenden Knopf. Gesperrt wird nichts, du kannst jederzeit in jeden Schritt springen. Diese und die nächste Überschrift heißen noch wie früher: „Fehlersuche“ sind die ersten beiden Schritte, „Bugreport“ ist der dritte.
 
-### Schritt 1: Beschreiben
+![Bereich „Fall“, Schritt 2 „Suchen“: links die drei Schritte mit Häkchen, in der Mitte die Treffer, rechts die Fundstellen mit dem Code](bilder/fortgeschritten_1.png)
+
+### Beschreiben
 
 - **＋ Neuer Fall**: Jeder Fehler bekommt einen eigenen Fall, auch wenn er im selben Event (Ereignis im Spiel) steckt. Beispiel: fehlender Name und fehlende Technologien in STH_borg.1007 sind zwei Fälle und zwei Berichte.
 - Beschreibe den Fehler oder diktiere mit Win + H. Das geht eventuell nicht in allen Feldern. Dieser Text wird später das „Problem“ im Bericht, einmal gut beschreiben reicht.
@@ -60,7 +65,7 @@ Reiter **🔎 Fehlersuche**. Die Schritte sind nummeriert, der nächste sinnvoll
 - Rechtschreibung: Unbekannte Wörter in Titel, Beschreibung und Bugreport sind rot unterstrichen, sobald beim Tippen eine Pause ist. Rechtsklick zeigt Vorschläge und **Wort merken**. Geändert wird nichts von selbst. Schlüssel, Event-IDs, Pfade, Textbefehle, Text in Anführungszeichen und alle Wörter aus den Texten der Mod bleiben ohne Strich. Deutsch prüft das Wörterbuch von Windows, Englisch auch, wenn es eingerichtet ist, sonst der Wortschatz des Spiels. Alles ohne Internet.
 - „Schon gemeldet?“ Nach der Suche und beim Laden erscheint unter der Liste der Fälle ein Hinweis, wenn ein anderer Fall (auch aus dem Archiv) dieselbe Event-ID oder denselben Schlüssel nennt. Geprüft werden nur deine eigenen Fälle, nicht das Forum.
 
-### Schritt 2: Bilder und Spielstände (optional)
+### Bilder und Spielstände (optional)
 
 - Im Spiel Win + Shift + S, dann **📋 Bild aus Zwischenablage** oder **🖼 Datei …**. Nimm den richtigen Screenshot: den, der den Fehler zeigt, also zum Beispiel den Tooltip (das kleine Fenster unter der Maus) mit den Technologien und nicht ein altes Event-Fenster. Schalte im Spiel vorher `debugtooltip` in der Konsole ein, dann sind Event-ID und interner Schlüssel mit zu sehen. Tippe das Wichtigste aus dem Bild in die Beschreibung.
 - Jedes neue Bild kommt dazu. ◀ ▶ blättert, ✕ nimmt das gezeigte heraus.
@@ -72,7 +77,7 @@ Reiter **🔎 Fehlersuche**. Die Schritte sind nummeriert, der nächste sinnvoll
 
 Beim Spielen sammeln: Spielstand, Screenshot mit `debugtooltip`, ein Satz Notiz. Logs vor dem nächsten Spielstart sichern, Stellaris überschreibt sie. Im Mehrspieler ist die Konsole aus, `debugtooltip` geht dort nicht. Dann zählen `error.log` und `game.log`.
 
-### Schritt 3: Im Mod suchen
+### Im Mod suchen
 
 **🔎 Im Mod suchen** dauert wenige Sekunden. Die **Suchbegriffe:** zieht das Werkzeug aus der Beschreibung, du kannst sie ändern. Unter **Fundstellen** steht danach, was gefunden wurde:
 
@@ -95,13 +100,13 @@ Wenig Platz: Auf kleinen Bildschirmen klappen erst die Hinweistexte und dann die
 
 Ein Klick auf einen Treffer zeigt nur diese Stelle. **← Alle Fundstellen** darüber (oder Esc) führt zum ganzen Text zurück, dorthin, wo du gelesen hast.
 
-### Schritt 4 und 5: Bugreport und Antwort
+### Weiter zum Bericht
 
-Weiter geht es oben im Reiter **📝 Bugreport**. Ist der Fall gemeldet, steht als letzter Schritt **💬 Entwickler …** da, und dahinter, ob eine Nachricht wartet oder du nachtesten sollst ([Abschnitt 8](#8-antworten-der-entwickler)).
+**Weiter zum Bericht** führt zum dritten Schritt. Ist der Fall gemeldet, steht oben **💬 Entwickler …**, und dahinter, ob eine Nachricht wartet oder du nachtesten sollst ([Abschnitt 8](#8-antworten-der-entwickler)).
 
 ### Ähnliche Fehler suchen
 
-**🔁 Ähnliche Fehler suchen** (unten rechts) sucht in der ganzen Mod nach weiteren Fehlern derselben Art. Zurzeit gibt es eine Art: Platzhalter in Texten, deren Ziel nie gespeichert wird, z. B. `[ziel_x.GetName]` ohne `save_event_target_as = ziel_x`.
+**🔁 Ähnliche Fehler suchen** (über den Treffern) sucht in der ganzen Mod nach weiteren Fehlern derselben Art. Zurzeit gibt es eine Art: Platzhalter in Texten, deren Ziel nie gespeichert wird, z. B. `[ziel_x.GetName]` ohne `save_event_target_as = ziel_x`.
 
 - Das ist ein Verdacht, kein Beweis. Grau steht, was vermutlich harmlos ist oder wozu es schon einen Fall gibt.
 - Funde mit derselben Ursache sind eine Zeile und werden ein einziger Entwurf. Unten steht, wie viele es werden. Für Bekanntes entsteht keiner.
@@ -110,7 +115,7 @@ Weiter geht es oben im Reiter **📝 Bugreport**. Ist der Fall gemeldet, steht a
 
 ## 3. Bugreport
 
-Reiter **📝 Bugreport**. Links stehen die Felder in vier Blöcken: „Fall“, „Wo und wann“, „Partie“ und „Rechner“. In einem schmalen Fenster sind es weniger Spalten.
+Bereich **🐞 Fall**, Schritt **Bericht**. In der Mitte stehen die Felder in vier Blöcken: „Fall“, „Wo und wann“, „Partie“ und „Rechner“. In einem schmalen Fenster sind es weniger Spalten. Rechts siehst du, was noch fehlt, und den fertigen Beitrag.
 
 1. **⇦ Aus Fehlersuche übernehmen** holt Titel, Event, Problem (dein Text), Spielstand und Screenshot. Gesicherte Befunde bleiben hier unter **Fundstellen**, denn sie sind deutsch.
 2. Fülle die Felder auf Englisch aus.
@@ -172,7 +177,7 @@ Tut die Discord-App beim Öffnen eines Beitrags nichts, klicke mit der rechten M
 
 ## 5. Log-Fehler
 
-Reiter **📄 Log-Fehler**. **▶ Auswerten** liest die Fehler, die Stellaris selbst ins `error.log` schreibt. In der Liste stehen auch die Sicherungen aus `logs\backup`.
+Bereich **🔬 Mod prüfen**, **📄 Log-Fehler**. **▶ Auswerten** liest die Fehler, die Stellaris selbst ins `error.log` schreibt. In der Liste stehen auch die Sicherungen aus `logs\backup`.
 
 - Gleichartige Meldungen stehen in einer Zeile mit Anzahl, Datei und Zeile. Aufklappen zeigt die einzelnen.
 - **Nur neue** (rot): gab es mit der vorigen Mod-Version noch nicht. Der Vergleich geht erst, wenn das Werkzeug Logs aus zwei Mod-Versionen kennt. Zeilennummern, Zahlen und Namen von Reichen und Flotten zählen dabei nicht. Ist die Liste nur wegen dieses Hakens leer, steht das dort, mit dem Knopf **Alle zeigen**.
@@ -183,11 +188,11 @@ Reiter **📄 Log-Fehler**. **▶ Auswerten** liest die Fehler, die Stellaris se
 
 ## 6. Meldungen verwalten
 
-Gespeichert wird automatisch: kurz nach dem Tippen, nach der Suche, beim Paket, beim Laden eines anderen Falls und beim Schließen. Die Liste in der Fehlersuche zeigt „zuletzt“ und „angelegt“, der geladene Fall ist mit „◀ aktuell“ markiert. Du kannst den Fall wechseln, während die Suche läuft: Das Ergebnis kommt in den Fall, für den sie gestartet wurde.
+Gespeichert wird automatisch: kurz nach dem Tippen, nach der Suche, beim Paket, beim Laden eines anderen Falls und beim Schließen. Die Liste der Fälle oben im Bereich „Fall“ zeigt „zuletzt“ und „angelegt“, der geladene Fall ist mit „◀ aktuell“ markiert. Du kannst den Fall wechseln, während die Suche läuft: Das Ergebnis kommt in den Fall, für den sie gestartet wurde.
 
 ### Die Übersicht
 
-Reiter **📋 Meldungen** zeigt alle Fälle in einer Tabelle.
+Der Bereich **📋 Meldungen** zeigt alle Fälle in einer Tabelle. In der Rolle „Entwickler“ heißt er **✅ Aufgaben**, siehe [Aufgaben für Entwickler](#aufgaben-für-entwickler).
 
 - Oben nach Status oder Tag filtern oder suchen, an jeder passenden Überschrift mit **▾** auch nach mehreren Werten zugleich. Die Auswahllisten oben zeigen dasselbe, passt es nicht hinein, steht dort „mehrere“. Offene Rückfragen filterst du auch an „Titel“. Klick auf eine Überschrift sortiert.
 - Doppelklick öffnet den Fall. Ein archivierter kommt dabei zurück in die Liste.
@@ -203,7 +208,19 @@ In Klammern steht der Name im Forum, er erscheint auch beim Draufzeigen:
 - teilweise behoben (violett, gibt es im Forum nicht), Tester sagt: behoben (hellgrün, im Forum ebenfalls Pending Beta Testing)
 - so gewollt (Working as Intended), Bedienfehler (User Error), behoben und abgelehnt (Closed)
 
-„bereit“ heißt: Der Bericht ist fertig und muss nur noch eingefügt werden. Zusammenlegen ändert ihn nicht, mit dem Link wird er „gemeldet“. „behoben“ ist für den Abschluss durch das Team und lässt sich weiter von Hand wählen. Ältere Fälle haben keinen Status, bis du im Reiter Bugreport einen wählst.
+„bereit“ heißt: Der Bericht ist fertig und muss nur noch eingefügt werden. Zusammenlegen ändert ihn nicht, mit dem Link wird er „gemeldet“. „behoben“ ist für den Abschluss durch das Team und lässt sich weiter von Hand wählen. Ältere Fälle haben keinen Status, bis du im Schritt „Bericht“ einen wählst.
+
+### Aufgaben für Entwickler
+
+Arbeitest du an der Mod? Wähle oben rechts die Rolle „Entwickler“, dann zeigt **✅ Aufgaben** die offenen Berichte aus dem Berichte-Repo der Reihe nach: das Schlimmste oben, danach Abstürze. Oben filterst du nach Bereich und danach, wer daran arbeitet.
+
+![„Aufgaben“ in der Rolle Entwickler: links die offenen Berichte mit Status und Schwere, rechts der gewählte mit der Stelle im Code und den Knöpfen](bilder/fortgeschritten_2.png)
+
+- Rechts steht der gewählte Bericht: Stelle im Code, Nachstellen, Spielstand und Problem. **Nächster ▶** geht weiter.
+- **🙋 Übernehme ich** sagt allen, dass du daran arbeitest. War jemand schneller, geht nichts hinaus, und es steht da, wer. **↩ Wieder freigeben** nimmt es zurück.
+- **❓ Rückfrage …**, **✔ In Entwicklung behoben** und **So gewollt** setzen den passenden Status. Die Auswahl **Schwere** sagt, wie schlimm der Fehler ist. **↩ Rückgängig** steht danach kurz oben im Fenster.
+- Alles davon ist ein öffentlicher Kommentar unter deinem GitHub-Namen. Dafür musst du angemeldet sein und Rechte im Berichte-Repo haben. Ansehen geht ohne.
+- **🌐 Als Fall holen …** legt einen eigenen Fall daraus an, **↔ Stelle vergleichen** zeigt die Stelle in zwei Fassungen der Mod.
 
 ### Tags für viele Fälle
 
@@ -227,7 +244,7 @@ Je Fall gibt es eine Datei `faelle\<Anlagezeit>.json` und einen Ordner `fallordn
 
 ### Was sollte ich nachtesten?
 
-**🔁 Bitte nachtesten?** (Reiter Meldungen, nur Beta, nach jeder neuen Version) zeigt gemeldete und bestätigte Fälle, deren Dateien sich seit der Meldung geändert haben. „selbst geändert“ heißt: genau dieses Event, Objekt oder dieser Text. „nur die Datei geändert“ heißt: etwas anderes in derselben Datei. Fälle mit dem Status „bitte nachtesten“ stehen von selbst darunter: Ist der Fehler weg, macht „Nachgetestet“ daraus „Tester sagt: behoben“, sonst wieder „bestätigt“. Ein Fall erscheint erst wieder, wenn sich nach dem Nachtest noch einmal etwas ändert.
+**🔁 Bitte nachtesten?** (Bereich Meldungen, nur Beta, nach jeder neuen Version) zeigt gemeldete und bestätigte Fälle, deren Dateien sich seit der Meldung geändert haben. „selbst geändert“ heißt: genau dieses Event, Objekt oder dieser Text. „nur die Datei geändert“ heißt: etwas anderes in derselben Datei. Fälle mit dem Status „bitte nachtesten“ stehen von selbst darunter: Ist der Fehler weg, macht „Nachgetestet“ daraus „Tester sagt: behoben“, sonst wieder „bestätigt“. Ein Fall erscheint erst wieder, wenn sich nach dem Nachtest noch einmal etwas ändert.
 
 ### Ergebnis festhalten
 
@@ -250,7 +267,7 @@ Je Fall gibt es eine Datei `faelle\<Anlagezeit>.json` und einen Ordner `fallordn
 
 ## 8. Antworten der Entwickler
 
-Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text unter **💬 Entwickler …** ein. Den Knopf gibt es in der Fehlersuche als letzten Schritt, sobald der Fall gemeldet ist, im Bugreport neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick. In Klammern steht die Zahl der Nachrichten. Der Fall bekommt so einen Verlauf: links alle Nachrichten, rechts die gewählte.
+Schreibt ein Entwickler im Forum unter deinen Beitrag, füge seinen Text unter **💬 Entwickler …** ein. Den Knopf gibt es im Bereich „Fall“ oben, sobald der Fall gemeldet ist, im Schritt „Bericht“ neben „Status des Falls“ und in „Meldungen“ für den markierten Fall, dort auch im Rechtsklick. Fragt das Team im Berichte-Repo nach, steht „1 Rückfrage“ auf „Start“: Ein Klick holt die Frage in den Verlauf. In Klammern steht die Zahl der Nachrichten. Der Fall bekommt so einen Verlauf: links alle Nachrichten, rechts die gewählte.
 
 - **Das ist:** Wähle, was für eine Nachricht es ist: Frage, Fehler bestätigt, Lösung bestätigt, Ist eingebaut, Entfernt, Bitte testen, So gewollt, Kein Fehler, ein Vorschlag oder Nur zur Kenntnis. Darunter steht, wie es weitergeht. Nennt die Nachricht nur einen Teil der Schlüssel aus dem Fall, steht auch das da, bevor du den Status wechselst.
 - Passt dazu ein anderer Status, steht er darunter, mit **Status übernehmen** stellst du ihn um. Von selbst ändert er sich nie. Oben im Fenster siehst und änderst du ihn auch, es ist derselbe wie im Bugreport. Dahinter steht, wie er im Forum heißt, zum Beispiel „bitte nachtesten · Pending Beta Testing“.
@@ -319,7 +336,7 @@ Der Haken **Auch ins Berichte-Repo** steht neben „Braucht ein neues Spiel“. 
 
 ## 11. Mod-Versionen
 
-Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. Für **A** und **B** gibt es je eine Auswahl, sie klappt eine Liste auf: alle Fassungen aus deinen Einstellungen, darunter ihre Stände mit Version und Datum. Oben tippst du einen Teil von Name, Version oder Datum zum Suchen. **▶ A mit B vergleichen** zeigt, was in B anders ist als in A, nur lesend. **⇄ Tauschen** dreht beide um, **🕘 Zuletzt** holt ein früheres Paar zurück. Eine Beta braucht es dafür nicht.
+Der Bereich **🔄 Versionen** zeigt, was zwischen zwei Fassungen der Mod anders ist. Für **A** und **B** gibt es je eine Auswahl, sie klappt eine Liste auf: alle Fassungen aus deinen Einstellungen, darunter ihre Stände mit Version und Datum. Oben tippst du einen Teil von Name, Version oder Datum zum Suchen. **▶ A mit B vergleichen** zeigt, was in B anders ist als in A, nur lesend. **⇄ Tauschen** dreht beide um, **🕘 Zuletzt** holt ein früheres Paar zurück. Eine Beta braucht es dafür nicht.
 
 - Hat ein Ordner einen Git-Verlauf, stehen seine letzten fünf Stände in der Liste, **Ältere zeigen …** zeigt mehr. Ist eine neue Beta da, steht sie von selbst gegen die, die du schon kennst. Hast du im Ordner selbst etwas geändert, steht er als „mit eigenen Änderungen“ dabei. Ohne Git gibt es nur den Ordner, und das Werkzeug vergleicht Datei für Datei.
 - Ist A neuer als B, sagt das Werkzeug es, hält dich aber nicht auf. Sind beide gleich, ist der Knopf grau. Steht dort nichts zur Auswahl, führt **⚙ Ordner eintragen …** zur Liste.
@@ -334,7 +351,7 @@ Reiter **🔄 Mod-Versionen** zeigt, was zwischen zwei Fassungen der Mod anders 
 
 ## 12. Testplan
 
-**✅ Testplan** oben rechts öffnet ein eigenes Fenster mit den Punkten, die du in diesem Durchgang prüfen willst. Es kann auf einem anderen Monitor liegen, auch wenn das Werkzeug verkleinert ist.
+**✅ Testplan** im Bereich **🧪 Testen** öffnet ein eigenes Fenster mit den Punkten, die du in diesem Durchgang prüfen willst. Es kann auf einem anderen Monitor liegen, auch wenn das Werkzeug verkleinert ist.
 
 ### Punkte holen
 
@@ -387,13 +404,13 @@ Darunter steht, wie viele Sekunden ein Spieljahr gebraucht hat und ab wann es l�
 **⚙ Einstellungen** oben rechts gibt es in jeder Stufe. Links wählst du den Bereich, alles wirkt sofort.
 
 - **Allgemein**: Fassung der Mod, Rechtschreibung (**Unbekannte Wörter unterstreichen**), Übersicht nach dem Spielen und **Sprache**. Die Auswahl mit Flagge (Deutsch, Englisch, Finnisch) schaltet die ganze Oberfläche sofort um (Englisch = britisch), der Forumsbeitrag bleibt Englisch. Debug-Protokoll, Spielstand-Auswertung und CSV bleiben deutsch. Übersetzungen verbessern: `sprachen.json` (deutscher Text → `en`, `fi`), danach das Werkzeug neu starten.
-- **Ich bin** (unter „Allgemein“): Spieler, Beta-Tester oder Entwickler. Entwickler bekommen unter „Ordner“ zwei Zeilen mehr, für den Entwicklungsstand und für den Ordner zum Veröffentlichen. Beide sind nicht öffentlich, aus ihnen kommt nichts in einen Bericht. Oben im Fenster steht, was du gewählt hast. Das siehst nur du.
+- **Ich bin** (unter „Allgemein“): Spieler, Beta-Tester oder Entwickler. Entwickler bekommen unter „Ordner“ zwei Zeilen mehr, für den Entwicklungsstand und für den Ordner zum Veröffentlichen. Beide sind nicht öffentlich, aus ihnen kommt nichts in einen Bericht. Dasselbe wählst du mit dem Knopf oben rechts. Das siehst nur du.
 - **Aussehen**: Farbe, Form, Größe, Farbschwäche, Icon und das Anheften an die Taskleiste. Was es gibt, steht unter [Aussehen im Einzelnen](experte.md#aussehen-im-einzelnen).
-- **Ordner**: Mod, Stellaris, Logs, Spielstände und gesicherte Stellaris-Stände. ✓ heißt gefunden. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf den Mod-Ordner oben links im Hauptfenster öffnet gleich diesen Bereich.
+- **Ordner**: Mod, Stellaris, Logs, Spielstände und gesicherte Stellaris-Stände. ✓ heißt gefunden. Steht ⚠ hinter „Ordner“, wurde einer nicht gefunden. Ein Klick auf die Mod oben links im Hauptfenster öffnet gleich diesen Bereich.
 - **Meldungen**: Archiv, Tags, **Discord benutzen** und wie oft das Werkzeug im Berichte-Repo nachsieht.
 - **Wartung**: **🔎 Einrichtung prüfen** zeigt mit ✓ und ✗, ob alles läuft, und sagt, was fehlt. **🧹 Debug-Ordner aufräumen** listet alle Ordner mit Titel, Datum und Größe. „⚠ kein Fall mehr“ heißt, dass es den Fall dazu nicht mehr gibt. Ausgewählte kommen nach einer Rückfrage in den Papierkorb. Der offene Fall und `fehler.log` bleiben immer.
   **⬆ Nach neuer Version sehen …** gibt es nur im Paket ohne Python-Installation, sonst holt Fork die neue Version. Vor dem Einspielen sichert das Werkzeug den alten Stand samt Fällen, Vorschlägen, Testplan und Einstellungen in einen Ordner `_sicherung_…`. Bilder und Spielstände fasst es nicht an. Vor dem Klick auf **⬆ Einspielen und neu starten** steht im Fenster, was neu ist.
-  **Einmal am Tag nach neuer Version sehen**: Danach fragt das Paket beim zweiten Start einmal. Ohne Ja geht nichts ins Internet. Gibt es eine neue Version, steht oben rechts statt der Versionsnummer ein Pfeil mit der neuen, ein Klick öffnet dasselbe Fenster.
+  **Einmal am Tag nach neuer Version sehen**: Danach fragt das Paket beim zweiten Start einmal. Ohne Ja geht nichts ins Internet. Gibt es eine neue Version, steht statt der Versionsnummer ein Pfeil mit der neuen, ein Klick öffnet dasselbe Fenster.
   **🧹 Alte Sicherungen aufräumen** zeigt die Ordner `_sicherung_…` mit Datum und Größe. Ausgewählte kommen nach einer Rückfrage in den Papierkorb, die neueste bleibt immer.
 - **Über A.R.G.U.S.**: Version und Problem melden.
 
@@ -419,7 +436,7 @@ Darunter steht, wie viele Sekunden ein Spieljahr gebraucht hat und ab wann es l�
 
 ## 16. Protokoll und Probleme mit dem Werkzeug
 
-Drei kleine Knöpfe stehen unten rechts:
+Unten rechts stehen **Protokoll**, **🛠 Problem melden** und die Versionsnummer. Den Debug-Verlauf öffnest du aus „Problem melden“ oder über die Suche:
 
 - **Protokoll**: alle Statusmeldungen seit dem Start.
 - **Debug-Verlauf**: was du im Werkzeug bedient hast und was im Hintergrund läuft, live und nur zum Lesen. „Zeigen“ wählt eine Art, z. B. Fall, Fehler stehen immer dabei. Strg + F sucht, **📂 Ordner öffnen** führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf, wenn sie beim Beenden offen waren. Die Auswahl „Fehler“ zeigt nur, was im Werkzeug schiefging, mit den Einzelheiten. Nach einem Fehler führt der rote Knopf gleich dorthin.
@@ -430,7 +447,7 @@ Drei kleine Knöpfe stehen unten rechts:
   - **🤖 Zustand für eine KI kopieren …** beschreibt als Text, was das Werkzeug gerade zeigt, für eine KI, die dir hilft. Du siehst ihn vorher. Fälle, Getipptes, Schlüssel und Pfade sind nicht dabei.
   - Nach einem Absturz fragt das Werkzeug beim nächsten Start danach. Das passiert auch, wenn Windows es beim Herunterfahren beendet. Startet es gar nicht, liegt der Bericht als `debug/startfehler.md` da.
 
-**📂 Debug** in der Fehlersuche öffnet den Ordner mit allen Schritten des aktuellen Falls. Was in diesem Ordner steht und was das Werkzeug bei Hängern und Abstürzen festhält, steht im [Nachschlageteil für Experten](experte.md#der-debug-ordner).
+**📂 Debug** unter „Mehr“ im Bereich „Fall“ öffnet den Ordner mit allen Schritten des aktuellen Falls. Was in diesem Ordner steht und was das Werkzeug bei Hängern und Abstürzen festhält, steht im [Nachschlageteil für Experten](experte.md#der-debug-ordner).
 
 ## 17. Bekannte Grenzen
 

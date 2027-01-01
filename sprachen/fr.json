@@ -4123,7 +4123,7 @@
  "Deine Eingaben bleiben für das nächste Mal stehen.": "Tes saisies restent pour la prochaine fois.",
  "Leert die Felder. Das lässt sich nicht zurücknehmen.": "Vide les champs. Cela ne peut pas être annulé.",
  "Zugang für Claude Code und Codex": "Accès pour Claude Code et Codex",
- "Damit kann deine KI fünf Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": "Ton IA peut ainsi consulter cinq choses : un cas, des rapports, une clé ou un événement, la différence entre deux éditions et le dernier journal. Elle ne peut rien modifier, supprimer ou envoyer. Ce qu’elle consulte va à son fournisseur. L’état de développement, les sauvegardes et les noms sont verrouillés.",
+ "Damit kann deine KI sieben Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen, Funde aus MIDAS, was auf dich wartet und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": "Ton IA peut ainsi consulter sept choses : un cas, des rapports, une clé ou un événement, la différence entre deux éditions, les trouvailles de MIDAS, ce qui t’attend et le dernier journal. Elle ne peut rien modifier, supprimer ou envoyer. Ce qu’elle consulte va à son fournisseur. L’état de développement, les sauvegardes et les noms sont verrouillés.",
  "Claude Code: im Terminal eingeben": "Claude Code : à saisir dans le terminal",
  "Codex: in die Datei config.toml im Ordner .codex einfügen": "Codex : à coller dans le fichier config.toml du dossier .codex",
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Copie l’entrée dans le presse-papiers. C’est à toi de la coller.",
@@ -4640,7 +4640,7 @@
  "Alle offenen Berichte sind übernommen.": "Tous les rapports ouverts sont pris en charge.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Quelqu’un a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nouvelle version bêta {} (auparavant {}). Ce qui t’attend se trouve sur « Début ».",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nouvelle version bêta {} (auparavant {}). Ce qui t’attend se trouve sur « Accueil ».",
  "Was ist jetzt wo?": "Qu’est-ce qui est où maintenant ?",
  "🧭 Was ist jetzt wo?": "🧭 Qu’est-ce qui est où maintenant ?",
  "Was früher dort war, ist jetzt hier": "Ce qui était là-bas est maintenant ici",
@@ -4648,7 +4648,7 @@
  "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Tes cas, plans de test et réglages sont inchangés.",
  " Eine Sicherung liegt in „{}“.": " Une sauvegarde se trouve dans « {} ».",
  "Früher": "Avant",
- "Auch als Karte auf „Start“.": "Aussi sous forme de carte sur « Début ».",
+ "Auch als Karte auf „Start“.": "Aussi sous forme de carte sur « Accueil ».",
  "Das Modell wählst du bei „Analysieren“.": "Le modèle se choisit à côté de « Analyser ».",
  "früher umzug reiter alt neu": "avant déplacé onglet ancien nouveau"
 }

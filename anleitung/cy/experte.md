@@ -6,7 +6,7 @@ Ar gyfer chwilio am namau yng nghod y mod, gydag AI os wyt ti eisiau.
 
 Yr egwyddor: mae'r hyn sydd yn yr adroddiad naill ai wedi'i brofi yn y gêm neu wedi'i ategu yn y ffeiliau. Mae'r AI yn helpu i chwilio ac esbonio, nid yw'n penderfynu dim. Rhoddir cynnig ar drwsiadau mewn mod bach ar wahân, ac mae'r mod ei hun yn aros heb ei newid.
 
-Ar y lefel hon gelli ysgrifennu yn dy iaith di, a chyfieithir yr adroddiad ar y diwedd. Mewn print trwm mae botymau, tabiau, meysydd a blychau ticio.
+Ar y lefel hon gelli ysgrifennu yn dy iaith di, a chyfieithir yr adroddiad ar y diwedd. Mewn print trwm mae botymau, ardaloedd, meysydd a blychau ticio.
 
 - [1. Gosod Arbenigwr](#1-gosod-arbenigwr)
 - [2. Y ffenestr ar y lefel hon](#2-y-ffenestr-ar-y-lefel-hon)
@@ -129,8 +129,8 @@ Mae'r un peth yn wir am ChatGPT, lle mae'r dewis yn dwyn yr enw **Gofyn cyn pob 
 
 ## 2. Y ffenestr ar y lefel hon
 
-- Ar y brig daw'r model lleol (**Model:**) a **📊 Meincnodau** hefyd.
-- Tabiau yn nhrefn y gwaith: Hela namau → **🌐 Lleoleiddio** → Gwallau log → **🧩 Digwyddiadau a fflagiau** → **👁 Testunau a rhagolwg** → **🧪 Mod prawf** → Adroddiad nam, ac yna Adroddiadau a Fersiynau'r mod.
+- Yn yr ardal “Achos”, daw'r botymau dadansoddi hefyd o dan “Chwilio”. Mae'r llinell fach “Gosodiadau” oddi tanyn nhw yn agor: model lleol (**Model:**), **📊 Meincnodau** a chroeswiriad.
+- Yn **🔬 Gwirio’r mod** mae hefyd **🌐 Lleoleiddio**, **🧩 Digwyddiadau a fflagiau** a **🔬 MIDAS**, yn **🧪 Profi** mae'r **🧪 Mod prawf** a **👁 Testunau a rhagolwg**, ac yn **🔄 Fersiynau** mae cymharu dau argraffiad o Stellaris.
 - Yn y gosodiadau daw'r adran **AI** hefyd. Mae'r AI yn esbonio yn yr iaith a osodwyd o dan “Cyffredinol”.
 - Tra mae Stellaris yn rhedeg, mae'r AI lleol yn araf iawn (mae'r gêm yn defnyddio cof graffeg). I ddadansoddi, caea'r gêm neu defnyddia Claude. Ar ôl pob dadansoddiad mae'r llinell statws yn dangos tocynnau/eiliad (pa mor gyflym mae'n ysgrifennu, darn o air yw tocyn) a'r gyfran yn y cof graffeg.
 - Mae **⏹ Canslo** yn stopio cais AI sy'n rhedeg ac yn rhyddhau'r rhyngwyneb eto.
@@ -145,7 +145,7 @@ Mae'r un peth yn wir am “☁ Gwirio gyda Claude” yn yr hanes gyda'r datblygw
 
 ## 3. Dadansoddi gydag AI
 
-Yn Hela namau daw “4. Dadansoddi (dewisol)” hefyd, felly camau 5 a 6 yw'r adroddiad nam ac ateb y datblygwyr. Yma gelli ddisgrifio yn dy iaith di.
+Yn yr ardal “Achos”, cam “Chwilio”, daw “Dadansoddi (dewisol)” hefyd. Yma gelli ddisgrifio yn dy iaith di.
 
 ### Cael darllen y ddelwedd
 
@@ -205,7 +205,7 @@ Mae'r tic **Pwnc cymhleth** (uwchben y canlyniadau) er enghraifft ar gyfer namau
 
 ### Mae'r AI lleol yn edrych ei hun
 
-Os gall y model a ddewiswyd ddefnyddio offer, caiff chwilio a darllen yn y mod, Stellaris a ffolder yr achos. Mae pob cam yn ymddangos gyda 🔍 yn y tab Dadansoddiad AI, ac mae'r hyn a ddarllenwyd yn y log dadfygio (`…_nachgesehen.txt`).
+Os gall y model a ddewiswyd ddefnyddio offer, caiff chwilio a darllen yn y mod, Stellaris a ffolder yr achos. Mae pob cam yn ymddangos gyda 🔍 o dan “Dadansoddiad AI”, ac mae'r hyn a ddarllenwyd yn y log dadfygio (`…_nachgesehen.txt`).
 
 - Edrych yn gyntaf, honni wedyn: os yw'n enwi rheswm heb un cam chwilio, gofynnir iddo unwaith edrych. Wedyn mae'n dweud “Tystiolaeth ar goll”. Yr eithriad yw namau testun y mae eu tystiolaeth eisoes yn y lleoedd a ganfuwyd. Dim ond os chwiliodd amdano y mae “Mae … ar goll” yn cyfrif.
 - Dim ond os edrychwyd ar gyfer y dadansoddiad mae ei “BESTÄTIGT” ei hun yn cyfrif. Fel arall mae Claude yn gwirio (gwirydd “awtomatig”) neu mae “dim dyfarniad clir” yno.
@@ -217,7 +217,7 @@ Os gall y model a ddewiswyd ddefnyddio offer, caiff chwilio a darllen yn y mod, 
 
 ### Gadael i Claude Code a Codex edrych (arbrawf)
 
-Os wyt ti'n gweithio gyda Claude Code neu Codex ar yr un cyfrifiadur, gallan nhw edrych ar bethau yn yr offeryn: darllen achos, chwilio adroddiadau, canfod digwyddiad neu allwedd, cymharu dau argraffiad mewn un lle a darllen y log diwethaf. Rho fe ymlaen o dan **⚙ Gosodiadau** → **AI**, yna mae **📋 Dangos y cofnod …** yn dangos y llinell barod i'w chopïo. Dydy'r offeryn byth yn newid gosodiadau Claude Code neu Codex ei hun. Dim ond darllen y gall yr AI, nid newid, dileu nac anfon dim. Dydy e ddim yn cael y cyflwr datblygu, ffeiliau cadw, enwau na llwybrau llawn. Mae'r hyn mae'n gofyn amdano yn mynd at ei ddarparwr ac yn defnyddio cwota.
+Os wyt ti'n gweithio gyda Claude Code neu Codex ar yr un cyfrifiadur, gallan nhw edrych ar bethau yn yr offeryn: darllen achos, chwilio adroddiadau, canfod digwyddiad neu allwedd, cymharu dau argraffiad mewn un lle, darllen y log diwethaf, edrych ar ganfyddiadau MIDAS a gweld beth sy'n aros amdanat. Rho fe ymlaen o dan **⚙ Gosodiadau** → **AI**, yna mae **📋 Dangos y cofnod …** yn dangos y llinell barod i'w chopïo. Dydy'r offeryn byth yn newid gosodiadau Claude Code neu Codex ei hun. Dim ond darllen y gall yr AI, nid newid, dileu nac anfon dim. Dydy e ddim yn cael y cyflwr datblygu, ffeiliau cadw, enwau na llwybrau llawn. Mae'r hyn mae'n gofyn amdano yn mynd at ei ddarparwr ac yn defnyddio cwota.
 
 **Ymarfer cymharu:** O dan **⚙ Gosodiadau** → **Cynnal a chadw**, mae **🎓 Agor yr ymarfer …** yn agor y ffenestr gymharu gydag adroddiadau dychmygol. Gelli di roi cynnig ar bopeth: does dim yn cael ei gadw, does dim yn mynd i'r repo, ac mae dy achosion yn aros fel y maen nhw.
 
@@ -227,7 +227,7 @@ Mae'r meysydd yn y [canllaw ar gyfer y lefel uwch](fortgeschritten.md#3-adroddia
 
 1. Mae **⇦ Cymryd o Hela namau** hefyd yn rhoi'r rheswm posibl i mewn (AI a chanfyddiadau sicr). Gwiria fe: os yw esboniad yr AI yn anghywir, rho'r testun sydd wedi'i brofi yn ei le. Ar ôl dadansoddiad AI mae awgrym Saesneg yn y crynodeb, gwiria a haddasa fe. Nid yw'r offeryn yn trosysgrifo dy destun dy hun.
 2. Mae **Σ O'r achos cyfan …** (wrth ymyl “Problem”) yn cymryd pob rownd yn lle'r ateb olaf yn unig: crynhoi yn lleol neu gyda Claude, darllen a newid yn y rhagolwg, ticio, derbyn. Ar y gwaelod mae'n dweud beth a adawyd allan. Lle mae rhywbeth eisoes, mae'r tic wedi'i ddiffodd. Mae'r hyn oedd yno o'r blaen wedyn yn log dadfygio yr achos (`bugreport_vorher.json`).
-3. Daw'r trwsiad o'r tab Mod prawf, gweler [Adran 7](#7-mod-prawf).
+3. Daw'r trwsiad o'r mod prawf, gweler [Adran 7](#7-mod-prawf).
 4. **🌐 Cyfieithu'r meysydd i'r Saesneg (lleol)**: mae cod, `Schlüssel` a thestunau'r gêm mewn “…” yn aros heb eu newid. Mae dy deitl yn aros, ac mae'r un Saesneg yn mynd i'r maes **Teitl yn y fforwm (Saesneg)**. Hwnnw sy'n cyfrif yn y postiad, ac mae dy restri'n dal i ddangos dy un di. Mae **↶ Dadwneud y cyfieithiad** yn nôl y fersiwn Almaeneg. Mae'r rhybudd “Almaeneg o hyd” yn dangos gweddillion. Gyda **AI arall** wrth ei ymyl rwyt ti'n defnyddio un arall sydd wedi'i osod.
 
 Gyda [nodyn dilynol](fortgeschritten.md#nodyn-dilynol) mae **🌐 I'r Saesneg** yn cyfieithu gyda'r AI lleol. Heb AI lleol, mae dy destun yno heb ei gyfieithu.
@@ -249,7 +249,7 @@ Yn “Adroddiadau” mae dau fotwm ychwanegol yn y bar uwchben y tabl: **🖥 Da
 
 ### Rhagddidoli
 
-- **⚖ Rhagddidoli …** (tab Adroddiadau), pan fydd llawer o ddrafftiau heb ddadansoddiad: marcia ddrafftiau, clicia, yna **🖥 Asesu'n lleol** neu **☁ Asesu gyda Claude**.
+- **⚖ Rhagddidoli …** (ardal Adroddiadau), pan fydd llawer o ddrafftiau heb ddadansoddiad: marcia ddrafftiau, clicia, yna **🖥 Asesu'n lleol** neu **☁ Asesu gyda Claude**.
   - Dim ond teitl, disgrifiad, tasg a nifer y delweddau mae'r AI yn eu cael. Mae sawl drafft yn mynd mewn un cais: hyd at 8 yn lleol, hyd at 20 gyda Claude. Dim ond ar ôl cwestiwn y gofynnir i Claude.
   - Canlyniad: “bach”, “canolig”, “mawr” neu “aneglur” (nid yw'r disgrifiad yn ddigon), rheswm byr a ffordd: “lleol yn unig”, “lleol, Claude os yn aneglur” neu “yn syth at Claude”. Argymhelliad yw hyn, nid rheswm y nam.
   - Mae ☑ yn dewis neu'n dad-ddewis drafft. Newid y ffordd: marcia linellau (Ctrl + A: pob un), a dewisa ar y dde uchaf. Ar y gwaelod mae'n dweud faint o geisiadau i Claude fydd ar y mwyaf.
@@ -285,14 +285,14 @@ Os wyt ti'n nôl achos o'r repo adroddiadau, mae'r achos yn nodi mai gan eraill 
 
 ## 7. Mod prawf
 
-Tab **🧪 Mod prawf**. Unwaith yn unig: **Gosod mod prawf**, a chrea playlist (rhestr o fodiau) “STNH Test” yn lansiwr Paradox. Mae'r trwsiadau prawf yn mynd ar y gwaelod, ac mae'r gwaelod yn trosysgrifo'r brig.
+Ardal **🧪 Profi**, **🧪 Mod prawf**. Unwaith yn unig: **Gosod mod prawf**, a chrea playlist (rhestr o fodiau) “STNH Test” yn lansiwr Paradox. Mae'r trwsiadau prawf yn mynd ar y gwaelod, ac mae'r gwaelod yn trosysgrifo'r brig.
 
 | Fersiwn | Trefn yn y playlist |
 |---|---|
 | Beta | 1. New Horizons Beta Testing, 2. STNH Testfixes (lokal) |
 | fersiwn gyhoeddus | mod prawf ar wahân: 1. Star Trek: New Horizons, 2. STNH Testfixes public (lokal) |
 
-Mae'r tab yn arwain mewn pum cam, ac mae'r nesaf wedi'i amlygu:
+Mae'r dudalen yn arwain mewn pum cam, ac mae'r nesaf wedi'i amlygu:
 
 1. Nôl ffeil neu destun: ar y chwith mae dau is-dab, ac ar y blaen mae'r un y mae gan yr achos rywbeth ynddo.
    - **Ffeiliau sgript:** mae **O'r achos** yn enwi ffeiliau o'r chwiliad a'r dadansoddiad. Mae **✎ Creu copi a'i olygu** yn creu copi ac yn ei agor. Mae **Ffeil arall …** yn nôl unrhyw un arall o'r mod.
@@ -301,7 +301,7 @@ Mae'r tab yn arwain mewn pum cam, ac mae'r nesaf wedi'i amlygu:
    - Sgriptiau: clicia ffeil → **✎ Golygu**. Mae'n agor yn y golygydd mewnol: ar y chwith y ffeil, ar y dde trwsiad y dadansoddiad a'r gwahaniaeth o'r gwreiddiol, sy'n symud wrth i ti deipio.
    - Mae Ctrl + F yn chwilio ac amnewid, mae Ctrl + G yn neidio i linell, a **⏭ Lle** i'r lleoedd o'r achos. Wrth gadw mae'n cyfrif y cromfachau ac yn enwi'r llinell lle nad ydyn nhw'n cyfateb. Cedwir yn y mod prawf yn unig, ac mae'r cyflwr blaenorol yn `testmod_archiv/sicherung`. Mae gwaith heb ei gadw yn goroesi chwalfa.
    - Mae **✨ Cael awgrym o newid** yn gofyn i'r AI lleol, Claude neu Gemini am y newid i'r lle hwn. Fe weli di'r cyn a'r wedyn gyda gwrthwynebiadau, a dim ond **✓ Cynnwys** sy'n ei roi yn y maes testun, a dim ond **💾 Cadw** sy'n ei gadw. Gellir marcio cod o'r trwsiad a'i gymryd heb AI gyda **⤵ Mewnosod y dewis**.
-   - Gwell gen ti raglen arall? **⚙ Gosodiadau** → **Cyffredinol** → **Golygydd ar gyfer y mod prawf**, er enghraifft Notepad++ neu Visual Studio Code. Ar y dde yn y tab Mod prawf mae trwsiad y dadansoddiad a'r gwahaniaeth o'r gwreiddiol.
+   - Gwell gen ti raglen arall? **⚙ Gosodiadau** → **Cyffredinol** → **Golygydd ar gyfer y mod prawf**, er enghraifft Notepad++ neu Visual Studio Code. Ar y dde yn y mod prawf mae trwsiad y dadansoddiad a'r gwahaniaeth o'r gwreiddiol.
    - Testunau: dewisa neu teipia allwedd, mae **Llwytho'r gwreiddiol o STNH** bob amser yn nôl testun y mod, ac mae **Cadw trwsiad testun** yn ei greu. Dim ond ar ôl cwestiwn y crëir allwedd newydd.
 3. Profi yn y gêm: dewisa'r playlist “STNH Test” ac ailgychwyn y gêm.
 4. Cofnodi'r canlyniad: clicia ffeil neu destun → **✓ yn gweithio** neu **✗ ddim yn gweithio**, gyda nodyn byr. Cyhyd nad oes dim wedi'i newid yn y copi, mae “✓ yn gweithio” wedi'i gloi. Mae ymdrechion a fethodd yn aros wedi'u cadw, hyd yn oed os wyt ti'n tynnu'r trwsiad allan wedyn.
@@ -309,7 +309,7 @@ Mae'r tab yn arwain mewn pum cam, ac mae'r nesaf wedi'i amlygu:
 
 Os oes “Wedi dyddio” mewn coch ar y brig, mae diweddariad wedi newid y gwreiddiol. Wedyn tynna'r ffeil allan, nôl hi o'r newydd a rho'r newid i mewn eto, neu mae'r mod prawf yn disodli'r ffeil newydd â'r hen un.
 
-Mae'r un nodyn yn y tab Fersiynau'r mod (“mae'r copi wedi dyddio”).
+Mae'r un nodyn yn yr ardal “Fersiynau” (“mae'r copi wedi dyddio”).
 
 Fel hyn rwyt ti'n profi: ailgychwyn Stellaris ar ôl pob newid (newidiadau testun efallai gyda `reload_text` yn y consol, heb ei gadarnhau ar gyfer Stellaris). Gorau oll llwytho ffeil gadw ychydig cyn y nam. Mae tair ffeil gadw yn ddelfrydol ar gyfer yr adroddiad: cyn, nam yn y golwg, wedyn.
 
@@ -317,7 +317,7 @@ At ddiagnosis: weithiau mae rhywun yn newid rhywbeth dim ond i brofi rheswm (eng
 
 ## 8. Lleoleiddio
 
-Lleoleiddiad yw testunau'r mod ym mhob iaith. Tab **🌐 Lleoleiddio**, popeth heb AI.
+Lleoleiddiad yw testunau'r mod ym mhob iaith. Ardal **🔬 Gwirio’r mod**, **🌐 Lleoleiddio**, popeth heb AI.
 
 Mae **▶ Sganio** yn cymryd tua 10 i 40 eiliad yn ôl y cyfrifiadur. Mae clic ar gofnod yn dangos y lle a'r testunau. Os wyt ti eisiau, mae'r canfyddiad a farciwyd yn mynd at yr AI gyda'i destunau a'r darn cod.
 
@@ -335,7 +335,7 @@ Mae **▶ Sganio** yn cymryd tua 10 i 40 eiliad yn ôl y cyfrifiadur. Mae clic a
 - **→ Adroddiad cyfun**: pob cofnod yn y golwg fel CSV + adroddiad i zoom, mewn achos newydd ar wahân.
 - **Allforio CSV**: y ffeil yn unig, e.e. ar gyfer zoom.
 - Yn gyntaf Saesneg yn gyflawn, yna Almaeneg.
-- Mae **👁 Rhagolwg** neu glic dwbl yn dangos y cofnod yn y tab “Testunau a rhagolwg”.
+- Mae **👁 Rhagolwg** neu glic dwbl yn dangos y cofnod yn “Testunau a rhagolwg”.
 
 **Cymharu'r Saesneg â:** dewis o bob iaith sydd yn y mod. Dim ond un a ddangosir ar y tro, a Saesneg yw'r safon. Mae “DE” yn y tabl uchod wedyn yn sefyll am yr iaith a ddewiswyd. Wrth ymyl mae'n dweud faint o destunau sydd yr un fath â'r Saesneg o hyd. Nid yw enwau a geiriau unigol yn cyfrif, achos mae bod yn unfath yn arferol yno. Nid yw'r rhif yn dweud a yw cyfieithiad yn dda neu'n gyfredol.
 
@@ -353,7 +353,7 @@ Mae clic ar y golofn yn trefnu. Ym mhob sgan mae'r offeryn yn darllen y ffeil ga
 
 ## 9. Testunau a rhagolwg
 
-Tab **👁 Testunau a rhagolwg**. Ar gyfer testunau sy'n tynnu dy sylw wrth chwarae, e.e. “Trace Fleet Deployments” yn y ddewislen ysbïo. Mae'r chwiliad a'r rhagolwg yn rhedeg heb AI a heb y gêm. Mae'r chwiliad cyntaf ar ôl cychwyn yn cymryd yn hwy oherwydd bod y mod yn cael ei ddarllen i mewn.
+Ardal **🧪 Profi**, **👁 Testunau a rhagolwg**. Ar gyfer testunau sy'n tynnu dy sylw wrth chwarae, e.e. “Trace Fleet Deployments” yn y ddewislen ysbïo. Mae'r chwiliad a'r rhagolwg yn rhedeg heb AI a heb y gêm. Mae'r chwiliad cyntaf ar ôl cychwyn yn cymryd yn hwy oherwydd bod y mod yn cael ei ddarllen i mewn.
 
 1. **Chwilio**: rho'r testun i mewn fel y mae yn y gêm, neu allwedd. Wrth deipio daw awgrymiadau: agor gyda'r bysellau saeth ac Enter neu drwy glicio, ac mae Esc yn cau'r rhestr. Os nad yw'r offeryn yn canfod dim, mae'n dangos sillafiadau tebyg. Fel arall cymer ddau neu dri gair heb rifau ac enwau, achos y gêm sy'n rhoi'r rheini i mewn. Gyda'r tic “dim ond ar goll” a maes gwag, daw pob testun sydd ar goll.
 2. **Rhagolwg** (ar y dde): beth yw e, eicon neu ddelwedd digwyddiad, lle mae i'w weld, gyda chydrannau maint y slot, dosbarthiadau llong a'r dechnoleg angenrheidiol, ynghyd â phob testun perthnasol yn lliwiau'r gêm a'r lleoedd a ganfuwyd. Ystyr ⚠ wrth y ddelwedd yw: nid yw'r eicon a nodwyd wedi'i ddiffinio neu mae'r ffeil ar goll. Mae clic ar le a ganfuwyd yn ei ddangos yn Hela namau.
@@ -366,7 +366,7 @@ Efelychiad yw'r rhagolwg. Dim ond yn y gêm y gweli di'r ffont, toriadau llinell
 
 ## 10. Digwyddiadau a fflagiau
 
-Tab **🧩 Digwyddiadau a fflagiau**. Mae **▶ Gwirio** yn darllen pob sgript yn y mod a'r gêm sylfaenol, heb AI a heb y gêm (tua 10 i 20 eiliad).
+Ardal **🔬 Gwirio’r mod**, **🧩 Digwyddiadau a fflagiau**. Mae **▶ Gwirio** yn darllen pob sgript yn y mod a'r gêm sylfaenol, heb AI a heb y gêm (tua 10 i 20 eiliad).
 
 | Canfyddiad | Ystyr | Sicrwydd |
 |---|---|---|
@@ -384,7 +384,7 @@ Tab **🧩 Digwyddiadau a fflagiau**. Mae **▶ Gwirio** yn darllen pob sgript y
 
 ## 11. MIDAS, y gwiriad llawn
 
-Mae **🔬 MIDAS – Gwiriad llawn …** yn y tab Digwyddiadau a fflagiau yn mynd trwy faes cyfan. Ystyr MIDAS yw Mod Issue Detection & Analysis System. Y meysydd:
+Mae **🔬 MIDAS** yn yr ardal **🔬 Gwirio’r mod** yn mynd trwy ran gyfan o'r mod. Mae **🔬 MIDAS – Gwiriad llawn …** yn “Digwyddiadau a fflagiau” a'r cerdyn ar “Cychwyn” yn agor yr un peth. Ystyr MIDAS yw Mod Issue Detection & Analysis System. Y meysydd:
 
 - Pob nodwedd arweinydd (tua 1,080, hefyd a oes rhywbeth i'w ddewis bob amser wrth godi lefel).
 - Pob elfen wladwriaeth heb darddiadau (tua 300).
@@ -450,7 +450,7 @@ Mae **⏱ Rhediad mesur …** yn “Gemau” yn cymharu dau argraffiad o'r mod g
 
 ## 12. Cymharu fersiynau Stellaris
 
-Mae **🪐 Cymharu fersiynau Stellaris …** yn y tab Fersiynau'r mod yn dangos beth mae diweddariad i'r gêm sylfaenol yn ei olygu i'r mod:
+Mae **🪐 Cymharu fersiynau Stellaris …** yn yr ardal **🔄 Fersiynau** yn dangos beth mae diweddariad i'r gêm sylfaenol yn ei olygu i'r mod:
 
 - Pwysa **📦 Cadw'r fersiwn hon** cyn y diweddariad, achos wedyn mae'r hen fersiwn wedi mynd. Mae'r offeryn yn atgoffa gydag un llinell. Dim ond ffeiliau testun a gedwir wrth gefn, tua 15 MB wedi'u pacio. Darllen yn unig a wneir o ffolder y gêm, ac mae'r ffeil yn aros ar dy gyfrifiadur. Mae lle mae'r fersiynau yn yr un ffenestr, ac mae **Newid ffolder …** yn eu symud os wyt ti eisiau.
 - Wedyn dewisa ddwy fersiwn a **▶ Cymharu**. Ar y brig mae rhestr fer **Beth sydd wedi torri, mwy na thebyg?**, y trymaf yn gyntaf: enwau nad ydyn nhw yn y gêm sylfaenol mwyach ac y mae'r mod yn dal i'w defnyddio, yna fersiynau'r mod ei hun sydd heb rywbeth newydd o'r gêm sylfaenol, yna testunau sydd ar goll. Oddi tano, wedi'u plygu ar gau, y tri grŵp cyflawn.
@@ -461,7 +461,7 @@ Mae **🪐 Cymharu fersiynau Stellaris …** yn y tab Fersiynau'r mod yn dangos 
 
 ## 13. Meincnodau: pa mor dda yw pa AI lleol?
 
-Mae **📊 Meincnodau** ar y brig wrth ymyl y model lleol (lefel Arbenigwr) yn profi dy fodelau lleol gydag achosion y mae eu datrysiad wedi'i sefydlu.
+Mae **📊 Meincnodau** wrth ymyl y model lleol (yn yr ardal “Achos” o dan “Chwilio”, fel arall o dan **⚙ Gosodiadau** → **AI**) yn profi dy fodelau lleol gydag achosion y mae eu datrysiad wedi'i sefydlu.
 
 - Dewisa **Maint**, ticia fodelau, **▶ Cychwyn**. Mae'r modelau'n rhedeg un ar ôl y llall.
   - “bach”: 20 cofnod dychmygol, heb y mod. Yr un fath ar bob cyfrifiadur, felly gorau ar gyfer cymharu.

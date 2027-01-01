@@ -4,15 +4,18 @@
   "datum": "01.01.2027",
   "de": [
    "Beim ersten Start nach dem Update zeigt ein Fenster, wo das Frühere jetzt ist. Ein Klick führt hin. Später findest du es über die Suche als „Was ist jetzt wo?“.",
-   "Vorher sichert das Werkzeug einmal deine Fälle, Testpläne und Einstellungen."
+   "Vorher sichert das Werkzeug einmal deine Fälle, Testpläne und Einstellungen.",
+   "Die drei Anleitungen und ihre Bilder passen zur neuen Oberfläche, in allen zehn Sprachen."
   ],
   "en": [
    "At the first start after the update, a window shows where everything is now. One click takes you there. Later you find it with the search as “What is where now?”.",
-   "Before that, the tool makes one backup of your cases, test plans and settings."
+   "Before that, the tool makes one backup of your cases, test plans and settings.",
+   "The three guides and their pictures match the new interface, in all ten languages."
   ],
   "fi": [
    "Ensimmäisellä käynnistyksellä päivityksen jälkeen ikkuna näyttää, missä kaikki nyt on. Napsautus vie perille. Myöhemmin löydät sen haulla ”Mikä on nyt missä?”.",
-   "Sitä ennen työkalu varmuuskopioi kerran tapauksesi, testisuunnitelmasi ja asetuksesi."
+   "Sitä ennen työkalu varmuuskopioi kerran tapauksesi, testisuunnitelmasi ja asetuksesi.",
+   "Kolme ohjetta ja niiden kuvat vastaavat uutta käyttöliittymää, kaikilla kymmenellä kielellä."
   ]
  },
  {
@@ -32,7 +35,7 @@
   ],
   "fi": [
    "Jos tiimi kysyy jotain raportistasi, kysymys näkyy aloitussivulla kohdassa ”Odottaa sinua”, myös aloittelijoille. Napsautus näyttää kysymyksen ja vastaustavan.",
-   "”Omat ilmoitukset” näyttää raporttivaraston tilan.",
+   "”Ilmoitukseni” näyttää raporttivaraston tilan.",
    "Jos kaksi kehittäjää ottaa saman raportin yhtä aikaa, jälkimmäinen huomaa sen, eikä mitään lähde kahdesti.",
    "Ensimmäisellä käynnistyskerralla työkalu käyttää Windowsin kieltä. Sen voi vaihtaa heti ensimmäisellä sivulla."
   ]

@@ -4123,7 +4123,7 @@
  "Deine Eingaben bleiben für das nächste Mal stehen.": "Quello che hai inserito resta per la prossima volta.",
  "Leert die Felder. Das lässt sich nicht zurücknehmen.": "Svuota i campi. Non si può annullare.",
  "Zugang für Claude Code und Codex": "Accesso per Claude Code e Codex",
- "Damit kann deine KI fünf Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": "Così la tua IA può consultare cinque cose: un caso, le segnalazioni, una chiave o un evento, la differenza tra due edizioni e l’ultimo log. Non può modificare, eliminare né inviare nulla. Quello che consulta va al suo fornitore. Lo stato di sviluppo, i salvataggi e i nomi sono bloccati.",
+ "Damit kann deine KI sieben Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen, Funde aus MIDAS, was auf dich wartet und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": "Così la tua IA può consultare sette cose: un caso, le segnalazioni, una chiave o un evento, la differenza tra due edizioni, i risultati di MIDAS, ciò che ti aspetta e l’ultimo log. Non può modificare, eliminare né inviare nulla. Quello che consulta va al suo fornitore. Lo stato di sviluppo, i salvataggi e i nomi sono bloccati.",
  "Claude Code: im Terminal eingeben": "Claude Code: da inserire nel terminale",
  "Codex: in die Datei config.toml im Ordner .codex einfügen": "Codex: da aggiungere al file config.toml nella cartella .codex",
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Mette la voce negli appunti. Devi incollarla tu.",
@@ -4640,7 +4640,7 @@
  "Alle offenen Berichte sind übernommen.": "Tutte le segnalazioni aperte sono prese in carico.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Qualcuno è stato più veloce: la segnalazione n. {} è ora su «{}». Non è stato inviato nulla.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} ha fatto prima: la segnalazione n. {} è ora su «{}». Non è stato inviato nulla.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nuova versione beta {} (prima {}). Ciò che ti aspetta è in «Avvio».",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nuova versione beta {} (prima {}). Ciò che ti aspetta è in «Inizio».",
  "Was ist jetzt wo?": "Che cosa si trova dove?",
  "🧭 Was ist jetzt wo?": "🧭 Che cosa si trova dove?",
  "Was früher dort war, ist jetzt hier": "Ciò che prima era là, ora è qui",
@@ -4648,7 +4648,7 @@
  "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "I tuoi casi, piani di test e impostazioni sono invariati.",
  " Eine Sicherung liegt in „{}“.": " Una copia di sicurezza si trova in «{}».",
  "Früher": "Prima",
- "Auch als Karte auf „Start“.": "Anche come scheda in «Avvio».",
- "Das Modell wählst du bei „Analysieren“.": "Il modello si sceglie accanto ad «Analizza».",
+ "Auch als Karte auf „Start“.": "Anche come scheda in «Inizio».",
+ "Das Modell wählst du bei „Analysieren“.": "Il modello si sceglie accanto ad «Analizzare».",
  "früher umzug reiter alt neu": "prima spostato scheda vecchio nuovo"
 }

@@ -426,6 +426,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G341 | Weniger Arbeit im Hintergrund, Speicher wird freigegeben, Leistung steht im Debug-Verlauf und im Problembericht | 2.6.0 |
 | G342 | Schwere in „Aufgaben“: sehen, sortieren, filtern und mit einem Klick setzen | 2.7.0 |
 | G338 | Alle Wege durchgespielt: Rückfragen erreichen auch Spieler, gleichzeitiges Übernehmen fällt auf | 2.8.0 |
+| G332 | Anleitungen in zehn Sprachen mit neuen Bildern, „Was ist jetzt wo?“ beim ersten Start, vorher eine Sicherung | 2.9.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

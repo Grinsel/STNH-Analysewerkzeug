@@ -4123,7 +4123,7 @@
  "Deine Eingaben bleiben für das nächste Mal stehen.": "Введённое остаётся до следующего раза.",
  "Leert die Felder. Das lässt sich nicht zurücknehmen.": "Очищает поля. Это нельзя отменить.",
  "Zugang für Claude Code und Codex": "Доступ для Claude Code и Codex",
- "Damit kann deine KI fünf Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": "С этим твой ИИ может посмотреть пять вещей: случай, отчёты, ключ или событие, разницу двух изданий и последний журнал. Он не может ничего менять, удалять или отправлять. То, что он смотрит, уходит его поставщику. Состояние разработки, сохранения и имена закрыты.",
+ "Damit kann deine KI sieben Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen, Funde aus MIDAS, was auf dich wartet und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.": "С этим твой ИИ может посмотреть семь вещей: случай, отчёты, ключ или событие, разницу двух изданий, находки MIDAS, то, что ждёт тебя, и последний журнал. Он не может ничего менять, удалять или отправлять. То, что он смотрит, уходит его поставщику. Состояние разработки, сохранения и имена закрыты.",
  "Claude Code: im Terminal eingeben": "Claude Code: введи в терминале",
  "Codex: in die Datei config.toml im Ordner .codex einfügen": "Codex: вставь в файл config.toml в папке .codex",
  "Legt den Eintrag in die Zwischenablage. Einfügen musst du ihn selbst.": "Помещает запись в буфер обмена. Вставить её нужно самостоятельно.",
@@ -4640,7 +4640,7 @@
  "Alle offenen Berichte sind übernommen.": "Все открытые отчёты уже взяты.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Кто-то успел раньше: отчёт № {} теперь «{}». Ничего не отправлено.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – раньше тебя: отчёт № {} теперь «{}». Ничего не отправлено.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Новая версия беты {} (раньше {}). Всё, что ждёт тебя, – на странице «Начало».",
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Новая версия беты {} (раньше {}). Всё, что ждёт тебя, – на странице «Главная».",
  "Was ist jetzt wo?": "Что теперь где?",
  "🧭 Was ist jetzt wo?": "🧭 Что теперь где?",
  "Was früher dort war, ist jetzt hier": "Что раньше было там, теперь здесь",
@@ -4648,7 +4648,7 @@
  "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Твои случаи, планы тестов и настройки не изменились.",
  " Eine Sicherung liegt in „{}“.": " Резервная копия лежит в «{}».",
  "Früher": "Раньше",
- "Auch als Karte auf „Start“.": "Также карточкой на странице «Начало».",
+ "Auch als Karte auf „Start“.": "Также карточкой на странице «Главная».",
  "Das Modell wählst du bei „Analysieren“.": "Модель выбирается рядом с «Анализировать».",
  "früher umzug reiter alt neu": "раньше переезд вкладка старое новое"
 }

@@ -4,7 +4,7 @@ Per tutti quelli che vogliono cercare da sé i bug nella mod Star Trek: New Hori
 
 Cartelle, impostazioni, casi e file di avvio si chiamano ancora come prima, anche con il nome A.R.G.U.S. Lo strumento non modifica mai la mod. Quindi Fork (un programma con cui si scarica la beta) e Steam non si accorgono di nulla. Principio di base: ciò che sta nella segnalazione è stato provato nel gioco oppure è documentato nei file.
 
-Scrivi subito in inglese: a questo livello non viene tradotto nulla. I testi del gioco tra «…» possono restare nella tua lingua. In grassetto qui ci sono pulsanti, schede, campi e caselle da spuntare.
+Scrivi subito in inglese: a questo livello non viene tradotto nulla. I testi del gioco tra «…» possono restare nella tua lingua. In grassetto qui ci sono pulsanti, aree, campi e caselle da spuntare.
 
 - [1. La finestra](#1-la-finestra)
 - [2. Caccia ai bug](#2-caccia-ai-bug)
@@ -26,12 +26,15 @@ Scrivi subito in inglese: a questo livello non viene tradotto nulla. I testi del
 
 ## 1. La finestra
 
-- Riga in alto: a sinistra la cartella della mod (passa il mouse: percorso completo), a destra **Livello:**, **✅ Piano di test**, **⚙ Impostazioni** e il numero di versione. Il numero compare anche nella barra del titolo. Con un clic sul numero vedi tutte le versioni con le loro modifiche. Se lo spazio è poco, ogni riga di pulsanti va a capo. Non manca mai nulla.
+- In alto a sinistra c’è la mod (passa il mouse: percorso completo), a destra la ricerca, il pulsante con il tuo ruolo e livello, **❓ Guida** e **⚙ Impostazioni**. Il numero di versione è in basso a destra e nella barra del titolo. Con un clic sul numero vedi tutte le versioni con le loro modifiche.
+- La ricerca trova punti dello strumento e i tuoi casi. Scrivi una parola, anche una vecchia come «Segnalazione bug», e un clic ti ci porta.
 - Un pulsante ha solo un simbolo? Tieni il mouse sopra per un attimo e compare cosa fa.
-- Le schede seguono l’ordine del lavoro: **🔎 Caccia ai bug**, **📄 Errori di log**, **📝 Segnalazione bug**, poi **📋 Segnalazioni** (panoramica di tutti i casi) e **🔄 Versioni mod**.
-- Trascina una scheda dal bordo destro per allargarla o restringerla, un doppio clic lì la riporta com’era. Se lo spazio è poco, le ultime mostrano solo il simbolo e il nome appare accanto al mouse.
+- Sotto ci sono le aree: **🏠 Inizio**, **🐞 Caso**, **📋 Segnalazioni** (panoramica di tutti i casi), **🔬 Controlla la mod** (a questo livello: Errori di log), **🧪 Prova** (piano di test e partite) e **🔄 Versioni**. Quello che un’area contiene è una riga più in basso.
+- Le aree si possono riordinare con il mouse. Se lo spazio è poco, le ultime mostrano solo il simbolo e il nome appare accanto al mouse.
+- **🏠 Inizio** mostra schede per ciò che fai spesso, sotto a sinistra i casi iniziati e a destra ciò che ti aspetta: domande, segnalazioni da ritestare, novità dal repo delle segnalazioni. **Adatta …** sceglie le schede.
+- Ricordi ancora le nove schede di prima? «Che cosa si trova dove?» nella ricerca mostra dove è finito tutto.
 - In fondo c’è scritto cosa sta facendo lo strumento (barra di stato). **⏹ Annullare** compare in alto finché è in corso qualcosa che si può fermare.
-- **Livello:** si può cambiare in qualsiasi momento, il caso aperto resta. Se un pulsante porta a qualcosa di «Esperto», lo strumento ti propone di cambiare livello. Un’analisi già fatta resta leggibile a ogni livello.
+- Ruolo e livello li cambi in qualsiasi momento con il pulsante in alto a destra, il caso aperto resta. Il ruolo (giocatore, tester della beta, sviluppatore) decide le schede su «Inizio» e l’ordine delle aree. Se un pulsante porta a qualcosa di «Esperto», lo strumento ti propone di cambiare livello. Un’analisi già fatta resta leggibile a ogni livello.
 
 ### Beta o versione pubblica
 
@@ -50,9 +53,11 @@ Dove le guide dicono «Beta», altrimenti si intende l’edizione scelta.
 
 ## 2. Caccia ai bug
 
-Scheda **🔎 Caccia ai bug**. I passi sono numerati, quello consigliato è evidenziato («← prossimo»). Ciò che è «facoltativo» puoi saltarlo. Niente è bloccato, puoi andare a qualsiasi passo in qualsiasi momento.
+Area **🐞 Caso**. A sinistra ci sono i tre passi **Descrivere**, **Cercare** e **Segnalazione**, sotto ciò che c’è già (✓) e ciò che manca. Un clic ti porta al punto. Sopra c’è «Prossimo passo» con il pulsante adatto. Niente è bloccato, puoi andare a qualsiasi passo in qualsiasi momento. Questo titolo e il successivo si chiamano ancora come prima: «Caccia ai bug» sono i primi due passi, «Segnalazione bug» è il terzo.
 
-### Passo 1: Descrivere
+![Area «Caso», passo 2 «Cercare»: a sinistra i tre passi con le spunte, al centro i riscontri, a destra i punti trovati con il codice](../en/bilder/fortgeschritten_1.png)
+
+### Descrivere
 
 - **＋ Nuovo caso**: ogni bug ha il suo caso, anche se si trova nello stesso evento (un avvenimento nel gioco). Esempio: un nome mancante e delle tecnologie mancanti in STH_borg.1007 sono due casi e due segnalazioni.
 - Descrivi il bug oppure dettalo con Win + H. Forse non funziona in tutti i campi. Questo testo diventerà il «Problema» nella segnalazione: basta descriverlo bene una volta.
@@ -60,7 +65,7 @@ Scheda **🔎 Caccia ai bug**. I passi sono numerati, quello consigliato è evid
 - Ortografia: le parole sconosciute nel titolo, nella descrizione e nella segnalazione bug sono sottolineate in rosso appena fai una pausa mentre scrivi. Con il clic destro vedi i suggerimenti e **Memorizzare parola**. Niente viene cambiato da solo. Chiavi, ID evento, percorsi, comandi di testo, testo tra virgolette e tutte le parole dei testi della mod non vengono sottolineati. Il tedesco lo controlla il dizionario di Windows, anche l’inglese se è installato, altrimenti il vocabolario del gioco. Tutto senza Internet.
 - «Già segnalato?» Dopo la ricerca e al caricamento, sotto l’elenco dei casi compare un avviso se un altro caso (anche dell’archivio) indica lo stesso ID evento o la stessa chiave. Vengono controllati solo i tuoi casi, non il forum.
 
-### Passo 2: Immagini e salvataggi (facoltativo)
+### Immagini e salvataggi (facoltativo)
 
 - Nel gioco premi Win + Shift + S, poi **📋 Immagine da appunti** o **🖼 File …**. Prendi lo screenshot giusto: quello che mostra il bug, per esempio il tooltip (la finestrella sotto il mouse) con le tecnologie e non una vecchia finestra di evento. Prima, nel gioco, attiva `debugtooltip` nella console: così si vedono anche l’ID evento e la chiave interna. Scrivi nella descrizione le cose importanti dell’immagine.
 - Ogni nuova immagine si aggiunge. ◀ ▶ le scorre, ✕ toglie quella mostrata.
@@ -72,7 +77,7 @@ Scheda **🔎 Caccia ai bug**. I passi sono numerati, quello consigliato è evid
 
 Raccogli mentre giochi: salvataggio, screenshot con `debugtooltip`, una frase di appunto. Salva i log prima del prossimo avvio del gioco, Stellaris li sovrascrive. In multigiocatore la console è disattivata e `debugtooltip` non funziona. Allora contano `error.log` e `game.log`.
 
-### Passo 3: Cercare nella mod
+### Cercare nella mod
 
 **🔎 Cercare nella mod** richiede pochi secondi. Lo strumento ricava i **Termini di ricerca:** dalla descrizione, e tu puoi cambiarli. Sotto **Riscontri** c’è poi ciò che è stato trovato:
 
@@ -95,13 +100,13 @@ Poco spazio: sugli schermi piccoli si chiudono da soli prima i testi di aiuto e 
 
 Un clic su un risultato mostra solo quel punto. **← Tutti i riscontri** sopra (o Esc) riporta al testo completo, dove stavi leggendo.
 
-### Passo 4 e 5: Segnalazione bug e risposta
+### Continua con la segnalazione
 
-Si prosegue in alto nella scheda **📝 Segnalazione bug**. Quando il caso è segnalato, come ultimo passo compare **💬 Sviluppatore …**, e accanto se c’è un messaggio in attesa o se devi ritestare ([sezione 8](#8-risposte-degli-sviluppatori)).
+**Continua con la segnalazione** porta al terzo passo. Quando il caso è segnalato, in alto compare **💬 Sviluppatore …**, e accanto se c’è un messaggio in attesa o se devi ritestare ([sezione 8](#8-risposte-degli-sviluppatori)).
 
 ### Cercare bug simili
 
-**🔁 Cercare bug simili** (in basso a destra) cerca in tutta la mod altri bug dello stesso tipo. Per ora c’è un tipo: segnaposto nei testi il cui obiettivo non viene mai salvato, per es. `[ziel_x.GetName]` senza `save_event_target_as = ziel_x`.
+**🔁 Cercare bug simili** (sopra i riscontri) cerca in tutta la mod altri bug dello stesso tipo. Per ora c’è un tipo: segnaposto nei testi il cui obiettivo non viene mai salvato, per es. `[ziel_x.GetName]` senza `save_event_target_as = ziel_x`.
 
 - È un sospetto, non una prova. In grigio c’è ciò che probabilmente è innocuo o che ha già un caso.
 - I riscontri con la stessa causa stanno in una riga e diventano un’unica bozza. In basso c’è scritto quante saranno. Per le cose già note non ne viene creata nessuna.
@@ -110,7 +115,7 @@ Si prosegue in alto nella scheda **📝 Segnalazione bug**. Quando il caso è se
 
 ## 3. Segnalazione bug
 
-Scheda **📝 Segnalazione bug**. A sinistra ci sono i campi in quattro blocchi: «Caso», «Dove e quando», «Partita» e «PC». In una finestra stretta ci sono meno colonne.
+Area **🐞 Caso**, passo **Segnalazione**. Al centro ci sono i campi in quattro blocchi: «Caso», «Dove e quando», «Partita» e «PC». In una finestra stretta ci sono meno colonne. A destra vedi cosa manca ancora e il post finito.
 
 1. **⇦ Prendere da Caccia ai bug** prende titolo, evento, problema (il tuo testo), salvataggio e screenshot. I rilevamenti certi restano qui sotto **Riscontri**, perché sono in tedesco.
 2. Compila i campi in inglese.
@@ -172,7 +177,7 @@ Se l’app di Discord non fa nulla quando apri un messaggio, fai clic destro sul
 
 ## 5. Errori di log
 
-Scheda **📄 Errori di log**. **▶ Valutare** legge gli errori che Stellaris scrive da sé in `error.log`. Nell’elenco ci sono anche i backup di `logs\backup`.
+Area **🔬 Controlla la mod**, **📄 Errori di log**. **▶ Valutare** legge gli errori che Stellaris scrive da sé in `error.log`. Nell’elenco ci sono anche i backup di `logs\backup`.
 
 - I messaggi dello stesso tipo stanno in una riga con numero, file e riga. Aprendo la riga vedi quelli singoli.
 - **Solo nuovi** (rosso): non c’erano con la versione mod precedente. Il confronto funziona solo quando lo strumento conosce i log di due versioni mod. Numeri di riga, numeri e nomi di imperi e flotte non contano. Se l’elenco è vuoto solo per via di questa casella, c’è scritto, con il pulsante **Mostrare tutti**.
@@ -183,11 +188,11 @@ Scheda **📄 Errori di log**. **▶ Valutare** legge gli errori che Stellaris s
 
 ## 6. Gestire le segnalazioni
 
-Il salvataggio è automatico: poco dopo che hai scritto, dopo la ricerca, con il pacchetto, quando carichi un altro caso e alla chiusura. L’elenco in Caccia ai bug mostra «ultimo» e «creato», il caso caricato è segnato con «◀ attuale». Puoi cambiare caso mentre la ricerca è in corso: il risultato va nel caso per cui è stata avviata.
+Il salvataggio è automatico: poco dopo che hai scritto, dopo la ricerca, con il pacchetto, quando carichi un altro caso e alla chiusura. L’elenco dei casi, in alto nell’area «Caso», mostra «ultimo» e «creato», il caso caricato è segnato con «◀ attuale». Puoi cambiare caso mentre la ricerca è in corso: il risultato va nel caso per cui è stata avviata.
 
 ### La panoramica
 
-La scheda **📋 Segnalazioni** mostra tutti i casi in una tabella.
+L’area **📋 Segnalazioni** mostra tutti i casi in una tabella. Nel ruolo «Sviluppatore» si chiama **✅ Compiti**, vedi [Compiti per gli sviluppatori](#compiti-per-gli-sviluppatori).
 
 - In alto puoi filtrare per stato o tag o fare una ricerca, e con **▾** su ogni intestazione adatta anche per più valori insieme. Gli elenchi a discesa in alto mostrano la stessa cosa, se non ci sta c’è scritto «diversi». Le domande aperte si filtrano anche da «Titolo». Un clic su un’intestazione ordina.
 - Con un doppio clic apri il caso. Un caso archiviato torna così nell’elenco.
@@ -203,7 +208,19 @@ Tra parentesi c’è il nome nel forum, compare anche passando il mouse:
 - risolto in parte (viola, nel forum non esiste), il tester dice: risolto (verde chiaro, nel forum sempre Pending Beta Testing)
 - voluto così (Working as Intended), errore utente (User Error), risolto e respinto (Closed)
 
-«pronto» significa: la segnalazione è finita e va solo incollata. L’unione non la cambia, con il link diventa «segnalato». «risolto» serve per la chiusura da parte del team e si può ancora scegliere a mano. I casi più vecchi non hanno uno stato finché non ne scegli uno nella scheda Segnalazione bug.
+«pronto» significa: la segnalazione è finita e va solo incollata. L’unione non la cambia, con il link diventa «segnalato». «risolto» serve per la chiusura da parte del team e si può ancora scegliere a mano. I casi più vecchi non hanno uno stato finché non ne scegli uno nel passo «Segnalazione».
+
+### Compiti per gli sviluppatori
+
+Lavori alla mod? Scegli in alto a destra il ruolo «Sviluppatore»: allora **✅ Compiti** mostra in ordine le segnalazioni aperte del repo delle segnalazioni: le più gravi in alto, poi i crash. In alto filtri per ambito e in base a chi ci sta lavorando.
+
+![«Compiti» nel ruolo di sviluppatore: a sinistra le segnalazioni aperte con stato e gravità, a destra quella scelta con il punto nel codice e i pulsanti](../en/bilder/fortgeschritten_2.png)
+
+- A destra c’è la segnalazione scelta: punto nel codice, come riprodurre, salvataggio e problema. **Prossimo ▶** passa alla successiva.
+- **🙋 Me ne occupo io** dice a tutti che ci stai lavorando. Se qualcuno è stato più veloce, non parte nulla e compare chi. **↩ Rilascia di nuovo** annulla la presa in carico.
+- **❓ Domanda …**, **✔ Risolto in sviluppo** e **Voluto** impostano lo stato corrispondente. La scelta **Gravità** dice quanto è grave il bug. **↩ Annulla modifica** compare poi per poco in alto nella finestra.
+- Tutto questo è un commento pubblico con il tuo nome GitHub. Per farlo devi avere effettuato l’accesso e avere i diritti nel repo delle segnalazioni. Per guardare non serve.
+- **🌐 Recupera come caso …** ne ricava un caso tuo, **↔ Confronta il punto** mostra il punto in due edizioni della mod.
 
 ### Tag per molti casi
 
@@ -227,7 +244,7 @@ Per ogni caso c’è un file `faelle\<Anlagezeit>.json` e una cartella `fallordn
 
 ### Cosa devo ritestare?
 
-**🔁 Ritestare?** (scheda Segnalazioni, solo beta, dopo ogni nuova versione) mostra i casi segnalati e confermati i cui file sono cambiati dalla segnalazione. «modificato esso stesso» significa: proprio questo evento, oggetto o testo. «è cambiato solo il file» significa: qualcos’altro nello stesso file. I casi con lo stato «da ritestare» compaiono sotto da soli: se il bug è sparito, «Ritestato» li fa diventare «il tester dice: risolto», altrimenti di nuovo «confermato». Un caso ricompare solo se, dopo il ritest, qualcosa cambia ancora.
+**🔁 Ritestare?** (area Segnalazioni, solo beta, dopo ogni nuova versione) mostra i casi segnalati e confermati i cui file sono cambiati dalla segnalazione. «modificato esso stesso» significa: proprio questo evento, oggetto o testo. «è cambiato solo il file» significa: qualcos’altro nello stesso file. I casi con lo stato «da ritestare» compaiono sotto da soli: se il bug è sparito, «Ritestato» li fa diventare «il tester dice: risolto», altrimenti di nuovo «confermato». Un caso ricompare solo se, dopo il ritest, qualcosa cambia ancora.
 
 ### Registrare il risultato
 
@@ -250,7 +267,7 @@ Per ogni caso c’è un file `faelle\<Anlagezeit>.json` e una cartella `fallordn
 
 ## 8. Risposte degli sviluppatori
 
-Se uno sviluppatore scrive nel forum sotto il tuo post, incolla il suo testo in **💬 Sviluppatore …**. Il pulsante c’è in Caccia ai bug come ultimo passo appena il caso è segnalato, nella segnalazione bug accanto a «Stato del caso» e in «Segnalazioni» per il caso selezionato, lì anche con il clic destro. Tra parentesi c’è il numero di messaggi. Il caso ottiene così una cronologia: a sinistra tutti i messaggi, a destra quello scelto.
+Se uno sviluppatore scrive nel forum sotto il tuo post, incolla il suo testo in **💬 Sviluppatore …**. Il pulsante c’è in alto nell’area «Caso» appena il caso è segnalato, nel passo «Segnalazione» accanto a «Stato del caso» e in «Segnalazioni» per il caso selezionato, lì anche con il clic destro. Se il team fa una domanda nel repo delle segnalazioni, su «Inizio» compare «1 domanda»: un clic porta la domanda nella cronologia. Tra parentesi c’è il numero di messaggi. Il caso ottiene così una cronologia: a sinistra tutti i messaggi, a destra quello scelto.
 
 - **Questo è:** scegli che tipo di messaggio è: Domanda, Bug confermato, Soluzione confermata, È integrata, Rimosso, Da provare, Voluto, Non è un bug, è un suggerimento o Solo per informazione. Sotto c’è come si va avanti. Se il messaggio nomina solo una parte delle chiavi del caso, anche questo è scritto lì, prima che tu cambi lo stato.
 - Se è adatto un altro stato, è indicato sotto, con **Usare questo stato** lo cambi. Da solo non cambia mai. Lo vedi e lo cambi anche in alto nella finestra, è lo stesso della segnalazione bug. Accanto c’è come si chiama nel forum, per esempio «da ritestare · Pending Beta Testing».
@@ -319,7 +336,7 @@ La casella **Anche al repo segnalazioni** sta accanto a «Richiede una nuova par
 
 ## 11. Versioni mod
 
-La scheda **🔄 Versioni mod** mostra cosa è diverso tra due edizioni della mod. Per **A** e per **B** c’è una scelta ciascuno, che apre un elenco: tutte le edizioni delle tue impostazioni e, sotto ognuna, le sue versioni con numero e data. In alto scrivi una parte del nome, della versione o della data per cercare. **▶ Confronta A con B** mostra cosa è diverso in B rispetto ad A, in sola lettura. **⇄ Scambia** inverte i due, **🕘 Recenti** richiama una coppia precedente. Per questo non serve una beta.
+L’area **🔄 Versioni** mostra cosa è diverso tra due edizioni della mod. Per **A** e per **B** c’è una scelta ciascuno, che apre un elenco: tutte le edizioni delle tue impostazioni e, sotto ognuna, le sue versioni con numero e data. In alto scrivi una parte del nome, della versione o della data per cercare. **▶ Confronta A con B** mostra cosa è diverso in B rispetto ad A, in sola lettura. **⇄ Scambia** inverte i due, **🕘 Recenti** richiama una coppia precedente. Per questo non serve una beta.
 
 - Se una cartella ha una cronologia Git, nell’elenco ci sono le sue ultime cinque versioni, **Mostrare le più vecchie …** ne mostra di più. Se è arrivata una nuova beta, si trova da sola contro quella che già conosci. Se hai cambiato tu qualcosa nella cartella, compare come «con modifiche tue». Senza Git c’è solo la cartella, e lo strumento confronta file per file.
 - Se A è più recente di B, lo strumento te lo dice ma non ti ferma. Se sono uguali, il pulsante è grigio. Se non c’è nulla da scegliere, **⚙ Indica cartelle …** porta all’elenco.
@@ -334,7 +351,7 @@ La scheda **🔄 Versioni mod** mostra cosa è diverso tra due edizioni della mo
 
 ## 12. Piano di test
 
-**✅ Piano di test** in alto a destra apre una finestra a parte con le voci che vuoi controllare in questo giro. Può stare su un altro monitor, anche quando lo strumento è ridotto a icona.
+**✅ Piano di test** nell’area **🧪 Prova** apre una finestra a parte con le voci che vuoi controllare in questo giro. Può stare su un altro monitor, anche quando lo strumento è ridotto a icona.
 
 ### Prendere le voci
 
@@ -387,13 +404,13 @@ Sotto vedi quanti secondi ha richiesto un anno di gioco e da quando ci vuole di 
 **⚙ Impostazioni** in alto a destra c’è a ogni livello. A sinistra scegli l’area, tutto ha effetto subito.
 
 - **Generale**: edizione della mod, ortografia (**Sottolineare parole sconosciute**), riepilogo dopo il gioco e **Lingua**. La scelta con la bandiera (tedesco, inglese, finlandese) cambia subito tutta l’interfaccia (inglese = britannico), il post per il forum resta in inglese. Log di debug, valutazione dei salvataggi e CSV restano in tedesco. Per migliorare le traduzioni: `sprachen.json` (testo tedesco → `en`, `fi`), poi riavvia lo strumento.
-- **Io sono** (in «Generale»): giocatore, tester della beta o sviluppatore. Gli sviluppatori hanno due righe in più in «Cartelle», per lo stato di sviluppo e per la cartella di pubblicazione. Nessuno dei due è pubblico, nulla da lì finisce in una segnalazione. La tua scelta compare in alto nella finestra. La vedi solo tu.
+- **Io sono** (in «Generale»): giocatore, tester della beta o sviluppatore. Gli sviluppatori hanno due righe in più in «Cartelle», per lo stato di sviluppo e per la cartella di pubblicazione. Nessuno dei due è pubblico, nulla da lì finisce in una segnalazione. La stessa scelta la fai con il pulsante in alto a destra. La vedi solo tu.
 - **Aspetto**: colore, forma, dimensione, daltonismo, icona e aggiunta alla barra delle applicazioni. Cosa c’è, è spiegato in [Aspetto nel dettaglio](experte.md#aspetto-nel-dettaglio).
-- **Cartelle**: mod, Stellaris, log, salvataggi e versioni di Stellaris salvate. ✓ significa trovato. Se dopo «Cartelle» c’è ⚠, una non è stata trovata. Un clic sulla cartella della mod in alto a sinistra nella finestra principale apre subito quest’area.
+- **Cartelle**: mod, Stellaris, log, salvataggi e versioni di Stellaris salvate. ✓ significa trovato. Se dopo «Cartelle» c’è ⚠, una non è stata trovata. Un clic sulla mod in alto a sinistra nella finestra principale apre subito quest’area.
 - **Segnalazioni**: archivio, tag, **Usa Discord** e ogni quanto lo strumento guarda nel repo delle segnalazioni.
 - **Manutenzione**: **🔎 Controllare configurazione** mostra con ✓ e ✗ se tutto funziona e dice cosa manca. **🧹 Riordinare cartella debug** elenca tutte le cartelle con titolo, data e dimensione. «⚠ il caso non esiste più» significa che il caso corrispondente non c’è più. Quelle scelte finiscono nel cestino dopo una conferma. Il caso aperto e `fehler.log` restano sempre.
   **⬆ Cercare nuova versione …** c’è solo nel pacchetto senza installazione di Python, altrimenti la nuova versione la scarica Fork. Prima di installare, lo strumento salva lo stato precedente con casi, suggerimenti, piano di test e impostazioni in una cartella `_sicherung_…`. Non tocca immagini e salvataggi. Prima del clic su **⬆ Installare e riavviare** la finestra mostra le novità.
-  **Cercare una nuova versione una volta al giorno**: il pacchetto lo chiede una volta al secondo avvio. Senza un sì non va nulla su Internet. Se c’è una nuova versione, in alto a destra al posto del numero di versione c’è una freccia con quella nuova, un clic apre la stessa finestra.
+  **Cercare una nuova versione una volta al giorno**: il pacchetto lo chiede una volta al secondo avvio. Senza un sì non va nulla su Internet. Se c’è una nuova versione, al posto del numero di versione c’è una freccia con quella nuova, un clic apre la stessa finestra.
   **🧹 Pulire i vecchi backup** mostra le cartelle `_sicherung_…` con data e dimensione. Quelle scelte finiscono nel cestino dopo una conferma, la più recente resta sempre.
 - **Info su A.R.G.U.S.**: versione e segnalazione di un problema.
 
@@ -419,7 +436,7 @@ La stessa regola ovunque. C’è sempre una parola o un segno.
 
 ## 16. Log e problemi con lo strumento
 
-In basso a destra ci sono tre piccoli pulsanti:
+In basso a destra ci sono **Log**, **🛠 Segnalare problema** e il numero di versione. La cronologia di debug la apri da «Segnalare problema» o con la ricerca:
 
 - **Log**: tutti i messaggi di stato dall’avvio.
 - **Log di debug**: cosa hai usato nello strumento e cosa succede in background, in diretta e solo da leggere. «Mostrare» sceglie un tipo, per es. Caso, gli errori ci sono sempre. Ctrl + F cerca, **📂 Aprire cartella** porta ai file. Se scorri verso l’alto, puoi leggere con calma. Entrambe le finestre ricordano la posizione e si riaprono al prossimo avvio se erano aperte alla chiusura. La scelta «Errore» mostra solo ciò che è andato storto nello strumento, con i dettagli. Dopo un errore il pulsante rosso porta subito lì.
@@ -430,7 +447,7 @@ In basso a destra ci sono tre piccoli pulsanti:
   - **🤖 Copia lo stato per un’IA …** descrive come testo che cosa mostra ora lo strumento, per un’IA che ti aiuta. Lo vedi prima. Casi, testo digitato, chiavi e percorsi non ci sono.
   - Dopo un crash, al prossimo avvio lo strumento ti chiede se vuoi segnalarlo. Succede anche se Windows lo chiude durante lo spegnimento. Se non si avvia affatto, il rapporto è in `debug/startfehler.md`.
 
-**📂 Debug** in Caccia ai bug apre la cartella con tutti i passi del caso attuale. Cosa c’è in questa cartella e cosa annota lo strumento in caso di blocchi e crash è spiegato nella [parte di consultazione per esperti](experte.md#la-cartella-di-debug).
+**📂 Debug** sotto «Altro», nell’area «Caso», apre la cartella con tutti i passi del caso attuale. Cosa c’è in questa cartella e cosa annota lo strumento in caso di blocchi e crash è spiegato nella [parte di consultazione per esperti](experte.md#la-cartella-di-debug).
 
 ## 17. Limiti noti
 

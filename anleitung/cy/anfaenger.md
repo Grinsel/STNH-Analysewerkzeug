@@ -8,7 +8,7 @@ Y ffordd hawsaf yw defnyddio'r pecyn parod, does dim rhaid gosod dim ar ei gyfer
 
 1. Agor [y dudalen gyda'r pecynnau parod](https://github.com/Spock55000/STNH-ARGUS/releases/latest) a lawrlwytha `ARGUS_….zip`.
 2. Clic de ar y ffeil, yna “Extract All …”. Dewisa ffolder yn dy Ddogfennau, nid “Program Files”: chaiff yr offeryn ddim cadw dim yno.
-3. Yn y ffolder ARGUS, clicia ddwywaith ar `_ARGUS_START.bat`, y ffeil gyntaf o dan y ffolderi. Os yw Windows yn gofyn a gaiff y ffeil redeg, y rheswm yw nad yw wedi'i llofnodi.
+3. Yn y ffolder ARGUS, clicia ddwywaith ar `_ARGUS_START.bat`, y ffeil gyntaf o dan y ffolderi. Efallai y bydd Windows yn gofyn, am nad yw wedi'i llofnodi.
 
 Yn nes ymlaen, cei fersiynau newydd o dan **⚙ Gosodiadau**, yn “Cynnal a chadw”, gyda **⬆ Chwilio am fersiwn newydd …**. Mae dy adroddiadau'n aros.
 
@@ -29,13 +29,17 @@ Y tro cyntaf i ti gychwyn, fe weli di dri cherdyn:
 
 ![Y cychwyn cyntaf: “Welcome to A.R.G.U.S.” gyda'r tri cherdyn Beginner, Advanced ac Expert, a'r botwm “Start here” wedi'i amlygu](../en/bilder/anfaenger_1.png)
 
-Gelli newid unrhyw bryd, ac mae dy adroddiad yn aros: mae **Mwy o nodweddion …** ar y dde uchaf yn mynd â thi i'r lefel uwch, ac yno mae **Lefel:** yn dod â thi yn ôl.
+Gelli newid unrhyw bryd gyda'r botwm ar y dde uchaf sy'n dangos dy lefel. Mae dy adroddiad yn aros. Yr iaith yw un Windows, a gelli ei newid ar y dde uchaf.
 
-Mae'r offeryn yn chwilio am y mod a Stellaris ei hun a dydy e byth yn gofyn i ti am ffolder. Mae'n cymryd yr argraffiad sydd wedi'i droi ymlaen yn lansiwr Stellaris, fel arall y beta, fel arall yr un o'r Steam Workshop. Os nad yw'n glir beth yw dy ffolder, mae'n gofyn unwaith, gyda dau fotwm: **O'r Steam Workshop** neu **Beta gan y tîm**. Os yw STNH ar goll yn llwyr, tanysgrifia i'r mod yn y Steam Workshop ac yna clicia **↻ Chwilio eto**. Yn yr adroddiad nam, mae'r argraffiad i'w weld wrth “Mod Edition”.
+Wedyn rwyt ti'n gweld **🏠 Cychwyn** gyda thri cherdyn: **🐞 Adrodd am nam**, **📋 Fy adroddiadau** a **❓ Esboniad byr**. Oddi tanyn nhw mae'r hyn sy'n aros amdanat.
+
+![Tudalen gychwyn i ddechreuwyr: tri cherdyn, oddi tanyn nhw “Parhau” ac “Yn aros amdanat” gydag un cwestiwn](../en/bilder/anfaenger_7.png)
+
+Mae'r offeryn yn chwilio am y mod a Stellaris ei hun a dydy e byth yn gofyn i ti am ffolder. Mae'n cymryd yr argraffiad sydd wedi'i droi ymlaen yn lansiwr Stellaris, fel arall y beta, fel arall yr un o'r Steam Workshop. Os nad yw'n glir beth yw dy ffolder, mae'n gofyn unwaith, gyda dau fotwm: **O'r Steam Workshop** neu **Beta gan y tîm**. Os yw STNH ar goll yn llwyr, tanysgrifia i'r mod yn y Steam Workshop ac yna clicia **↻ Chwilio eto**.
 
 ## 3. Dy adroddiad cyntaf
 
-Mae **Nesaf ▶** yn mynd i'r nesaf o'r pedwar cam, a **◀ Yn ôl** i'r un blaenorol.
+Clicia **🐞 Adrodd am nam**. Mae **Nesaf ▶** yn mynd i'r nesaf o'r pedwar cam, a **◀ Yn ôl** i'r un blaenorol.
 
 ### Cam 1: Beth ddigwyddodd?
 
@@ -49,13 +53,13 @@ Mae **Nesaf ▶** yn mynd i'r nesaf o'r pedwar cam, a **◀ Yn ôl** i'r un blae
 
 ### Cam 2: Dyma beth a ganfuwyd
 
-Mae'r offeryn yn chwilio am y digwyddiad (event), y ffeil gadw ddiweddaraf, y fersiynau ac `error.log`, sef rhestr wallau Stellaris. Mae hyn yn cymryd mwy o amser y tro cyntaf. Os yw sawl digwyddiad yn cyfateb, clicia ar un. Os nad yw'n canfod yr un, dydy hynny ddim yn broblem. Y ffeil gadw anghywir? Defnyddia **Dewis ffeil gadw arall …**.
+Mae'r offeryn yn chwilio am y digwyddiad (event), y ffeil gadw ddiweddaraf, y fersiynau ac `error.log`, sef rhestr wallau Stellaris. Os yw sawl digwyddiad yn cyfateb, clicia ar un. Os nad yw'n canfod yr un, dydy hynny ddim yn broblem. Y ffeil gadw anghywir? Defnyddia **Dewis ffeil gadw arall …**.
 
 ![Cam 2 ar ôl y chwilio: llinellau wedi'u ticio ar gyfer y digwyddiad, y ffeil gadw, y fersiynau, error.log a'r sgrinlun, ac oddi tanynt y rhestr gyda dau ddigwyddiad sy'n cyfateb](../en/bilder/anfaenger_3.png)
 
 ### Cam 3: Gwirio'r adroddiad
 
-Ychwanega'r ymerodraeth, y flwyddyn a'r map os ydyn nhw ar goll. Ar y gwaelod mae'r postiad, ac uwch ei ben mae golau traffig. Oren: mae rhywbeth angenrheidiol ar goll, neu mae testun Almaeneg yno o hyd. Llwyd: mae rhywbeth defnyddiol ar goll. Gwyrdd: yn barod. Os yw fersiwn y mod ar goll, mae maes yn ymddangos ar ei chyfer. Mae i'w gweld ym mhrif ddewislen y gêm. Gyda **◀ Yn ôl** gelli newid pethau. Nid yw'r offeryn yn gwirio beth sydd i'w weld yn dy ddelwedd.
+Ychwanega'r ymerodraeth, y flwyddyn a'r map os ydyn nhw ar goll. Ar y gwaelod mae'r postiad, ac uwch ei ben mae golau traffig. Oren: mae rhywbeth angenrheidiol ar goll, neu mae testun Almaeneg yno o hyd. Llwyd: mae rhywbeth defnyddiol ar goll. Gwyrdd: yn barod. Os yw fersiwn y mod ar goll, mae maes yn ymddangos ar ei chyfer. Mae i'w gweld ym mhrif ddewislen y gêm. Nid yw'r offeryn yn gwirio beth sydd i'w weld yn dy ddelwedd.
 
 ![Cam 3 gyda golau gwyrdd: yr ymerodraeth, y flwyddyn a'r map wedi'u llenwi, ac oddi tanynt y postiad gorffenedig yn Saesneg](../en/bilder/anfaenger_4.png)
 
@@ -64,7 +68,7 @@ Ychwanega'r ymerodraeth, y flwyddyn a'r map os ydyn nhw ar goll. Ar y gwaelod ma
 1. Agor y fforwm namau gyda'r botwm ar frig y ffenestr. Yn newydd ar weinydd Discord y mod? Yn gyntaf **↗ Gwahoddiad i'r gweinydd Discord** ([discord.gg/pdg](https://discord.gg/pdg)).
 2. Pwysa'r botwm mawr a gluda'r geiriau chwilio yn Discord gyda Ctrl + V. Os yw'r nam yno eisoes, ateba yno yn lle adrodd o'r newydd.
 3. Pwysa'r botwm eto a gluda: y teitl yn gyntaf, wedyn y testun, wedyn yr atodiadau. Mae'r botwm bob amser yn dweud beth sydd nesaf.
-4. Yn Discord, dewisa'r tagiau (geiriau allweddol) mae'r botwm yn eu henwi ar y diwedd, ac anfona'r postiad. Mae negeseuon pellach yn dod oddi tano fel atebion.
+4. Yn Discord, dewisa'r tagiau (geiriau allweddol) mae'r botwm yn eu henwi ar y diwedd, ac anfona'r postiad.
 5. Clic de ar dy bostiad, yna “Copy Link”. Gluda'r ddolen i'r offeryn a chlicia **✓ Gorffen yr adroddiad**.
 
 ![Cam 4: ar y brig y botymau ar gyfer y fforwm a'r gwahoddiad, wedyn y botwm mawr ar gyfer y cam nesaf, ac oddi tano'r maes gyda'r ddolen wedi'i rhoi i mewn; mae'r tic “Also report to the public report repo” wedi'i osod](../en/bilder/anfaenger_5.png)
@@ -83,7 +87,7 @@ Dyma'r casgliad cyhoeddus o adroddiadau ar GitHub. Mae'r tic **Adrodd i'r repo a
 
 ![Y ffenestr “Report to the report repo”, wedi mewngofnodi: rhagolwg o'r adroddiad, ac ar y gwaelod y botwm “🌐 Report publicly”](../en/bilder/anfaenger_6.png)
 
-Mae **＋ Adroddiad newydd** yn dechrau'r un nesaf, ac mae **💡 Awgrym newydd** ar gyfer syniadau. Os yw datblygwr yn ysgrifennu atat ti, mae **💬 Datblygwr …** yng ngham 4 yn helpu.
+Mae **＋ Adroddiad newydd** yn dechrau'r un nesaf, ac mae **💡 Awgrym newydd** ar gyfer syniadau. Os yw'r tîm yn gofyn cwestiwn, mae “1 cwestiwn” i'w weld ar “Cychwyn”. Mae clic yn dangos y cwestiwn: ysgrifenna ateb, copïa fe a'i ludo yn y postiad.
 
 ## 4. Ble mae fy nata i?
 
