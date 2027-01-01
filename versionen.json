@@ -1,133 +1,170 @@
 [
  {
-  "version": "1.323.0",
-  "datum": "31.12.2026",
+  "version": "2.5.1",
+  "datum": "01.01.2027",
   "de": [
-   "Zugang für Claude Code und Codex: Berichte lassen sich jetzt auch nach Bereich und mit englischem Status suchen, zum Beispiel alle offenen zu Events.",
-   "Neu dort: Was wartet auf mich, und die Funde aus MIDAS mit Regel und Stelle. Alles weiter nur lesend."
+   "Ab der Startseite ist es Version 2: Aus 1.318.0 wurde 2.0.0, aus 1.323.0 wurde 2.5.0. Am Werkzeug selbst ändert das nichts."
   ],
   "en": [
-   "Access for Claude Code and Codex: reports can now also be searched by area and with English status names, for example all unsolved ones about events.",
-   "New there: what is waiting for me, and the findings of MIDAS with rule and place. Still read-only."
+   "From the start page on it is version 2: 1.318.0 became 2.0.0, and 1.323.0 became 2.5.0. The tool itself stays the same."
   ],
   "fi": [
-   "Claude Coden ja Codexin pääsy: raportteja voi nyt hakea myös alueen ja englanninkielisen tilan mukaan, esimerkiksi kaikki avoimet eventeistä.",
-   "Uutta siellä: mikä odottaa minua, sekä MIDASin löydökset sääntöineen ja kohtineen. Edelleen vain luku."
+   "Aloitussivusta alkaen kyseessä on versio 2: 1.318.0 on nyt 2.0.0 ja 1.323.0 on 2.5.0. Itse työkalu ei muutu."
   ]
  },
  {
-  "version": "1.322.0",
+  "version": "2.5.0",
+  "datum": "31.12.2026",
+  "de": [
+   "Zugang für Claude Code und Codex: Berichte lassen sich jetzt auch nach Bereich und mit englischem Status suchen, zum Beispiel alle offenen zu Events.",
+   "Neu dort: Was wartet auf mich, und die Funde aus MIDAS mit Regel und Stelle. Alles weiter nur lesend.",
+   "Diese Version hieß kurz 1.323.0."
+  ],
+  "en": [
+   "Access for Claude Code and Codex: reports can now also be searched by area and with English status names, for example all unsolved ones about events.",
+   "New there: what is waiting for me, and the findings of MIDAS with rule and place. Still read-only.",
+   "For a short time this version was called 1.323.0."
+  ],
+  "fi": [
+   "Claude Coden ja Codexin pääsy: raportteja voi nyt hakea myös alueen ja englanninkielisen tilan mukaan, esimerkiksi kaikki avoimet eventeistä.",
+   "Uutta siellä: mikä odottaa minua, sekä MIDASin löydökset sääntöineen ja kohtineen. Edelleen vain luku.",
+   "Tämän version nimi oli hetken 1.323.0."
+  ]
+ },
+ {
+  "version": "2.4.0",
   "datum": "31.12.2026",
   "de": [
    "Eine Farbregel für alles. Rot: kaputt oder nicht mehr rückgängig zu machen. Orange: Du musst etwas tun. Grün: fertig. Blau: anklickbar oder ausgewählt. Grau: nur zur Information.",
    "Darum sind Überschriften nicht mehr blau. Die Ampel im Bericht ist orange statt rot, wenn noch etwas fehlt.",
-   "Die Regel steht auch in der Anleitung. Die Farben der Status bleiben wie im Berichte-Repo."
+   "Die Regel steht auch in der Anleitung. Die Farben der Status bleiben wie im Berichte-Repo.",
+   "Diese Version hieß kurz 1.322.0."
   ],
   "en": [
    "One colour rule for everything. Red: broken or cannot be undone. Orange: you need to do something. Green: done. Blue: clickable or selected. Grey: for information only.",
    "That is why headings are no longer blue. The traffic light in the report is orange instead of red when something is missing.",
-   "The rule is in the guide as well. The status colours stay the same as in the reports repo."
+   "The rule is in the guide as well. The status colours stay the same as in the reports repo.",
+   "For a short time this version was called 1.322.0."
   ],
   "fi": [
    "Yksi värisääntö kaikelle. Punainen: rikki tai ei enää peruttavissa. Oranssi: sinun täytyy tehdä jotain. Vihreä: valmis. Sininen: napsautettavissa tai valittu. Harmaa: vain tiedoksi.",
    "Siksi otsikot eivät ole enää sinisiä. Raportin liikennevalo on oranssi eikä punainen, kun jotain puuttuu.",
-   "Sääntö on myös oppaassa. Tilojen värit pysyvät samoina kuin raporttivarastossa."
+   "Sääntö on myös oppaassa. Tilojen värit pysyvät samoina kuin raporttivarastossa.",
+   "Tämän version nimi oli hetken 1.322.0."
   ]
  },
  {
-  "version": "1.321.0",
+  "version": "2.3.0",
   "datum": "31.12.2026",
   "de": [
    "Neu für Entwickler: „Aufgaben“ zeigt alle offenen Berichte aus dem Berichte-Repo, Abstürze zuerst. Jeder Bericht beginnt mit der Stelle im Code, dem Nachstellen und dem Spielstand.",
    "Mit einem Klick: „Übernehme ich“, „Rückfrage“, „In Entwicklung behoben“, „So gewollt“ und „Nächster“. Wer einen Bericht übernommen hat, sehen alle.",
-   "Zum Ausprobieren in den Einstellungen: „Entwickler“ als eigene Stufe. Von selbst ist das aus."
+   "Zum Ausprobieren in den Einstellungen: „Entwickler“ als eigene Stufe. Von selbst ist das aus.",
+   "Diese Version hieß kurz 1.321.0."
   ],
   "en": [
    "New for developers: “Tasks” shows all open reports from the reports repo, crashes first. Every report starts with the place in the code, how to reproduce it and the savegame.",
    "With one click: “I'll take it”, “Question”, “Fixed in dev”, “Working as intended” and “Next”. Everybody can see who has taken a report.",
-   "To try out in the settings: “Developer” as its own level. It is off by default."
+   "To try out in the settings: “Developer” as its own level. It is off by default.",
+   "For a short time this version was called 1.321.0."
   ],
   "fi": [
    "Uutta kehittäjille: ”Tehtävät” näyttää kaikki raporttivaraston avoimet raportit, kaatumiset ensin. Jokainen raportti alkaa kohdasta koodissa, toistamisesta ja tallennuksesta.",
    "Yhdellä napsautuksella: ”Otan tämän”, ”Kysymys”, ”Korjattu kehitysversiossa”, ”Tarkoituksella näin” ja ”Seuraava”. Kaikki näkevät, kuka on ottanut raportin.",
-   "Kokeiltavaksi asetuksissa: ”Kehittäjä” omana tasona. Oletuksena se on pois päältä."
+   "Kokeiltavaksi asetuksissa: ”Kehittäjä” omana tasona. Oletuksena se on pois päältä.",
+   "Tämän version nimi oli hetken 1.321.0."
   ]
  },
  {
-  "version": "1.320.0",
+  "version": "2.2.0",
   "datum": "31.12.2026",
   "de": [
    "Die Arbeit an einem Fall ist jetzt ein Weg mit drei Schritten: Beschreiben, Suchen, Bericht. Jeder Schritt zeigt nur, was er braucht.",
    "Links steht immer, was der Fall schon hat: Beschreibung, Bilder, Spielstände, Fundstellen, Analyse, Angaben und Status. Ein Klick führt hin.",
-   "Oben steht in einem Satz, was als Nächstes kommt, mit einem Knopf dafür. Seltenes steckt unter „Mehr“, Modell und Gegenprüfung sind zugeklappt."
+   "Oben steht in einem Satz, was als Nächstes kommt, mit einem Knopf dafür. Seltenes steckt unter „Mehr“, Modell und Gegenprüfung sind zugeklappt.",
+   "Diese Version hieß kurz 1.320.0."
   ],
   "en": [
    "Working on a case is now one path with three steps: Describe, Search, Report. Each step only shows what it needs.",
    "On the left you always see what the case already has: description, pictures, savegames, matches, analysis, details and status. A click takes you there.",
-   "At the top, one sentence says what comes next, with a button for it. Rare things are under “More”, the model and the cross-check are folded away."
+   "At the top, one sentence says what comes next, with a button for it. Rare things are under “More”, the model and the cross-check are folded away.",
+   "For a short time this version was called 1.320.0."
   ],
   "fi": [
    "Tapauksen käsittely on nyt yksi polku, jossa on kolme vaihetta: Kuvaile, Hae, Raportti. Jokainen vaihe näyttää vain sen, mitä se tarvitsee.",
    "Vasemmalla näkyy aina, mitä tapauksessa jo on: kuvaus, kuvat, tallennukset, löydöt, analyysi, tiedot ja tila. Napsautus vie paikalle.",
-   "Ylhäällä yksi lause kertoo, mitä seuraavaksi tehdään, ja siinä on painike. Harvoin tarvittava on kohdassa ”Lisää”, malli ja ristiintarkistus on piilotettu."
+   "Ylhäällä yksi lause kertoo, mitä seuraavaksi tehdään, ja siinä on painike. Harvoin tarvittava on kohdassa ”Lisää”, malli ja ristiintarkistus on piilotettu.",
+   "Tämän version nimi oli hetken 1.320.0."
   ]
  },
  {
-  "version": "1.319.2",
+  "version": "2.1.2",
   "datum": "31.12.2026",
   "de": [
-   "Der „Debug-Verlauf“ steht jetzt in „🛠 Problem melden“, unten ist ein Knopf weniger. Nach einem Fehler im Werkzeug fällt „⚠ Problem melden“ auf. Die Suche oben findet ihn auch."
+   "Der „Debug-Verlauf“ steht jetzt in „🛠 Problem melden“, unten ist ein Knopf weniger. Nach einem Fehler im Werkzeug fällt „⚠ Problem melden“ auf. Die Suche oben findet ihn auch.",
+   "Diese Version hieß kurz 1.319.2."
   ],
   "en": [
-   "The “Debug log” is now inside “🛠 Report a problem”, so there is one button less at the bottom. After an error in the tool, “⚠ Report a problem” stands out. The search at the top finds it as well."
+   "The “Debug log” is now inside “🛠 Report a problem”, so there is one button less at the bottom. After an error in the tool, “⚠ Report a problem” stands out. The search at the top finds it as well.",
+   "For a short time this version was called 1.319.2."
   ],
   "fi": [
-   "”Virheenjäljitysloki” on nyt kohdassa ”🛠 Ilmoita ongelmasta”, joten alhaalla on yksi painike vähemmän. Työkalun virheen jälkeen ”⚠ Ilmoita ongelmasta” erottuu. Myös yläreunan haku löytää sen."
+   "”Virheenjäljitysloki” on nyt kohdassa ”🛠 Ilmoita ongelmasta”, joten alhaalla on yksi painike vähemmän. Työkalun virheen jälkeen ”⚠ Ilmoita ongelmasta” erottuu. Myös yläreunan haku löytää sen.",
+   "Tämän version nimi oli hetken 1.319.2."
   ]
  },
  {
-  "version": "1.319.1",
+  "version": "2.1.1",
   "datum": "31.12.2026",
   "de": [
-   "Behoben: Im Kopf des Fensters sind Verlauf und Sterne wieder zu sehen, bei jeder Farbe mit runden oder eckigen Formen. Der Mod-Name steht jetzt direkt auf dem Himmel."
+   "Behoben: Im Kopf des Fensters sind Verlauf und Sterne wieder zu sehen, bei jeder Farbe mit runden oder eckigen Formen. Der Mod-Name steht jetzt direkt auf dem Himmel.",
+   "Diese Version hieß kurz 1.319.1."
   ],
   "en": [
-   "Fixed: The gradient and the stars at the top of the window are back, for every colour with round or square shapes. The mod name now sits directly on the sky."
+   "Fixed: The gradient and the stars at the top of the window are back, for every colour with round or square shapes. The mod name now sits directly on the sky.",
+   "For a short time this version was called 1.319.1."
   ],
   "fi": [
-   "Korjattu: Ikkunan yläosan liukuväri ja tähdet näkyvät taas kaikissa väreissä pyöreillä ja kulmikkailla muodoilla. Modin nimi on nyt suoraan taivaalla."
+   "Korjattu: Ikkunan yläosan liukuväri ja tähdet näkyvät taas kaikissa väreissä pyöreillä ja kulmikkailla muodoilla. Modin nimi on nyt suoraan taivaalla.",
+   "Tämän version nimi oli hetken 1.319.1."
   ]
  },
  {
-  "version": "1.319.0",
+  "version": "2.1.0",
   "datum": "31.12.2026",
   "de": [
    "Klare Regel für die Stufen: Alle haben dieselben Orte, es ist nur mehr oder weniger zu sehen. Auch Anfänger haben jetzt oben Start, Fall und Meldungen, dazu Suche, Rolle, Anleitung und Einstellungen.",
-   "Beim Öffnen steht die Startseite da, in jeder Stufe."
+   "Beim Öffnen steht die Startseite da, in jeder Stufe.",
+   "Diese Version hieß kurz 1.319.0."
   ],
   "en": [
    "A clear rule for the levels: all have the same places, you just see more or less. Beginners now also have Start, Case and Reports at the top, plus search, role, guide and settings.",
-   "When you open the tool, you see the start page, at every level."
+   "When you open the tool, you see the start page, at every level.",
+   "For a short time this version was called 1.319.0."
   ],
   "fi": [
    "Selvä sääntö tasoille: kaikilla on samat paikat, näkyvissä on vain enemmän tai vähemmän. Myös aloittelijoilla on nyt ylhäällä Alku, Tapaus ja Ilmoitukset sekä haku, rooli, ohje ja asetukset.",
-   "Avattaessa näkyy aloitussivu, joka tasolla."
+   "Avattaessa näkyy aloitussivu, joka tasolla.",
+   "Tämän version nimi oli hetken 1.319.0."
   ]
  },
  {
-  "version": "1.318.0",
+  "version": "2.0.0",
   "datum": "31.12.2026",
   "de": [
    "Neu: die Startseite „Was möchtest du tun?“ mit Karten passend zu deiner Rolle, darunter „Weitermachen“ und „Wartet auf dich“. Mit „Anpassen …“ wählst du die Karten selbst.",
-   "MIDAS ist von der Startseite aus mit einem Klick offen. Die Karte zeigt, ob eine Prüfung läuft und wie viele bestätigte Funde es gibt."
+   "MIDAS ist von der Startseite aus mit einem Klick offen. Die Karte zeigt, ob eine Prüfung läuft und wie viele bestätigte Funde es gibt.",
+   "Diese Version hieß kurz 1.318.0."
   ],
   "en": [
    "New: the start page “What do you want to do?” with cards for your role, below them “Carry on” and “Waiting for you”. “Adjust …” lets you choose the cards.",
-   "MIDAS opens from the start page with one click. The card shows if a check is running and how many confirmed findings there are."
+   "MIDAS opens from the start page with one click. The card shows if a check is running and how many confirmed findings there are.",
+   "For a short time this version was called 1.318.0."
   ],
   "fi": [
    "Uutta: aloitussivu ”Mitä haluat tehdä?” ja roolisi mukaiset kortit, alla ”Jatka” ja ”Odottaa sinua”. Kortit valitset itse kohdasta ”Muokkaa …”.",
-   "MIDAS avautuu aloitussivulta yhdellä napsautuksella. Kortti kertoo, onko tarkistus käynnissä ja montako vahvistettua löytöä on."
+   "MIDAS avautuu aloitussivulta yhdellä napsautuksella. Kortti kertoo, onko tarkistus käynnissä ja montako vahvistettua löytöä on.",
+   "Tämän version nimi oli hetken 1.318.0."
   ]
  },
  {
