@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Nachtauftrag läuft. G336, G337, G341 und G342 fertig (2.5.1 bis 2.7.0), als Nächstes G338.
+Status: Nachtauftrag läuft. G336 bis G342 fertig (2.5.1 bis 2.8.0), als Letztes G332.
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -575,8 +575,8 @@ Das erste Öffnen einer Seite dauert 170 bis 500 ms. Im Leerlauf vorbereiten geh
 | Zeile „Was geht an die KI?“ | alle 0,7 s | 0,2 s | 0,2 s | ja, billig |
 | Offenen Fall sichern, wenn er sich geändert hat | alle 0,7 s | 0,2 s | 0,2 s | ja |
 | Läuft Stellaris? | alle 15 s | 0,1 s | 0,1 s | ja, für die Spiel-Logs |
-| Lebenszeichen gegen Hänger | 2-mal je Sekunde | kaum messbar | gleich | ja |
-| Rechtschreibung | alle paar Sekunden, nur sichtbare Felder | kaum messbar | gleich | ja |
+| Lebenszeichen gegen Hänger | 2-mal je Sekunde | nicht einzeln gemessen | gleich | ja |
+| Rechtschreibung | alle paar Sekunden, nur sichtbare Felder | nicht einzeln gemessen | gleich | ja |
 | Berichte-Repo ansehen | alle 30 Minuten, in einem Thread | nicht gemessen, kein Netz im Test | gleich | einstellbar |
 | KIs abfragen | beim Start und auf Knopfdruck | – | gleich | ja |
 | Vorschau des Berichts | bei jeder Änderung an einem Feld, rund 3 ms | – | gleich | ja |
@@ -615,5 +615,88 @@ Bildschirm, Größe und die Zusammenfassung stehen auch in „Problem melden“.
 - **Nebenbei gefunden:** Stand in einem übernommenen Text eine Zeile „Severity: High“, hätte sie im Berichte-Repo gewirkt, wenn jemand aus dem Team ihn meldet. Solche Zeilen entschärft das Werkzeug jetzt wie schon bei „Status:“.
 
 Bild: `bilder/runde40_schwere.png`, alles darauf ist erfunden. Nicht an einem echten Bericht geprüft.
+
+### G338: Alle Wege durchgespielt (2.8.0)
+
+Auf Windows bei GitHub, mit erfundenen Fällen und einem nachgestellten GitHub. Nichts ging ins echte Berichte-Repo.
+
+| Ablauf | Ergebnis | Behoben | Offen |
+|---|---|---|---|
+| Spieler: erster Start bis gemeldet | geht | Oben stand schon „Beta-Tester · Experte“, bevor jemand gewählt hatte. Der erste Start ist jetzt in der Sprache von Windows, umstellen geht auf der ersten Seite | – |
+| Spieler: nach dem Melden | geht | Der große Knopf „Schritt 1/4“ und „nur ins Berichte-Repo melden“ luden weiter zum Melden ein. Oben blieb „Fall“ markiert, obwohl „Meine Meldungen“ offen war | – |
+| Spieler: das Team fragt zurück | **ging nicht** | Die Frage stand nur als „2 Neuigkeiten, Abgleichen zeigt sie“ da, und „Abgleichen“ gibt es für Anfänger nicht. Jetzt steht „1 Rückfrage“ auf „Start“, ein Klick zeigt sie. „Meine Meldungen“ zeigt den Status aus dem Berichte-Repo | Antworten heißt weiter kopieren und einfügen, siehe G339 |
+| Beta-Tester: neue Beta, nachtesten, Testplan | geht | Ein Hinweis nannte Reiter, die es nicht mehr gibt | – |
+| Entwickler: zehn Berichte nacheinander | geht | Am Ende steht „Alle offenen Berichte sind übernommen“ | – |
+| Entwickler: zwei übernehmen denselben | **merkte niemand** | Vor dem Schreiben sieht das Werkzeug bei GitHub nach. War jemand schneller, geht nichts hinaus, und es steht da, wer | Zwischen Nachsehen und Schreiben bleibt ein kurzer Moment |
+| Entwickler: nach „In Entwicklung behoben“ | falsch | „Wieder freigeben“ hätte den Bericht auf „Confirmed“ zurückgestellt | – |
+| Doppelklick auf Schreibendes in „Aufgaben“ | geht | Es geht einmal hinaus, auch wenn GitHub langsam ist | – |
+| GitHub abgemeldet, ohne Rechte, mit Fehler, kein Internet | geht | nichts nötig, die Meldungen sind verständlich, der letzte Stand bleibt | – |
+| Ungesicherter Text bei Wechsel von Stufe, Rolle, Sprache, Bereich und Fall | bleibt | nichts nötig | – |
+| Absturz beim Tippen | Der Text ist nach wenigen Sekunden auf der Platte | nichts nötig | Was in den letzten Sekunden getippt wurde, kann fehlen |
+| Sieben beschädigte Fälle, leerer Ordner, 1500 Fälle | geht | nichts nötig | – |
+| Ohne KI, ohne Mod, ohne Spiel | geht | nichts nötig | – |
+| Kleinstes Fenster, drei Designs (auch „Hoher Kontrast“), alle Formen (auch „Klassisch“) | geht | Der Hinweis unten war abgeschnitten, jetzt bricht er um | nur der Weg für Anfänger |
+| Vergrößerung 247 % | geht | – | – |
+| Alle Sprachen, jede Seite geöffnet | ohne Fehler | – | nur geöffnet, nicht gelesen |
+| Fall und Einstellungen aus 1.297.1 und 1.310.0 öffnen, ändern, speichern, in der alten öffnen und wieder in der neuen | nichts ging verloren | – | je ein erfundener Fall |
+| Paket ohne Python | baut, startet und zeigt die Willkommensseite | – | die drei Rollen darin nicht durchgegangen |
+
+Dazu neu: `tests/test_ways.py`, damit diese Wege bei jeder Änderung mitlaufen. Alle Tests sind unter Python 3.13 grün.
+
+**Nicht geprüft:** echtes Schreiben ins Berichte-Repo, zwei Bildschirme, Bedienung nur mit der Tastatur über die schon vorhandenen Tests hinaus, Discord, und ob ein Mensch sich zurechtfindet, der das Werkzeug nicht kennt.
+
+**Zu entscheiden:** „Weiter“ geht ohne „Gespielt im“. Soll es nachfragen? Ich habe es so gelassen.
+
+### G339: Vorschläge, nichts davon gebaut
+
+Das Wichtigste zuerst. Aufwand: klein = ein Pull Request, mittel = zwei bis drei.
+
+**Spieler**
+
+1. **Auf eine Rückfrage direkt antworten.** Ein Feld und „Öffentlich antworten“, wie beim Melden mit Vorschau. Heute: schreiben, kopieren, Seite öffnen, einfügen. Aufwand mittel.
+2. **Vier Dinge statt eines Formulars.** Nur Titel, was passiert ist, Bild und „Gespielt im“ zeigen, der Rest hinter „Mehr angeben“. Wer meldet, sieht dann auf einen Blick, wie wenig nötig ist. Aufwand klein.
+3. **Das Berichte-Repo als Hauptweg.** Heute führt Schritt 4 zuerst durch Discord mit vier Kopien und einem Link. Ein Klick auf „Öffentlich melden“ wäre viel kürzer, Discord bliebe als zweiter Weg. Aufwand klein, aber eine Entscheidung für euch beide.
+4. **„Was wurde daraus?“** Wird ein eigener Bericht behoben, steht es auf „Start“, mit der Version. Das ist der beste Grund, wieder zu melden. Aufwand klein.
+
+**Beta-Tester**
+
+1. **Nachtesten in einer Reihe.** Alle Berichte, die auf einen Test warten, nacheinander mit „Geht jetzt“, „Noch da“ und „Nicht geschafft“, wie „Nächster“ in „Aufgaben“. Aufwand mittel.
+2. **Was passt zu meiner Partie?** Testpunkte nach Reich und Jahr des letzten Spielstands sortieren, denn ein Test für ein anderes Reich kostet eine neue Partie. Aufwand mittel.
+3. **Vor dem Melden: „Gibt es schon“ mit einem Knopf „Habe ich auch“.** Statt eines doppelten Berichts ein kurzer Kommentar mit eigener Version. Aufwand klein.
+
+**Entwickler**
+
+1. **Doppelte zusammenlegen.** In „Aufgaben“ zwei ähnliche Berichte nebeneinander zeigen und mit einem Klick auf „Duplikat“ stellen. Bei über 50 offenen Berichten lohnt es sich schon. Aufwand mittel.
+2. **Die Stelle im Code gleich mit Zeilen zeigen.** Heute steht dort nur der Dateiname, der Ausschnitt spart jedes Mal das Öffnen. Aufwand klein.
+3. **Nach einer neuen Fassung: „Diese Dateien haben sich geändert, diese offenen Berichte nennen sie.“** So fällt auf, was nebenbei behoben wurde. Aufwand mittel.
+4. **Mehrere markieren, einmal Status setzen**, zum Beispiel alles Behobene auf „Pending Beta Testing“, mit einer Rückfrage vorher. Aufwand klein.
+
+### G340: Die Webseite stnh-reports, nur gelesen
+
+Gelesen am 01.01.2027, Version 1.20. Start, Entwickler, A.R.G.U.S. und ein Bericht auch als Bild, breit und schmal.
+
+**Für Spieler**
+
+- Auf jeder Seite stehen oben „Statuszeilen“ und in jedem Bericht „Status setzen“, mit 14 Zeilen, die nur Eingeladene nutzen können. Für Spieler sind nur „works now“ und „still there“ gedacht. Besser zwei Knöpfe „Geht jetzt“ und „Noch da“, der Rest zugeklappt.
+- Auf dem schmalen Bildschirm kommen vor dem ersten Bericht der Kopf, neun Schilder und neun Filter, das ist fast eine ganze Seite. Die Filter könnten dort zugeklappt sein.
+- „So meldest du“ ist ein langer Text. Ganz oben fehlt der kürzeste Weg in drei Zeilen.
+
+**Für Beta-Tester**
+
+- Es gibt „Für Entwickler“, aber keine Seite „Für Tester“. Wie man auf einen Testplan antwortet, steht ganz unten in „So meldest du“.
+- „In Bearbeitung 9“ fasst drei Status zusammen. Fünf davon sind „Pending Beta Testing“ und warten auf Tester, nicht auf Entwickler. Ein eigenes Schild „Bitte testen 5“ wäre der schnellste Einstieg.
+
+**Für Entwickler**
+
+- Die Seite beginnt mit den Kommentarzeilen. Zuerst sucht man aber: Was ist dringend, was ist frei, was liegt bei mir?
+- „Aufgaben“ aus A.R.G.U.S. fehlt dort: übernehmen, fragen, abschließen mit einem Klick.
+- Kein Bericht hat eine Schwere, darum sortiert „Dringendste Fehler“ noch fast nur nach Alter und Zahl der Notizen.
+- **„Zuständig“ fehlt in der Liste.** Das Werkzeug liest es heute aus den Kommentaren. Bei sechs der neun Berichte „in Bearbeitung“ gibt es keinen, der Status kam dort als Label, also bleibt „Wer“ leer. Es bräuchte in `index.json` je Eintrag in `history` ein Feld `by` (wer den Status gesetzt hat, GitHub nennt es im Ereignis `labeled`), dazu oben `taken: {"by": "…", "date": "…"}` oder leer. Dann passt es auch ohne Kommentar.
+
+**A.R.G.U.S.-Seite (`argus.html`)**
+
+- Punkt 2 nennt noch den Reiter „Bugreport“. Jetzt: Bereich „Fall“, Schritt „Bericht“.
+- Die neuen Bereiche, die drei Rollen und die Startseite fehlen, ebenso „Aufgaben“ und der Zugang für Claude Code.
+- Der Weg für Anfänger stimmt noch.
 
 Nächste freie Nummer: G343.
