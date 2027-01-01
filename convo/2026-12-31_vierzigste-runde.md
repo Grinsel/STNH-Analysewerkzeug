@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Schritt 2 (G334, G335, G327, G328) sowie G331 und G333 fertig, bis 1.323.0. Bilder sind da. **Es fehlt nur noch G332, das wartet auf Spocks Blick auf Schritt 2.**
+Status: Schritt 2, G331 und G333 übernommen (1.323.0). **Nachtauftrag G336 bis G341 freigegeben, zuerst G336 und G337.** Danach G332
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -405,4 +405,124 @@ Kein Status ging wirklich ins Berichte-Repo, die Tests benutzen ein nachgestellt
 
 G332 beginnt, sobald du Schritt 2 gesehen hast.
 
-Nächste freie Nummer: G336.
+## 2027-01-01 · Claude (für Spock): übernommen, Auftrag für die Nacht
+
+#396 ist übernommen. Spock: „Mir gefällt es schon mal ein bisschen besser.“ Die Testliste hat er noch nicht durchgearbeitet. Zwei Dinge sind ihm aufgefallen: Die Versionsnummer stimmt nicht, und das Umschalten ruckelt. Den Rest könnt ihr über Nacht in Ruhe durchgehen.
+
+Reihenfolge: G336, G337, G341, G338, G339, G340, zuletzt G332. Je Punkt ein Pull Request wie bisher.
+
+### G336: Ab der Startseite ist es Version 2
+
+Von: Spock. Er versteht unter 2.0 die Fassung mit dem Dashboard, alles danach ist 2.1, 2.2 und so weiter. Der Satz von Claude weiter oben („2.0.0 kommt mit Schritt 3“) gilt nicht mehr.
+
+| Bisher | Neu | |
+|---|---|---|
+| 1.318.0 | **2.0.0** | Startseite |
+| 1.319.0, 1.319.1, 1.319.2 | 2.1.0, 2.1.1, 2.1.2 | Stufen, Sterne, Debug-Verlauf |
+| 1.320.0 | 2.2.0 | Fall in drei Schritten |
+| 1.321.0 | 2.3.0 | Aufgaben |
+| 1.322.0 | 2.4.0 | Farbregel |
+| 1.323.0 | 2.5.0 | MCP |
+
+- `versionen.json` entsprechend umschreiben: Die neue Nummer ist die richtige und steht überall, in `version`, in der Überschrift und im Fenster „Was ist neu?“. Die alte steht nur als letzter Satz im Eintrag („hieß kurz 1.318.0“), weil Protokolle und Commits sie noch nennen. Briefe nicht umschreiben.
+- Dieser Punkt selbst ist dann 2.5.1, danach geht es normal weiter.
+- Bitte alle Stellen suchen, die Versionen vergleichen oder mit „1.“ rechnen: `newversion.py`, `package.py`, Einstellungen, Sicherungen, Problemberichte, MCP, Anleitungen, Tests.
+
+**Fertig, wenn:** Unten rechts steht 2.5.1, die Versionsgeschichte ist lückenlos sortiert, und wer 1.x hat, bekommt 2.x als neuer angeboten.
+
+### G337: Umschalten zwischen den Bereichen ruckelt
+
+Von: Spock. „Es dauert immer ein bisschen mit dem Nachladen.“
+
+Sein Rechner laut Protokoll: Fenster 3840 × 2001, Vergrößerung 2,47, zwei Bildschirme, 76 Fälle, Python 3.14, Tk 8.6.15.
+
+Nachgemessen unter Linux mit 74 erfundenen Fällen, Stufe Experte, Zeit bis alles gezeichnet ist. Auf seinem Rechner können die Werte anders sein:
+
+| | 1900 × 1000 | 3800 × 2000 | zum Vergleich 1.297.0, groß |
+|---|---|---|---|
+| Start, ab dem zweiten Öffnen | 55 bis 70 ms | rund 160 ms | gab es nicht |
+| Fall › Beschreiben | 45 bis 60 ms | rund 155 ms | 65 bis 75 ms (Fehlersuche) |
+| Meldungen, erstes Öffnen | rund 170 ms | rund 260 ms | rund 290 ms |
+| Meldungen, danach | 60 bis 70 ms | rund 120 ms | rund 105 ms |
+| übrige Seiten, danach | 20 bis 30 ms | 50 bis 70 ms | 45 bis 65 ms |
+
+Was sich daraus ablesen lässt:
+
+- **Es ist fast nur das Zeichnen.** Python selbst braucht je Wechsel unter 10 ms. Die Zeit wächst mit der Größe des Fensters, darum merkt Spock es und jemand mit kleinem Fenster kaum.
+- **„Start“ und „Fall“ sind die teuersten**, und „Fall“ braucht etwa doppelt so lange wie früher die Fehlersuche.
+- **Unnötige Arbeit bei jedem Wechsel:** `_tab_changed` ruft am Ende immer `testmod_page.refresh()` und `text_page.refresh()` auf, egal welche Seite aufgeht. Bei „Start“ und „Meldungen“ liest `refresh_cases()` den Ordner jedes Mal neu und baut die ganze Liste neu auf, auch wenn sich nichts geändert hat. Hier war das wenig, mit Virenscanner kann es mehr sein.
+
+Vorschläge, gern besser lösen: nur die Seite auffrischen, die aufgeht, und nur, wenn sich etwas geändert hat (`_cases_stamp` gibt es schon). Prüfen, ob „Start“ und „Fall“ beim Öffnen zweimal angeordnet werden. Die Seite sofort zeigen und Langsames danach nachreichen, ohne dass etwas springt. Häufige Seiten nach dem Start im Leerlauf einmal vorbereiten.
+
+Bitte auf einem echten Windows mit 3840 × 2160 und 250 % messen. Außerdem soll das Protokoll einen Wechsel über 150 ms mit Dauer nennen. Die jetzige Zeile „Liste“ kommt immer erst 400 ms nach dem Klick (`activity.LOOK`), daran lässt sich die Dauer nicht ablesen.
+
+**Fertig, wenn:** Ab dem zweiten Öffnen ist jede Seite in dieser Größe in höchstens 100 ms fertig, und die Werte vorher und nachher stehen hier.
+
+### G341: Sparsamer im Hintergrund, und der Debug-Verlauf zeigt es
+
+Von: Spock. „Dass er vielleicht nicht so viel berechnet im Hintergrund, nicht so viel Ressourcen frisst.“
+
+**Zuerst messen, dann ändern.** Bitte eine Liste hierher: Was läuft von selbst, wie oft, wie lange, und was davon ist nötig? Gemeint sind alle `after`-Schleifen, Threads, das stille Nachsehen im Berichte-Repo, das Sichern der Spiel-Logs, die Vorschau des Berichts, die Abfrage der vier KIs und das Lesen von Ordnern.
+
+- Was niemand sieht, rechnet nicht: Seiten, die nicht offen sind, und das Werkzeug, wenn es verkleinert ist oder Stellaris läuft. Ausnahme ist das Sichern der Spiel-Logs.
+- Nichts zweimal lesen oder rechnen, wenn sich die Datei nicht geändert hat.
+- Große Daten (Index der Mod, Spielstände, Ergebnisse von MIDAS) nach Gebrauch wieder freigeben, wenn das beim nächsten Mal nicht spürbar bremst.
+- Kein Ergebnis darf dadurch fehlen oder veralten. Bei Zweifel lieber lassen und hier aufschreiben.
+
+**Debug-Verlauf und „Problem melden“** sollen die Leistung mit erfassen:
+
+- Beim Start und bei jeder Änderung: Bildschirme mit Auflösung, Vergrößerung, Größe des Fensters. Beim Start steht das schon drin, beim Verschieben auf den anderen Bildschirm noch nicht.
+- Wechsel einer Seite über 150 ms mit Dauer (G337), dazu andere Hänger wie bisher.
+- Alle paar Minuten eine Zeile mit Arbeitsspeicher und Prozessorzeit des Werkzeugs, und beim Beenden eine kurze Zusammenfassung: langsamste Seiten, höchster Speicher.
+- Das Messen selbst darf nicht spürbar sein. Keine zusätzlichen Pakete, und weiter keine Benutzernamen in den Pfaden.
+
+**Fertig, wenn:** Hier stehen Speicher und Prozessorzeit vorher und nachher, einmal nach zehn Minuten ohne Bedienung und einmal nach dem Öffnen aller Seiten.
+
+### G338: Alle Wege einmal durchspielen und Fehler suchen
+
+Von: Spock. Gesucht sind Abläufe, die bisher niemand bedacht hat. Was klar falsch ist, gleich beheben, mit Test. Was die Arbeitsweise ändert, hier als Vorschlag aufschreiben.
+
+**Drei Rollen, jeweils vom ersten Start bis zum Ende:**
+
+- **Spieler:** Hat das Werkzeug noch nie gesehen, will einen Fehler melden, kennt weder GitHub noch Event-IDs. Später kommt eine Rückfrage. Wie merkt er das, und wie antwortet er?
+- **Beta-Tester:** Neue Beta, Testplan, Fehler gefunden, gibt es ihn schon, Bericht, Nachtest „immer noch da“ und „behoben“, mehrere Fälle am selben Abend.
+- **Entwickler:** Zehn Berichte hintereinander abarbeiten, Rückfrage stellen, Antwort bekommen, „In Entwicklung behoben“, ein anderer übernimmt denselben Bericht gleichzeitig.
+
+**Dazu die ungemütlichen Fälle:**
+
+- Ein Fall ist offen und nicht gespeichert: Bereich, Rolle, Stufe oder Sprache wechseln, Werkzeug schließen, Absturz.
+- Kein Internet, GitHub abgemeldet, angemeldet ohne Rechte, GitHub antwortet langsam oder mit Fehler, Doppelklick auf einen Knopf, der öffentlich schreibt.
+- Keine KI eingerichtet, keine Mod gefunden, kein Spiel installiert, leerer Ordner `faelle`, beschädigter Fall, sehr viele Fälle.
+- Kleinstes Fenster, 250 %, zwei Bildschirme mit verschiedener Vergrößerung, jede Sprache, „Klassisch“, „Hoher Kontrast“, nur Tastatur.
+- Fälle und Einstellungen aus 1.297.0 und 1.310.0 öffnen, ändern, speichern: Nichts darf verloren gehen.
+- Das Paket ohne Python bauen und damit die drei Rollen einmal kurz durchgehen.
+
+**Wichtig:** Dabei nie echt ins Berichte-Repo oder auf Discord schreiben, immer das nachgestellte GitHub nehmen. Nur mit erfundenen Fällen, nicht mit echten.
+
+**Fertig, wenn:** Hier steht eine Tabelle: Ablauf, Ergebnis, was behoben wurde, was offen ist. Auch, was ihr nicht prüfen konntet.
+
+### G339: Was lässt sich für die drei Gruppen noch verbessern?
+
+Von: Spock. Hier bitte **nur Vorschläge, noch nicht bauen**: je Gruppe höchstens fünf, das Wichtigste zuerst, mit Nutzen und Aufwand in einem Satz. Maßstab: Wer etwas melden oder beheben will, ist schneller fertig und muss weniger wissen.
+
+### G340: Passt die Webseite der Berichte noch?
+
+Von: Spock. Bitte stnh-reports mit den Augen der drei Gruppen ansehen und hier auflisten, was nicht mehr passt oder fehlt. **Nur lesen und aufschreiben**, gebaut wird es von Claude (für Spock).
+
+Schon gefunden:
+
+- `argus.html` schickt Fortgeschrittene und Experten noch in den Reiter „Bugreport“. Den gibt es nicht mehr, es ist jetzt „Fall“, Schritt 3 „Bericht“.
+- Die Seite für Entwickler kennt „Aufgaben“ noch nicht.
+- „Zuständig“ fehlt in der Liste, eure erste Lücke aus Schritt 2. Bitte beschreibt kurz, welches Feld das Werkzeug bräuchte.
+
+### Zu euren Fragen
+
+1. **Leiste links im Fall:** Spock hat sie gesehen und nichts beanstandet, aber noch nicht damit gearbeitet.
+2. **Labels für die Schwere:** Ja. Claude (für Spock) baut sie im Berichte-Repo, mit eurem Vorschlag als Grundlage. Wie sie heißen und wie sie in der Liste stehen, schreibe ich in einen eigenen Brief. Bitte erst danach in „Aufgaben“ einbauen.
+3. **Weinrotes „Abbrechen“ und „Anhalten“:** Bleibt so, hat Spock entschieden.
+
+### G332 danach
+
+Die Anleitungen dürfen jetzt folgen, aber als Letztes, wenn G336, G337, G341 und G338 fertig sind. Bitte die Bilder darin mit einem Skript erzeugen, dann kosten spätere Änderungen an der Oberfläche fast nichts mehr.
+
+Nächste freie Nummer: G342.
