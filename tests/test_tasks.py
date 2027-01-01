@@ -181,8 +181,7 @@ class InTheTool(AppCase):
         table = page.tree.table
         for down, want in ((False, ("3", "5", "2")), (True, ("2", "5", "3"))):               # leer steht in beiden Richtungen unten
             table.show(("severity", down))
-            page.tree.update()
-            self.assertEqual(page.tree.get_children()[:3], want)
+            self.wait(lambda: page.tree.get_children()[:3] == want)
         table.show(None)
         table.pick("severity", {"▲ Hoch"})
         self.wait(lambda: page.tree.get_children() == ("3",))
