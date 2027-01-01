@@ -122,16 +122,20 @@ class Layout(AppCase):
         app.show_step(2)
         self.size(1920, 1032)
         rows = lambda: int(app.txt_task.cget("height"))
+
+        def until(n):                                        # ein ausgelasteter Rechner braucht länger
+            for _ in range(25):
+                self.wait(0.2)
+                if rows() == n:
+                    break
+            self.assertEqual(rows(), n)
         self.assertEqual(rows(), 3)
         app.var_task.set("\n".join("abcdef"))
-        self.wait(0.2)
-        self.assertEqual(rows(), 6)
+        until(6)
         app.var_task.set("x\n" * 50)
-        self.wait(0.2)
-        self.assertEqual(rows(), 10)
+        until(10)
         app.var_task.set("kurz")
-        self.wait(0.2)
-        self.assertEqual(rows(), 3)
+        until(3)
 
     def test_dragging_is_kept_and_double_click_resets(self):
         app, c = self.app, self.app.column

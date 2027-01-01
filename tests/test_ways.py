@@ -8,6 +8,7 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import areas  # noqa: E402
 import cases as cs  # noqa: E402
 import lang  # noqa: E402
 import look  # noqa: E402
@@ -242,6 +243,8 @@ class Everybody(Way):
                     app.set_role(who)
                     app.set_mode(mode)
                     for key in [k for k in app.areas.tabs() if app.areas.tab(k, "state") == "normal"]:
+                        if mode != "anfaenger" and all(i.window for i in app.areas.inside(next(a for a in areas.AREAS if a.key == key))):
+                            continue                                                    # hier gibt es nur Fenster, sie haben eigene Tests
                         app.areas.select(key)
                         self.settle(.05)
                         self.assertEqual(app.areas.select(), key)

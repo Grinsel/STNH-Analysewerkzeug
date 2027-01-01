@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Nachtauftrag läuft. G336 bis G342 fertig (2.5.1 bis 2.8.0), als Letztes G332.
+Status: Nachtauftrag fertig. G336 bis G342 und G332 (2.5.1 bis 2.9.0), dazu Vorschläge (G339) und Befunde zur Webseite (G340).
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -698,5 +698,15 @@ Gelesen am 01.01.2027, Version 1.20. Start, Entwickler, A.R.G.U.S. und ein Beric
 - Punkt 2 nennt noch den Reiter „Bugreport“. Jetzt: Bereich „Fall“, Schritt „Bericht“.
 - Die neuen Bereiche, die drei Rollen und die Startseite fehlen, ebenso „Aufgaben“ und der Zugang für Claude Code.
 - Der Weg für Anfänger stimmt noch.
+
+### G332: Was zum Umbau dazugehört (2.9.0)
+
+- **„Was ist jetzt wo?“** geht beim ersten Start nach dem Update einmal auf: links der alte Name, rechts ein Knopf, der hinführt. Später steht es in der Suche. Anfänger sehen es nicht, sie hatten die neun Reiter nie.
+- **Sicherung davor:** Fälle, Vorschläge, Testpläne und Einstellungen kommen einmal in einen Ordner `_sicherung_…`, auch wenn jemand das Werkzeug über Git aktualisiert. Aufräumen geht wie bei jeder anderen Sicherung.
+- **Alle drei Anleitungen** nennen die neuen Bereiche, in zehn Sprachen. Neu sind Startseite, Suche, Rollen und „Aufgaben für Entwickler“ mit der Schwere. Das Skript nimmt alle Bilder neu auf, drei sind dazugekommen.
+- **Jede Rolle in jeder Stufe** öffnet alle Seiten, das ist jetzt ein Test. Ein Fall ändert sich durch das Ansehen nicht.
+- **Ältere Fassungen:** 1.297.1 und 1.310.0 öffnen auch Fälle mit „Rückfrage“, „angesehen“ und „Duplikat“. **Speichert man sie dort, geht der Status verloren**, denn die alten kennen ihn nicht. Alles andere bleibt. An veröffentlichten Fassungen lässt sich das nicht mehr ändern.
+
+**Nicht geprüft:** Die Übersetzungen hat eine KI geschrieben. Ein Muttersprachler hat sie nicht gelesen, am unsichersten ist Walisisch.
 
 Nächste freie Nummer: G343.
