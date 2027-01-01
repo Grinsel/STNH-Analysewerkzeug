@@ -99,5 +99,130 @@ class Turning(AppCase):
         self.assertEqual(str(app.style.lookup("Box.TFrame", "background")), app.pal["field"])      # die Mitte malt kein Bild mehr
 
 
+class Saving(AppCase):
+    """Was niemand sieht, rechnet nicht (G341)."""
+
+    def loaded(self):
+        app = self.app
+        app._ensure_index(*app._paths())
+        app.main.select(app.page_bug)
+        app.pace.touched = time.monotonic() - pace.REST - 1
+        return app
+
+    def test_the_index_goes_when_nobody_needs_it(self):
+        app = self.loaded()
+        self.assertTrue(app.let_go())
+        self.assertEqual((app.index, app.search, app.deps_page.ix), (None, None, None))
+        self.assertFalse(app.let_go())                       # schon weg
+        app._ensure_index(*app._paths())                     # die nächste Suche liest ihn neu
+        self.assertIsNotNone(app.search)
+
+    def test_it_stays_while_it_is_in_use(self):
+        app = self.loaded()
+        app.pace.touch()
+        self.assertFalse(app.let_go())                       # eben noch bedient
+        for name, value in (("_busy", True), ("batch", object()), ("_beside", object()), ("findings", [1])):
+            app.pace.touched = time.monotonic() - pace.REST - 1
+            with mock.patch.object(app, name, value):
+                self.assertFalse(app.let_go(), name)
+        app.main.select(app.page_text)
+        self.assertFalse(app.let_go())
+        app.main.select(app.page_bug)
+        win = look.tk.Toplevel(app)                          # ein offenes Fenster kann ihn noch brauchen
+        self.assertFalse(app.let_go())
+        win.destroy()
+        with app._index_lock:
+            self.assertFalse(app.let_go())
+        self.assertTrue(app.let_go())
+
+    def test_sooner_while_the_game_runs(self):
+        app = self.loaded()
+        app.pace.touched = time.monotonic() - pace.PLAYING - 1
+        self.assertFalse(app.let_go())
+        app.playing.start = time.time()
+        self.assertTrue(app.let_go())
+
+    def test_a_hit_is_shown_whole_again_afterwards(self):
+        import bugsearch
+        app = self.app
+        f = Path(app.var_mod.get()) / "common" / "a.txt"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("thing = {\n" + "\tx = 1\n" * 50 + "}\n", encoding="utf-8")
+        self.loaded()
+        app.bug_hits = [bugsearch.Hit("Skript", "thing", "", "common/a.txt", 45, 1)]
+        app.bug_tree.insert("", "end", iid="0")
+        self.assertTrue(app.let_go())
+        app.bug_tree.selection_set("0")
+        app.show_bug_hit()
+        end = time.time() + 10
+        while app.search is None and time.time() < end:
+            app.update()
+            time.sleep(.01)
+        for _ in range(30):
+            app.update()
+            time.sleep(.01)
+        self.assertIsNotNone(app.search)
+        self.assertIn("thing = {", app.txt_bug_ctx.get("1.0", "end"))
+
+    def test_minimised_or_idle_it_looks_less_often(self):
+        app, n = self.app, []
+        with mock.patch.object(app, "_show_step", lambda: n.append(1)), mock.patch.object(app, "after", lambda *a: None):
+            app.pace.touch()
+            [app._poll() for _ in range(20)]
+            self.assertEqual(len(n), 20)                     # wird es bedient, zieht alles gleich nach
+            n.clear()
+            app.pace.touched -= 60
+            [app._poll() for _ in range(20)]
+            self.assertEqual(len(n), 4)
+            n.clear()
+            with mock.patch.object(app, "state", lambda: "iconic"):
+                app.pace.touch()
+                [app._poll() for _ in range(20)]
+                self.assertEqual(n, [])
+                app.q.put(("info", "fertig"))                # ein Ergebnis kommt trotzdem an
+                app._poll()
+            self.assertEqual((len(n), app.var_info.get()), (1, "fertig"))
+
+
+class Telling(AppCase):
+    def said(self, do) -> list[str]:
+        out = []
+        with mock.patch.object(self.app.activity, "note", lambda kind, text="": out.append(text) if kind == "Leistung" else None):
+            do()
+        return out
+
+    def test_memory_and_time_now_and_then(self):
+        line, = self.said(self.app.pace.tell)
+        self.assertRegex(line, r"^Speicher \d+ MB \(höchstens \d+\), Prozessorzeit [\d.,]+ s in \d+ Minuten \([\d.,]+ %\)$")
+        if sys.platform == "win32":
+            self.assertGreater(pace.memory(), 20)
+
+    def test_a_summary_at_the_end_and_in_the_report(self):
+        app = self.app
+        app.pace.pages = {"📋 Meldungen": (3, 240, 300), "🏠 Start": (2, 90, 120)}
+        first, slow, fast = self.said(app.pace.end)
+        self.assertIn("Speicher höchstens", first)
+        self.assertEqual((slow, fast), ("📋 Meldungen: höchstens 240 ms, im Mittel 100 ms, 3-mal geöffnet", "🏠 Start: höchstens 90 ms, im Mittel 60 ms, 2-mal geöffnet"))
+        import trouble
+        import troublewin
+        self.assertLessEqual({"Leistung", "Wechsel"}, trouble.STEPS)
+        w = troublewin.show(app, "2.0.0")
+        parts = w.parts()
+        self.assertIn("Vergrößerung", parts["Version"])
+        self.assertIn("240 ms", parts["Settings"])
+        w.destroy()
+
+    def test_another_screen_is_noted_once(self):
+        app = self.app
+        two = [(0, 0, 1920, 1040, True), (1920, 0, 5760, 2100, False)]
+        with mock.patch.object(pace.winhelp, "monitors", lambda: two):
+            app.pace._where = ""
+            self.assertEqual(self.said(app.pace.moved), [])
+            with mock.patch.object(app, "winfo_rootx", lambda: 2000), mock.patch.object(app, "winfo_width", lambda: 1500), mock.patch.object(app, "winfo_height", lambda: 900):
+                line, = self.said(app.pace.moved)
+                self.assertIn("auf Monitor 2 (3840 × 2100)", line)
+                self.assertEqual(self.said(app.pace.moved), [])
+
+
 if __name__ == "__main__":
     unittest.main()

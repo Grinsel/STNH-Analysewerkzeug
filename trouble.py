@@ -26,7 +26,7 @@ import ourrepo
 HEADS = ("Version", "Kind of problem", "What I wanted to do", "What happened", "What I expected", "Fingerprint", "Error report", "Setup check", "Settings", "AI", "Last steps", "Open case", "Last AI request")
 KINDS = {"crash": "Absturz", "error": "Fehlermeldung", "wrong": "falsches Ergebnis", "hang": "hängt", "unclear": "unverständlich", "wish": "Wunsch"}
 SETTINGS = ("mode", "lang", "theme", "form", "safe_colours", "zoom", "icon", "ollama_model", "vision_model", "ollama_num_ctx", "local_tools", "review", "review_engine", "review_rounds", "loc_lang", "editor")      # nur diese, nie die ganze Datei
-STEPS = {"Knopf", "Haken", "Auswahl", "Taste", "Reiter", "Fenster", "Start", "KI", "FEHLER", "Meldung", "Antwort", "Fall"}      # was im Verlauf stehen darf. Meldungen und Rückfragen nur als Vorlage, ohne das Eingesetzte
+STEPS = {"Knopf", "Haken", "Auswahl", "Taste", "Reiter", "Fenster", "Start", "KI", "FEHLER", "Meldung", "Antwort", "Fall", "Wechsel", "Leistung"}      # was im Verlauf stehen darf. Meldungen und Rückfragen nur als Vorlage, ohne das Eingesetzte
 ANSWER = re.compile(r"(True|False|None|yes|no|ok|cancel|retry|abgebrochen|)")
 ISSUE = ourrepo.HOME + "/issues/new"
 HEAD, TITLE = "[A.R.G.U.S.]", 120                # Anfang und Länge des Titels

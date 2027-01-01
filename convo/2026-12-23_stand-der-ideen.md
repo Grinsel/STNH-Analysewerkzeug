@@ -423,6 +423,7 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G333 | MCP-Zugang: Bereich und englische Status in der Suche, „Was wartet auf mich?“, Funde aus MIDAS | 1.323.0 |
 | G336 | Ab der Startseite ist es Version 2, die kurzen alten Nummern stehen in der Versionsgeschichte | 2.5.1 |
 | G337 | Wechsel zwischen den Seiten: in großen Fenstern rund fünfmal so schnell | 2.5.2 |
+| G341 | Weniger Arbeit im Hintergrund, Speicher wird freigegeben, Leistung steht im Debug-Verlauf und im Problembericht | 2.6.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

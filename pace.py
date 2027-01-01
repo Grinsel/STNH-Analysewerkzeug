@@ -1,22 +1,112 @@
 """
-Wie schnell ist das Werkzeug? Misst Wechsel der Seiten und steht im Debug-Verlauf.
+Wie schnell und wie sparsam ist das Werkzeug? Steht im Debug-Verlauf und im Problembericht.
 
-  Pace.turn   eine Seite geht auf. Gemessen wird vom Klick, bis alles gezeichnet ist. Ab SLOW steht es im Verlauf
-  Pace.pages  Seite -> (wie oft, längste Zeit in ms, Summe)
+  Pace.turn    eine Seite geht auf. Gemessen wird vom Klick, bis alles gezeichnet ist. Ab SLOW steht es im Verlauf
+  Pace.pages   Seite -> (wie oft, längste Zeit in ms, Summe)
+  Pace.tell    alle EVERY Minuten eine Zeile mit Arbeitsspeicher und Prozessorzeit, beim Beenden eine Zusammenfassung
+  Pace.moved   Fenster auf einen anderen Bildschirm oder in eine andere Größe gebracht
+  Pace.still   seit wann niemand etwas bedient hat. Danach richtet sich, wie oft nachgesehen wird und wann der Index der Mod aus dem Speicher geht
 
-Das Messen kostet zwei Rückrufe je Wechsel und sonst nichts.
+Das Messen kostet zwei Rückrufe je Wechsel und alle paar Minuten eine Frage an Windows.
 """
 from __future__ import annotations
 
+import sys
 import time
 
+import winhelp
+from lang import num
+
 SLOW = 150                                       # ms, ab hier merkt man einen Wechsel
+EVERY = 5                                        # Minuten zwischen zwei Zeilen zur Leistung
+REST, PLAYING = 15 * 60, 2 * 60                  # Sekunden ohne Bedienung, bis der Index der Mod aus dem Speicher geht, und wenn Stellaris läuft
+
+
+def memory() -> float:
+    """Was das Werkzeug gerade belegt, in MB. 0 = nicht festzustellen."""
+    if sys.platform != "win32":
+        return 0.0
+    import ctypes
+    from ctypes import wintypes as w
+
+    class Counters(ctypes.Structure):
+        _fields_ = [("cb", w.DWORD), ("faults", w.DWORD), *((n, ctypes.c_size_t) for n in ("peak", "set", "a", "b", "c", "d", "page", "page_peak", "private"))]
+    k = ctypes.WinDLL("kernel32")
+    k.GetCurrentProcess.restype = w.HANDLE
+    k.K32GetProcessMemoryInfo.argtypes = [w.HANDLE, ctypes.c_void_p, w.DWORD]
+    c = Counters(cb=ctypes.sizeof(Counters))
+    return c.private / 2 ** 20 if k.K32GetProcessMemoryInfo(k.GetCurrentProcess(), ctypes.byref(c), c.cb) else 0.0
 
 
 class Pace:
     def __init__(self, app):
-        self.app, self.pages, self._from, self._page, self._run = app, {}, 0.0, "", 0
+        self.app, self.pages, self._from, self._run = app, {}, 0.0, 0
+        self.touched, self.most = time.monotonic(), 0.0
+        self._began = self._told = time.monotonic()
+        self._used = time.process_time()
+        self._where, self._job = "", None
+        for seq in ("<KeyPress>", "<ButtonPress>", "<MouseWheel>"):
+            app.bind_all(seq, self.touch, add="+")
+        app.bind("<Configure>", self._shifted, add="+")
+        app.after(EVERY * 60_000, self._regular)
 
+    # ---------- Ruhe ----------
+    def touch(self, _=None) -> None:
+        self.touched = time.monotonic()
+
+    def still(self) -> float:
+        """Sekunden ohne Bedienung."""
+        return time.monotonic() - self.touched
+
+    # ---------- Leistung ----------
+    def _regular(self) -> None:
+        self.tell()
+        self.app.after(EVERY * 60_000, self._regular)
+
+    def tell(self) -> None:
+        now, used, mb = time.monotonic(), time.process_time(), memory()
+        self.most = max(self.most, mb)
+        past, spent = max(1, now - self._told), used - self._used
+        self._told, self._used = now, used
+        self.app.activity.note("Leistung", f"Speicher {mb:.0f} MB (höchstens {self.most:.0f}), Prozessorzeit {num(spent)} s in {past / 60:.0f} Minuten ({num(100 * spent / past)} %)")
+
+    def summary(self) -> str:
+        """Für das Ende des Protokolls und für den Problembericht."""
+        self.most = max(self.most, memory())
+        worst = sorted(((most, n, total / n, page) for page, (n, most, total) in self.pages.items()), reverse=True)[:5]
+        return "\n".join([f"Laufzeit {(time.monotonic() - self._began) / 60:.0f} Minuten, Prozessorzeit {num(time.process_time())} s, Speicher höchstens {self.most:.0f} MB",
+                          *(f"{page}: höchstens {most} ms, im Mittel {mean:.0f} ms, {n}-mal geöffnet" for most, n, mean, page in worst)])
+
+    def end(self) -> None:
+        for line in self.summary().split("\n"):
+            self.app.activity.note("Leistung", line)
+
+    # ---------- Bildschirm ----------
+    def place(self) -> str:
+        """Auf welchem Bildschirm steht das Fenster, und wie groß?"""
+        a = self.app
+        x, y, w, h = a.winfo_rootx(), a.winfo_rooty(), a.winfo_width(), a.winfo_height()
+        seen = lambda m: max(0, min(x + w, m[2]) - max(x, m[0])) * max(0, min(y + h, m[3]) - max(y, m[1]))
+        all_ = winhelp.monitors()
+        n = max(range(len(all_)), key=lambda i: seen(all_[i])) if all_ else -1
+        return f"Fenster {w} × {h}" + (f" auf Monitor {n + 1} ({all_[n][2] - all_[n][0]} × {all_[n][3] - all_[n][1]})" if n >= 0 else "") + f", Vergrößerung {a.scale:.2f}"
+
+    def _shifted(self, e) -> None:
+        if e.widget is self.app:
+            if self._job:
+                self.app.after_cancel(self._job)
+            self._job = self.app.after(1500, self.moved)     # erst, wenn es steht
+
+    def moved(self) -> None:
+        self._job = None
+        now = self.place()
+        if now != self._where:
+            if self._where:                                  # beim Start steht es schon im Protokoll
+                self.app.activity.note("Leistung", now)
+            self._where = now
+
+
+    # ---------- Wechsel ----------
     def pressed(self) -> None:
         """Der Klick, der gleich eine Seite öffnet."""
         self._from = time.perf_counter()

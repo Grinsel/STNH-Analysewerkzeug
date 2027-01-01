@@ -1,5 +1,21 @@
 [
  {
+  "version": "2.6.0",
+  "datum": "01.01.2027",
+  "de": [
+   "Das Werkzeug rechnet im Hintergrund weniger. Verkleinert ruht es fast ganz, und nach einer Viertelstunde ohne Bedienung oder während Stellaris läuft, gibt es mehrere hundert MB Speicher frei.",
+   "Der Debug-Verlauf zeigt unter „Leistung“ Speicher, Prozessorzeit, langsame Wechsel und einen Umzug auf einen anderen Bildschirm. Beim Beenden kommt eine kurze Zusammenfassung."
+  ],
+  "en": [
+   "The tool calculates less in the background. Minimised, it is almost completely at rest, and after a quarter of an hour without use, or while Stellaris is running, it frees several hundred MB of memory.",
+   "Under “Performance”, the debug log shows memory, processor time, slow switches and a move to another screen. There is a short summary at the end."
+  ],
+  "fi": [
+   "Työkalu laskee taustalla vähemmän. Pienennettynä se lepää lähes kokonaan, ja varttitunnin käyttämättömyyden jälkeen tai Stellariksen ollessa käynnissä se vapauttaa useita satoja megatavuja muistia.",
+   "Virheenjäljitysloki näyttää kohdassa ”Suorituskyky” muistin, suoritinajan, hitaat vaihdot ja siirtymisen toiselle näytölle. Lopussa on lyhyt yhteenveto."
+  ]
+ },
+ {
   "version": "2.5.2",
   "datum": "01.01.2027",
   "de": [

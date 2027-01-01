@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import dataclasses
 import http.client
+import gc
 import json
 import os
 import queue
@@ -147,7 +148,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "2.5.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "2.6.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -682,6 +683,7 @@ class App(tk.Tk):
             pass
         self.look, self.header = look.Look(self), look.Header(self)
         self.pace = pace.Pace(self)
+        self._round, self._gone = 0, False                   # _gone: Der Index war da und ist aus dem Speicher, siehe let_go
         self._build()
         self.apply_theme()
         self._mark_language()
@@ -694,7 +696,8 @@ class App(tk.Tk):
         self.after(150, self._note_start)
         self.after(200, self._first_version)
         self.after(300, self._show_ai_line)
-        self.after(2000, aftergame.Watch(self).run)
+        self.playing = aftergame.Watch(self)
+        self.after(2000, self.playing.run)
         self.after(9000, lambda: aftergame.keep_logs(self, True))      # lief das Spiel, während das Werkzeug zu war?
         self.after(1200, self.check_mod_version)
         if self.mode == "anfaenger" and not self.cfg.get("choose_level") and not self.beginner.has_mod:      # vielleicht ist die Mod inzwischen da
@@ -2243,15 +2246,41 @@ class App(tk.Tk):
     # Hintergrundarbeit
     # ======================================================================
     def _poll(self):
+        fresh = False
         try:
             while True:
                 kind, payload = self.q.get_nowait()
+                fresh = True
                 getattr(self, f"_on_{kind}")(payload)
         except queue.Empty:
             pass
         finally:                                             # auch nach einem Programmfehler: sonst bliebe das Werkzeug stehen
-            self._show_step()
+            self._round += 1
+            if fresh or self.pace.still() < 2 or not self._round % 5:      # wird es gerade bedient, gleich, sonst zweimal je Sekunde
+                if fresh or self.state() != "iconic":        # verkleinert sieht es niemand
+                    self._show_step()
+            if not self._round % 300:
+                self.let_go()
             self.after(100, self._poll)
+
+    def let_go(self) -> bool:
+        """Der Index der Mod belegt ein paar hundert MB. Arbeitet länger niemand damit oder läuft Stellaris, geht er aus dem Speicher. Die nächste Suche liest ihn neu, das dauert ein paar Sekunden.
+        Nie, solange etwas läuft oder ein Fenster oder eine Liste ihn noch braucht."""
+        if self.index is None and self.search is None or self.pace.still() < (pace.PLAYING if self.playing.start else pace.REST):
+            return False
+        if self._busy or self.batch or self._beside or self.findings or self.main.select() == str(self.page_text) or any(isinstance(w, tk.Toplevel) and not isinstance(w, logwin.Window) for w in self.winfo_children()):
+            return False
+        if not self._index_lock.acquire(blocking=False):     # gerade liest ihn jemand
+            return False
+        try:
+            self.index = self.search = self._names = None
+            self.deps_page.ix = self.text_page.cat = self.text_page.quick = None
+            self._gone = True
+        finally:
+            self._index_lock.release()
+        gc.collect()
+        self.activity.note("Leistung", f"Index der Mod aus dem Speicher genommen, belegt sind noch {pace.memory():.0f} MB")
+        return True
 
     def _show_step(self):
         """Was von selbst nachzieht: Spalte, Knöpfe, Leiste und der nächste Schritt. Während gearbeitet wird, bleibt der nächste Schritt stehen."""
@@ -3513,6 +3542,8 @@ class App(tk.Tk):
                 t.tag_add("hit", f"{start + rel_line - 1}.0", f"{start + rel_line - 1}.end")
         else:  # Skript oder Event
             block = self.search.block_at(h.file, h.line, max_lines=120 if h.art == "Event" else 60) if self.search else ""
+            if not self.search and self._gone:
+                self._index_back(h)
             if not block:                                    # geladener Fall, noch nicht gesucht, oder eine Datei des Grundspiels
                 block = self._snippet(h, 25)[0]
             start = int(t.index("end-1c").split(".")[0])
@@ -3523,6 +3554,19 @@ class App(tk.Tk):
                     t.see(f"{start + i}.0")
                     break
         self.bug_nb.select(0)
+
+    def _index_back(self, h):
+        """Der Index war schon da und ist nur aus dem Speicher: im Hintergrund neu lesen und die Stelle dann ganz zeigen."""
+        self._gone = False
+        paths = self._paths()
+
+        def work():
+            try:
+                self._ensure_index(*paths)
+            except Exception:  # noqa: BLE001 – der Ausschnitt steht ja schon da
+                return
+            self.q.put(("callback", lambda: (sel := self.bug_tree.selection()) and self.bug_hits[int(sel[0])] is h and self._show_hit(h)))
+        threading.Thread(target=work, daemon=True).start()
 
     def _bug_report_de(self, desc: str, ai: str = "") -> str:
         keys = [h.key for h in self.bug_hits if h.art == "Text"][:5]
@@ -5837,6 +5881,7 @@ class App(tk.Tk):
             save_config(self.cfg)
         finally:
             self.report_page.hotkey_off()
+            self.pace.end()
             self.destroy()
 
     @property
