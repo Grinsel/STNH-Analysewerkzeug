@@ -44,7 +44,7 @@ class Spot:
 # Wonach man sucht, wenn man den Namen nicht kennt
 WORDS = {"start": "anfang übersicht karten", "bug": "beschreiben analysieren ursache ki claude", "rep": "bericht melden discord forum", "tasks": "offen übernehmen lösen zuständig", "cases": "fälle liste status abgleichen", "log": "error.log fehler", "loc": "texte übersetzung fehlt schlüssel",
          "audit": "event flag verweis", "midas": "großprüfung prüfung funde", "plan": "liste abhaken punkte", "plays": "leistung langsam spielstand jahr", "test": "ausprobieren korrektur", "text": "schreiben übersetzen",
-         "news": "beta vergleichen änderung fassung", "vanilla": "grundspiel vergleichen fassung"}
+         "news": "beta vergleichen änderung fassung", "vanilla": "grundspiel vergleichen fassung stellaris-fassungen"}
 
 
 def spots(app) -> list[Spot]:

@@ -93,7 +93,7 @@ class Window(tk.Toplevel):
         app._wrapped(ttk.Label(f, text="Aus neun Reitern sind sechs Bereiche geworden. Es fehlt nichts. Ein Klick führt hin, und die Suche oben im Fenster findet alles auch unter dem alten Namen.")).pack(fill="x", pady=(4, 10))
         row = ttk.Frame(f)
         row.pack(side="bottom", fill="x", pady=(10, 0))
-        ttk.Button(row, text="Verstanden", style="Accent.TButton", command=self.destroy).pack(side="right")
+        ttk.Button(row, text="Schließen", command=self.destroy).pack(side="right")
         said = "Deine Fälle, Testpläne und Einstellungen sind unverändert."
         if kept:
             said += f" Eine Sicherung liegt in „{kept.name}“."
