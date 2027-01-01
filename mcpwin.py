@@ -43,7 +43,7 @@ class Window(tk.Toplevel):
         self.minsize(int(520 * s), int(420 * s))
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        app._wrapped(ttk.Label(f, text="Damit kann deine KI fünf Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. "
+        app._wrapped(ttk.Label(f, text="Damit kann deine KI sieben Dinge nachsehen: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen, Funde aus MIDAS, was auf dich wartet und das letzte Protokoll. Sie kann nichts ändern, löschen oder senden. "
                                        "Was sie nachsieht, geht an ihren Anbieter. Der Entwicklungsstand, Spielstände und Namen sind gesperrt.")).pack(fill="x", pady=(0, 10))
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(10, 0))

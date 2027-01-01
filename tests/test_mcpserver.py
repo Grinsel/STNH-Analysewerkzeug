@@ -100,7 +100,7 @@ class Server(unittest.TestCase):
         self.assertEqual(found(status="unsolved", area="events"), [3, 1])                         # auch der Absturz ist ein Event
         self.assertEqual((found(area="Event"), found(area="crash"), found(area="economy"), found(area="to be categorized")), ([6, 3, 2, 1], [3], [4], [5]))
         self.assertTrue(self.ask("search_reports", area="kitchen")[1])
-        (self.home / "staende" / "repo.json").write_text(json.dumps({"links": {"a": {"no": 7, "title": "x", "status": "gemeldet"}}}), encoding="utf-8")      # vor 1.323 geladen
+        (self.home / "staende" / "repo.json").write_text(json.dumps({"links": {"a": {"no": 7, "title": "x", "status": "gemeldet"}}}), encoding="utf-8")      # vor 2.5 geladen
         text, bad = self.ask("search_reports", area="Event")
         self.assertTrue(bad and "compare with the repo" in text)
 

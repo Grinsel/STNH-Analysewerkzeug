@@ -4,7 +4,7 @@ For everyone who hunts for bugs in the mod Star Trek: New Horizons (STNH) themse
 
 Folders, settings, cases and the start file keep their old names, even under the name A.R.G.U.S. The tool never changes the mod. So Fork (a program used to fetch the beta) and Steam notice nothing. The principle: whatever is in the report has either been tested in the game or is backed up by the files.
 
-Write in English from the start, as nothing is translated at this level. Text from the game in “…” may stay in your own language. Buttons, tabs, fields and tick boxes are shown in bold here.
+Write in English from the start, as nothing is translated at this level. Text from the game in “…” may stay in your own language. Buttons, areas, fields and tick boxes are shown in bold here.
 
 - [1. The window](#1-the-window)
 - [2. Bug hunting](#2-bug-hunting)
@@ -26,12 +26,15 @@ Write in English from the start, as nothing is translated at this level. Text fr
 
 ## 1. The window
 
-- Top row: on the left the mod folder (hover over it to see the full path), on the right **Level:**, **✅ Test plan**, **⚙ Settings** and the version number. The number is also in the title bar. Clicking it shows all versions with their changes. If space gets tight, each row of buttons wraps. Nothing is ever missing.
+- At the top, the mod is on the left (hover over it to see the full path), and on the right are the search, the button with your role and level, **❓ Guide** and **⚙ Settings**. The version number is at the very bottom right and in the title bar. Clicking it shows all versions with their changes.
+- The search finds places in the tool and your cases. Type a word, even an old one such as “Bug report”, and a click takes you there.
 - A button with only an icon? Rest the mouse on it for a moment and it will tell you what it does.
-- Tabs in the order you work: **🔎 Bug hunting**, **📄 Log errors**, **📝 Bug report**, plus **📋 Reports** (an overview of all cases) and **🔄 Mod versions**.
-- Drag a tab wider or narrower at its right edge; a double click there resets it. If space gets tight, the last ones only show their symbol, and the name appears at the mouse pointer.
+- Below that are the areas: **🏠 Start**, **🐞 Case**, **📋 Reports** (an overview of all cases), **🔬 Check mod** (at this level: Log errors), **🧪 Test** (test plan and games) and **🔄 Versions**. What an area contains is shown one line further down.
+- The areas can be rearranged with the mouse. If space gets tight, the last ones only show their symbol, and the name appears at the mouse pointer.
+- **🏠 Start** shows cards for the things you do often, and below them cases you have started on the left and what is waiting for you on the right: questions, reports to retest, news from the report repo. **Adjust …** selects the cards.
+- Do you still remember the nine tabs from before? “What is where now?” in the search shows where everything has gone.
 - Right at the bottom you can see what the tool is currently doing (status line). **⏹ Cancel** appears at the top while something is running that can be stopped.
-- **Level:** can be switched at any time, and the open case stays. If a button leads to something from “Expert”, the tool offers to switch. An existing analysis stays readable at every level.
+- You can change role and level at any time with the button at the top right, and the open case stays. The role (player, beta tester, developer) determines the cards on “Start” and the order of the areas. If a button leads to something from “Expert”, the tool offers to switch. An existing analysis stays readable at every level.
 
 ### Beta or public version
 
@@ -50,9 +53,11 @@ Wherever the guides say “Beta”, they otherwise mean the selected version.
 
 ## 2. Bug hunting
 
-Tab **🔎 Bug hunting**. The steps are numbered, and the next sensible one is highlighted (“← next”). You may skip anything marked “optional”. Nothing is locked, and you can jump to any step at any time.
+Area **🐞 Case**. On the left are the three steps **Describe**, **Search** and **Report**, and below them what is already there (✓) and what is missing. A click takes you to the place. Above them is “Next” with the matching button. Nothing is locked, and you can jump to any step at any time. This heading and the next one still have their old names: “Bug hunting” is the first two steps, “Bug report” is the third.
 
-### Step 1: Describe
+![“Case” area, step 2 “Search”: on the left the three steps with ticks, in the middle the hits, on the right the matches with the code](bilder/fortgeschritten_1.png)
+
+### Describe
 
 - **＋ New case**: every bug gets its own case, even if it is in the same event (an event in the game). Example: a missing name and missing technologies in STH_borg.1007 are two cases and two reports.
 - Describe the bug, or dictate it with Win + H. This may not work in every field. This text later becomes the “Problem” in the report, so describing it well once is enough.
@@ -60,7 +65,7 @@ Tab **🔎 Bug hunting**. The steps are numbered, and the next sensible one is h
 - Spelling: unknown words in the title, description and bug report are underlined in red as soon as you pause while typing. Right-clicking shows suggestions and **Remember word**. Nothing is changed automatically. Keys, event IDs, paths, text commands, text in quotation marks and all words from the mod's texts are not underlined. German is checked by the Windows dictionary, and so is English if it is set up, otherwise by the game's vocabulary. All without the internet.
 - “Already reported?” After the search and on loading, a note appears below the list of cases if another case (including archived ones) names the same event ID or the same key. Only your own cases are checked, not the forum.
 
-### Step 2: Pictures and saves (optional)
+### Pictures and saves (optional)
 
 - In the game press Win + Shift + S, then **📋 Image from clipboard** or **🖼 File …**. Take the right screenshot: the one that shows the bug, for example the tooltip (the small window under the mouse) with the technologies, not an old event window. Before that, turn on `debugtooltip` in the game's console, so that the event ID and internal key are visible too. Type the most important things from the picture into the description.
 - Each new picture is added. ◀ ▶ leafs through them, ✕ removes the one shown.
@@ -72,7 +77,7 @@ Tab **🔎 Bug hunting**. The steps are numbered, and the next sensible one is h
 
 Collect while you play: save, screenshot with `debugtooltip`, a one-sentence note. Save the logs before you next start the game, as Stellaris overwrites them. In multiplayer the console is off, so `debugtooltip` doesn't work there. Then `error.log` and `game.log` are what count.
 
-### Step 3: Search the mod
+### Search the mod
 
 **🔎 Search the mod** takes a few seconds. The tool pulls the **Search terms:** from the description, and you can change them. Under **Matches** you then see what was found:
 
@@ -95,13 +100,13 @@ Short of space: on small screens, first the hint texts and then the picture prev
 
 A click on a hit shows only that place. **← All matches** above it (or Esc) takes you back to the whole text, to where you were reading.
 
-### Steps 4 and 5: Bug report and answer
+### Continue to the report
 
-Carry on at the top in the **📝 Bug report** tab. Once the case has been reported, the last step is **💬 Developer …**, followed by whether a message is waiting or you should retest ([section 8](#8-answers-from-the-developers)).
+**Continue to the report** leads to the third step. Once the case has been reported, **💬 Developer …** is shown at the top, followed by whether a message is waiting or you should retest ([section 8](#8-answers-from-the-developers)).
 
 ### Find similar bugs
 
-**🔁 Find similar bugs** (bottom right) searches the whole mod for more bugs of the same kind. At present there is one kind: placeholders in texts whose target is never saved, e.g. `[ziel_x.GetName]` without `save_event_target_as = ziel_x`.
+**🔁 Find similar bugs** (above the hits) searches the whole mod for more bugs of the same kind. At present there is one kind: placeholders in texts whose target is never saved, e.g. `[ziel_x.GetName]` without `save_event_target_as = ziel_x`.
 
 - This is a suspicion, not proof. Items that are probably harmless, or that already have a case, are shown in grey.
 - Finds with the same cause take up one line and become a single draft. The bottom shows how many there will be. No draft is created for known ones.
@@ -110,7 +115,7 @@ Carry on at the top in the **📝 Bug report** tab. Once the case has been repor
 
 ## 3. Bug report
 
-Tab **📝 Bug report**. On the left are the fields in four blocks: “Case”, “Where and when”, “Game” and “PC”. In a narrow window there are fewer columns.
+Area **🐞 Case**, step **Report**. In the middle are the fields in four blocks: “Case”, “Where and when”, “Game” and “PC”. In a narrow window there are fewer columns. On the right you see what is still missing, and the finished post.
 
 1. **⇦ Take from bug hunting** fetches the title, event, problem (your text), save and screenshot. Verified findings stay under **Matches** here, because they are in German.
 2. Fill in the fields in English.
@@ -172,7 +177,7 @@ If the Discord app does nothing when opening a post, right-click the button and 
 
 ## 5. Log errors
 
-Tab **📄 Log errors**. **▶ Evaluate** reads the errors that Stellaris itself writes into `error.log`. The list also includes the backups from `logs\backup`.
+Area **🔬 Check mod**, **📄 Log errors**. **▶ Evaluate** reads the errors that Stellaris itself writes into `error.log`. The list also includes the backups from `logs\backup`.
 
 - Messages of the same kind are on one line with count, file and line number. Expanding it shows each one.
 - **New only** (red): did not yet exist with the previous mod version. The comparison only works once the tool knows logs from two mod versions. Line numbers, figures and names of empires and fleets don't count. If the list is empty only because of this tick, it says so, with the button **Show all**.
@@ -183,11 +188,11 @@ Tab **📄 Log errors**. **▶ Evaluate** reads the errors that Stellaris itself
 
 ## 6. Managing reports
 
-Saving is automatic: shortly after typing, after the search, when the package is made, when another case is loaded and on closing. The list in bug hunting shows “last” and “created”, and the loaded case is marked “◀ current”. You can switch cases while the search is running: the result goes into the case it was started for.
+Saving is automatic: shortly after typing, after the search, when the package is made, when another case is loaded and on closing. The list of cases at the top of the “Case” area shows “last” and “created”, and the loaded case is marked “◀ current”. You can switch cases while the search is running: the result goes into the case it was started for.
 
 ### The overview
 
-The **📋 Reports** tab shows all cases in a table.
+The **📋 Reports** area shows all cases in a table. In the “Developer” role it is called **✅ Tasks**, see [Tasks for developers](#tasks-for-developers).
 
 - At the top, filter by status or tag, or search; on any suitable heading you can also use **▾** to filter by several values at once. The drop-down lists at the top show the same thing, and if it doesn't fit, they say “several”. You can also filter open questions on “Title”. Clicking a heading sorts.
 - Double-clicking opens the case. An archived one returns to the list.
@@ -203,7 +208,19 @@ The name in the forum is in brackets, and it also appears when you hover:
 - partly fixed (violet, doesn't exist in the forum), tester says: fixed (light green, also Pending Beta Testing in the forum)
 - works as intended (Working as Intended), user error (User Error), fixed and rejected (Closed)
 
-“ready” means: the report is finished and only needs to be pasted. Merging doesn't change it, and with the link it becomes “reported”. “fixed” is for the team to close a case, and you can still select it by hand. Older cases have no status until you choose one in the Bug report tab.
+“ready” means: the report is finished and only needs to be pasted. Merging doesn't change it, and with the link it becomes “reported”. “fixed” is for the team to close a case, and you can still select it by hand. Older cases have no status until you choose one in the “Report” step.
+
+### Tasks for developers
+
+Do you work on the mod? Choose the “Developer” role at the top right, and **✅ Tasks** then shows the open reports from the report repo in order: the worst at the top, then crashes. At the top you filter by area and by who is working on it.
+
+![“Tasks” in the Developer role: on the left the open reports with status and severity, on the right the selected one with the place in the code and the buttons](bilder/fortgeschritten_2.png)
+
+- The selected report is on the right: place in the code, how to reproduce it, save and problem. **Next ▶** moves on.
+- **🙋 I'll take it** tells everyone that you are working on it. If someone was quicker, nothing is sent, and it says who. **↩ Release again** takes it back.
+- **❓ Question …**, **✔ Fixed in dev** and **Intended** set the matching status. The **Severity** choice says how bad the bug is. **↩ Undo** then appears briefly at the top of the window.
+- All of this is a public comment under your GitHub name. You need to be signed in and have rights in the report repo for it. Viewing works without.
+- **🌐 Fetch as a case …** creates a case of your own from it, **↔ Compare this place** shows the place in two versions of the mod.
 
 ### Tags for many cases
 
@@ -227,7 +244,7 @@ For each case there is a file `faelle\<Anlagezeit>.json` and a folder `fallordne
 
 ### What should I retest?
 
-**🔁 Please retest?** (Reports tab, beta only, after every new version) shows reported and confirmed cases whose files have changed since they were reported. “itself changed” means: exactly this event, object or text. “only the file changed” means: something else in the same file. Cases with the status “please retest” are listed there automatically: if the bug is gone, “Retested” turns it into “tester says: fixed”, otherwise back into “confirmed”. A case only appears again when something changes once more after the retest.
+**🔁 Please retest?** (Reports area, beta only, after every new version) shows reported and confirmed cases whose files have changed since they were reported. “itself changed” means: exactly this event, object or text. “only the file changed” means: something else in the same file. Cases with the status “please retest” are listed there automatically: if the bug is gone, “Retested” turns it into “tester says: fixed”, otherwise back into “confirmed”. A case only appears again when something changes once more after the retest.
 
 ### Recording the result
 
@@ -250,7 +267,7 @@ For each case there is a file `faelle\<Anlagezeit>.json` and a folder `fallordne
 
 ## 8. Answers from the developers
 
-If a developer writes under your post in the forum, paste their text under **💬 Developer …**. The button is in bug hunting as the last step once the case has been reported, in the bug report next to “Case status” and in “Reports” for the selected case, there also via right-click. The number of messages is in brackets. This gives the case a history: all messages on the left, the selected one on the right.
+If a developer writes under your post in the forum, paste their text under **💬 Developer …**. The button is at the top of the “Case” area once the case has been reported, in the “Report” step next to “Case status” and in “Reports” for the selected case, there also via right-click. If the team has a question in the report repo, “Start” shows “1 question”: a click brings the question into the history. The number of messages is in brackets. This gives the case a history: all messages on the left, the selected one on the right.
 
 - **This is:** choose what kind of message it is: Question, Bug confirmed, Fix confirmed, Is built in, Removed, Please test, Intended, Not a bug, a suggestion, or Just for information. Below, you see what happens next. If the message only names some of the keys from the case, that is shown too, before you change the status.
 - If a different status fits, it is shown below, and **Use this status** switches to it. It never changes by itself. You can also see and change it at the top of the window; it is the same one as in the bug report. Next to it is its name in the forum, for example “please retest · Pending Beta Testing”.
@@ -319,7 +336,7 @@ The tick **Also to the report repo** is next to “Needs a new game”. With it,
 
 ## 11. Mod versions
 
-The tab **🔄 Mod versions** shows what is different between two versions of the mod. **A** and **B** each have one choice that opens a list: all versions from your settings, and under each its commits with version and date. At the top you type part of the name, version or date to search. **▶ Compare A with B** shows what is different in B compared with A, read-only. **⇄ Swap** swaps the two, **🕘 Recent** brings back an earlier pair. You do not need a beta for this.
+The **🔄 Versions** area shows what is different between two versions of the mod. **A** and **B** each have one choice that opens a list: all versions from your settings, and under each its commits with version and date. At the top you type part of the name, version or date to search. **▶ Compare A with B** shows what is different in B compared with A, read-only. **⇄ Swap** swaps the two, **🕘 Recent** brings back an earlier pair. You do not need a beta for this.
 
 - If a folder has a Git history, its last five versions are in the list, **Show older ones …** shows more. When a new beta has arrived, it is set against the one you already know by itself. If you have changed something in the folder yourself, it is listed as “with your own changes”. Without Git there is only the folder, and the tool compares file by file.
 - If A is newer than B, the tool says so but does not stop you. If both are the same, the button is grey. If there is nothing to choose from, **⚙ Enter folders …** leads to the list.
@@ -334,7 +351,7 @@ The tab **🔄 Mod versions** shows what is different between two versions of th
 
 ## 12. Test plan
 
-**✅ Test plan** at the top right opens a separate window with the items you want to check in this round. It can sit on another monitor, even when the tool is minimised.
+**✅ Test plan** in the **🧪 Test** area opens a separate window with the items you want to check in this round. It can sit on another monitor, even when the tool is minimised.
 
 ### Getting items
 
@@ -387,13 +404,13 @@ Below it you see how many seconds a game year took and from when on it takes lon
 **⚙ Settings** at the top right is there at every level. On the left you choose the area, and everything takes effect immediately.
 
 - **General**: version of the mod, spelling (**Underline unknown words**), overview after playing and **Language**. The choice with the flag (German, English, Finnish) switches the whole interface at once (English = British); the forum post stays English. The debug log, save evaluation and CSV stay in German. To improve translations: `sprachen.json` (German text → `en`, `fi`), then restart the tool.
-- **I am** (under “General”): player, beta tester or developer. Developers get two more lines under “Folders”, for the development state and for the folder for publishing. Both are not public, and nothing from them gets into a report. The top of the window shows what you chose. Only you see it.
+- **I am** (under “General”): player, beta tester or developer. Developers get two more lines under “Folders”, for the development state and for the folder for publishing. Both are not public, and nothing from them gets into a report. You choose the same with the button at the top right. Only you see it.
 - **Appearance**: colour, shape, size, colour blindness, icon and pinning to the taskbar. What is available is listed under [appearance in detail](experte.md#appearance-in-detail).
-- **Folders**: mod, Stellaris, logs, saves and saved Stellaris states. ✓ means found. If ⚠ appears after “Folders”, one of them wasn't found. Clicking the mod folder at the top left of the main window opens this area directly.
+- **Folders**: mod, Stellaris, logs, saves and saved Stellaris states. ✓ means found. If ⚠ appears after “Folders”, one of them wasn't found. Clicking the mod at the top left of the main window opens this area directly.
 - **Messages**: archive, tags, **Use Discord** and how often the tool looks in the report repo.
 - **Maintenance**: **🔎 Check the setup** shows with ✓ and ✗ whether everything is running, and says what is missing. **🧹 Clean up debug folder** lists all folders with title, date and size. “⚠ case no longer exists” means that the case for it no longer exists. Selected ones go to the Recycle Bin after a confirmation. The open case and `fehler.log` always stay.
   **⬆ Check for a new version …** only exists in the package without a Python installation; otherwise Fork fetches the new version. Before installing, the tool backs up the old state, including cases, suggestions, test plan and settings, into a folder `_sicherung_…`. It doesn't touch pictures and saves. Before you click **⬆ Install and restart**, the window shows what is new.
-  **Check for a new version once a day**: the package asks about this once, on the second start. Nothing goes to the internet without a yes. If there is a new version, an arrow with the new number appears at the top right instead of the version number, and a click opens the same window.
+  **Check for a new version once a day**: the package asks about this once, on the second start. Nothing goes to the internet without a yes. If there is a new version, an arrow with the new number appears instead of the version number, and a click opens the same window.
   **🧹 Clean up old backups** shows the `_sicherung_…` folders with date and size. Selected ones go to the Recycle Bin after a confirmation, and the newest one always stays.
 - **About A.R.G.U.S.**: version and reporting a problem.
 
@@ -419,7 +436,7 @@ The same rule everywhere. There is always a word or a sign with it.
 
 ## 16. Log and problems with the tool
 
-There are three small buttons at the bottom right:
+At the bottom right are **Log**, **🛠 Report a problem** and the version number. You open the debug log from “Report a problem” or via the search:
 
 - **Log**: all status messages since the start.
 - **Debug log**: what you have operated in the tool and what is running in the background, live and read-only. “Show:” selects a type, e.g. case; errors are always included. Ctrl + F searches, **📂 Open folder** takes you to the files. If you scroll up, you can carry on reading in peace. Both windows remember their position and reopen at the next start if they were open when you quit. The choice “Error” shows only what went wrong in the tool, with the details. After an error the red button takes you straight there.
@@ -430,7 +447,7 @@ There are three small buttons at the bottom right:
   - **🤖 Copy state for an AI …** describes as text what the tool is showing right now, for an AI that helps you. You see it first. Cases, typed text, keys and paths aren't included.
   - After a crash, the tool asks about it at the next start. This also happens if Windows ends it while shutting down. If it doesn't start at all, the report is there as `debug/startfehler.md`.
 
-**📂 Debug** in bug hunting opens the folder with all the steps of the current case. What is in this folder and what the tool records on freezes and crashes is described in the [reference section for experts](experte.md#the-debug-folder).
+**📂 Debug** under “More” in the “Case” area opens the folder with all the steps of the current case. What is in this folder and what the tool records on freezes and crashes is described in the [reference section for experts](experte.md#the-debug-folder).
 
 ## 17. Known limitations
 

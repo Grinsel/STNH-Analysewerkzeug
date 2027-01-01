@@ -56,6 +56,25 @@ class Reading(unittest.TestCase):
         self.assertEqual([v for _, v in tasks.sheet(bug(2))], ["Der Bericht nennt keine.", "Keine Angaben.", "Keiner angehängt."])      # was fehlt, steht da
         self.assertTrue(tasks.sheet({"number": 1}))
 
+    def test_severity_is_only_read_never_guessed(self):
+        self.assertEqual([tasks.severity(r) for r in ({"severity": "high"}, {"severity": " High "}, {}, {"severity": None}, {"severity": 3}, bug(1, tags=["Crash"]))], ["high", "high", "", "", "", ""])
+        self.assertEqual([tasks.rank({"severity": v}, tasks.SEVERITY) for v in ("high", "low", "", "erfunden")], [0, 2, 3, 3])
+        self.assertEqual([tasks.rated(v, tasks.SEVERITY) for v in ("high", "medium", "low", "", "erfunden")], ["▲ Hoch", "◆ Mittel", "▽ Niedrig", "", ""])
+        self.assertEqual(tasks.rated("extreme", {"extreme": ("Extreme", "x")}), "● Extreme")      # neue Stufen kommen aus labels.json
+
+    def test_levels_come_from_the_repo(self):
+        import json
+        body = lambda rows: lambda *a, **k: json.dumps(rows).encode()
+        with mock.patch.object(online, "read", body([{"name": "status: open", "show": "Open"}, {"name": "severity: high", "show": "High", "description": "Bad"}, {"name": "severity: low", "show": "Low"}, {"name": "severity: <b>", "show": "x"}, 5, {"name": 3}])):
+            self.assertEqual(online.severities(), {"high": ("High", "Bad"), "low": ("Low", "")})
+        with mock.patch.object(online, "read", body({"a": 1})):
+            self.assertEqual(online.severities(), {})
+
+    def test_a_line_in_a_text_of_somebody_else_sets_nothing(self):
+        import tellrepo
+        for line in ("Severity: High", "**severity**: High", "  Severity : Low"):
+            self.assertNotRegex(tellrepo.calm(f"Hallo\n{line}"), r"(?m)^[ \t]*\**severity")
+
     def test_which_ones_and_the_next(self):
         rows = [bug(1), bug(2, "to be fixed", notes=[TAKE]), bug(3, "fixed"), bug(4, "seen", tags=["Crash"]), bug(5, kind="suggestion"), bug(6, closed="2026-12-30")]
         nos = lambda **k: [r["number"] for r in tasks.tasks(rows, **k)]
@@ -155,6 +174,47 @@ class InTheTool(AppCase):
         self.wait(lambda: not page.busy)
         self.assertEqual(self.github.sent[-1], (3, "Status: Open"))
 
+    def test_the_worst_first_and_not_rated_last(self):
+        self.rows = [bug(1), bug(2, severity="low"), bug(3, severity="high"), bug(4, tags=["Crash"]), bug(5, severity="medium")]
+        page = self.open()
+        self.assertEqual(page.tree.get_children(), ("3", "5", "2", "4", "1"))
+        table = page.tree.table
+        for want in (("3", "5", "2"), ("2", "5", "3")):                                     # leer steht in beiden Richtungen unten
+            table.click("severity")                                                         # einmal: das Schlimmste oben, noch einmal: unten
+            self.wait(lambda: page.tree.get_children()[:3] == want)
+        table.keys = []
+        table.pick("severity", {"▲ Hoch"})
+        self.wait(lambda: page.tree.get_children() == ("3",))
+
+    def test_rate_a_report(self):
+        page = self.open()
+        page._fill_rank()
+        m = page.btn_rank.menu
+        names = [m.entrycget(i, "label").partition(":")[0] for i in range(m.index("end") + 1) if m.type(i) == "radiobutton"]
+        self.assertEqual(names, ["▲ Hoch", "◆ Mittel", "▽ Niedrig", "Nicht eingeschätzt"])
+        with mock.patch("tkinter.messagebox.askyesno", side_effect=AssertionError("ohne Rückfrage")):
+            m.invoke(1)
+        self.wait(lambda: not page.busy)
+        self.assertEqual(self.github.sent, [(3, "Severity: Medium")])
+        self.assertEqual((tasks.severity(page.row), page.row["status"], page.tree.set("3", "severity"), page.btn_rank.cget("text")), ("medium", "open", "◆ Mittel", "Schwere: ◆ Mittel"))
+        self.rows = [bug(1), bug(3, tags=["Crash"])]                                       # die Liste im Netz weiß es noch nicht
+        page.load()
+        self.wait(lambda: not page.busy)
+        self.assertEqual(tasks.severity(page.row), "medium")
+        page.rate("medium")                                                                # steht schon da
+        page.rate("erfunden")
+        page.rate("")
+        self.wait(lambda: not page.busy)
+        self.assertEqual(self.github.sent[1:], [(3, "Severity: None")])
+
+    def test_no_rights_no_severity(self):
+        page = self.open()
+        self.github.may = False
+        page.rate("high")
+        self.wait(lambda: not page.busy)
+        self.assertEqual((self.github.sent, tasks.severity(page.row)), ([], ""))
+        self.assertIn("Rechte", page.lbl.cget("text"))
+
     def test_somebody_else_has_it(self):
         page = self.open()
         page.tree.selection_set("2")
@@ -164,6 +224,41 @@ class InTheTool(AppCase):
             page.btn_take.invoke()
         self.assertEqual((asked.call_count, self.github.sent), (1, []))
         self.assertIn("Kira", asked.call_args[0][1])
+
+    def test_two_take_the_same_one(self):
+        """Die Liste ist ein paar Minuten alt, inzwischen hat Kira ihn."""
+        page = self.open()
+        self.github.label = "status: to be fixed"
+        page.btn_take.invoke()
+        self.wait(lambda: not page.busy)
+        self.assertEqual(self.github.sent, [])
+        self.assertIn("Kira war schneller", page.lbl.cget("text"))
+        self.assertEqual((page.row["status"], tasks.taker(page.row)), ("to be fixed", "Kira"))
+        with mock.patch("tkinter.messagebox.askyesno", return_value=True) as asked:            # wer es trotzdem will, wird gefragt
+            page.btn_take.invoke()
+        self.wait(lambda: not page.busy)
+        self.assertEqual((asked.call_count, len(self.github.sent)), (1, 1))
+
+    def test_what_is_fixed_is_not_given_back(self):
+        """„Wieder freigeben“ stellte einen behobenen Bericht zurück auf „Confirmed“."""
+        page = self.open()
+        page.btn_take.invoke()
+        self.wait(lambda: not page.busy)
+        self.assertTrue(page.btn_take.cget("text").startswith("↩"))
+        page.row["status"] = "fixed in dev"
+        page.look()
+        self.assertFalse(page.btn_take.cget("text").startswith("↩"))
+
+    def test_a_double_click_sends_once(self):
+        page = self.open()
+        real = self.github.comment
+        with mock.patch.object(self.github, "comment", lambda no, text: (time.sleep(.3), real(no, text))):
+            page.btn_take.invoke()
+            page.btn_take.invoke()
+            page.btn_done.invoke()
+            page.rate("high")
+            self.wait(lambda: not page.busy)
+        self.assertEqual(len(self.github.sent), 1)
 
     def test_closing_and_asking_need_a_word(self):
         page = self.open()

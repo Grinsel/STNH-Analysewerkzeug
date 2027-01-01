@@ -244,10 +244,10 @@ def in_forum(status: str) -> str:
     return "" if not status else f"{tr(status)} · {tr('im Forum:')} {FORUM[status]}" if status in FORUM else f"{tr(status)} · {tr('gibt es im Forum nicht')}"
 
 
-def waiting(known) -> tuple[list["Case"], list["Case"]]:
-    """(Rückfragen, bitte nachtesten): was auf den Menschen wartet. Die Startseite und der Zugang für Claude Code zeigen dasselbe."""
+def waiting(known, also=()) -> tuple[list["Case"], list["Case"]]:
+    """(Rückfragen, bitte nachtesten): was auf den Menschen wartet. Die Startseite und der Zugang für Claude Code zeigen dasselbe. also: Kennungen, bei denen das Team im Berichte-Repo etwas wissen möchte."""
     mine = [c for c in known if not c.kind and not c.archived]
-    return [c for c in mine if c.asked or c.status == ASKS], [c for c in mine if c.status in (RETEST, "in Entwicklung behoben")]
+    return [c for c in mine if c.asked or c.status == ASKS or c.id in also], [c for c in mine if c.status in (RETEST, "in Entwicklung behoben")]
 
 
 def with_forum(status: str) -> str:

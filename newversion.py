@@ -72,8 +72,12 @@ def packed(folder: Path = HERE) -> dict | None:
         return None
 
 
+# Diese Versionen hießen kurz anders: Ab der Startseite ist es Version 2 (G336). Wer noch so eine hat, bekommt das Richtige als neu angeboten
+RENAMED = {"1.318.0": "2.0.0", "1.319.0": "2.1.0", "1.319.1": "2.1.1", "1.319.2": "2.1.2", "1.320.0": "2.2.0", "1.321.0": "2.3.0", "1.322.0": "2.4.0", "1.323.0": "2.5.0"}
+
+
 def order(version: str) -> tuple:
-    return tuple(int(x) for x in re.findall(r"\d+", version)[:4])
+    return tuple(int(x) for x in re.findall(r"\d+", RENAMED.get(version, version))[:4])
 
 
 def latest(read=online.read) -> dict | None:

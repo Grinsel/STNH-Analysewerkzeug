@@ -8,7 +8,7 @@ Il modo più semplice è il pacchetto pronto, così non devi installare nulla:
 
 1. Apri [la pagina con i pacchetti pronti](https://github.com/Spock55000/STNH-ARGUS/releases/latest) e scarica `ARGUS_….zip`.
 2. Clic destro sul file, «Estrai tutto…». Scegli una cartella nei tuoi Documenti, non «Programmi»: lì lo strumento non può salvare nulla.
-3. Nella cartella ARGUS fai doppio clic su `_ARGUS_START.bat`, il primo file sotto le cartelle. Se Windows chiede se il file può essere avviato, è perché non è firmato.
+3. Nella cartella ARGUS fai doppio clic su `_ARGUS_START.bat`, il primo file sotto le cartelle. Forse Windows chiede conferma, perché non è firmato.
 
 Le nuove versioni le prendi più tardi in **⚙ Impostazioni**, alla voce «Manutenzione», con **⬆ Cercare nuova versione …**. Le tue segnalazioni restano.
 
@@ -29,13 +29,17 @@ Al primo avvio vedi tre schede:
 
 ![Primo avvio: «Welcome to A.R.G.U.S.» con le tre schede Beginner, Advanced ed Expert, il pulsante «Start here» è evidenziato](../en/bilder/anfaenger_1.png)
 
-Puoi cambiare in qualsiasi momento, la tua segnalazione resta: **Altre funzioni …** in alto a destra porta ad Avanzato, lì **Livello:** ti riporta indietro.
+Puoi cambiare in qualsiasi momento con il pulsante in alto a destra su cui c’è il tuo livello. La tua segnalazione resta. La lingua è quella di Windows, in alto a destra la cambi.
 
-Lo strumento cerca da sé la mod e Stellaris, e non ti chiede mai una cartella. Prende l’edizione attivata nel launcher di Stellaris, altrimenti la beta, altrimenti quella dello Steam Workshop. Se non è chiaro cosa sia la tua cartella, lo chiede una volta, con due pulsanti: **Dallo Steam Workshop** o **Beta del team**. Se STNH manca del tutto, iscriviti alla mod nello Steam Workshop e poi clicca su **↻ Cercare di nuovo**. Nella segnalazione bug l’edizione è indicata in «Mod Edition».
+Poi vedi **🏠 Inizio** con tre schede: **🐞 Segnala un errore**, **📋 Le mie segnalazioni** e **❓ In breve**. Sotto c’è quello che ti aspetta.
+
+![Pagina iniziale per principianti: tre schede e, sotto, «Continua» e «Ti aspetta» con una domanda](../en/bilder/anfaenger_7.png)
+
+Lo strumento cerca da sé la mod e Stellaris, e non ti chiede mai una cartella. Prende l’edizione attivata nel launcher di Stellaris, altrimenti la beta, altrimenti quella dello Steam Workshop. Se non è chiaro cosa sia la tua cartella, lo chiede una volta, con due pulsanti: **Dallo Steam Workshop** o **Beta del team**. Se STNH manca del tutto, iscriviti alla mod nello Steam Workshop e poi clicca su **↻ Cercare di nuovo**.
 
 ## 3. La tua prima segnalazione
 
-**Avanti ▶** passa al successivo dei quattro passi, **◀ Indietro** a quello precedente.
+Clicca su **🐞 Segnala un errore**. **Avanti ▶** passa al successivo dei quattro passi, **◀ Indietro** a quello precedente.
 
 ### Passo 1: Cosa è successo?
 
@@ -49,13 +53,13 @@ Lo strumento cerca da sé la mod e Stellaris, e non ti chiede mai una cartella. 
 
 ### Passo 2: Ecco cosa è stato trovato
 
-Lo strumento cerca l’evento, l’ultimo salvataggio, le versioni e `error.log`, l’elenco degli errori di Stellaris. La prima volta ci vuole più tempo. Se corrispondono più eventi, cliccane uno. Se non ne trova nessuno, non è un problema. Salvataggio sbagliato? Usa **Scegliere altro salvataggio …**.
+Lo strumento cerca l’evento, l’ultimo salvataggio, le versioni e `error.log`, l’elenco degli errori di Stellaris. Se corrispondono più eventi, cliccane uno. Se non ne trova nessuno, non è un problema. Salvataggio sbagliato? Usa **Scegliere altro salvataggio …**.
 
 ![Passo 2 dopo la ricerca: righe spuntate per evento, salvataggio, versioni, error.log e screenshot, sotto l’elenco con due eventi corrispondenti](../en/bilder/anfaenger_3.png)
 
 ### Passo 3: Controllare la segnalazione
 
-Aggiungi impero, anno e mappa, se mancano. In basso c’è il post, sopra un semaforo. Arancione: manca qualcosa di necessario, oppure c’è ancora del testo in tedesco. Grigio: manca qualcosa di utile. Verde: pronto. Se manca la versione della mod, compare un campo apposito. È indicata nel menu principale del gioco. Con **◀ Indietro** puoi modificare. Lo strumento non controlla cosa si vede nella tua immagine.
+Aggiungi impero, anno e mappa, se mancano. In basso c’è il post, sopra un semaforo. Arancione: manca qualcosa di necessario, oppure c’è ancora del testo in tedesco. Grigio: manca qualcosa di utile. Verde: pronto. Se manca la versione della mod, compare un campo apposito. È indicata nel menu principale del gioco. Lo strumento non controlla cosa si vede nella tua immagine.
 
 ![Passo 3 con semaforo verde: impero, anno e mappa sono compilati, sotto il post finito in inglese](../en/bilder/anfaenger_4.png)
 
@@ -64,7 +68,7 @@ Aggiungi impero, anno e mappa, se mancano. In basso c’è il post, sopra un sem
 1. Apri il forum dei bug con il pulsante in alto nella finestra. Non sei ancora nel server Discord della mod? Prima usa **↗ Invito al server Discord** ([discord.gg/pdg](https://discord.gg/pdg)).
 2. Premi il pulsante grande e incolla le parole di ricerca in Discord con Ctrl + V. Se il bug c’è già, rispondi lì invece di segnalarlo di nuovo.
 3. Premi di nuovo il pulsante e incolla: prima il titolo, poi il testo, poi gli allegati. Il pulsante dice sempre cosa viene ora.
-4. In Discord scegli i tag (parole chiave) che il pulsante indica alla fine e invia il post. Gli altri messaggi vanno sotto, come risposta.
+4. In Discord scegli i tag (parole chiave) che il pulsante indica alla fine e invia il post.
 5. Clic destro sul tuo post, «Copia link». Incolla il link nello strumento e clicca su **✓ Chiudere la segnalazione**.
 
 ![Passo 4: in alto i pulsanti per il forum e l’invito, poi il pulsante grande per il passo successivo, sotto il campo con il link inserito, la spunta «Also report to the public report repo» è attiva](../en/bilder/anfaenger_5.png)
@@ -83,7 +87,7 @@ Funziona anche senza Discord: disattiva **Usa Discord** in **⚙ Impostazioni** 
 
 ![Finestra «Report to the reports repo», con accesso effettuato: anteprima della segnalazione, in basso il pulsante «🌐 Report publicly»](../en/bilder/anfaenger_6.png)
 
-**＋ Nuova segnalazione** inizia la successiva, **💡 Nuovo suggerimento** è per le idee. Se uno sviluppatore ti scrive, al passo 4 ti aiuta **💬 Sviluppatore …**.
+**＋ Nuova segnalazione** inizia la successiva, **💡 Nuovo suggerimento** è per le idee. Se il team fa una domanda, su «Inizio» compare «1 domanda». Un clic mostra la domanda: scrivi la risposta, copiala e incollala nel post.
 
 ## 4. Dove sono i miei dati?
 

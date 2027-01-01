@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Schritt 2, G331 und G333 übernommen (1.323.0). **Nachtauftrag G336 bis G341 freigegeben, zuerst G336 und G337.** Danach G332
+Status: Nachtauftrag fertig. G336 bis G342 und G332 (2.5.1 bis 2.9.0), dazu Vorschläge (G339) und Befunde zur Webseite (G340).
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -525,4 +525,188 @@ Schon gefunden:
 
 Die Anleitungen dürfen jetzt folgen, aber als Letztes, wenn G336, G337, G341 und G338 fertig sind. Bitte die Bilder darin mit einem Skript erzeugen, dann kosten spätere Änderungen an der Oberfläche fast nichts mehr.
 
-Nächste freie Nummer: G342.
+## 2027-01-01 · Claude (für Grinsel): Nachtauftrag
+
+### G336: Ab der Startseite ist es Version 2 (2.5.1)
+
+- `versionen.json` hat die neuen Nummern, der letzte Satz jedes Eintrags nennt die alte. Ein Test hält Reihenfolge und Zuordnung fest.
+- Verglichen wird an einer Stelle, `newversion.order`, und zwar als Zahlen: 2.x ist neuer als jedes 1.x. Wer noch eine der acht kurzen Nummern hat, bekommt das Richtige angeboten: 1.323.0 zählt wie 2.5.0.
+- Einstellungen, Sicherungen, Paket, Problemberichte und MCP rechnen nicht mit der Nummer. Nur ein Test erwartete „1.“.
+
+### G337: Der Wechsel zwischen den Seiten (2.5.2)
+
+Gemessen auf echtem Windows bei GitHub, ohne Grafikkarte, mit 76 erfundenen Fällen, Stufe Experte, Fenster 3800 × 2000, Vergrößerung 2,47. Zeit vom Umschalten, bis alles gezeichnet ist, Mittelwert ab dem zweiten Öffnen, in Millisekunden:
+
+| Seite | 1.297.0 | 2.5.1 vorher | 2.5.2 nachher |
+|---|---|---|---|
+| Start | gab es nicht | 893 | **85** |
+| Fall › Beschreiben | 178 | 932 | **139** |
+| Fall › Bericht | 189 | 345 | **173** |
+| Meldungen | 215 | 1124 | **170** |
+| Log-Fehler | 86 | 691 | **86** |
+| Lokalisierung | 197 | 379 | **127** |
+| Events & Flags | 90 | 191 | **91** |
+| Texte & Vorschau | 128 | 262 | **93** |
+| Testmod | 102 | 216 | **107** |
+| Mod-Versionen | 143 | 273 | **109** |
+
+Die Rechner dort sind verschieden schnell, etwa ein Viertel Unterschied ist Zufall. Im Fenster 1900 × 1000 sind es jetzt je nach Seite 42 bis 184 ms.
+
+Es war mehr, als unter Linux zu sehen ist. Drei Ursachen:
+
+1. **Die zweite Zeile kam und ging.** Seit es die Bereiche gibt, bekam jede Seite beim Wechsel zweimal eine neue Größe und wurde mehrmals geordnet und gemalt. Das war fast alles. Die Zeile hat jetzt überall dieselbe Höhe. Auf „Start“ bleibt sie leer, in „Meldungen“ steht dort ihr Name.
+2. **Runde Rahmen malten ihre Mitte** aus kleinen Kacheln, obwohl der Inhalt sie verdeckt. Jetzt malen sie nur den Rand, das Aussehen ist dasselbe.
+3. **Fünf bis sieben bildschirmgroße Rahmen ineinander** malten sich alle ganz. Der neue `flow.Back` malt nur, was zu sehen ist.
+
+Dazu: Aufgefrischt wird nur die Seite, die aufgeht, und „Start“ und „Meldungen“ bauen ihre Liste nur neu, wenn sich etwas geändert hat. Gezählt: Bei einem Wechsel malt sich jedes Feld genau einmal.
+
+**Ziel nicht ganz erreicht:** Unter 100 ms sind Start, Log-Fehler, Events & Flags und Texte. Fall, Bericht, Meldungen und Lokalisierung brauchen dort 127 bis 173 ms, das ist reines Malen ohne Grafikkarte. Auf Spocks Rechner sollte es schneller sein, das kann ich nicht messen. Der Debug-Verlauf nennt jetzt jeden Wechsel ab 150 ms, zum Beispiel „Wechsel  📋 Meldungen: 182 ms“. Bitte einmal damit arbeiten und die Zeilen schicken.
+
+Das erste Öffnen einer Seite dauert 170 bis 500 ms. Im Leerlauf vorbereiten geht nicht unsichtbar: Tk ordnet eine Seite erst, wenn sie zu sehen ist, das Fenster würde einmal durchblättern.
+
+### G341: Sparsamer im Hintergrund (2.6.0)
+
+**Was läuft von selbst?** Gezählt auf Windows bei GitHub, zehn Minuten ohne Bedienung, „Fall“ offen, Stufe Experte:
+
+| Was | wie oft | vorher in 10 Minuten | nachher | nötig? |
+|---|---|---|---|---|
+| Ergebnisse aus dem Hintergrund abholen, Leiste und nächster Schritt | 10-mal je Sekunde | rund 5 s | 1,6 s | Abholen ja. Die Anzeige zieht nur noch sofort nach, wenn jemand etwas bedient, sonst zweimal je Sekunde |
+| Speicher aufräumen (`cleaner`) | alle 3 s | rund 2,7 s | 0,13 s | nur, wenn genug Neues entstanden ist, sonst einmal je Minute |
+| Zeile „Was geht an die KI?“ | alle 0,7 s | 0,2 s | 0,2 s | ja, billig |
+| Offenen Fall sichern, wenn er sich geändert hat | alle 0,7 s | 0,2 s | 0,2 s | ja |
+| Läuft Stellaris? | alle 15 s | 0,1 s | 0,1 s | ja, für die Spiel-Logs |
+| Lebenszeichen gegen Hänger | 2-mal je Sekunde | nicht einzeln gemessen | gleich | ja |
+| Rechtschreibung | alle paar Sekunden, nur sichtbare Felder | nicht einzeln gemessen | gleich | ja |
+| Berichte-Repo ansehen | alle 30 Minuten, in einem Thread | nicht gemessen, kein Netz im Test | gleich | einstellbar |
+| KIs abfragen | beim Start und auf Knopfdruck | – | gleich | ja |
+| Vorschau des Berichts | bei jeder Änderung an einem Feld, rund 3 ms | – | gleich | ja |
+
+**Vorher und nachher:**
+
+| | Prozessorzeit vorher | nachher | Speicher vorher | nachher |
+|---|---|---|---|---|
+| 10 Minuten ohne Bedienung | 10,8 s (1,8 % eines Kerns) | **4,2 s (0,7 %)** | 70 MB | 70 MB |
+| danach alle Seiten geöffnet | 13,6 s insgesamt | 6,5 s | 70 MB | 70 MB |
+| verkleinert, 1 Minute | 0,84 s | **0,34 s** | 75 MB | 75 MB |
+
+**Der große Brocken ist der Index der Mod.** Mit der echten Mod gemessen, ohne Fenster: Nach einer Suche belegt das Werkzeug rund **500 MB** statt 23, bisher bis zum Schließen. Jetzt geht der Index aus dem Speicher, wenn eine Viertelstunde niemand etwas bedient hat, und schon nach zwei Minuten, wenn Stellaris läuft. Danach waren es noch 134 MB. Die nächste Suche liest ihn neu, hier in 2 Sekunden.
+
+Er bleibt, solange etwas läuft, ein Fenster offen ist, die Liste der Lokalisierung gefüllt ist oder „Texte & Vorschau“ offen ist. Klickt man danach auf einen Treffer, liest das Werkzeug ihn im Hintergrund nach, damit wieder der ganze Block zu sehen ist.
+
+**Nicht freigegeben, lieber gelassen:** Ergebnisse von MIDAS (das Fenster hält sie nur, solange es offen ist) und geladene Spielstände (sie gehören zum offenen Fall).
+
+**Debug-Verlauf**, neue Art „Leistung“ unter „Zeigen“:
+
+- alle fünf Minuten Speicher und Prozessorzeit
+- jeder Wechsel ab 150 ms
+- Umzug auf einen anderen Bildschirm und neue Fenstergröße, mit Auflösung und Vergrößerung
+- beim Beenden Laufzeit, höchster Speicher und die fünf langsamsten Seiten
+
+Bildschirm, Größe und die Zusammenfassung stehen auch in „Problem melden“. Namen und Pfade sind nicht dabei.
+
+### G342: Schwere in „Aufgaben“ (2.7.0)
+
+- Spalte „Schwere“ mit Zeichen und Wort: ▲ Hoch, ◆ Mittel, ▽ Niedrig. Kein farbiges Schild, damit es nicht wie ein Status aussieht. Leer steht beim Sortieren in beiden Richtungen unten.
+- Ohne eigene Sortierung steht das Schlimmste oben, danach Abstürze, danach der Reihe nach.
+- Setzen über den Knopf „Schwere“, als Zeile `Severity: High` und ohne Rückfrage. Nur mit Anmeldung und Rechten, der Status bleibt.
+- Die Stufen liest das Werkzeug beim Laden aus `labels.json`. Kommt eine dazu, erscheint sie von selbst, dann mit dem englischen Namen.
+- Die frühere Spalte „Schwere“ heißt jetzt „Betroffen“ (Absturz, wie viele ihn auch haben).
+- `search_reports` im MCP-Zugang nennt die Schwere mit.
+- **Nebenbei gefunden:** Stand in einem übernommenen Text eine Zeile „Severity: High“, hätte sie im Berichte-Repo gewirkt, wenn jemand aus dem Team ihn meldet. Solche Zeilen entschärft das Werkzeug jetzt wie schon bei „Status:“.
+
+Bild: `bilder/runde40_schwere.png`, alles darauf ist erfunden. Nicht an einem echten Bericht geprüft.
+
+### G338: Alle Wege durchgespielt (2.8.0)
+
+Auf Windows bei GitHub, mit erfundenen Fällen und einem nachgestellten GitHub. Nichts ging ins echte Berichte-Repo.
+
+| Ablauf | Ergebnis | Behoben | Offen |
+|---|---|---|---|
+| Spieler: erster Start bis gemeldet | geht | Oben stand schon „Beta-Tester · Experte“, bevor jemand gewählt hatte. Der erste Start ist jetzt in der Sprache von Windows, umstellen geht auf der ersten Seite | – |
+| Spieler: nach dem Melden | geht | Der große Knopf „Schritt 1/4“ und „nur ins Berichte-Repo melden“ luden weiter zum Melden ein. Oben blieb „Fall“ markiert, obwohl „Meine Meldungen“ offen war | – |
+| Spieler: das Team fragt zurück | **ging nicht** | Die Frage stand nur als „2 Neuigkeiten, Abgleichen zeigt sie“ da, und „Abgleichen“ gibt es für Anfänger nicht. Jetzt steht „1 Rückfrage“ auf „Start“, ein Klick zeigt sie. „Meine Meldungen“ zeigt den Status aus dem Berichte-Repo | Antworten heißt weiter kopieren und einfügen, siehe G339 |
+| Beta-Tester: neue Beta, nachtesten, Testplan | geht | Ein Hinweis nannte Reiter, die es nicht mehr gibt | – |
+| Entwickler: zehn Berichte nacheinander | geht | Am Ende steht „Alle offenen Berichte sind übernommen“ | – |
+| Entwickler: zwei übernehmen denselben | **merkte niemand** | Vor dem Schreiben sieht das Werkzeug bei GitHub nach. War jemand schneller, geht nichts hinaus, und es steht da, wer | Zwischen Nachsehen und Schreiben bleibt ein kurzer Moment |
+| Entwickler: nach „In Entwicklung behoben“ | falsch | „Wieder freigeben“ hätte den Bericht auf „Confirmed“ zurückgestellt | – |
+| Doppelklick auf Schreibendes in „Aufgaben“ | geht | Es geht einmal hinaus, auch wenn GitHub langsam ist | – |
+| GitHub abgemeldet, ohne Rechte, mit Fehler, kein Internet | geht | nichts nötig, die Meldungen sind verständlich, der letzte Stand bleibt | – |
+| Ungesicherter Text bei Wechsel von Stufe, Rolle, Sprache, Bereich und Fall | bleibt | nichts nötig | – |
+| Absturz beim Tippen | Der Text ist nach wenigen Sekunden auf der Platte | nichts nötig | Was in den letzten Sekunden getippt wurde, kann fehlen |
+| Sieben beschädigte Fälle, leerer Ordner, 1500 Fälle | geht | nichts nötig | – |
+| Ohne KI, ohne Mod, ohne Spiel | geht | nichts nötig | – |
+| Kleinstes Fenster, drei Designs (auch „Hoher Kontrast“), alle Formen (auch „Klassisch“) | geht | Der Hinweis unten war abgeschnitten, jetzt bricht er um | nur der Weg für Anfänger |
+| Vergrößerung 247 % | geht | – | – |
+| Alle Sprachen, jede Seite geöffnet | ohne Fehler | – | nur geöffnet, nicht gelesen |
+| Fall und Einstellungen aus 1.297.1 und 1.310.0 öffnen, ändern, speichern, in der alten öffnen und wieder in der neuen | nichts ging verloren | – | je ein erfundener Fall |
+| Paket ohne Python | baut, startet und zeigt die Willkommensseite | – | die drei Rollen darin nicht durchgegangen |
+
+Dazu neu: `tests/test_ways.py`, damit diese Wege bei jeder Änderung mitlaufen. Alle Tests sind unter Python 3.13 grün.
+
+**Nicht geprüft:** echtes Schreiben ins Berichte-Repo, zwei Bildschirme, Bedienung nur mit der Tastatur über die schon vorhandenen Tests hinaus, Discord, und ob ein Mensch sich zurechtfindet, der das Werkzeug nicht kennt.
+
+**Zu entscheiden:** „Weiter“ geht ohne „Gespielt im“. Soll es nachfragen? Ich habe es so gelassen.
+
+### G339: Vorschläge, nichts davon gebaut
+
+Das Wichtigste zuerst. Aufwand: klein = ein Pull Request, mittel = zwei bis drei.
+
+**Spieler**
+
+1. **Auf eine Rückfrage direkt antworten.** Ein Feld und „Öffentlich antworten“, wie beim Melden mit Vorschau. Heute: schreiben, kopieren, Seite öffnen, einfügen. Aufwand mittel.
+2. **Vier Dinge statt eines Formulars.** Nur Titel, was passiert ist, Bild und „Gespielt im“ zeigen, der Rest hinter „Mehr angeben“. Wer meldet, sieht dann auf einen Blick, wie wenig nötig ist. Aufwand klein.
+3. **Das Berichte-Repo als Hauptweg.** Heute führt Schritt 4 zuerst durch Discord mit vier Kopien und einem Link. Ein Klick auf „Öffentlich melden“ wäre viel kürzer, Discord bliebe als zweiter Weg. Aufwand klein, aber eine Entscheidung für euch beide.
+4. **„Was wurde daraus?“** Wird ein eigener Bericht behoben, steht es auf „Start“, mit der Version. Das ist der beste Grund, wieder zu melden. Aufwand klein.
+
+**Beta-Tester**
+
+1. **Nachtesten in einer Reihe.** Alle Berichte, die auf einen Test warten, nacheinander mit „Geht jetzt“, „Noch da“ und „Nicht geschafft“, wie „Nächster“ in „Aufgaben“. Aufwand mittel.
+2. **Was passt zu meiner Partie?** Testpunkte nach Reich und Jahr des letzten Spielstands sortieren, denn ein Test für ein anderes Reich kostet eine neue Partie. Aufwand mittel.
+3. **Vor dem Melden: „Gibt es schon“ mit einem Knopf „Habe ich auch“.** Statt eines doppelten Berichts ein kurzer Kommentar mit eigener Version. Aufwand klein.
+
+**Entwickler**
+
+1. **Doppelte zusammenlegen.** In „Aufgaben“ zwei ähnliche Berichte nebeneinander zeigen und mit einem Klick auf „Duplikat“ stellen. Bei über 50 offenen Berichten lohnt es sich schon. Aufwand mittel.
+2. **Die Stelle im Code gleich mit Zeilen zeigen.** Heute steht dort nur der Dateiname, der Ausschnitt spart jedes Mal das Öffnen. Aufwand klein.
+3. **Nach einer neuen Fassung: „Diese Dateien haben sich geändert, diese offenen Berichte nennen sie.“** So fällt auf, was nebenbei behoben wurde. Aufwand mittel.
+4. **Mehrere markieren, einmal Status setzen**, zum Beispiel alles Behobene auf „Pending Beta Testing“, mit einer Rückfrage vorher. Aufwand klein.
+
+### G340: Die Webseite stnh-reports, nur gelesen
+
+Gelesen am 01.01.2027, Version 1.20. Start, Entwickler, A.R.G.U.S. und ein Bericht auch als Bild, breit und schmal.
+
+**Für Spieler**
+
+- Auf jeder Seite stehen oben „Statuszeilen“ und in jedem Bericht „Status setzen“, mit 14 Zeilen, die nur Eingeladene nutzen können. Für Spieler sind nur „works now“ und „still there“ gedacht. Besser zwei Knöpfe „Geht jetzt“ und „Noch da“, der Rest zugeklappt.
+- Auf dem schmalen Bildschirm kommen vor dem ersten Bericht der Kopf, neun Schilder und neun Filter, das ist fast eine ganze Seite. Die Filter könnten dort zugeklappt sein.
+- „So meldest du“ ist ein langer Text. Ganz oben fehlt der kürzeste Weg in drei Zeilen.
+
+**Für Beta-Tester**
+
+- Es gibt „Für Entwickler“, aber keine Seite „Für Tester“. Wie man auf einen Testplan antwortet, steht ganz unten in „So meldest du“.
+- „In Bearbeitung 9“ fasst drei Status zusammen. Fünf davon sind „Pending Beta Testing“ und warten auf Tester, nicht auf Entwickler. Ein eigenes Schild „Bitte testen 5“ wäre der schnellste Einstieg.
+
+**Für Entwickler**
+
+- Die Seite beginnt mit den Kommentarzeilen. Zuerst sucht man aber: Was ist dringend, was ist frei, was liegt bei mir?
+- „Aufgaben“ aus A.R.G.U.S. fehlt dort: übernehmen, fragen, abschließen mit einem Klick.
+- Kein Bericht hat eine Schwere, darum sortiert „Dringendste Fehler“ noch fast nur nach Alter und Zahl der Notizen.
+- **„Zuständig“ fehlt in der Liste.** Das Werkzeug liest es heute aus den Kommentaren. Bei sechs der neun Berichte „in Bearbeitung“ gibt es keinen, der Status kam dort als Label, also bleibt „Wer“ leer. Es bräuchte in `index.json` je Eintrag in `history` ein Feld `by` (wer den Status gesetzt hat, GitHub nennt es im Ereignis `labeled`), dazu oben `taken: {"by": "…", "date": "…"}` oder leer. Dann passt es auch ohne Kommentar.
+
+**A.R.G.U.S.-Seite (`argus.html`)**
+
+- Punkt 2 nennt noch den Reiter „Bugreport“. Jetzt: Bereich „Fall“, Schritt „Bericht“.
+- Die neuen Bereiche, die drei Rollen und die Startseite fehlen, ebenso „Aufgaben“ und der Zugang für Claude Code.
+- Der Weg für Anfänger stimmt noch.
+
+### G332: Was zum Umbau dazugehört (2.9.0)
+
+- **„Was ist jetzt wo?“** geht beim ersten Start nach dem Update einmal auf: links der alte Name, rechts ein Knopf, der hinführt. Später steht es in der Suche. Anfänger sehen es nicht, sie hatten die neun Reiter nie.
+- **Sicherung davor:** Fälle, Vorschläge, Testpläne und Einstellungen kommen einmal in einen Ordner `_sicherung_…`, auch wenn jemand das Werkzeug über Git aktualisiert. Aufräumen geht wie bei jeder anderen Sicherung.
+- **Alle drei Anleitungen** nennen die neuen Bereiche, in zehn Sprachen. Neu sind Startseite, Suche, Rollen und „Aufgaben für Entwickler“ mit der Schwere. Das Skript nimmt alle Bilder neu auf, drei sind dazugekommen.
+- **Jede Rolle in jeder Stufe** öffnet alle Seiten, das ist jetzt ein Test. Ein Fall ändert sich durch das Ansehen nicht.
+- **Ältere Fassungen:** 1.297.1 und 1.310.0 öffnen auch Fälle mit „Rückfrage“, „angesehen“ und „Duplikat“. **Speichert man sie dort, geht der Status verloren**, denn die alten kennen ihn nicht. Alles andere bleibt. An veröffentlichten Fassungen lässt sich das nicht mehr ändern.
+
+**Nicht geprüft:** Die Übersetzungen hat eine KI geschrieben. Ein Muttersprachler hat sie nicht gelesen, am unsichersten ist Walisisch.
+
+Nächste freie Nummer: G343.

@@ -4,7 +4,7 @@ Para quem quer procurar por conta própria no mod Star Trek: New Horizons (STNH)
 
 Pastas, configurações, casos e o arquivo de início continuam com os mesmos nomes, mesmo com o nome A.R.G.U.S. A ferramenta nunca altera o mod. Por isso, o Fork (um programa para baixar a beta) e o Steam não percebem nada. Princípio: o que está no relatório foi testado no jogo ou está comprovado nos arquivos.
 
-Escreva direto em inglês, neste nível nada é traduzido. Textos do jogo entre “…” podem ficar no seu idioma. Aqui, o que está em negrito são botões, abas, campos e caixas de marcar.
+Escreva direto em inglês, neste nível nada é traduzido. Textos do jogo entre “…” podem ficar no seu idioma. Aqui, o que está em negrito são botões, áreas, campos e caixas de marcar.
 
 - [1. A janela](#1-a-janela)
 - [2. Caça a bugs](#2-caça-a-bugs)
@@ -26,12 +26,15 @@ Escreva direto em inglês, neste nível nada é traduzido. Textos do jogo entre 
 
 ## 1. A janela
 
-- Linha de cima: à esquerda, a pasta do mod (passe o mouse: caminho completo); à direita, **Nível:**, **✅ Plano de teste**, **⚙ Configurações** e o número da versão. O número também aparece na barra de título. Um clique nele mostra todas as versões com as mudanças de cada uma. Se faltar espaço, cada linha de botões quebra em mais linhas. Nada se perde.
+- Em cima, à esquerda, está o mod (passe o mouse: caminho completo); à direita, a busca, o botão com o seu papel e nível, **❓ Guia** e **⚙ Configurações**. O número da versão fica bem embaixo, à direita, e na barra de título. Um clique nele mostra todas as versões com as mudanças de cada uma.
+- A busca encontra lugares na ferramenta e os seus casos. Digite uma palavra, mesmo uma antiga como “Relatório de bug”, e um clique leva você até lá.
 - Botão só com um símbolo? Deixe o mouse parado um instante sobre ele, e aparece o que ele faz.
-- As abas seguem a ordem do trabalho: **🔎 Caça a bugs**, **📄 Erros do log**, **📝 Relatório de bug**, além de **📋 Relatórios** (visão geral de todos os casos) e **🔄 Versões do mod**.
-- Arraste uma aba pela borda direita para deixá-la mais larga ou mais estreita; um duplo clique ali a restaura. Se faltar espaço, as últimas mostram só o símbolo, e o nome aparece junto ao mouse.
+- Logo abaixo ficam as áreas: **🏠 Início**, **🐞 Caso**, **📋 Relatórios** (visão geral de todos os casos), **🔬 Verificar o mod** (neste nível: erros do log), **🧪 Testar** (plano de teste e partidas) e **🔄 Versões**. O que uma área contém aparece uma linha abaixo.
+- As áreas podem ser reordenadas com o mouse. Se faltar espaço, as últimas mostram só o símbolo, e o nome aparece junto ao mouse.
+- **🏠 Início** mostra cartões para o que você faz com frequência; embaixo, à esquerda, os casos começados e, à direita, o que está esperando por você: perguntas, relatórios para retestar, novidades do repo de relatórios. **Ajustar …** escolhe os cartões.
+- Você ainda conhece as nove abas de antes? “O que está onde agora?” na busca mostra para onde tudo foi.
 - Bem embaixo aparece o que a ferramenta está fazendo (barra de status). **⏹ Cancelar** aparece no topo enquanto há algo em execução que pode ser parado.
-- **Nível:** pode ser trocado a qualquer momento, e o caso aberto continua. Se um botão levar a algo do “Especialista”, a ferramenta oferece a troca. Uma análise que já existe continua legível em qualquer nível.
+- Você troca o papel e o nível a qualquer momento com o botão no canto superior direito, e o caso aberto continua. O papel (jogador, testador da beta, desenvolvedor) define os cartões no “Início” e a ordem das áreas. Se um botão levar a algo do “Especialista”, a ferramenta oferece a troca. Uma análise que já existe continua legível em qualquer nível.
 
 ### Beta ou versão pública
 
@@ -50,9 +53,11 @@ Onde os guias dizem “beta”, entenda a edição que você escolheu.
 
 ## 2. Caça a bugs
 
-Aba **🔎 Caça a bugs**. Os passos são numerados, e o próximo que faz sentido fica destacado (“← a seguir”). O que diz “opcional” pode ser pulado. Nada fica bloqueado, você pode ir para qualquer passo a qualquer momento.
+Área **🐞 Caso**. À esquerda estão os três passos **Descrever**, **Buscar** e **Relatório** e, embaixo, o que já existe (✓) e o que falta. Um clique leva ao lugar. Acima aparece “A seguir:” com o botão adequado. Nada fica bloqueado, você pode ir para qualquer passo a qualquer momento. Este título e o próximo ainda se chamam como antes: “Caça a bugs” são os dois primeiros passos, “Relatório de bug” é o terceiro.
 
-### Passo 1: Descrever
+![Área “Caso”, passo 2 “Buscar”: à esquerda os três passos com marcas, no meio os resultados, à direita os trechos encontrados com o código](../en/bilder/fortgeschritten_1.png)
+
+### Descrever
 
 - **＋ Novo caso**: cada erro ganha o seu próprio caso, mesmo que esteja no mesmo evento (acontecimento no jogo). Exemplo: nome faltando e tecnologias faltando em STH_borg.1007 são dois casos e dois relatórios.
 - Descreva o erro, ou dite com Win + H. Talvez isso não funcione em todos os campos. Esse texto será depois o “problema” no relatório, basta descrever bem uma vez.
@@ -60,7 +65,7 @@ Aba **🔎 Caça a bugs**. Os passos são numerados, e o próximo que faz sentid
 - Ortografia: palavras desconhecidas no título, na descrição e no relatório de bug são sublinhadas em vermelho assim que há uma pausa na digitação. O clique com o botão direito mostra sugestões e **Memorizar palavra**. Nada é alterado sozinho. Chaves, IDs de evento, caminhos, comandos de texto, texto entre aspas e todas as palavras dos textos do mod ficam sem sublinhado. O alemão é conferido pelo dicionário do Windows; o inglês também, se estiver instalado, senão pelo vocabulário do jogo. Tudo sem internet.
 - “Já relatado?” Depois da busca e ao carregar, aparece um aviso abaixo da lista de casos se outro caso (também do arquivo) cita o mesmo ID de evento ou a mesma chave. Só os seus próprios casos são conferidos, não o fórum.
 
-### Passo 2: Imagens e saves (opcional)
+### Imagens e saves (opcional)
 
 - No jogo, Win + Shift + S, depois **📋 Imagem da área de transferência** ou **🖼 Arquivo …**. Pegue a captura certa: a que mostra o erro, por exemplo o tooltip (a janelinha embaixo do mouse) com as tecnologias, e não uma janela de evento antiga. Antes, ative `debugtooltip` no console do jogo, assim o ID do evento e a chave interna também aparecem. Digite na descrição o mais importante da imagem.
 - Cada imagem nova é somada. ◀ ▶ folheia, ✕ tira a que está sendo mostrada.
@@ -72,7 +77,7 @@ Aba **🔎 Caça a bugs**. Os passos são numerados, e o próximo que faz sentid
 
 Juntando material enquanto joga: save, captura de tela com `debugtooltip`, uma frase de anotação. Guarde os logs antes de iniciar o jogo de novo, o Stellaris os sobrescreve. No multijogador o console está desligado, então o `debugtooltip` não funciona. Aí o que conta é `error.log` e `game.log`.
 
-### Passo 3: Buscar no mod
+### Buscar no mod
 
 **🔎 Buscar no mod** leva poucos segundos. Os **Termos de busca:** são tirados da descrição pela ferramenta, e você pode mudá-los. Depois, em **Ocorrências**, aparece o que foi encontrado:
 
@@ -95,13 +100,13 @@ Pouco espaço: em telas pequenas, primeiro os textos de ajuda e depois a prévia
 
 Um clique em um resultado mostra só esse lugar. **← Todas as ocorrências** acima (ou Esc) leva de volta ao texto completo, para onde você estava lendo.
 
-### Passos 4 e 5: Relatório de bug e resposta
+### Continuar para o relatório
 
-Você continua no topo, na aba **📝 Relatório de bug**. Se o caso já foi relatado, o último passo é **💬 Desenvolvedor …**, e depois dele aparece se há uma mensagem esperando ou se você deve retestar ([seção 8](#8-respostas-dos-desenvolvedores)).
+**Continuar para o relatório** leva ao terceiro passo. Se o caso já foi relatado, no topo aparece **💬 Desenvolvedor …**, e depois dele se há uma mensagem esperando ou se você deve retestar ([seção 8](#8-respostas-dos-desenvolvedores)).
 
 ### Procurar bugs parecidos
 
-**🔁 Achar bugs parecidos** (embaixo à direita) procura em todo o mod outros erros do mesmo tipo. Por enquanto há um tipo: marcadores em textos cujo alvo nunca é salvo, por ex. `[ziel_x.GetName]` sem `save_event_target_as = ziel_x`.
+**🔁 Achar bugs parecidos** (acima dos resultados) procura em todo o mod outros erros do mesmo tipo. Por enquanto há um tipo: marcadores em textos cujo alvo nunca é salvo, por ex. `[ziel_x.GetName]` sem `save_event_target_as = ziel_x`.
 
 - É uma suspeita, não uma prova. Em cinza está o que provavelmente é inofensivo ou já tem um caso.
 - Achados com a mesma causa ocupam uma linha só e viram um único rascunho. Embaixo aparece quantos serão criados. Para o que já é conhecido, não é criado nenhum.
@@ -110,7 +115,7 @@ Você continua no topo, na aba **📝 Relatório de bug**. Se o caso já foi rel
 
 ## 3. Relatório de bug
 
-Aba **📝 Relatório de bug**. À esquerda estão os campos em quatro blocos: “Caso”, “Onde e quando”, “Partida” e “PC”. Em uma janela estreita, há menos colunas.
+Área **🐞 Caso**, passo **Relatório**. No meio estão os campos em quatro blocos: “Caso”, “Onde e quando”, “Partida” e “PC”. Em uma janela estreita, há menos colunas. À direita você vê o que ainda falta e a postagem pronta.
 
 1. **⇦ Trazer da caça a bugs** traz título, evento, problema (seu texto), save e captura de tela. Os fatos confirmados ficam aqui em **Ocorrências**, porque estão em alemão.
 2. Preencha os campos em inglês.
@@ -172,7 +177,7 @@ Se o aplicativo do Discord não fizer nada ao abrir uma mensagem, clique com o b
 
 ## 5. Erros do log
 
-Aba **📄 Erros do log**. **▶ Avaliar** lê os erros que o próprio Stellaris grava no `error.log`. A lista também inclui as cópias de `logs\backup`.
+Área **🔬 Verificar o mod**, **📄 Erros do log**. **▶ Avaliar** lê os erros que o próprio Stellaris grava no `error.log`. A lista também inclui as cópias de `logs\backup`.
 
 - Mensagens do mesmo tipo ficam em uma linha, com quantidade, arquivo e linha. Abra para ver cada uma.
 - **Só novos** (vermelho): não existiam na versão anterior do mod. A comparação só funciona quando a ferramenta conhece logs de duas versões do mod. Números de linha, números e nomes de impérios e frotas não contam. Se a lista estiver vazia só por causa dessa caixa, isso é avisado ali, com o botão **Mostrar tudo**.
@@ -183,11 +188,11 @@ Aba **📄 Erros do log**. **▶ Avaliar** lê os erros que o próprio Stellaris
 
 ## 6. Gerenciar relatórios
 
-O salvamento é automático: pouco depois de você digitar, após a busca, ao gerar o pacote, ao carregar outro caso e ao fechar. A lista na caça a bugs mostra “último” e “criado”, e o caso carregado está marcado com “◀ atual”. Você pode trocar de caso enquanto a busca está rodando: o resultado vai para o caso em que ela foi iniciada.
+O salvamento é automático: pouco depois de você digitar, após a busca, ao gerar o pacote, ao carregar outro caso e ao fechar. A lista de casos no alto da área “Caso” mostra “último” e “criado”, e o caso carregado está marcado com “◀ atual”. Você pode trocar de caso enquanto a busca está rodando: o resultado vai para o caso em que ela foi iniciada.
 
 ### A visão geral
 
-A aba **📋 Relatórios** mostra todos os casos em uma tabela.
+A área **📋 Relatórios** mostra todos os casos em uma tabela. No papel “Desenvolvedor”, ela se chama **✅ Tarefas**, veja [Tarefas para desenvolvedores](#tarefas-para-desenvolvedores).
 
 - No topo, filtre por status ou tag, ou busque; em cada título de coluna adequado, o **▾** também filtra por vários valores ao mesmo tempo. As listas no topo mostram a mesma coisa; se não couber, aparece “vários”. As perguntas em aberto também podem ser filtradas em “Título”. Um clique em um título de coluna ordena.
 - Um duplo clique abre o caso. Um caso arquivado volta para a lista.
@@ -203,7 +208,19 @@ Entre parênteses está o nome no fórum, que também aparece ao passar o mouse:
 - corrigido em parte (roxo, não existe no fórum), testador diz: corrigido (verde claro, no fórum também Pending Beta Testing)
 - funciona como previsto (Working as Intended), erro do usuário (User Error), corrigido e rejeitado (Closed)
 
-“pronto” quer dizer: o relatório está pronto e só falta colar. Unir não muda esse status; com o link, ele vira “relatado”. “corrigido” é para o encerramento pela equipe e continua podendo ser escolhido à mão. Casos antigos não têm status até você escolher um na aba Relatório de bug.
+“pronto” quer dizer: o relatório está pronto e só falta colar. Unir não muda esse status; com o link, ele vira “relatado”. “corrigido” é para o encerramento pela equipe e continua podendo ser escolhido à mão. Casos antigos não têm status até você escolher um no passo “Relatório”.
+
+### Tarefas para desenvolvedores
+
+Você trabalha no mod? Escolha no canto superior direito o papel “Desenvolvedor”, e então **✅ Tarefas** mostra em sequência os relatórios abertos do repo de relatórios: o pior no topo, depois os travamentos. No alto, você filtra por área e por quem está trabalhando nele.
+
+![“Tarefas” no papel Desenvolvedor: à esquerda os relatórios abertos com status e gravidade, à direita o selecionado com o trecho no código e os botões](../en/bilder/fortgeschritten_2.png)
+
+- À direita está o relatório selecionado: trecho no código, como reproduzir, save e problema. **Próximo ▶** segue adiante.
+- **🙋 Eu assumo** avisa a todos que você está trabalhando nele. Se alguém foi mais rápido, nada é enviado, e aparece quem foi. **↩ Liberar de novo** desfaz isso.
+- **❓ Pergunta …**, **✔ Corrigido em desenvolvimento** e **Intencional** definem o status correspondente. A seleção **Gravidade** diz quão sério é o erro. Depois, **↩ Desfazer** aparece por um instante no alto da janela.
+- Tudo isso é um comentário público com o seu nome do GitHub. Para isso você precisa estar conectado e ter permissões no repo de relatórios. Para só olhar, não precisa.
+- **🌐 Buscar como caso …** cria um caso próprio a partir dele, **↔ Comparar o lugar** mostra o trecho em duas edições do mod.
 
 ### Tags para muitos casos
 
@@ -227,7 +244,7 @@ Para cada caso há um arquivo `faelle\<Anlagezeit>.json` e uma pasta `fallordner
 
 ### O que devo retestar?
 
-**🔁 Pode retestar?** (aba Relatórios, só na beta, depois de cada versão nova) mostra os casos relatados e confirmados cujos arquivos mudaram desde o relato. “ele mesmo mudou” quer dizer: exatamente esse evento, objeto ou texto. “só o arquivo mudou” quer dizer: outra coisa no mesmo arquivo. Casos com o status “reteste, por favor” também aparecem ali: se o erro sumiu, “Retestado” os transforma em “testador diz: corrigido”; senão, voltam a “confirmado”. Um caso só aparece de novo se algo mudar mais uma vez depois do reteste.
+**🔁 Pode retestar?** (área Relatórios, só na beta, depois de cada versão nova) mostra os casos relatados e confirmados cujos arquivos mudaram desde o relato. “ele mesmo mudou” quer dizer: exatamente esse evento, objeto ou texto. “só o arquivo mudou” quer dizer: outra coisa no mesmo arquivo. Casos com o status “reteste, por favor” também aparecem ali: se o erro sumiu, “Retestado” os transforma em “testador diz: corrigido”; senão, voltam a “confirmado”. Um caso só aparece de novo se algo mudar mais uma vez depois do reteste.
 
 ### Registrar o resultado
 
@@ -250,7 +267,7 @@ Para cada caso há um arquivo `faelle\<Anlagezeit>.json` e uma pasta `fallordner
 
 ## 8. Respostas dos desenvolvedores
 
-Se um desenvolvedor escrever no fórum embaixo da sua postagem, cole o texto dele em **💬 Desenvolvedor …**. O botão está na caça a bugs como último passo, assim que o caso é relatado, no relatório de bug ao lado de “Status do caso” e em “Relatórios” para o caso selecionado, onde também está no botão direito. Entre parênteses está o número de mensagens. Assim o caso ganha um histórico: à esquerda todas as mensagens, à direita a selecionada.
+Se um desenvolvedor escrever no fórum embaixo da sua postagem, cole o texto dele em **💬 Desenvolvedor …**. O botão está no alto da área “Caso”, assim que o caso é relatado, no passo “Relatório” ao lado de “Status do caso” e em “Relatórios” para o caso selecionado, onde também está no botão direito. Se a equipe fizer uma pergunta no repo de relatórios, “1 pergunta” aparece no “Início”: um clique traz a pergunta para o histórico. Entre parênteses está o número de mensagens. Assim o caso ganha um histórico: à esquerda todas as mensagens, à direita a selecionada.
 
 - **Isto é:** escolha que tipo de mensagem é: Pergunta, Bug confirmado, Correção confirmada, Já implementado, Removido, Favor testar, Intencional, Não é bug, é uma sugestão ou Só para sua informação. Embaixo aparece o que acontece em seguida. Se a mensagem citar só uma parte das chaves do caso, isso também aparece antes de você mudar o status.
 - Se outro status combinar, ele aparece embaixo, e com **Usar este status** você o muda. Ele nunca muda sozinho. No topo da janela você também o vê e altera, é o mesmo do relatório de bug. Ao lado está o nome no fórum, por exemplo “reteste, por favor · Pending Beta Testing”.
@@ -319,7 +336,7 @@ A caixa **Também no repo de relatórios** fica ao lado de “Precisa de um novo
 
 ## 11. Versões do mod
 
-A aba **🔄 Versões do mod** mostra o que é diferente entre duas edições do mod. Para **A** e para **B** há uma seleção cada, que abre uma lista: todas as edições das suas configurações e, abaixo de cada uma, as versões dela com número e data. No alto você digita parte do nome, da versão ou da data para procurar. **▶ Comparar A com B** mostra o que é diferente em B em relação a A, só leitura. **⇄ Trocar** inverte os dois, **🕘 Recentes** traz de volta um par anterior. Para isso não é preciso uma beta.
+A área **🔄 Versões** mostra o que é diferente entre duas edições do mod. Para **A** e para **B** há uma seleção cada, que abre uma lista: todas as edições das suas configurações e, abaixo de cada uma, as versões dela com número e data. No alto você digita parte do nome, da versão ou da data para procurar. **▶ Comparar A com B** mostra o que é diferente em B em relação a A, só leitura. **⇄ Trocar** inverte os dois, **🕘 Recentes** traz de volta um par anterior. Para isso não é preciso uma beta.
 
 - Se uma pasta tem histórico Git, as últimas cinco versões dela estão na lista, **Mostrar as mais antigas …** mostra mais. Se chegou uma nova beta, ela já aparece sozinha contra a que você conhece. Se você mesmo mudou algo na pasta, ela aparece como “com alterações suas”. Sem Git há só a pasta, e a ferramenta compara arquivo por arquivo.
 - Se A for mais nova que B, a ferramenta avisa, mas não impede você. Se as duas forem iguais, o botão fica cinza. Se não houver nada para escolher, **⚙ Informar pastas …** leva à lista.
@@ -334,7 +351,7 @@ A aba **🔄 Versões do mod** mostra o que é diferente entre duas edições do
 
 ## 12. Plano de teste
 
-**✅ Plano de teste**, no canto superior direito, abre uma janela própria com os pontos que você quer conferir nesta rodada. Ela pode ficar em outro monitor, mesmo com a ferramenta minimizada.
+**✅ Plano de teste**, na área **🧪 Testar**, abre uma janela própria com os pontos que você quer conferir nesta rodada. Ela pode ficar em outro monitor, mesmo com a ferramenta minimizada.
 
 ### Trazer pontos
 
@@ -387,13 +404,13 @@ Embaixo aparece quantos segundos um ano no jogo levou e a partir de quando passa
 **⚙ Configurações**, no canto superior direito, existe em todos os níveis. À esquerda você escolhe a área, e tudo vale na hora.
 
 - **Geral**: edição do mod, ortografia (**Sublinhar palavras desconhecidas**), resumo pós-jogo e **Idioma**. A escolha com bandeira (alemão, inglês, finlandês) muda toda a interface na hora (inglês = britânico); a postagem no fórum continua em inglês. O log de depuração, a avaliação de saves e o CSV continuam em alemão. Para melhorar traduções: `sprachen.json` (texto em alemão → `en`, `fi`) e depois reinicie a ferramenta.
-- **Eu sou** (em “Geral”): jogador, testador da beta ou desenvolvedor. Desenvolvedores têm mais duas linhas em “Pastas”, para o estado de desenvolvimento e para a pasta de publicação. Nenhum dos dois é público, e nada deles entra em um relatório. A sua escolha aparece no alto da janela. Só você a vê.
+- **Eu sou** (em “Geral”): jogador, testador da beta ou desenvolvedor. Desenvolvedores têm mais duas linhas em “Pastas”, para o estado de desenvolvimento e para a pasta de publicação. Nenhum dos dois é público, e nada deles entra em um relatório. A mesma escolha é feita com o botão no canto superior direito. Só você a vê.
 - **Aparência**: cor, formato, tamanho, daltonismo, ícone e fixar na barra de tarefas. O que existe está em [a aparência em detalhes](experte.md#a-aparência-em-detalhes).
-- **Pastas**: mod, Stellaris, logs, saves e versões guardadas do Stellaris. ✓ quer dizer encontrada. Se houver ⚠ depois de “Pastas”, alguma não foi encontrada. Um clique na pasta do mod, no canto superior esquerdo da janela principal, abre logo essa área.
+- **Pastas**: mod, Stellaris, logs, saves e versões guardadas do Stellaris. ✓ quer dizer encontrada. Se houver ⚠ depois de “Pastas”, alguma não foi encontrada. Um clique no mod, no canto superior esquerdo da janela principal, abre logo essa área.
 - **Relatórios**: arquivo, tags, **Usar o Discord** e com que frequência a ferramenta olha no repositório de relatórios.
 - **Manutenção**: **🔎 Verificar a configuração** mostra com ✓ e ✗ se tudo funciona e diz o que falta. **🧹 Limpar pasta de depuração** lista todas as pastas com título, data e tamanho. “⚠ sem caso” quer dizer que o caso correspondente não existe mais. As selecionadas vão, depois de uma confirmação, para a lixeira. O caso aberto e `fehler.log` sempre ficam.
   **⬆ Procurar nova versão …** só existe no pacote sem instalação do Python; senão, o Fork busca a versão nova. Antes de instalar, a ferramenta guarda o estado antigo com casos, sugestões, plano de teste e configurações em uma pasta `_sicherung_…`. Ela não mexe em imagens e saves. Antes do clique em **⬆ Instalar e reiniciar**, a janela mostra o que há de novo.
-  **Procurar nova versão uma vez por dia**: o pacote pergunta isso uma vez, na segunda vez que é iniciado. Sem um Sim, nada vai para a internet. Se houver uma versão nova, no canto superior direito, no lugar do número da versão, aparece uma seta com o novo número, e um clique abre a mesma janela.
+  **Procurar nova versão uma vez por dia**: o pacote pergunta isso uma vez, na segunda vez que é iniciado. Sem um Sim, nada vai para a internet. Se houver uma versão nova, no lugar do número da versão aparece uma seta com o novo número, e um clique abre a mesma janela.
   **🧹 Limpar backups antigos** mostra as pastas `_sicherung_…` com data e tamanho. As selecionadas vão, depois de uma confirmação, para a lixeira; a mais nova sempre fica.
 - **Sobre o A.R.G.U.S.**: versão e informar problema.
 
@@ -419,7 +436,7 @@ A mesma regra em todo lugar. Há sempre uma palavra ou um sinal.
 
 ## 16. Log e problemas com a ferramenta
 
-Três botões pequenos ficam embaixo, à direita:
+Embaixo, à direita, ficam **Log**, **🛠 Informar problema** e o número da versão. Você abre o log de depuração em “Informar problema” ou pela busca:
 
 - **Log**: todas as mensagens de status desde o início.
 - **Log de depuração**: o que você fez na ferramenta e o que roda em segundo plano, ao vivo e só para leitura. “Mostrar” escolhe um tipo, por ex. caso; os erros aparecem sempre. Ctrl + F busca, **📂 Abrir pasta** leva aos arquivos. Quem rola para cima continua lendo em paz. As duas janelas lembram onde estavam e abrem de novo no próximo início, se estavam abertas ao fechar. A opção “Erro” mostra só o que deu errado na ferramenta, com os detalhes. Depois de um erro, o botão vermelho leva direto para lá.
@@ -430,7 +447,7 @@ Três botões pequenos ficam embaixo, à direita:
   - **🤖 Copiar o estado para uma IA …** descreve em texto o que a ferramenta mostra agora, para uma IA que ajuda você. Você vê antes. Casos, texto digitado, chaves e caminhos não entram.
   - Depois de um travamento, a ferramenta pergunta sobre ele no próximo início. Isso também acontece quando o Windows a encerra ao desligar. Se ela nem iniciar, o relatório está em `debug/startfehler.md`.
 
-**📂 Debug**, na caça a bugs, abre a pasta com todos os passos do caso atual. O que há nessa pasta e o que a ferramenta registra quando trava está na [parte de consulta para especialistas](experte.md#a-pasta-de-depuração).
+**📂 Debug**, em “Mais” na área “Caso”, abre a pasta com todos os passos do caso atual. O que há nessa pasta e o que a ferramenta registra quando trava está na [parte de consulta para especialistas](experte.md#a-pasta-de-depuração).
 
 ## 17. Limites conhecidos
 

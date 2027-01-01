@@ -165,7 +165,7 @@ class Tool:
                 and all(w in f"#{r['no']} {text(r.get('title'))} {' '.join(n for n in r.get('names') or [] if isinstance(n, str))}".lower() for w in words)]
         if not rows:
             return "No report found. Searched are number, title, event ids and keys from the last comparison with the repo."
-        return f"{len(rows)} reports, newest first.\n{FOREIGN}\n" + "\n".join(f"#{r['no']} [{cs.with_forum(text(r.get('status')))}] {text(r.get('title'))[:120]}" + (f"  area: {tasklist.area(r)}" if "tags" in r else "") + (f"  names: {', '.join(n for n in r['names'][:5])}" if r.get("names") else "") + (f"  (own case {own[r['no']]})" if r["no"] in own else "") for r in rows[:HITS]) + (f"\n… and {len(rows) - HITS} more" if len(rows) > HITS else "")
+        return f"{len(rows)} reports, newest first.\n{FOREIGN}\n" + "\n".join(f"#{r['no']} [{cs.with_forum(text(r.get('status')))}] {text(r.get('title'))[:120]}" + (f"  area: {tasklist.area(r)}" if "tags" in r else "") + (f"  severity: {v}" if (v := tasklist.severity(r)) else "") + (f"  names: {', '.join(n for n in r['names'][:5])}" if r.get("names") else "") + (f"  (own case {own[r['no']]})" if r["no"] in own else "") for r in rows[:HITS]) + (f"\n… and {len(rows) - HITS} more" if len(rows) > HITS else "")
 
     def _root(self) -> Path:
         root = Path(text(self.cfg.get("mod_root")) or "?")
@@ -241,7 +241,8 @@ class Tool:
         """6. Was wartet auf den Nutzer? Dasselbe wie auf der Startseite"""
         index = cs.CaseIndex(self.home / "faelle")
         known = [c for f in sorted((self.home / "faelle").glob("*.json"), reverse=True) if (c := index.read(f))]
-        asked, again = cs.waiting(known)
+        nos = {r["no"] for r in self.reports() if r.get("raw") == "question"}
+        asked, again = cs.waiting(known, {c.id for c in known if (c.sent or c.belongs or not c.report) and self._number({"report": c.report, "link": c.link}) in nos})
         drafts = [c for c in known if not c.kind and c.status in cs.UNSENT and not c.auto]
         part = lambda head, rows: f"## {head} ({len(rows)})\n" + ("\n".join(f"{c.id}  [{cs.with_forum(c.status or 'Entwurf')}]  {c.title[:100]}" for c in rows[:15]) + (f"\n… and {len(rows) - 15} more" if len(rows) > 15 else "") if rows else "nothing")
         return "\n\n".join((FOREIGN, part("Questions from the developers", asked), part("To retest in the game", again), part("Drafts, not reported yet", drafts)))

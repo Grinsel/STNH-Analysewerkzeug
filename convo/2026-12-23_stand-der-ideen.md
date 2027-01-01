@@ -421,6 +421,12 @@ Aufträge der dreiundzwanzigsten Runde, Einzelheiten in `2026-12-27_dreiundzwanz
 | G327 | „Aufgaben“ für Entwickler: offene Berichte der Reihe nach, mit „Übernehme ich“ und „Nächster“, dazu der Versuch mit der eigenen Stufe | 1.321.0 |
 | G331 | Eine Farbregel für alles, ein Test findet rote Stellen, die ihr widersprechen | 1.322.0 |
 | G333 | MCP-Zugang: Bereich und englische Status in der Suche, „Was wartet auf mich?“, Funde aus MIDAS | 1.323.0 |
+| G336 | Ab der Startseite ist es Version 2, die kurzen alten Nummern stehen in der Versionsgeschichte | 2.5.1 |
+| G337 | Wechsel zwischen den Seiten: in großen Fenstern rund fünfmal so schnell | 2.5.2 |
+| G341 | Weniger Arbeit im Hintergrund, Speicher wird freigegeben, Leistung steht im Debug-Verlauf und im Problembericht | 2.6.0 |
+| G342 | Schwere in „Aufgaben“: sehen, sortieren, filtern und mit einem Klick setzen | 2.7.0 |
+| G338 | Alle Wege durchgespielt: Rückfragen erreichen auch Spieler, gleichzeitiges Übernehmen fällt auf | 2.8.0 |
+| G332 | Anleitungen in zehn Sprachen mit neuen Bildern, „Was ist jetzt wo?“ beim ersten Start, vorher eine Sicherung | 2.9.0 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

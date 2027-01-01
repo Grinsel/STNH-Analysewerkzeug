@@ -110,12 +110,12 @@ class AppCase(unittest.TestCase):
             self.assertEqual(locate.edition(folder), ed)
         cfg = {k: str(base / k) for k in ("game_root", "log_dir", "save_root")}
         cfg |= {"mod_root": self.mods[locate.BETA], "mod_beta": self.mods[locate.BETA], "mod_public": self.mods[locate.PUBLIC],
-                "mode": "experte", "choose_level": False, "setup_seen": True, "ask_costs": False, "last_mod_version": "aaaa1111", "last_mod_version_public": "bbbb2222"}
+                "mode": "experte", "lang": "de", "moved_told": True, "choose_level": False, "setup_seen": True, "ask_costs": False, "last_mod_version": "aaaa1111", "last_mod_version_public": "bbbb2222"}
         for target, name, value in ((attach.Cli, "find", staticmethod(lambda: "")), (cloud, "_vaults", {k: NoKey("Test") for k in cloud.PROVIDERS}), (gui, "APP_DIR", base), (gui, "CONFIG_FILE", base / "e.json"), (gui.App, "CASES", base / "faelle"),
                                     (gui.App, "SUGGESTIONS", base / "vorschlaege"), (gui.App, "refresh_engines", lambda s: None), (codexcli, "state", lambda exe=None: codexcli.MISSING),
                                     (hardware, "cards", lambda: ["Karte A, 12 GB, driver 1"]), (hardware, "memory", lambda: "64 GB"),
                                     (gui.App, "state", lambda s, *a: "normal"), (gui.locate, "settings", lambda c: {}),
-                                    (gui.locate, "editions", lambda d: {}), (gui.brand, "relink", lambda which: False), (gui.tasks, "fetch", lambda: ([], ""))):
+                                    (gui.locate, "editions", lambda d: {}), (gui.brand, "relink", lambda which: False), (gui.tasks, "fetch", lambda: ([], "")), (gui.tasks, "levels", lambda: {})):
             p = mock.patch.object(target, name, value)
             p.start()
             self.addCleanup(p.stop)

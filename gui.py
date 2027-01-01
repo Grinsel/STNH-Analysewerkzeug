@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import dataclasses
 import http.client
+import gc
 import json
 import os
 import queue
@@ -81,6 +82,7 @@ import level
 import localtools
 import locate
 import modlist
+import movedwin
 import modnews
 import modpanel
 import newversion
@@ -95,6 +97,7 @@ import look
 import logs
 import outlets
 import pages
+import pace
 import pasted as paste_box
 import places
 import playwin
@@ -146,7 +149,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.323.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "2.9.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -170,6 +173,7 @@ DEFAULTS = {
     "setup_seen": True,          # „Experte einrichten“ ging schon einmal auf. Wer „Experte“ schon benutzt, sieht es nicht von selbst
     "setup_step": "",            # dort geht es weiter
     "setup_skipped": [],
+    "moved_told": False,         # der Umzug zu Version 2 ist erklärt (movedwin)
     "levels_told": False,        # schon gesagt, was aus „Fortgeschritten“ nach „Experte“ umgezogen ist (level.moved)
     "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
@@ -259,6 +263,7 @@ def load_config() -> dict:
     except FileNotFoundError:
         cfg["mode"], cfg["levels_told"] = "anfaenger", True      # erster Start
         cfg["choose_level"], cfg["setup_seen"] = True, False
+        cfg["lang"] = lang.system()                          # umstellen geht gleich auf der ersten Seite
         cfg["theme"], cfg["form"] = look.FIRST
         cfg["mod_root"] = ""                                 # auch der übliche Ordner kann ein Entwicklungsstand sein: Es gilt nur, was locate sicher erkennt
     except (OSError, ValueError):
@@ -680,6 +685,8 @@ class App(tk.Tk):
         except tk.TclError:
             pass
         self.look, self.header = look.Look(self), look.Header(self)
+        self.pace = pace.Pace(self)
+        self._round, self._gone = 0, False                   # _gone: Der Index war da und ist aus dem Speicher, siehe let_go
         self._build()
         self.apply_theme()
         self._mark_language()
@@ -692,7 +699,8 @@ class App(tk.Tk):
         self.after(150, self._note_start)
         self.after(200, self._first_version)
         self.after(300, self._show_ai_line)
-        self.after(2000, aftergame.Watch(self).run)
+        self.playing = aftergame.Watch(self)
+        self.after(2000, self.playing.run)
         self.after(9000, lambda: aftergame.keep_logs(self, True))      # lief das Spiel, während das Werkzeug zu war?
         self.after(1200, self.check_mod_version)
         if self.mode == "anfaenger" and not self.cfg.get("choose_level") and not self.beginner.has_mod:      # vielleicht ist die Mod inzwischen da
@@ -820,12 +828,13 @@ class App(tk.Tk):
         first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.log_row, self.area_bar, self.strip, self.case_bar, self.hold)
+        full = (self.top_row, self.log_row, self.area_bar, self.second, self.strip, self.case_bar, self.hold)
         for w in (*full, self.beginner):
             w.pack_forget()
         if self.cfg.get("choose_level"):
             self.cards = setupwin.Cards(self, self._first_choice)
             self.cards.pack(fill="both", expand=True)
+            self.btn_role.configure(text=self._role_text())
             return
         if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
             self.show_offer()
@@ -1253,28 +1262,28 @@ class App(tk.Tk):
         self.hold = flow.Hold(self)                          # beim Ziehen am Fenster ordnet sich der Inhalt erst, wenn kurz Ruhe ist
         self.main = self.hold.hold(ttk.Notebook(self.hold, style="Bare.TNotebook", takefocus=0))      # die Reiter selbst zeigt tabstrip.Strip
         self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
-        page_loc = self.page_loc = ttk.Frame(self.main, padding=(0, 6, 0, 0))
-        page_bug = self.page_bug = ttk.Frame(self.main, padding=(0, 6, 0, 0))
-        self.page_rep = ttk.Frame(self.main, padding=(0, 6, 0, 0))
-        page_test = self.page_test = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        page_loc = self.page_loc = flow.Back(self.main, (0, 6, 0, 0))
+        page_bug = self.page_bug = flow.Back(self.main, (0, 6, 0, 0))
+        self.page_rep = flow.Back(self.main, (0, 6, 0, 0))
+        page_test = self.page_test = flow.Back(self.main, (0, 6, 0, 0))
         # Reihenfolge = Arbeitsablauf: finden -> testen -> melden
         self.main.add(page_bug, text="  🔎 Fehlersuche  ")
         self.main.add(page_loc, text="  🌐 Lokalisierung  ")
-        page_log = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        page_log = flow.Back(self.main, (0, 6, 0, 0))
         self.main.add(page_log, text="  📄 Log-Fehler  ")
-        page_audit = self.page_audit = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        page_audit = self.page_audit = flow.Back(self.main, (0, 6, 0, 0))
         self.main.add(page_audit, text="  🧩 Events & Flags  ")
-        self.page_text = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        self.page_text = flow.Back(self.main, (0, 6, 0, 0))
         self.main.add(self.page_text, text="  👁 Texte & Vorschau  ")
         self.main.add(page_test, text="  🧪 Testmod  ")
         self.main.add(self.page_rep, text="  📝 Bugreport  ")
-        self.page_cases = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        self.page_cases = flow.Back(self.main, (0, 6, 0, 0))
         self.main.add(self.page_cases, text="  📋 Meldungen  ")
-        self.page_tasks = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        self.page_tasks = flow.Back(self.main, (0, 6, 0, 0))
         self.main.add(self.page_tasks, text="  ✅ Aufgaben  ")      # nur für Entwickler
-        self.page_news = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        self.page_news = flow.Back(self.main, (0, 6, 0, 0))
         self.main.add(self.page_news, text="  🔄 Mod-Versionen  ")
-        self.page_start = ttk.Frame(self.main)
+        self.page_start = flow.Back(self.main)
         self.main.add(self.page_start, text="  🏠 Start  ")      # hinten im Buch, vorn in der Leiste. main() öffnet sie
         self.case_sides = [caseview.Side(self, p) for p in (page_bug, self.page_rep)]      # links auf beiden Seiten des Falls, was er schon hat
         self._build_bug_page(self.case_sides[0].body)
@@ -1302,6 +1311,9 @@ class App(tk.Tk):
                                                                "news": self.page_news}.items()})
         self.area_bar = tabstrip.Strip(self, self.areas, style="Area.TLabel")
         self.strip = tabstrip.Strip(self, areas.Inside(self.areas))      # was im offenen Bereich liegt
+        self.second = ttk.Frame(self)                        # feste Höhe, siehe _second_high
+        self.second.pack_propagate(False)
+        self.case_bar.bind("<Configure>", lambda e: e.widget is self.case_bar and self._second_high(), add="+")      # im schmalen Fenster bricht sie um
         self.main.bind("<<NotebookTabChanged>>", lambda e: self.show_inside(), add="+")
         self.show_inside()
 
@@ -1324,6 +1336,10 @@ class App(tk.Tk):
             w.gate = lambda: ais.used(self, ais.LOCAL)
         again.gate = lambda: bool(ais.order(self))
         self.shelf.add(row, bench_, again, self.cmb_model, name)
+
+    def show_moved(self):
+        """Wo das Frühere jetzt ist, auch später noch."""
+        movedwin.Window(self)
 
     def show_bench(self):
         return benchpage.show(self)
@@ -1391,8 +1407,8 @@ class App(tk.Tk):
             t.pick(col, set(values))
 
     def _role_text(self) -> str:
-        if self.dev_level:
-            return f"👤 {tr(role.ROLES[role.DEV])}"
+        if self.dev_level or self.cfg.get("choose_level"):      # beim ersten Start ist noch keine Stufe gewählt
+            return f"👤 {tr(role.ROLES[role.of(self.cfg)])}"
         return f"👤 {tr(role.ROLES[role.of(self.cfg)])} · {tr(MODES[self.mode])}"
 
     @property
@@ -1428,20 +1444,28 @@ class App(tk.Tk):
         self.role_changed()
 
     def show_inside(self):
-        """Die zweite Zeile steht nur da, wenn es im Bereich mehr als eines gibt."""
-        near = (int(4 * self.scale) if self.look.modern else 0, 0)
-        case = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.areas.now().key == "case"
-        if case and not self.case_bar.winfo_manager():       # im Fall steht hier der nächste Schritt
-            self.case_bar.pack(fill="x", padx=10, pady=near, after=self.area_bar)
-        elif not case:
-            self.case_bar.pack_forget()
-        on = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.strip.book.needed()
-        if on and not self.strip.winfo_manager():
-            self.strip.pack(fill="x", padx=10, pady=near, after=self.area_bar)
-        elif not on:
-            self.strip.pack_forget()
+        """Was in der zweiten Zeile steht: die Einträge des Bereichs, oder im Fall der nächste Schritt."""
+        there = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager())
+        if there and not self.second.winfo_manager():
+            self.second.pack(fill="x", padx=10, pady=(int(4 * self.scale) if self.look.modern else 0, 0), after=self.area_bar)
+        elif not there:
+            self.second.pack_forget()
+        case = there and self.areas.now().key == "case"      # im Fall steht hier der nächste Schritt
+        for w, on in ((self.case_bar, case), (self.strip, there and self.strip.book.needed())):
+            if on and not w.winfo_manager():
+                w.pack(in_=self.second, fill="x")
+                w.lift(self.second)
+            elif not on:
+                w.pack_forget()
+        self._second_high()
         self.area_bar.later()
         self.strip.later()
+
+    def _second_high(self):
+        """Die Zeile ist überall gleich hoch, auch wo nichts darin steht. Sonst bekäme jede Seite beim Wechsel zweimal eine neue Größe, und auf einem großen Bildschirm kostet das jedes Mal fast eine Sekunde."""
+        high = max(*(x.winfo_reqheight() for x in self.strip.labels.values()), self.case_bar.winfo_reqheight() if self.case_bar.winfo_manager() else 0, *(x.winfo_reqheight() for x in self.case_bar.winfo_children()))
+        if self.winfo_pixels(self.second.cget("height")) != high:
+            self.second.configure(height=high)
 
     def strip_german(self, page: str) -> str:
         return next((t for nb, child, t in reversed(lang._tabs) if nb is self.main and str(child) == page), "")
@@ -1586,8 +1610,8 @@ class App(tk.Tk):
         pan = ttk.PanedWindow(page, orient="horizontal")
         panes.Panes(pan, self.scale)
         pan.pack(fill="both", expand=True)
-        left = ttk.Frame(pan, padding=(0, 0, 6, 0))
-        right = ttk.Frame(pan, padding=(6, 0, 0, 0))
+        left = flow.Back(pan, (0, 0, 6, 0))
+        right = flow.Back(pan, (6, 0, 0, 0))
         pan.add(left, weight=1)
         pan.add(right, weight=1)
 
@@ -1935,8 +1959,8 @@ class App(tk.Tk):
         pan = ttk.PanedWindow(page, orient="horizontal")
         panes.Panes(pan, self.scale)
         pan.pack(fill="both", expand=True)
-        left = ttk.Frame(pan, padding=(0, 0, 6, 0))
-        right = ttk.Frame(pan, padding=(6, 0, 0, 0))
+        left = flow.Back(pan, (0, 0, 6, 0))
+        right = flow.Back(pan, (6, 0, 0, 0))
         pan.add(left, weight=3)
         pan.add(right, weight=2)
         row = ttk.Frame(left)
@@ -2230,15 +2254,41 @@ class App(tk.Tk):
     # Hintergrundarbeit
     # ======================================================================
     def _poll(self):
+        fresh = False
         try:
             while True:
                 kind, payload = self.q.get_nowait()
+                fresh = True
                 getattr(self, f"_on_{kind}")(payload)
         except queue.Empty:
             pass
         finally:                                             # auch nach einem Programmfehler: sonst bliebe das Werkzeug stehen
-            self._show_step()
+            self._round += 1
+            if fresh or self.pace.still() < 2 or not self._round % 5:      # wird es gerade bedient, gleich, sonst zweimal je Sekunde
+                if fresh or self.state() != "iconic":        # verkleinert sieht es niemand
+                    self._show_step()
+            if not self._round % 300:
+                self.let_go()
             self.after(100, self._poll)
+
+    def let_go(self) -> bool:
+        """Der Index der Mod belegt ein paar hundert MB. Arbeitet länger niemand damit oder läuft Stellaris, geht er aus dem Speicher. Die nächste Suche liest ihn neu, das dauert ein paar Sekunden.
+        Nie, solange etwas läuft oder ein Fenster oder eine Liste ihn noch braucht."""
+        if self.index is None and self.search is None or self.pace.still() < (pace.PLAYING if self.playing.start else pace.REST):
+            return False
+        if self._busy or self.batch or self._beside or self.findings or self.main.select() == str(self.page_text) or any(isinstance(w, tk.Toplevel) and not isinstance(w, logwin.Window) for w in self.winfo_children()):
+            return False
+        if not self._index_lock.acquire(blocking=False):     # gerade liest ihn jemand
+            return False
+        try:
+            self.index = self.search = self._names = None
+            self.deps_page.ix = self.text_page.cat = self.text_page.quick = None
+            self._gone = True
+        finally:
+            self._index_lock.release()
+        gc.collect()
+        self.activity.note("Leistung", f"Index der Mod aus dem Speicher genommen, belegt sind noch {pace.memory():.0f} MB")
+        return True
 
     def _show_step(self):
         """Was von selbst nachzieht: Spalte, Knöpfe, Leiste und der nächste Schritt. Während gearbeitet wird, bleibt der nächste Schritt stehen."""
@@ -3500,6 +3550,8 @@ class App(tk.Tk):
                 t.tag_add("hit", f"{start + rel_line - 1}.0", f"{start + rel_line - 1}.end")
         else:  # Skript oder Event
             block = self.search.block_at(h.file, h.line, max_lines=120 if h.art == "Event" else 60) if self.search else ""
+            if not self.search and self._gone:
+                self._index_back(h)
             if not block:                                    # geladener Fall, noch nicht gesucht, oder eine Datei des Grundspiels
                 block = self._snippet(h, 25)[0]
             start = int(t.index("end-1c").split(".")[0])
@@ -3510,6 +3562,19 @@ class App(tk.Tk):
                     t.see(f"{start + i}.0")
                     break
         self.bug_nb.select(0)
+
+    def _index_back(self, h):
+        """Der Index war schon da und ist nur aus dem Speicher: im Hintergrund neu lesen und die Stelle dann ganz zeigen."""
+        self._gone = False
+        paths = self._paths()
+
+        def work():
+            try:
+                self._ensure_index(*paths)
+            except Exception:  # noqa: BLE001 – der Ausschnitt steht ja schon da
+                return
+            self.q.put(("callback", lambda: (sel := self.bug_tree.selection()) and self.bug_hits[int(sel[0])] is h and self._show_hit(h)))
+        threading.Thread(target=work, daemon=True).start()
 
     def _bug_report_de(self, desc: str, ai: str = "") -> str:
         keys = [h.key for h in self.bug_hits if h.art == "Text"][:5]
@@ -4628,6 +4693,18 @@ class App(tk.Tk):
         """Sternchen und Akzente der KI als Schrift zeigen. Der gespeicherte Text behält sie."""
         devtalk.polish(self.txt_bug_ai)
 
+    def answer_team(self, c: cases.Case):
+        """Das Team hat etwas gefragt: den Fall öffnen, die Frage in seinen Verlauf holen und ihn zeigen. Dort steht, wie man antwortet."""
+        if self.locked:
+            self.hindered()
+            return
+        if c.id != self.case_id(create=False):
+            self.open_case_file(c.file)
+        reposync.collect(self, c.id)
+        if self.mode == "anfaenger":
+            self.show_easy("cases")
+        self.dev_talk()
+
     def dev_talk(self):
         """Rückfragen der Entwickler zum offenen Fall."""
         if self._devtalk and self._devtalk.winfo_exists():
@@ -4682,8 +4759,7 @@ class App(tk.Tk):
             if last and public:
                 self.var_info.set(f"Neue Version {ver} der öffentlichen Fassung (vorher {last}).")
             elif last:
-                self.var_info.set(f"Neue Beta-Version {ver} (vorher {last}) – Reiter „Mod-Versionen“ zeigt, was neu ist, "
-                                  "Reiter „Meldungen“, was du bitte nachtestest.")
+                self.var_info.set(f"Neue Beta-Version {ver} (vorher {last}). Was dazu auf dich wartet, steht auf „Start“.")
 
     # ---------- Fälle speichern / laden ----------
     CASES = APP_DIR / "faelle"
@@ -4766,6 +4842,7 @@ class App(tk.Tk):
     def refresh_cases(self):
         self.CASES.mkdir(exist_ok=True)
         self._cases_stamp = self.known.stamp()               # vor dem Lesen: Was danach noch kommt, fällt beim nächsten Mal auf
+        self._cases_lang = lang.current
         self.known_cases = self.known.all()
         self.same_title = cases.suffixes(self.known_cases)
         # zuletzt bearbeitete Fälle oben; angezeigt werden Anlage- und Änderungszeit
@@ -5823,6 +5900,7 @@ class App(tk.Tk):
             save_config(self.cfg)
         finally:
             self.report_page.hotkey_off()
+            self.pace.end()
             self.destroy()
 
     @property
@@ -5854,16 +5932,17 @@ class App(tk.Tk):
 
     def _tab_changed(self):
         sel = self.main.select()
+        self.pace.turn(self.strip_german(sel).strip() or "?")
         if hasattr(self, "news_page") and sel == str(self.page_news):
             self.news_page.refresh()
         if hasattr(self, "start_page") and sel == str(self.page_start):
-            self.refresh_cases()
+            self.look_again()
             self.start_page.fill()
             if getattr(self, "clock", None):
                 self.clock.visit()
         if hasattr(self, "cases_page") and sel == str(self.page_cases):
-            self.refresh_cases()
-            self.cases_page.fill()
+            self.look_again()
+            self.cases_page.fill(again=True)
             if getattr(self, "clock", None):
                 self.clock.visit()
         if hasattr(self, "tasks_page") and sel == str(self.page_tasks):
@@ -5876,10 +5955,15 @@ class App(tk.Tk):
             self.report_page.refresh_logs()
             self.report_page.bring_shots()
             self.report_page.preview()
-        if hasattr(self, "testmod_page"):
+        if hasattr(self, "testmod_page") and sel == str(self.page_test):      # nur die Seite, die aufgeht
             self.testmod_page.refresh()
-        if hasattr(self, "text_page"):
+        if hasattr(self, "text_page") and sel == str(self.page_text):
             self.text_page.refresh()
+
+    def look_again(self):
+        """Die Fälle neu lesen, wenn sich im Ordner oder am offenen Fall etwas geändert hat."""
+        if (self.known.stamp(), getattr(self, "_case_id", ""), lang.current) != (self._cases_stamp, getattr(self, "_case_shown", ""), self._cases_lang):
+            self.refresh_cases()
 
     def copy_text(self, t: tk.Text):
         self.clipboard_clear()
@@ -5925,6 +6009,7 @@ def main():
     run.start()
     restart = False
     try:
+        kept = movedwin.keep(APP_DIR, load_config())        # bevor die neue Oberfläche etwas speichert
         app = App()
         threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
         app.watch(run, ended_badly)
@@ -5937,7 +6022,7 @@ def main():
         app.clock = autosync.Clock(app)
         app.clock.start()
         if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start
-            app.after(3000, lambda: newversion.started(app))
+            app.after(1500, lambda: movedwin.started(app, kept) or app.after(1500, lambda: newversion.started(app)))      # nie zwei Fenster beim selben Start
         app.mainloop()
         restart = app.restart
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort

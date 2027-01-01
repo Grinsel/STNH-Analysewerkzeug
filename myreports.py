@@ -15,6 +15,7 @@ import followup
 import postlink
 import pullcase
 import refuse
+import reposync
 import tellrepo
 import vanished
 from lang import tr
@@ -57,6 +58,11 @@ class Page(ttk.Frame):
         self.tree.bind("<Return>", lambda e: self.open())
         self.shown: dict[str, cs.Case] = {}
 
+    def status(self, c: cs.Case) -> str:
+        """Was im Berichte-Repo steht, denn nur dort ändert ihn das Team. Steht der Bericht dort nicht, der eigene."""
+        r = self.app.repo.of(c)
+        return r["status"] if r and r.get("kind") == "bug" and r.get("raw") and not vanished.gone(self.app, r["no"]) else c.status
+
     def number(self, c: cs.Case) -> int:
         return followup.issue(self.app, c.link, c.report)
 
@@ -67,7 +73,7 @@ class Page(ttk.Frame):
         before = self.tree.selection()
         self.tree.delete(*self.tree.get_children())
         for c in self.shown.values():
-            self.tree.insert("", "end", iid=c.id, values=(c.title, c.day, tr(c.status) if c.status else "–", where(c, no := self.number(c), vanished.gone(self.app, no))))
+            self.tree.insert("", "end", iid=c.id, values=(c.title, c.day, tr(s) if (s := self.status(c)) else "–", where(c, no := self.number(c), vanished.gone(self.app, no))))
         self.lbl_none.pack_forget() if self.shown else self.lbl_none.pack(side="left", padx=12)
         want = done if done in self.shown else before[0] if before and before[0] in self.shown else next(iter(self.shown), "")
         if want:
@@ -115,6 +121,7 @@ class Page(ttk.Frame):
 
     def talk(self):
         if self._load():
+            reposync.collect(self.app, self.one().id)        # was das Team im Berichte-Repo dazu geschrieben hat
             win = self.app.dev_talk()
             win.bind("<Destroy>", lambda e: e.widget is win and self.winfo_exists() and self.winfo_manager() and self.after_idle(self.fill), add="+")
 

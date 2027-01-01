@@ -6,7 +6,7 @@ For hunting bugs in the mod's code, with AI if you like.
 
 The principle: whatever is in the report has either been tested in the game or is backed up by the files. The AI helps with searching and explaining; it decides nothing. Fixes are tried out in a small mod of their own, and the mod itself stays unchanged.
 
-At this level you can write in your own language, and the report is translated at the end. Buttons, tabs, fields and tick boxes are shown in bold.
+At this level you can write in your own language, and the report is translated at the end. Buttons, areas, fields and tick boxes are shown in bold.
 
 - [1. Setting up Expert](#1-setting-up-expert)
 - [2. The window at this level](#2-the-window-at-this-level)
@@ -129,8 +129,8 @@ The same goes for ChatGPT, where the option is called **Ask before every request
 
 ## 2. The window at this level
 
-- At the top, the local model (**Model:**) and **📊 Benchmarks** are added.
-- Tabs in the order you work: Bug hunting → **🌐 Localisation** → Log errors → **🧩 Events & flags** → **👁 Texts & preview** → **🧪 Test mod** → Bug report, plus Reports and Mod versions.
+- In the “Case” area, the buttons for analysing are added under “Search”. The small “Settings” line below them opens up: local model (**Model:**), **📊 Benchmarks** and cross-check.
+- **🔬 Check mod** additionally has **🌐 Localisation**, **🧩 Events & flags** and **🔬 MIDAS**, **🧪 Test** has the **🧪 Test mod** and **👁 Texts & preview**, and **🔄 Versions** has the comparison of two Stellaris versions.
 - The settings gain the **AI** area. The AI explains in the language set under “General”.
 - While Stellaris is running, the local AI is very slow (the game takes up graphics memory). To analyse, close the game or use Claude. After each analysis the status line shows tokens/s (how fast it writes; a token is a piece of a word) and the share in graphics memory.
 - **⏹ Cancel** stops a running AI request and frees the interface again.
@@ -145,7 +145,7 @@ The same applies to “☁ Check with Claude” in the history with the develope
 
 ## 3. Analysis with AI
 
-Bug hunting gains “4. Analyse (optional)”, so bug report and developers' answer are steps 5 and 6. You can describe things here in your own language.
+In the “Case” area, step “Search”, “Analyse (optional)” is added. You can describe things here in your own language.
 
 ### Having pictures read
 
@@ -205,7 +205,7 @@ The tick **Complex topic** (above the results) is for calculation errors, for ex
 
 ### The local AI looks things up itself
 
-If the chosen model can use tools, it may search and read in the mod, Stellaris and the case folder. Each step appears with 🔍 in the AI analysis tab, and what was read is in the debug log (`…_nachgesehen.txt`).
+If the chosen model can use tools, it may search and read in the mod, Stellaris and the case folder. Each step appears with 🔍 under “AI analysis”, and what was read is in the debug log (`…_nachgesehen.txt`).
 
 - Look first, then claim: if it names a cause without a single search step, it is asked once to look things up. After that it says “Evidence missing”. Text bugs whose evidence is already in the places found are exempt. “… is missing” only counts if it has searched for it.
 - Its own “CONFIRMED” only counts if things were looked up for the analysis. Otherwise Claude checks (reviewer “automatic”), or it says “no clear verdict”.
@@ -217,7 +217,7 @@ If the chosen model can use tools, it may search and read in the mod, Stellaris 
 
 ### Letting Claude Code and Codex take a look (experiment)
 
-If you work with Claude Code or Codex on the same PC, they can look things up in the tool: read a case, search reports, find an event or a key, compare two versions at one place and read the last log. Switch it on under **⚙ Settings** → **AI**, then **📋 Show entry …** shows the ready-made line to copy. The tool never changes the settings of Claude Code or Codex itself. The AI can only read, not change, delete or send anything. It does not get the development state, saves, names or full paths. What it asks for goes to its provider and uses up quota.
+If you work with Claude Code or Codex on the same PC, they can look things up in the tool: read a case, search reports, find an event or a key, compare two versions at one place, read the last log, view findings from MIDAS and check what is waiting for you. Switch it on under **⚙ Settings** → **AI**, then **📋 Show entry …** shows the ready-made line to copy. The tool never changes the settings of Claude Code or Codex itself. The AI can only read, not change, delete or send anything. It does not get the development state, saves, names or full paths. What it asks for goes to its provider and uses up quota.
 
 **Practise comparing:** Under **⚙ Settings** → **Maintenance**, **🎓 Open practice …** opens the comparison window with made-up reports. You can try everything: nothing is saved, nothing goes to the repo, your cases stay as they are.
 
@@ -227,7 +227,7 @@ The fields are described in the [guide for advanced users](fortgeschritten.md#3-
 
 1. **⇦ Take from bug hunting** additionally enters the possible cause (AI and verified findings). Check it: if the AI explanation is wrong, replace it with the text that is backed up. After an AI analysis, the summary contains an English suggestion; please check and adjust it. The tool doesn't overwrite your own text.
 2. **Σ From the whole case …** (next to “Problem”) takes all rounds instead of just the last answer: summarise locally or with Claude, read and change it in the preview, tick, apply. The bottom shows what was left out. Where something is already filled in, the tick is off. What was there before is then in the case's debug log (`bugreport_vorher.json`).
-3. The fix comes from the Test mod tab, see [section 7](#7-test-mod).
+3. The fix comes from the test mod, see [section 7](#7-test-mod).
 4. **🌐 Translate fields into English (local)**: code, `Schlüssel` and game texts in “…” stay unchanged. Your title stays, and the English one goes into the field **Title in the forum (English)**. It applies in the post, while your lists keep showing yours. **↶ Undo translation** brings back the original version. The “Still German” warning shows leftovers. With **Other AI** next to it you use another one you have set up.
 
 In a [follow-up](fortgeschritten.md#follow-up), **🌐 Into English** translates with the local AI. Without a local AI, your text stays untranslated.
@@ -249,7 +249,7 @@ In “Reports”, the bar above the table has two more buttons: **🖥 Analyse l
 
 ### Presorting
 
-- **⚖ Presort …** (Reports tab), for when there are many drafts without analysis: select drafts, click, then **🖥 Estimate locally** or **☁ Estimate with Claude**.
+- **⚖ Presort …** (Reports area), for when there are many drafts without analysis: select drafts, click, then **🖥 Estimate locally** or **☁ Estimate with Claude**.
   - The AI only gets title, description, task and the number of pictures. Several drafts go into one request: up to 8 locally, up to 20 with Claude. Claude is only asked after a confirmation.
   - Result: “small”, “medium”, “large” or “unclear” (the description isn't enough), a short reason and a route: “local only”, “local, Claude if unclear” or “straight to Claude”. This is a recommendation, not a cause.
   - ☑ deselects or selects a draft. To change the route: select rows (Ctrl + A: all) and choose at the top right. The bottom shows how many requests to Claude there will be at most.
@@ -285,14 +285,14 @@ If you fetch a case from the report repo, the case notes that the text comes fro
 
 ## 7. Test mod
 
-Tab **🧪 Test mod**. Once only: **Set up test mod** and create a playlist (list of mods) “STNH Test” in the Paradox launcher. The test fixes go at the bottom, and lower entries override upper ones.
+Area **🧪 Test**, **🧪 Test mod**. Once only: **Set up test mod** and create a playlist (list of mods) “STNH Test” in the Paradox launcher. The test fixes go at the bottom, and lower entries override upper ones.
 
 | Version | Order in the playlist |
 |---|---|
 | Beta | 1. New Horizons Beta Testing, 2. STNH Testfixes (lokal) |
 | public version | its own test mod: 1. Star Trek: New Horizons, 2. STNH Testfixes public (lokal) |
 
-The tab leads you through five steps, and the next one is highlighted:
+The page leads you through five steps, and the next one is highlighted:
 
 1. Fetch a file or text: on the left there are two sub-tabs, and the one for which the case has something is in front.
    - **Script files:** **From the case** names files from search and analysis. **✎ Create copy and edit** makes a copy and opens it. **Other file …** fetches any other one from the mod.
@@ -301,7 +301,7 @@ The tab leads you through five steps, and the next one is highlighted:
    - Scripts: click the file → **✎ Edit**. It opens in the built-in editor: on the left the file, on the right the analysis's fix and the difference from the original, which updates as you type.
    - Ctrl + F finds and replaces, Ctrl + G jumps to a line, **⏭ Place** to the places from the case. On saving it counts the brackets and names the line where they don't match. Saving only happens in the test mod, and the previous state is in `testmod_archiv/sicherung`. Unsaved work survives a crash.
    - **✨ Have a change suggested** asks the local AI, Claude or Gemini for the change at this spot. You see before and after with any objections; only **✓ Build in** puts it into the text box, and it is only saved with **💾 Save**. Code from the fix can be selected and taken over without AI with **⤵ Insert selection**.
-   - Prefer another program? **⚙ Settings** → **General** → **Editor for the test mod**, for example Notepad++ or Visual Studio Code. On the right in the Test mod tab are the analysis's fix and the difference from the original.
+   - Prefer another program? **⚙ Settings** → **General** → **Editor for the test mod**, for example Notepad++ or Visual Studio Code. On the right in the test mod are the analysis's fix and the difference from the original.
    - Texts: choose or type a key, **Load original from STNH** always fetches the mod's text, **Save text fix** creates it. A new key is only created after a confirmation.
 3. Test in the game: choose the playlist “STNH Test” and restart the game.
 4. Record the result: click the file or text → **✓ works** or **✗ does not work**, with a short note. As long as nothing has been changed in the copy, “✓ works” is locked. Failed attempts are kept, even if you later take the fix out.
@@ -309,7 +309,7 @@ The tab leads you through five steps, and the next one is highlighted:
 
 If “Outdated” appears in red at the top, an update has changed the original. Then take the file out, fetch it again and enter the change once more, otherwise the test mod replaces the new file with the old one.
 
-The same note appears in the Mod versions tab (“copy is outdated”).
+The same note appears in the “Versions” area (“copy is outdated”).
 
 How to test: restart Stellaris after every change (for text changes possibly with `reload_text` in the console, not confirmed for Stellaris). It is best to load a save from shortly before the bug. For the report, three saves are ideal: before, bug visible, after.
 
@@ -317,7 +317,7 @@ For diagnosis: sometimes you change something only to prove a cause (example: a 
 
 ## 8. Localisation
 
-Localisation means the mod's texts in all languages. Tab **🌐 Localisation**, everything without AI.
+Localisation means the mod's texts in all languages. Area **🔬 Check mod**, **🌐 Localisation**, everything without AI.
 
 **▶ Scan** takes about 10 to 40 seconds, depending on the computer. A click on an entry shows the place and the texts. If you wish, the selected finding goes to the AI with its texts and the place in the code.
 
@@ -335,7 +335,7 @@ Localisation means the mod's texts in all languages. Tab **🌐 Localisation**, 
 - **→ Combined report**: all visible entries as CSV + report to zoom, in a new case of its own.
 - **CSV export**: only the file, e.g. for zoom.
 - Complete English first, then German.
-- **👁 Preview** or double-click shows the entry in the “Texts & preview” tab.
+- **👁 Preview** or double-click shows the entry in “Texts & preview”.
 
 **Compare English with:** a choice of all languages that exist in the mod. Only one is ever shown, and English is the yardstick. “DE” in the table above then stands for the chosen language. Next to it is the number of texts that are still the same as English. Names and single words don't count, since being identical is normal there. The number doesn't say whether a translation is good or up to date.
 
@@ -353,7 +353,7 @@ A click on the column sorts. With each scan, the tool reads the newest save of u
 
 ## 9. Texts & preview
 
-Tab **👁 Texts & preview**. For texts you notice while playing, e.g. “Trace Fleet Deployments” in the espionage menu. Search and preview run without AI and without the game. The first search after starting takes longer, because the mod is being read in.
+Area **🧪 Test**, **👁 Texts & preview**. For texts you notice while playing, e.g. “Trace Fleet Deployments” in the espionage menu. Search and preview run without AI and without the game. The first search after starting takes longer, because the mod is being read in.
 
 1. **Search**: enter the text as it appears in the game, or a key. Suggestions come as you type: open them with the arrow keys and Enter or with a click, Esc closes the list. If the tool finds nothing, it shows similar spellings. Otherwise take two or three words without numbers and names, as the game only inserts those later. With the tick “only missing” and an empty field, all missing texts appear.
 2. **Preview** (right): what it is, icon or event picture, where it can be seen, for components the slot size, ship classes and required technology, plus all associated texts in game colours and the places found. ⚠ by the picture means: the specified icon isn't defined or the file is missing. A click on a place shows it in bug hunting.
@@ -366,7 +366,7 @@ The preview is a reconstruction. You only see the font, line breaks and space in
 
 ## 10. Events & flags
 
-Tab **🧩 Events & flags**. **▶ Check** reads all scripts of the mod and the base game, without AI and without the game (about 10 to 20 seconds).
+Area **🔬 Check mod**, **🧩 Events & flags**. **▶ Check** reads all scripts of the mod and the base game, without AI and without the game (about 10 to 20 seconds).
 
 | Finding | Meaning | Certainty |
 |---|---|---|
@@ -384,7 +384,7 @@ Tab **🧩 Events & flags**. **▶ Check** reads all scripts of the mod and the 
 
 ## 11. MIDAS, the full check
 
-**🔬 MIDAS – Full check …** in the Events & flags tab goes through a whole area. MIDAS stands for Mod Issue Detection & Analysis System. The areas:
+**🔬 MIDAS** in the **🔬 Check mod** area goes through a whole part of the mod. **🔬 MIDAS – Full check …** in “Events & flags” and the card on “Start” open the same thing. MIDAS stands for Mod Issue Detection & Analysis System. The areas:
 
 - All leader traits (about 1,080, also whether there is always something to choose on levelling up).
 - All civics without origins (about 300).
@@ -450,7 +450,7 @@ You can keep editing and reporting cases while MIDAS is running, see [section 2]
 
 ## 12. Compare Stellaris versions
 
-**🪐 Compare Stellaris versions …** in the Mod versions tab shows what a base game update means for the mod:
+**🪐 Compare Stellaris versions …** in the **🔄 Versions** area shows what a base game update means for the mod:
 
 - Press **📦 Save this version** before the update; afterwards the old state is gone. The tool reminds you with a line. Only text files are saved, about 15 MB packed. The game folder is only read, and the file stays on your PC. The same window says where the states are kept, and **Change folder …** moves them if you wish.
 - Then choose two versions and **▶ Compare**. At the very top is a short list **What is probably broken?**, the worst first: names that no longer exist in the base game and that the mod still uses, then the mod's own versions that are missing something new from the base game, then missing texts. Below, collapsed, are the three complete groups.
@@ -461,7 +461,7 @@ You can keep editing and reporting cases while MIDAS is running, see [section 2]
 
 ## 13. Benchmarks: how good is which local AI?
 
-**📊 Benchmarks** at the top next to the local model (Expert level) tests your local models with cases whose solution is settled.
+**📊 Benchmarks** next to the local model (in the “Case” area under “Search”, otherwise under **⚙ Settings** → **AI**) tests your local models with cases whose solution is settled.
 
 - Choose the **Size**, tick models, **▶ Start**. The models run one after another.
   - “small”: 20 made-up entries, no mod needed. The same on every computer, so best for comparing.

@@ -129,6 +129,7 @@ class Table:
         self.out: list[str] = []                             # Zeilen, die ein Filter gerade ausblendet
         self.every = lambda col: self.rows()                 # was ohne Spaltenfilter in der Liste stünde
         self.parts = lambda row, col: [t] if (t := self.text(row, col).strip()) not in NOTHING else []
+        self.ranks: dict[str, tuple] = {}                    # Spalte -> Werte vom ersten bis zum letzten, wenn das Alphabet nichts taugt
         self.order: dict[str, tuple] = {}                    # Spalte -> Werte in ihrer eigenen Reihenfolge
         self.names = lambda col, v: v                        # Wert -> Anzeige
         self.refill = self.apply
@@ -641,7 +642,8 @@ class Table:
             stay = [i for i in rows if self.tree.tag_has(LAST, i)]
             full = [i for i in rows if cells[i].strip() not in NOTHING and i not in stay]
             empty = [i for i in rows if cells[i].strip() in NOTHING and i not in stay]
-            rows = sorted(full, key=lambda i: value(cells[i]), reverse=down) + empty + stay
+            own = self.ranks.get(col)
+            rows = sorted(full, key=(lambda i: own.index(cells[i]) if cells[i] in own else len(own)) if own else lambda i: value(cells[i]), reverse=down) + empty + stay
         if list(self.tree.get_children(parent)) != rows:
             self.tree.set_children(parent, *rows)
 

@@ -166,7 +166,7 @@ class InTheTool(AppCase):
             self.assertEqual("geheimer Titel" in w.text, on)
             self.assertNotIn("antwortet geheim", w.text)                                      # Nachrichten der Entwickler nie
         got = tb.read(w.text)
-        self.assertTrue(got["Version"].startswith("1."))
+        self.assertTrue(got["Version"].startswith("2."))
         self.assertIn("ValueError: kaputt", got["Error report"])
         self.assertIn("Mod", got["Setup check"])
 

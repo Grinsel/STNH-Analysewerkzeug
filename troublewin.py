@@ -166,9 +166,9 @@ class Window(signwin.Signing, tk.Toplevel):
         system = app.report_page.system_here()
         newest = crash.last_entries(app.app_dir / "debug" / "fehler.log", 1, trouble.MOST)
         edition = f"Mod {app.version_now() or '?'} ({app.edition})"
-        out = {"Version": f"{self.version}\n{system or 'unbekannt'} · Python {sys.version.split()[0]} · Tk {app.tk.call('info', 'patchlevel')}\n{edition}", "Kind of problem": f"{kind} ({trouble.KINDS[kind]})",
+        out = {"Version": f"{self.version}\n{system or 'unbekannt'} · Python {sys.version.split()[0]} · Tk {app.tk.call('info', 'patchlevel')}\n{edition}\n{app.pace.place()}", "Kind of problem": f"{kind} ({trouble.KINDS[kind]})",
                "What I wanted to do": now["want"], "What happened": now["got"], "What I expected": now["hoped"], "Fingerprint": trouble.mark_of(newest if kind in ("error", "crash") else crash.last_entries(app.app_dir / "debug" / "haenger.log", 1, trouble.MOST) if kind == "hang" else ""),
-               "Error report": crash.build(app.app_dir, self.version, system, str(app.tk.call("info", "patchlevel"))), "Setup check": self.checks or "(läuft noch)", "Settings": trouble.settings(app.cfg | {"mode": app.mode}),
+               "Error report": crash.build(app.app_dir, self.version, system, str(app.tk.call("info", "patchlevel"))), "Setup check": self.checks or "(läuft noch)", "Settings": trouble.settings(app.cfg | {"mode": app.mode}) + "\n\n" + app.pace.summary(),
                "AI": "\n".join(f"{name}: {n}" for name, n in app._ai_used.items()) or "in diesem Lauf keine benutzt"}
         if self.extra["case"].get():
             out["Open case"] = self._case()

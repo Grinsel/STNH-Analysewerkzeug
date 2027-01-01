@@ -1,6 +1,7 @@
 """Reiter „Texte & Vorschau“: im Spiel gesehene Texte suchen, ansehen, korrigieren und gesammelt melden."""
 from __future__ import annotations
 
+import flow
 import re
 import threading
 import time
@@ -77,8 +78,8 @@ class TextPage:
         pan = ttk.PanedWindow(page, orient="horizontal")
         panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
-        left = ttk.Frame(pan, padding=(0, 0, 8, 0))
-        right = ttk.Frame(pan, padding=(8, 0, 0, 0))
+        left = flow.Back(pan, (0, 0, 8, 0))
+        right = flow.Back(pan, (8, 0, 0, 0))
         pan.add(left, weight=1)
         pan.add(right, weight=1)
 

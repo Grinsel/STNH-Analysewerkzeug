@@ -90,8 +90,8 @@ class InTheTool(AppCase):
         self.assertIn("1 h 7 min", w.winfo_children()[0].winfo_children()[0].cget("text"))
         w.btn.invoke()
         self.wait(lambda: "Entwurf angelegt" in app.var_info.get())
-        f, = app.CASES.glob("*.json")
-        d = json.loads(f.read_text(encoding="utf-8"))
+        found = [json.loads(f.read_text(encoding="utf-8")) for f in app.CASES.glob("*.json")]
+        d, = (x for x in found if x["desc"] != "offener Fall")                                # den sichert ein langsamer Rechner inzwischen auch
         self.assertIn("Broken effect new_thing", d["desc"])
         self.assertEqual((d["status"], len(d["log_ids"]), len(d["images"]), len(d["bugreport"]["saves"]), d["bugreport"]["vars"]["empire"]), ("Entwurf", 2, 1, 1, "Undine-Reich"))
         self.assertEqual((app.txt_desc.get("1.0", "end").strip(), app.images, app.report_page.saves), ("offener Fall", [], []))

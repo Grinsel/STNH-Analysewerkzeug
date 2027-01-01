@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 import tkinter as tk
 from pathlib import Path
 from tkinter import font as tkfont
@@ -15,6 +16,7 @@ import digest
 import flow
 import followup
 import glance
+import lang
 import locate
 import look
 import modnews
@@ -52,6 +54,7 @@ COLUMNS = (("status", "Status", 165), ("kind", "Art", 175), ("title", "Titel", 3
 class CasesPage:
     def __init__(self, app, page: ttk.Frame):
         self.app = app
+        self._filled: tuple = ()                             # Stand beim letzten Füllen, siehe _state
         self.shown: dict[str, cs.Case] = {}
         self._all: tuple[list, list] = ([], [])              # was ohne Filter der Spalten in der Liste stünde: ohne und mit Archiv
         self._boxes: tuple[int, str] = (0, "")               # was die beiden Auswahllisten zuletzt gezeigt haben
@@ -212,8 +215,18 @@ class CasesPage:
     def _kind(c: cs.Case) -> str:
         return "💡 " + suggest.KINDS.get(c.edition, "Vorschlag") if c.kind else proof.SIGN if c.unproven else AUTO if c.auto else "Fehler"
 
-    def fill(self):
+    def _state(self) -> tuple:
+        """Woraus die Liste entsteht, außer den Filtern: Die melden sich selbst."""
         app = self.app
+        return id(app.known_cases), cs.CaseIndex(app.SUGGESTIONS).stamp(), app.repo.changed, app.case_id(create=False), lang.current, self.archive_shown, app.expert, len(self.hints), int(time.time() // 300)
+
+    def fill(self, again: bool = False):
+        """again: Die Seite geht nur wieder auf. Hat sich nichts geändert, bleibt die Liste stehen."""
+        app = self.app
+        state = self._state()
+        if again and state == self._filled:
+            return
+        self._filled = state
         self.show_models()
         ideas = suggest.listed(app.SUGGESTIONS)
         known, there = app.known_cases + ideas, {c.id for c in ideas}

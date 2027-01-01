@@ -6,7 +6,7 @@ Vikojen etsimiseen modin koodista, halutessasi tekoälyn kanssa.
 
 Periaate: kaikki, mitä raportissa sanotaan, on joko testattu pelissä tai todennettu tiedostoista. Tekoäly auttaa etsimään ja selittämään, mutta se ei päätä mitään. Korjauksia kokeillaan omassa pienessä modissa, ja itse modi pysyy muuttumattomana.
 
-Tällä tasolla voit kirjoittaa omalla kielelläsi, ja raportti käännetään lopuksi. Lihavoidut sanat ovat painikkeita, välilehtiä, kenttiä ja valintaruutuja.
+Tällä tasolla voit kirjoittaa omalla kielelläsi, ja raportti käännetään lopuksi. Lihavoidut sanat ovat painikkeita, osioita, kenttiä ja valintaruutuja.
 
 - [1. Asiantuntijan käyttöönotto](#1-asiantuntijan-käyttöönotto)
 - [2. Ikkuna tällä tasolla](#2-ikkuna-tällä-tasolla)
@@ -129,8 +129,8 @@ Sama koskee ChatGPT:tä, siellä valinnan nimi on **Kysy ennen jokaista pyyntö�
 
 ## 2. Ikkuna tällä tasolla
 
-- Ylös tulevat lisäksi paikallinen malli (**Malli:**) ja **📊 Vertailutestit**.
-- Välilehdet työjärjestyksessä: vianetsintä → **🌐 Lokalisointi** → lokivirheet → **🧩 Tapahtumat ja liput** → **👁 Tekstit ja esikatselu** → **🧪 Testimodi** → vikaraportti, sekä ilmoitukset ja modin versiot.
+- ”Tapaus”-osion kohtaan ”Hae” tulevat lisäksi analysointipainikkeet. Niiden alla oleva pieni rivi ”Asetukset” avautuu: paikallinen malli (**Malli:**), **📊 Vertailutestit** ja ristiintarkistus.
+- Osiossa **🔬 Tarkista modi** ovat lisäksi **🌐 Lokalisointi**, **🧩 Tapahtumat ja liput** ja **🔬 MIDAS**, osiossa **🧪 Testaa** ovat **🧪 Testimodi** ja **👁 Tekstit ja esikatselu**, ja osiossa **🔄 Versiot** kahden Stellaris-version vertailu.
 - Asetuksiin tulee lisäksi osio **Tekoäly**. Tekoäly selittää sillä kielellä, joka on valittu kohdassa ”Yleiset”.
 - Kun Stellaris on käynnissä, paikallinen tekoäly on hyvin hidas (peli varaa näytönohjaimen muistia). Sulje peli analysoinnin ajaksi tai käytä Claudea. Tilarivi näyttää jokaisen analyysin jälkeen tokenit sekunnissa (kuinka nopeasti tekoäly kirjoittaa, token on sanan pala) ja osuuden näytönohjaimen muistissa.
 - **⏹ Keskeytä** pysäyttää käynnissä olevan tekoälykyselyn ja vapauttaa käyttöliittymän.
@@ -145,7 +145,7 @@ Sama koskee toimintoa ”☁ Tarkista Claudella” historiassa kehittäjän kans
 
 ## 3. Analyysi tekoälyn avulla
 
-Vianetsintään tulee lisäksi ”4. Analysoi (valinnainen)”, joten vikaraportti ja kehittäjien vastaus ovat vaiheet 5 ja 6. Kuvailla voit tässä omalla kielelläsi.
+”Tapaus”-osion vaiheeseen ”Hae” tulee lisäksi ”Analysoi (valinnainen)”. Kuvailla voit tässä omalla kielelläsi.
 
 ### Kuvan lukeminen
 
@@ -205,7 +205,7 @@ Valintaruutu **Monimutkainen aihe** (osumien yläpuolella) on esimerkiksi laskuv
 
 ### Paikallinen tekoäly katsoo itse
 
-Jos valittu malli osaa käyttää työkaluja, se saa etsiä ja lukea modista, Stellariksesta ja tapauskansiosta. Jokainen vaihe näkyy merkillä 🔍 Tekoälyanalyysi-välilehdellä, ja luettu aineisto on debug-lokissa (`…_nachgesehen.txt`).
+Jos valittu malli osaa käyttää työkaluja, se saa etsiä ja lukea modista, Stellariksesta ja tapauskansiosta. Jokainen vaihe näkyy merkillä 🔍 kohdassa ”Tekoälyanalyysi”, ja luettu aineisto on debug-lokissa (`…_nachgesehen.txt`).
 
 - Ensin katsotaan, sitten väitetään: jos malli nimeää syyn ilman yhtään hakuvaihetta, sitä pyydetään kerran katsomaan. Sen jälkeen lukee ”Todisteet puuttuvat”. Poikkeuksena ovat tekstiviat, joiden todiste on jo löydöissä. ”… puuttuu” pätee vain, jos se on etsinyt sitä.
 - Mallin oma ”BESTÄTIGT” lasketaan vain, jos analyysia varten on katsottu tietoja. Muuten tarkistaa Claude (tarkistaja ”automaattinen”) tai siinä lukee ”kein klares Urteil” (ei selvää tulosta).
@@ -217,7 +217,7 @@ Jos valittu malli osaa käyttää työkaluja, se saa etsiä ja lukea modista, St
 
 ### Anna Claude Coden ja Codexin katsoa (kokeilu)
 
-Jos käytät Claude Codea tai Codexia samalla tietokoneella, ne voivat katsoa asioita työkalusta: lukea tapauksen, etsiä raportteja, löytää tapahtuman tai avaimen, verrata kahta versiota yhdessä kohdassa ja lukea viimeisimmän lokin. Ota käyttöön kohdassa **⚙ Asetukset** → **Tekoäly**, niin **📋 Näytä merkintä …** näyttää valmiin rivin kopioitavaksi. Työkalu ei koskaan itse muuta Claude Coden tai Codexin asetuksia. Tekoäly voi vain lukea, ei muuttaa, poistaa eikä lähettää mitään. Kehitysversiota, tallennuksia, nimiä tai kokonaisia polkuja se ei saa. Se, mitä se hakee, menee sen palveluntarjoajalle ja kuluttaa kiintiötä.
+Jos käytät Claude Codea tai Codexia samalla tietokoneella, ne voivat katsoa asioita työkalusta: lukea tapauksen, etsiä raportteja, löytää tapahtuman tai avaimen, verrata kahta versiota yhdessä kohdassa, lukea viimeisimmän lokin, katsella MIDAS-löydöksiä ja tarkistaa, mikä odottaa sinua. Ota käyttöön kohdassa **⚙ Asetukset** → **Tekoäly**, niin **📋 Näytä merkintä …** näyttää valmiin rivin kopioitavaksi. Työkalu ei koskaan itse muuta Claude Coden tai Codexin asetuksia. Tekoäly voi vain lukea, ei muuttaa, poistaa eikä lähettää mitään. Kehitysversiota, tallennuksia, nimiä tai kokonaisia polkuja se ei saa. Se, mitä se hakee, menee sen palveluntarjoajalle ja kuluttaa kiintiötä.
 
 **Harjoittele vertailua:** Kohdassa **⚙ Asetukset** → **Ylläpito** painike **🎓 Avaa harjoitus …** avaa vertailuikkunan keksityillä raporteilla. Voit kokeilla kaikkea: mitään ei tallenneta, mitään ei lähde repoon, ja tapauksesi pysyvät ennallaan.
 
@@ -227,7 +227,7 @@ Kentät kerrotaan [edistyneen ohjeessa](fortgeschritten.md#3-vikaraportti). Täl
 
 1. **⇦ Tuo vianetsinnästä** lisää myös mahdollisen syyn (tekoäly ja varmistetut havainnot). Tarkista se: jos tekoälyn selitys on väärä, korvaa se todennetulla tekstillä. Tekoälyanalyysin jälkeen tiivistelmässä on englanninkielinen ehdotus, tarkista ja muokkaa se. Omaa tekstiäsi työkalu ei kirjoita yli.
 2. **Σ Koko tapauksesta …** (kentän ”Ongelma” vieressä) ottaa mukaan kaikki kierrokset eikä vain viimeistä vastausta: tee tiivistelmä paikallisesti tai Claudella, lue ja muokkaa se esikatselussa, rastita ja ota käyttöön. Alhaalla lukee, mitä jätettiin pois. Jos kentässä on jo tekstiä, rasti on pois päältä. Siinä aiemmin ollut teksti on sen jälkeen tapauksen debug-lokissa (`bugreport_vorher.json`).
-3. Ratkaisu tulee Testimodi-välilehdeltä, katso [kohta 7](#7-testimodi).
+3. Ratkaisu tulee testimodista, katso [kohta 7](#7-testimodi).
 4. **🌐 Käännä kentät englanniksi (paikallinen)**: koodi, `Schlüssel`-merkinnät ja ”…”-merkeissä olevat pelitekstit pysyvät muuttumattomina. Oma otsikkosi säilyy, ja englanninkielinen tulee kenttään **Otsikko foorumilla (englanti)**. Sitä käytetään viestissä, mutta omissa luetteloissasi näkyy edelleen oma otsikkosi. **↶ Kumoa käännös** palauttaa saksankielisen version. Varoitus, että osa on vielä saksaksi, näyttää jäänteet. Vieressä olevalla painikkeella **Muu tekoäly** valitset toisen käyttöön otetun.
 
 [Lisäilmoituksessa](fortgeschritten.md#lisäilmoitus) **🌐 Englanniksi** kääntää paikallisella tekoälyllä. Ilman paikallista tekoälyä tekstisi on siinä kääntämättömänä.
@@ -249,7 +249,7 @@ Ilmoitukset-välilehdellä taulukon yläpuolisessa palkissa on kaksi painiketta 
 
 ### Esilajittelu
 
-- **⚖ Esilajittele …** (Ilmoitukset-välilehti), kun paljon luonnoksia odottaa ilman analyysia: valitse luonnokset, napsauta, ja sitten **🖥 Arvioi paikallisesti** tai **☁ Arvioi Claudella**.
+- **⚖ Esilajittele …** (Ilmoitukset-osio), kun paljon luonnoksia odottaa ilman analyysia: valitse luonnokset, napsauta, ja sitten **🖥 Arvioi paikallisesti** tai **☁ Arvioi Claudella**.
   - Tekoäly saa vain otsikon, kuvauksen, tehtävän ja kuvien määrän. Useita luonnoksia menee yhteen kyselyyn: paikallisesti enintään 8, Claudella enintään 20. Claudelta kysytään vain vahvistuksen jälkeen.
   - Tulos: ”pieni”, ”keskikokoinen”, ”suuri” tai ”epäselvää” (kuvaus ei riitä), lyhyt perustelu ja reitti: ”vain paikallinen”, ”paikallinen, Claude jos epäselvää” tai ”suoraan Claudelle”. Se on suositus, ei syy.
   - ☑ poistaa luonnoksen valinnan tai valitsee sen. Reitin muuttaminen: valitse rivit (Ctrl + A: kaikki) ja valitse oikeasta yläkulmasta. Alhaalla lukee, montako kyselyä Claudelle enintään tulee.
@@ -285,14 +285,14 @@ Kun haet tapauksen raporttivarastosta, tapauksessa mainitaan, että teksti on mu
 
 ## 7. Testimodi
 
-Välilehti **🧪 Testimodi**. Kertaluonteisesti: **Ota testimodi käyttöön** ja luo Paradox-käynnistimessä soittolista (modiluettelo) ”STNH Test”. Testikorjaukset ovat alimpana, ja alempi ohittaa ylemmän.
+Osio **🧪 Testaa**, **🧪 Testimodi**. Kertaluonteisesti: **Ota testimodi käyttöön** ja luo Paradox-käynnistimessä soittolista (modiluettelo) ”STNH Test”. Testikorjaukset ovat alimpana, ja alempi ohittaa ylemmän.
 
 | Versio | Järjestys soittolistassa |
 |---|---|
 | Beta | 1. New Horizons Beta Testing, 2. STNH Testfixes (lokal) |
 | julkinen versio | oma testimod: 1. Star Trek: New Horizons, 2. STNH Testfixes public (lokal) |
 
-Välilehti opastaa viidessä vaiheessa, ja seuraava on korostettu:
+Sivu opastaa viidessä vaiheessa, ja seuraava on korostettu:
 
 1. Hae tiedosto tai teksti: vasemmalla on kaksi alavälilehteä, ja edessä on se, johon tapauksella on jotain.
    - **Skriptitiedostot:** **Tapauksesta** nimeää haun ja analyysin tiedostot. **✎ Luo kopio ja muokkaa** tekee kopion ja avaa sen. **Muu tiedosto …** hakee minkä tahansa muun tiedoston modista.
@@ -301,7 +301,7 @@ Välilehti opastaa viidessä vaiheessa, ja seuraava on korostettu:
    - Skriptit: napsauta tiedostoa → **✎ Muokkaa**. Se avautuu sisäänrakennetussa editorissa: vasemmalla tiedosto, oikealla analyysin ratkaisu ja ero alkuperäiseen, joka päivittyy kirjoittaessa.
    - Ctrl + F hakee ja korvaa, Ctrl + G hyppää riville, **⏭ Kohta** hyppää tapauksen kohtiin. Tallennettaessa editori laskee sulut ja nimeää rivin, jolla jokin ei täsmää. Tallennus tehdään vain testimodiin, ja sitä edeltävä tila on kansiossa `testmod_archiv/sicherung`. Tallentamaton teksti säilyy kaatumisenkin yli.
    - **✨ Pyydä muutosehdotus** kysyy paikalliselta tekoälyltä, Claudelta tai Geminiltä muutosta tähän kohtaan. Näet ennen ja jälkeen sekä vastaväitteet, vasta **✓ Lisää** vie muutoksen tekstikenttään, ja tallennus tapahtuu vasta painikkeella **💾 Tallenna**. Ratkaisun koodia voi valita ja siirtää painikkeella **⤵ Lisää valittu** ilman tekoälyä.
-   - Haluatko mieluummin toisen ohjelman? **⚙ Asetukset** → **Yleiset** → **Testimodin editori**, esimerkiksi Notepad++ tai Visual Studio Code. Testimodi-välilehden oikealla puolella ovat analyysin ratkaisu ja ero alkuperäiseen.
+   - Haluatko mieluummin toisen ohjelman? **⚙ Asetukset** → **Yleiset** → **Testimodin editori**, esimerkiksi Notepad++ tai Visual Studio Code. Testimodin oikealla puolella ovat analyysin ratkaisu ja ero alkuperäiseen.
    - Tekstit: valitse tai kirjoita avain, **Lataa alkuperäinen STNH:sta** hakee aina modin tekstin, ja **Tallenna tekstikorjaus** luo korjauksen. Uusi avain luodaan vain vahvistuksen jälkeen.
 3. Testaa pelissä: valitse soittolista ”STNH Test” ja käynnistä peli uudelleen.
 4. Kirjaa tulos: napsauta tiedostoa tai tekstiä → **✓ toimii** tai **✗ ei toimi**, lyhyen muistiinpanon kanssa. Niin kauan kuin kopiossa ei ole muutettu mitään, ”✓ toimii” on lukittu. Epäonnistuneet yritykset säilyvät, vaikka poistaisit korjauksen myöhemmin.
@@ -309,7 +309,7 @@ Välilehti opastaa viidessä vaiheessa, ja seuraava on korostettu:
 
 Jos ylhäällä lukee punaisella ”Vanhentunut”, päivitys on muuttanut alkuperäistä. Poista silloin tiedosto, hae se uudelleen ja tee muutos vielä kerran, muuten testimodi korvaa uuden tiedoston vanhalla.
 
-Sama huomautus on Modin versiot -välilehdellä (kopio on vanhentunut).
+Sama huomautus on ”Versiot”-osiossa (kopio on vanhentunut).
 
 Näin testaat: käynnistä Stellaris jokaisen muutoksen jälkeen uudelleen (tekstimuutoksissa ehkä konsolikomento `reload_text`, Stellaris-pelille ei vahvistettu). Parasta on ladata tallennus juuri ennen vikaa. Raporttiin ihanteellisia ovat kolme tallennusta: ennen, vika näkyvissä ja jälkeen.
 
@@ -317,7 +317,7 @@ Vianmäärityksestä: joskus jotain muutetaan vain syyn todistamiseksi (esimerkk
 
 ## 8. Lokalisointi
 
-Lokalisointi tarkoittaa modin tekstejä kaikilla kielillä. Välilehti **🌐 Lokalisointi**, kaikki ilman tekoälyä.
+Lokalisointi tarkoittaa modin tekstejä kaikilla kielillä. Osio **🔬 Tarkista modi**, **🌐 Lokalisointi**, kaikki ilman tekoälyä.
 
 **▶ Skannaa** kestää koneesta riippuen noin 10–40 sekuntia. Merkinnän napsautus näyttää kohdan ja tekstit. Halutessasi valittu havainto menee teksteineen ja koodikohtineen tekoälylle.
 
@@ -335,7 +335,7 @@ Lokalisointi tarkoittaa modin tekstejä kaikilla kielillä. Välilehti **🌐 Lo
 - **→ Koosteraportti**: kaikki näkyvät merkinnät CSV-tiedostona + raportti zoomille omassa uudessa tapauksessaan.
 - **CSV-vienti**: vain tiedosto, esim. zoomille.
 - Ensin englanti kokonaan valmiiksi, sitten saksa.
-- **👁 Esikatselu** tai kaksoisnapsautus näyttää merkinnän välilehdellä ”Tekstit ja esikatselu”.
+- **👁 Esikatselu** tai kaksoisnapsautus näyttää merkinnän kohdassa ”Tekstit ja esikatselu”.
 
 **Vertaa englantia kieleen:** valikossa ovat kaikki modin kielet. Kerrallaan näytetään vain yksi, ja englanti on mittapuu. ”DE” ylhäällä taulukossa tarkoittaa silloin valittua kieltä. Vieressä lukee, montako tekstiä on yhä samanlaisia kuin englanniksi. Nimiä ja yksittäisiä sanoja ei lasketa, niissä samanlaisuus on normaalia. Siitä, onko käännös hyvä tai ajantasainen, luku ei kerro.
 
@@ -353,7 +353,7 @@ Sarakkeen napsautus lajittelee. Jokaisella skannauksella työkalu lukee enintä�
 
 ## 9. Tekstit & esikatselu
 
-Välilehti **👁 Tekstit ja esikatselu**. Teksteille, jotka pistävät silmään pelatessa, esim. ”Trace Fleet Deployments” vakoiluvalikossa. Haku ja esikatselu toimivat ilman tekoälyä ja ilman peliä. Ensimmäinen haku käynnistyksen jälkeen kestää kauemmin, koska modi luetaan sisään.
+Osio **🧪 Testaa**, **👁 Tekstit ja esikatselu**. Teksteille, jotka pistävät silmään pelatessa, esim. ”Trace Fleet Deployments” vakoiluvalikossa. Haku ja esikatselu toimivat ilman tekoälyä ja ilman peliä. Ensimmäinen haku käynnistyksen jälkeen kestää kauemmin, koska modi luetaan sisään.
 
 1. **Hae**: kirjoita teksti sellaisena kuin se on pelissä, tai avain. Kirjoittaessa tulee ehdotuksia: avaa nuolinäppäimillä ja Enterillä tai napsauttamalla, Esc sulkee luettelon. Jos työkalu ei löydä mitään, se näyttää samankaltaisia kirjoitusasuja. Muuten ota kaksi tai kolme sanaa ilman lukuja ja nimiä, sillä peli lisää ne vasta itse. Kun ”vain puuttuvat” on rastitettu ja kenttä tyhjä, tulevat kaikki puuttuvat tekstit.
 2. **Esikatselu** (oikealla): mikä se on, kuvake tai tapahtumakuva, missä se näkyy, komponenteissa paikan koko, alusluokat ja tarvittava teknologia, lisäksi kaikki siihen kuuluvat tekstit pelin väreissä ja löydöt. ⚠ kuvan kohdalla tarkoittaa: annettua kuvaketta ei ole määritelty tai tiedosto puuttuu. Löydön napsautus näyttää sen vianetsinnässä.
@@ -366,7 +366,7 @@ Esikatselu on jäljitelmä. Kirjasimen, rivityksen ja tilan ikkunassa näet vain
 
 ## 10. Tapahtumat & liput
 
-Välilehti **🧩 Tapahtumat ja liput**. **▶ Tarkista** lukee modin ja peruspelin kaikki skriptit ilman tekoälyä ja ilman peliä (noin 10–20 sekuntia).
+Osio **🔬 Tarkista modi**, **🧩 Tapahtumat ja liput**. **▶ Tarkista** lukee modin ja peruspelin kaikki skriptit ilman tekoälyä ja ilman peliä (noin 10–20 sekuntia).
 
 | Havainto | Merkitys | Varmuus |
 |---|---|---|
@@ -384,7 +384,7 @@ Välilehti **🧩 Tapahtumat ja liput**. **▶ Tarkista** lukee modin ja peruspe
 
 ## 11. MIDAS, laaja tarkistus
 
-**🔬 MIDAS – Laaja tarkistus …** Tapahtumat ja liput -välilehdellä käy läpi kokonaisen alueen. MIDAS tulee sanoista Mod Issue Detection & Analysis System. Alueet:
+**🔬 MIDAS** osiossa **🔬 Tarkista modi** käy läpi kokonaisen osan modista. Saman avaavat **🔬 MIDAS – Laaja tarkistus …** kohdassa ”Tapahtumat ja liput” ja ”Alku”-näkymän kortti. MIDAS tulee sanoista Mod Issue Detection & Analysis System. Alueet:
 
 - Kaikki johtajien ominaisuudet (noin 1 080, myös se, onko tasonnousussa aina jotain valittavaa).
 - Kaikki valtioelementit ilman alkuperiä (noin 300).
@@ -450,7 +450,7 @@ Tapausten muokkaaminen ja ilmoittaminen toimivat MIDASin ollessa käynnissä, ka
 
 ## 12. Stellaris-versioiden vertailu
 
-**🪐 Vertaa Stellaris-versioita …** Modin versiot -välilehdellä näyttää, mitä peruspelin päivitys merkitsee modille:
+**🪐 Vertaa Stellaris-versioita …** osiossa **🔄 Versiot** näyttää, mitä peruspelin päivitys merkitsee modille:
 
 - Paina **📦 Tallenna tämä versio** ennen päivitystä, sen jälkeen vanha versio on poissa. Työkalu muistuttaa tästä yhdellä rivillä. Vain tekstitiedostot tallennetaan, pakattuina noin 15 MB. Pelikansiota vain luetaan, ja tiedosto pysyy koneellasi. Samassa ikkunassa lukee, missä tallennetut versiot ovat, ja **Vaihda kansio …** siirtää ne halutessasi.
 - Valitse sitten kaksi versiota ja **▶ Vertaa**. Ylimpänä on lyhyt luettelo **Mikä on todennäköisesti rikki?**, pahin ensin: nimet, joita peruspelissä ei enää ole ja joita modi yhä käyttää, sitten modin omat versiot, joista puuttuu jotain uutta peruspelistä, ja sitten puuttuvat tekstit. Niiden alla on kiinni taitettuina kolme täydellistä ryhmää.
@@ -461,7 +461,7 @@ Tapausten muokkaaminen ja ilmoittaminen toimivat MIDASin ollessa käynnissä, ka
 
 ## 13. Vertailutestit: kuinka hyvä mikin paikallinen tekoäly on?
 
-**📊 Vertailutestit** ylhäällä paikallisen mallin vieressä (asiantuntijan taso) testaa paikalliset mallisi tapauksilla, joiden ratkaisu on varma.
+**📊 Vertailutestit** paikallisen mallin vieressä (”Tapaus”-osion kohdassa ”Hae”, muuten kohdassa **⚙ Asetukset** → **Tekoäly**) testaa paikalliset mallisi tapauksilla, joiden ratkaisu on varma.
 
 - Valitse **Koko**, rastita mallit ja napsauta **▶ Aloita**. Mallit ajetaan peräkkäin.
   - ”pieni”: 20 keksittyä merkintää, ilman modia. Sama joka koneella, joten paras vertailuun.

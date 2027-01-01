@@ -34,6 +34,9 @@ class GitHub:
             raise AssertionError(url)
         return {"labels": [{"name": "tag: Bug"}, {"name": self.label}]}
 
+    def comments(self, no):
+        return [{"user": {"login": "Kira"}, "author_association": "MEMBER", "created_at": "2026-12-31T10:00:00Z", "body": "Status: To be Fixed\n\nI am working on this."}] if self.label != "status: open" else []
+
     def comment(self, no, text):
         if self.fail:
             raise self.fail

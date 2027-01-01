@@ -148,10 +148,24 @@ class InTheTool(AppCase):
         self.settle()
         app.set_role("tester")
         self.settle()
-        self.assertFalse(app.strip.winfo_ismapped())                             # nur eine Seite: keine zweite Zeile
+        self.assertEqual(app.strip.shown(), ["cases"])
         strip.book.select("case")
         self.settle()
         self.assertEqual(app.main.select(), str(app.page_rep))                   # dort, wo man war
+
+    def test_no_page_changes_its_size_when_another_opens(self):
+        """Sonst ordnet und malt sich jede Seite beim Wechsel mehrmals, auf einem großen Bildschirm dauerte das fast eine Sekunde."""
+        app = self.app
+        app.set_role("dev")
+        self.open()
+        for name in ("starnight", "light"):
+            app.set_theme(name, "round" if name == "starnight" else "classic")
+            sizes = set()
+            for page in app.areas.pages.values():
+                app.main.select(page)
+                self.settle()
+                sizes.add((app.hold.winfo_width(), app.hold.winfo_height()))
+            self.assertEqual(len(sizes), 1, (name, sizes))
 
     def test_windows_and_the_way_to_more(self):
         app = self.app

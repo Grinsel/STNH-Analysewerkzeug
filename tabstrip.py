@@ -165,6 +165,7 @@ class Strip(flow.Calm, ttk.Frame):
         else:
             self._drag = None
             self._carry = (page, e.x_root) if hasattr(self.book, "move") else None
+            self.app.pace.pressed()
             self.book.select(page)
             self.labels[page].focus_set()
 

@@ -15,6 +15,20 @@ def area(r: dict) -> str:
     return next((k for k in KINDS if k in there), OTHER)
 
 
+# Schwere: So heißt sie im Berichte-Repo, die schlimmste zuerst. Gilt, bis labels.json gelesen ist (online.severities), und für die deutschen Wörter
+SEVERITY = {"high": ("High", "The game crashes or hangs, a save game breaks, or an empire cannot go on"), "medium": ("Medium", "Something does not work, but the game goes on"),
+            "low": ("Low", "Only looks or reads wrong: text, icon, small display error")}
+GERMAN = {"high": ("Hoch", "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter."), "medium": ("Mittel", "Etwas geht nicht, das Spiel läuft aber weiter."),
+          "low": ("Niedrig", "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.")}
+SIGNS = {"high": "▲", "medium": "◆", "low": "▽"}
+
+
+def severity(r: dict) -> str:
+    """Nie geraten. Fehlt das Feld oder steht dort etwas Fremdes, ist es nicht eingeschätzt."""
+    v = r.get("severity")
+    return v.strip().lower()[:20] if isinstance(v, str) else ""
+
+
 def asked(word: str) -> str:
     """Welcher Bereich ist gemeint? „events“ und „text“ reichen. Leer = keiner"""
     w = word.strip().lower()

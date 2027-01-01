@@ -44,7 +44,7 @@ class Spot:
 # Wonach man sucht, wenn man den Namen nicht kennt
 WORDS = {"start": "anfang übersicht karten", "bug": "beschreiben analysieren ursache ki claude", "rep": "bericht melden discord forum", "tasks": "offen übernehmen lösen zuständig", "cases": "fälle liste status abgleichen", "log": "error.log fehler", "loc": "texte übersetzung fehlt schlüssel",
          "audit": "event flag verweis", "midas": "großprüfung prüfung funde", "plan": "liste abhaken punkte", "plays": "leistung langsam spielstand jahr", "test": "ausprobieren korrektur", "text": "schreiben übersetzen",
-         "news": "beta vergleichen änderung fassung", "vanilla": "grundspiel vergleichen fassung"}
+         "news": "beta vergleichen änderung fassung", "vanilla": "grundspiel vergleichen fassung stellaris-fassungen"}
 
 
 def spots(app) -> list[Spot]:
@@ -62,6 +62,7 @@ def spots(app) -> list[Spot]:
             Spot("sync", "🔄 Abgleichen", cases, lambda: (app.go_to("cases"), app.cases_page.btn_sync.invoke()), "berichte repo github neu"),
             Spot("bench", "📊 Benchmarks", "Einstellungen", app.show_bench, "lokale ki vergleichen modell", True),
             Spot("guide", "❓ Anleitung", "", app.show_guide, "hilfe"),
+            Spot("moved", "🧭 Was ist jetzt wo?", "", app.show_moved, "früher umzug reiter alt neu"),
             Spot("log_", "Protokoll", "", app.show_log, "meldungen verlauf"),
             Spot("trace", "Debug-Verlauf", "", lambda: logwin.trace(app), "fehler hintergrund ablauf"),
             Spot("trouble", "🛠 Problem melden", "", app.show_trouble, "fehler im werkzeug absturz")]

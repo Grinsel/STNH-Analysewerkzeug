@@ -6,7 +6,7 @@ Pour traquer les bugs dans le code du mod, avec l’IA si tu veux.
 
 Principe : ce qui figure dans le rapport est soit testé en jeu, soit prouvé par les fichiers. L’IA aide à chercher et à expliquer, elle ne décide rien. Les corrections sont essayées dans un petit mod à part, le mod lui-même reste inchangé.
 
-À ce niveau, tu peux écrire dans ta langue, le rapport est traduit à la fin. Sont en gras les boutons, les onglets, les champs et les cases à cocher.
+À ce niveau, tu peux écrire dans ta langue, le rapport est traduit à la fin. Sont en gras les boutons, les espaces, les champs et les cases à cocher.
 
 - [1. Configurer Expert](#1-configurer-expert)
 - [2. La fenêtre à ce niveau](#2-la-fenêtre-à-ce-niveau)
@@ -129,8 +129,8 @@ C’est pareil pour ChatGPT, l’option s’y appelle **Demander avant chaque re
 
 ## 2. La fenêtre à ce niveau
 
-- En haut s’ajoutent le modèle local (**Modèle :**) et **📊 Benchmarks**.
-- Onglets dans l’ordre du travail : chasse aux bugs → **🌐 Localisation** → erreurs du log → **🧩 Événements et flags** → **👁 Textes et aperçu** → **🧪 Mod de test** → rapport de bug, puis messages et versions du mod.
+- Dans l’espace « Cas », à « Chercher », s’ajoutent les boutons pour analyser. La petite ligne « Réglages » en dessous se déplie : modèle local (**Modèle :**), **📊 Benchmarks** et contre-vérification.
+- Dans **🔬 Vérifier le mod** figurent en plus **🌐 Localisation**, **🧩 Événements et flags** et **🔬 MIDAS**, dans **🧪 Tester** le **🧪 Mod de test** et **👁 Textes et aperçu**, dans **🔄 Versions** la comparaison de deux éditions de Stellaris.
 - Dans les réglages s’ajoute la rubrique **IA**. L’IA explique dans la langue réglée sous « Général ».
 - Pendant que Stellaris tourne, l’IA locale est très lente (le jeu occupe la mémoire graphique). Pour analyser, ferme le jeu ou prends Claude. Après chaque analyse, la barre d’état montre les tokens/s (à quelle vitesse elle écrit, un token est un morceau de mot) et la part en mémoire graphique.
 - **⏹ Annuler** arrête une requête à l’IA en cours et libère l’interface.
@@ -145,7 +145,7 @@ Il en va de même pour « ☁ Vérifier avec Claude » dans les échanges avec l
 
 ## 3. Analyse avec l’IA
 
-Dans la chasse aux bugs s’ajoute « 4. Analyser (facultatif) », le rapport de bug et la réponse des développeurs sont donc les étapes 5 et 6. Ici, tu peux décrire dans ta langue.
+Dans l’espace « Cas », à l’étape « Chercher », s’ajoute « Analyser (facultatif) ». Ici, tu peux décrire dans ta langue.
 
 ### Faire lire une image
 
@@ -205,7 +205,7 @@ La case **Sujet complexe** (au-dessus des résultats) sert par exemple aux erreu
 
 ### L’IA locale consulte elle-même
 
-Si le modèle choisi sait utiliser des outils, il peut chercher et lire dans le mod, Stellaris et le dossier du cas. Chaque étape apparaît avec 🔍 dans l’onglet de l’analyse IA, ce qui a été lu se trouve dans le journal de débogage (`…_nachgesehen.txt`).
+Si le modèle choisi sait utiliser des outils, il peut chercher et lire dans le mod, Stellaris et le dossier du cas. Chaque étape apparaît avec 🔍 sous « Analyse IA », ce qui a été lu se trouve dans le journal de débogage (`…_nachgesehen.txt`).
 
 - Consulter d’abord, affirmer ensuite : s’il donne une cause sans une seule étape de recherche, on lui demande une fois de consulter. Ensuite, on lit « Preuves manquantes ». Exception : les bugs de texte dont la preuve est déjà dans les occurrences. « Il manque … » ne vaut que s’il l’a cherché.
 - Son propre « CONFIRMÉ » ne compte que s’il a consulté pour l’analyse. Sinon c’est Claude qui vérifie (vérificateur « automatique ») ou il est écrit « pas de verdict clair ».
@@ -217,7 +217,7 @@ Si le modèle choisi sait utiliser des outils, il peut chercher et lire dans le 
 
 ### Laisser Claude Code et Codex consulter (essai)
 
-Si tu travailles avec Claude Code ou Codex sur le même PC, ils peuvent consulter des choses dans l’outil : lire un cas, chercher des rapports, trouver un événement ou une clé, comparer deux éditions à un endroit et lire le dernier journal. Active cela sous **⚙ Réglages** → **IA**, puis **📋 Afficher l’entrée …** affiche la ligne toute prête à copier. L’outil ne modifie jamais lui-même les réglages de Claude Code ou de Codex. L’IA peut seulement lire, elle ne peut rien modifier, supprimer ou envoyer. Elle ne reçoit ni l’état de développement, ni les sauvegardes, ni les noms, ni les chemins complets. Ce qu’elle demande va à son fournisseur et consomme du quota.
+Si tu travailles avec Claude Code ou Codex sur le même PC, ils peuvent consulter des choses dans l’outil : lire un cas, chercher des rapports, trouver un événement ou une clé, comparer deux éditions à un endroit, lire le dernier journal, consulter les trouvailles de MIDAS et voir ce qui t’attend. Active cela sous **⚙ Réglages** → **IA**, puis **📋 Afficher l’entrée …** affiche la ligne toute prête à copier. L’outil ne modifie jamais lui-même les réglages de Claude Code ou de Codex. L’IA peut seulement lire, elle ne peut rien modifier, supprimer ou envoyer. Elle ne reçoit ni l’état de développement, ni les sauvegardes, ni les noms, ni les chemins complets. Ce qu’elle demande va à son fournisseur et consomme du quota.
 
 **S’entraîner à comparer :** dans **⚙ Réglages** → **Maintenance**, **🎓 Ouvrir l’exercice …** ouvre la fenêtre de comparaison avec des rapports inventés. Tu peux tout essayer : rien n’est enregistré, rien ne va dans le dépôt, tes cas restent tels qu’ils sont.
 
@@ -227,7 +227,7 @@ Les champs sont décrits dans le [guide pour utilisateurs avancés](fortgeschrit
 
 1. **⇦ Reprendre de la chasse aux bugs** inscrit en plus la cause possible (IA et constats certains). Vérifie-la : si l’explication de l’IA est fausse, remplace-la par le texte prouvé. Après une analyse IA, le résumé contient une proposition en anglais, vérifie-la et adapte-la. L’outil n’écrase pas ton propre texte.
 2. **Σ Depuis tout le cas …** (à côté de « Problème ») prend tous les tours au lieu de la seule dernière réponse : résumer en local ou avec Claude, lire et modifier dans l’aperçu, cocher, appliquer. En bas figure ce qui a été laissé de côté. Là où quelque chose est déjà écrit, la case est décochée. Ce qui y était avant se trouve ensuite dans le journal de débogage du cas (`bugreport_vorher.json`).
-3. La correction vient de l’onglet du mod de test, voir la [section 7](#7-mod-de-test).
+3. La correction vient du mod de test, voir la [section 7](#7-mod-de-test).
 4. **🌐 Traduire les champs en anglais (local)** : le code, les `Schlüssel` (clés) et les textes du jeu entre « … » restent inchangés. Ton titre reste, l’anglais va dans le champ **Titre sur le forum (anglais)**. C’est lui qui vaut dans le post, tes listes montrent toujours le tien. **↶ Annuler la traduction** ramène la version allemande. L’avertissement « Encore en allemand » montre les restes. Avec **Autre IA** à côté, tu en prends une autre que tu as configurée.
 
 Pour un [complément](fortgeschritten.md#complément), **🌐 En anglais** traduit avec l’IA locale. Sans IA locale, ton texte reste non traduit.
@@ -249,7 +249,7 @@ Dans « Rapports », la barre au-dessus du tableau a deux boutons de plus : **�
 
 ### Prétrier
 
-- **⚖ Prétrier …** (onglet des messages), quand beaucoup de brouillons attendent sans analyse : sélectionne les brouillons, clique, puis **🖥 Estimer en local** ou **☁ Estimer avec Claude**.
+- **⚖ Prétrier …** (espace Rapports), quand beaucoup de brouillons attendent sans analyse : sélectionne les brouillons, clique, puis **🖥 Estimer en local** ou **☁ Estimer avec Claude**.
   - L’IA ne reçoit que le titre, la description, la tâche et le nombre d’images. Plusieurs brouillons vont dans une requête : jusqu’à 8 en local, jusqu’à 20 avec Claude. Claude n’est sollicité qu’après confirmation.
   - Résultat : « petit », « moyen », « grand » ou « incertain » (la description ne suffit pas), une courte raison et une voie : « local seulement », « local, Claude si incertain » ou « direct à Claude ». C’est une recommandation, pas une cause.
   - ☑ décoche ou coche un brouillon. Pour changer de voie : sélectionne des lignes (Ctrl + A : toutes), choisis en haut à droite. En bas figure le nombre maximal de requêtes à Claude.
@@ -285,14 +285,14 @@ Si tu récupères un cas depuis le dépôt des rapports, il est indiqué dans le
 
 ## 7. Mod de test
 
-Onglet **🧪 Mod de test**. Une seule fois : **Configurer le mod de test** et, dans le lanceur Paradox, créer une playlist (liste de mods) « STNH Test ». Les correctifs de test vont en bas, ce qui est en bas écrase ce qui est en haut.
+Espace **🧪 Tester**, **🧪 Mod de test**. Une seule fois : **Configurer le mod de test** et, dans le lanceur Paradox, créer une playlist (liste de mods) « STNH Test ». Les correctifs de test vont en bas, ce qui est en bas écrase ce qui est en haut.
 
 | Version | Ordre dans la playlist |
 |---|---|
 | Bêta | 1. New Horizons Beta Testing, 2. STNH Testfixes (local) |
 | version publique | mod de test à part : 1. Star Trek: New Horizons, 2. STNH Testfixes public (local) |
 
-L’onglet guide en cinq étapes, la prochaine est mise en évidence :
+La page guide en cinq étapes, la prochaine est mise en évidence :
 
 1. Prendre un fichier ou un texte : à gauche il y a deux sous-onglets, celui pour lequel le cas a quelque chose est devant.
    - **Fichiers de script:** **Du cas** cite les fichiers de la recherche et de l’analyse. **✎ Créer une copie et modifier** crée une copie et l’ouvre. **Autre fichier …** en prend n’importe quel autre dans le mod.
@@ -301,7 +301,7 @@ L’onglet guide en cinq étapes, la prochaine est mise en évidence :
    - Scripts : clique sur le fichier → **✎ Modifier**. Il s’ouvre dans l’éditeur intégré : à gauche le fichier, à droite la solution de l’analyse et la différence avec l’original, qui suit pendant que tu tapes.
    - Ctrl + F cherche et remplace, Ctrl + G saute à une ligne, **⏭ Endroit** aux endroits du cas. À l’enregistrement, il compte les accolades et indique la ligne où cela ne va pas. L’enregistrement ne se fait que dans le mod de test, l’état précédent est dans `testmod_archiv/sicherung`. Ce qui n’est pas enregistré survit à un plantage.
    - **✨ Faire proposer une modification** demande à l’IA locale, à Claude ou à Gemini le changement pour cet endroit. Tu vois l’avant et l’après avec les objections ; seul **✓ Intégrer** la met dans le champ de texte, et l’enregistrement ne se fait qu’avec **💾 Enregistrer**. Le code de la solution peut être sélectionné et repris sans IA avec **⤵ Insérer la sélection**.
-   - Tu préfères un autre programme ? **⚙ Réglages** → **Général** → **Éditeur pour le mod de test**, par exemple Notepad++ ou Visual Studio Code. À droite dans l’onglet du mod de test figurent la solution de l’analyse et la différence avec l’original.
+   - Tu préfères un autre programme ? **⚙ Réglages** → **Général** → **Éditeur pour le mod de test**, par exemple Notepad++ ou Visual Studio Code. À droite dans le mod de test figurent la solution de l’analyse et la différence avec l’original.
    - Textes : choisis ou saisis la clé, **Charger l’original de STNH** prend toujours le texte du mod, **Enregistrer la correction** la crée. Une nouvelle clé n’est créée qu’après confirmation.
 3. Tester en jeu : choisis la playlist « STNH Test » et redémarre le jeu.
 4. Noter le résultat : clique sur le fichier ou le texte → **✓ fonctionne** ou **✗ ne fonctionne pas**, avec une courte note. Tant que rien n’est changé dans la copie, « ✓ fonctionne » est bloqué. Les essais ratés restent enregistrés, même si tu retires ensuite la correction.
@@ -309,7 +309,7 @@ L’onglet guide en cinq étapes, la prochaine est mise en évidence :
 
 Si « Obsolète » s’affiche en rouge en haut, une mise à jour a modifié l’original. Retire alors le fichier, reprends-le et refais le changement, sinon le mod de test remplace le nouveau fichier par l’ancien.
 
-La même remarque existe dans l’onglet des versions du mod (« copie obsolète »).
+La même remarque existe dans l’espace « Versions » (« copie obsolète »).
 
 Comment tester : après chaque changement, redémarre Stellaris (pour les changements de texte, peut-être avec la commande `reload_text` dans la console, non confirmé pour Stellaris). Le mieux est de charger une sauvegarde juste avant le bug. Pour le rapport, trois sauvegardes sont idéales : avant, bug visible, après.
 
@@ -317,7 +317,7 @@ Pour le diagnostic : parfois on change quelque chose seulement pour prouver une 
 
 ## 8. Localisation
 
-La localisation, ce sont les textes du mod dans toutes les langues. Onglet **🌐 Localisation**, tout sans IA.
+La localisation, ce sont les textes du mod dans toutes les langues. Espace **🔬 Vérifier le mod**, **🌐 Localisation**, tout sans IA.
 
 **▶ Scanner** dure environ 10 à 40 secondes selon le PC. Un clic sur une entrée montre l’endroit et les textes. Si tu le souhaites, le constat sélectionné part à l’IA avec ses textes et l’endroit dans le code.
 
@@ -335,7 +335,7 @@ La localisation, ce sont les textes du mod dans toutes les langues. Onglet **�
 - **→ Rapport groupé** : toutes les entrées visibles en CSV + rapport à zoom, dans un nouveau cas à part.
 - **Export CSV** : seulement le fichier, p. ex. pour zoom.
 - D’abord l’anglais au complet, puis l’allemand.
-- **👁 Aperçu** ou un double-clic montre l’entrée dans l’onglet « Textes et aperçu ».
+- **👁 Aperçu** ou un double-clic montre l’entrée dans « Textes et aperçu ».
 
 **Comparer l’anglais avec :** choix parmi toutes les langues présentes dans le mod. Une seule est affichée à la fois, l’anglais sert de référence. « DE » dans le tableau ci-dessus désigne alors la langue choisie. À côté est indiqué combien de textes sont encore identiques à l’anglais. Les noms et les mots isolés ne comptent pas, là l’identité est normale. Ce nombre ne dit pas si une traduction est bonne ou à jour.
 
@@ -353,7 +353,7 @@ Un clic sur la colonne trie. À chaque scan, l’outil lit la sauvegarde la plus
 
 ## 9. Textes et aperçu
 
-Onglet **👁 Textes et aperçu**. Pour les textes que tu remarques en jouant, p. ex. « Trace Fleet Deployments » dans le menu d’espionnage. La recherche et l’aperçu fonctionnent sans IA et sans le jeu. La première recherche après le démarrage dure plus longtemps, car le mod est lu.
+Espace **🧪 Tester**, **👁 Textes et aperçu**. Pour les textes que tu remarques en jouant, p. ex. « Trace Fleet Deployments » dans le menu d’espionnage. La recherche et l’aperçu fonctionnent sans IA et sans le jeu. La première recherche après le démarrage dure plus longtemps, car le mod est lu.
 
 1. **Chercher** : saisis le texte tel qu’il apparaît dans le jeu, ou une clé. Des propositions viennent en tapant : ouvre avec les flèches et Entrée ou par clic, Échap ferme la liste. Si l’outil ne trouve rien, il montre des orthographes proches. Sinon, prends deux ou trois mots sans chiffres ni noms, que le jeu n’insère qu’ensuite. Avec la case « seulement manquants » et le champ vide, on obtient tous les textes manquants.
 2. **Aperçu** (à droite) : ce que c’est, l’icône ou l’image d’événement, où on le voit, pour les composants la taille d’emplacement, les classes de vaisseaux et la technologie requise, plus tous les textes associés dans les couleurs du jeu et les occurrences. ⚠ sur l’image veut dire : l’icône indiquée n’est pas définie ou le fichier manque. Un clic sur une occurrence la montre dans la chasse aux bugs.
@@ -366,7 +366,7 @@ L’aperçu est une reconstitution. La police, les retours à la ligne et la pla
 
 ## 10. Événements et flags
 
-Onglet **🧩 Événements et flags**. **▶ Vérifier** lit tous les scripts du mod et du jeu de base, sans IA et sans le jeu (environ 10 à 20 secondes).
+Espace **🔬 Vérifier le mod**, **🧩 Événements et flags**. **▶ Vérifier** lit tous les scripts du mod et du jeu de base, sans IA et sans le jeu (environ 10 à 20 secondes).
 
 | Constat | Signification | Certitude |
 |---|---|---|
@@ -384,7 +384,7 @@ Onglet **🧩 Événements et flags**. **▶ Vérifier** lit tous les scripts du
 
 ## 11. MIDAS, la vérification complète
 
-**🔬 MIDAS – Vérification complète …** dans l’onglet des événements et flags passe en revue un domaine entier. MIDAS signifie Mod Issue Detection & Analysis System. Les domaines :
+**🔬 MIDAS** dans l’espace **🔬 Vérifier le mod** passe en revue une partie entière du mod. **🔬 MIDAS – Vérification complète …** dans « Événements et flags » et la carte sur « Accueil » ouvrent la même chose. MIDAS signifie Mod Issue Detection & Analysis System. Les domaines :
 
 - Tous les traits de dirigeants (environ 1.080, y compris s’il y a toujours quelque chose à choisir à la montée de niveau).
 - Tous les éléments civiques sans les origines (environ 300).
@@ -450,7 +450,7 @@ Modifier et signaler des cas continue pendant que MIDAS tourne, voir la [section
 
 ## 12. Comparer des versions de Stellaris
 
-**🪐 Comparer des versions de Stellaris …** dans l’onglet des versions du mod montre ce que signifie une mise à jour du jeu de base pour le mod :
+**🪐 Comparer des versions de Stellaris …** dans l’espace **🔄 Versions** montre ce que signifie une mise à jour du jeu de base pour le mod :
 
 - Appuie sur **📦 Conserver cette version** avant la mise à jour, après l’ancienne version est perdue. L’outil le rappelle par une ligne. Seuls les fichiers texte sont conservés, environ 15 Mo compressés. Le dossier du jeu est seulement lu, le fichier reste sur ton PC. L’emplacement des versions conservées est indiqué dans la même fenêtre, **Changer de dossier …** les déplace si tu veux.
 - Choisis ensuite deux versions et **▶ Comparer**. Tout en haut figure une courte liste **Qu’est-ce qui est probablement cassé ?**, le plus grave d’abord : les noms qui n’existent plus dans le jeu de base et que le mod utilise encore, puis les versions du mod auxquelles manque quelque chose de nouveau du jeu de base, puis les textes manquants. En dessous, repliés, les trois groupes complets.
@@ -461,7 +461,7 @@ Modifier et signaler des cas continue pendant que MIDAS tourne, voir la [section
 
 ## 13. Benchmarks et valeur des IA locales
 
-**📊 Benchmarks** en haut à côté du modèle local (niveau Expert) teste tes modèles locaux avec des cas dont la solution est connue.
+**📊 Benchmarks** à côté du modèle local (dans l’espace « Cas », à « Chercher », sinon sous **⚙ Réglages** → **IA**) teste tes modèles locaux avec des cas dont la solution est connue.
 
 - Choisis la **Taille**, coche les modèles, **▶ Démarrer**. Les modèles tournent l’un après l’autre.
   - « petit » : 20 entrées inventées, sans mod. Pareil sur chaque PC, donc le meilleur pour comparer.

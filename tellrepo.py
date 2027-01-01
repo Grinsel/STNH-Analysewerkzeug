@@ -51,7 +51,7 @@ def calm(text: str) -> str:
         out.append(part)
     text = re.sub(r"<!--(?=\s*report)", "< !--", "".join(out))
     text = re.sub(EDGE + r"#{1,6}[^\S\n]+(\S.*?)[^\S\n]*#*$", r"**\1**", text, flags=re.M)      # „### Cause“ finge sonst ein neues Feld an
-    return re.sub(EDGE + r"(\**(?:status|fixed in|tags|kind)\**[^\S\n]*:)", r"- \1", text, flags=re.M | re.I).strip()
+    return re.sub(EDGE + r"(\**(?:status|fixed in|tags|kind|severity)\**[^\S\n]*:)", r"- \1", text, flags=re.M | re.I).strip()
 
 
 def body(r: rp.Report, tags: list[str], link: str = "") -> str:

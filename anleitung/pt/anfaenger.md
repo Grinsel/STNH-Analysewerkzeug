@@ -8,7 +8,7 @@ O jeito mais fácil é usar o pacote pronto, sem precisar instalar nada:
 
 1. Abra [a página dos pacotes prontos](https://github.com/Spock55000/STNH-ARGUS/releases/latest) e baixe o `ARGUS_….zip`.
 2. Clique com o botão direito no arquivo, “Extrair tudo …”. Escolha uma pasta nos seus Documentos, não “Arquivos de Programas”: lá a ferramenta não pode salvar nada.
-3. Na pasta ARGUS, dê um duplo clique em `_ARGUS_START.bat`, o primeiro arquivo abaixo das pastas. Se o Windows perguntar se o arquivo pode ser executado, é porque ele não é assinado.
+3. Na pasta ARGUS, dê um duplo clique em `_ARGUS_START.bat`, o primeiro arquivo abaixo das pastas. O Windows talvez peça confirmação, porque ele não é assinado.
 
 Depois, você pega as versões novas em **⚙ Configurações**, na parte “Manutenção”, com **⬆ Procurar nova versão …**. Seus relatórios continuam.
 
@@ -29,13 +29,17 @@ Na primeira vez que abrir, você vê três cartões:
 
 ![Primeira abertura: “Welcome to A.R.G.U.S.” com os três cartões Beginner, Advanced e Expert, o botão “Start here” está destacado](../en/bilder/anfaenger_1.png)
 
-Você pode trocar quando quiser, o seu relatório continua: **Mais funções …**, no canto superior direito, leva ao nível avançado, e lá o **Nível:** traz você de volta.
+Você pode trocar quando quiser com o botão no canto superior direito, onde aparece o seu nível. O seu relatório continua. O idioma é o do Windows, e no canto superior direito você o muda.
 
-A ferramenta procura sozinha o mod e o Stellaris, e nunca pede uma pasta a você. Ela pega a edição ativada no launcher do Stellaris, senão a beta, senão a do Steam Workshop. Se não estiver claro o que é a sua pasta, ela pergunta uma vez, com dois botões: **Do Steam Workshop** ou **Beta da equipe**. Se o STNH faltar por completo, assine o mod no Steam Workshop e depois clique em **↻ Procurar de novo**. No relatório de bug, a edição aparece em “Mod Edition”.
+Depois você vê **🏠 Início** com três cartões: **🐞 Relatar um erro**, **📋 Meus relatórios** e **❓ Explicação rápida**. Embaixo aparece o que está esperando por você.
+
+![Página inicial para iniciantes: três cartões, embaixo “Continuar” e “Esperando por você” com uma pergunta da equipe](../en/bilder/anfaenger_7.png)
+
+A ferramenta procura sozinha o mod e o Stellaris, e nunca pede uma pasta a você. Ela pega a edição ativada no launcher do Stellaris, senão a beta, senão a do Steam Workshop. Se não estiver claro o que é a sua pasta, ela pergunta uma vez, com dois botões: **Do Steam Workshop** ou **Beta da equipe**. Se o STNH faltar por completo, assine o mod no Steam Workshop e depois clique em **↻ Procurar de novo**.
 
 ## 3. Seu primeiro relatório
 
-**Avançar ▶** vai para o próximo dos quatro passos, **◀ Voltar** para o anterior.
+Clique em **🐞 Relatar um erro**. **Avançar ▶** vai para o próximo dos quatro passos, **◀ Voltar** para o anterior.
 
 ### Passo 1: O que aconteceu?
 
@@ -49,13 +53,13 @@ A ferramenta procura sozinha o mod e o Stellaris, e nunca pede uma pasta a você
 
 ### Passo 2: O que foi encontrado
 
-A ferramenta procura o evento, o save mais recente, as versões e o `error.log`, a lista de erros do Stellaris. Na primeira vez, isso demora mais. Se vários eventos combinarem, clique em um. Se ela não achar nenhum, não tem problema. Save errado? Use **Escolher outro save …**.
+A ferramenta procura o evento, o save mais recente, as versões e o `error.log`, a lista de erros do Stellaris. Se vários eventos combinarem, clique em um. Se ela não achar nenhum, não tem problema. Save errado? Use **Escolher outro save …**.
 
 ![Passo 2 depois da busca: linhas com marcas de verificação para evento, save, versões, error.log e captura de tela, embaixo a lista com dois eventos que combinam](../en/bilder/anfaenger_3.png)
 
 ### Passo 3: Conferir o relatório
 
-Complete o império, o ano e o mapa, se estiverem faltando. Embaixo fica a postagem e, acima dela, um semáforo. Laranja: falta algo necessário, ou ainda há texto em alemão. Cinza: falta algo útil. Verde: pronto. Se faltar a versão do mod, aparece um campo para ela. Ela está no menu principal do jogo. Com **◀ Voltar**, você faz mudanças. A ferramenta não confere o que aparece na sua imagem.
+Complete o império, o ano e o mapa, se estiverem faltando. Embaixo fica a postagem e, acima dela, um semáforo. Laranja: falta algo necessário, ou ainda há texto em alemão. Cinza: falta algo útil. Verde: pronto. Se faltar a versão do mod, aparece um campo para ela. Ela está no menu principal do jogo. A ferramenta não confere o que aparece na sua imagem.
 
 ![Passo 3 com semáforo verde: império, ano e mapa estão preenchidos, embaixo a postagem pronta em inglês](../en/bilder/anfaenger_4.png)
 
@@ -64,7 +68,7 @@ Complete o império, o ano e o mapa, se estiverem faltando. Embaixo fica a posta
 1. Abra o fórum de erros com o botão no topo da janela. É novo no servidor do Discord do mod? Primeiro, **↗ Convite para o servidor do Discord** ([discord.gg/pdg](https://discord.gg/pdg)).
 2. Aperte o botão grande e cole as palavras de busca no Discord com Ctrl + V. Se o erro já existir, responda lá em vez de relatar de novo.
 3. Aperte o botão outra vez e cole: primeiro o título, depois o texto, depois os anexos. O botão sempre diz o que vem a seguir.
-4. No Discord, escolha as tags (etiquetas) que o botão indica no final e envie a postagem. As outras mensagens vão como resposta, logo abaixo.
+4. No Discord, escolha as tags (etiquetas) que o botão indica no final e envie a postagem.
 5. Clique com o botão direito na sua postagem, “Copiar link”. Cole o link na ferramenta e clique em **✓ Concluir relatório**.
 
 ![Passo 4: em cima os botões do fórum e do convite, depois o botão grande do próximo passo, embaixo o campo com o link colado, a caixa “Also report to the public report repo” está marcada](../en/bilder/anfaenger_5.png)
@@ -83,7 +87,7 @@ Também funciona sem o Discord: desligue **Usar o Discord** em **⚙ Configuraç
 
 ![Janela “Report to the reports repo”, com login feito: prévia do relatório, embaixo o botão “🌐 Report publicly”](../en/bilder/anfaenger_6.png)
 
-**＋ Novo relatório** começa o próximo, **💡 Nova sugestão** é para ideias. Se um desenvolvedor escrever para você, **💬 Desenvolvedor …** ajuda no passo 4.
+**＋ Novo relatório** começa o próximo, **💡 Nova sugestão** é para ideias. Se a equipe fizer uma pergunta, “1 pergunta” aparece no “Início”. Um clique mostra a pergunta: escreva a resposta, copie e cole na sua postagem.
 
 ## 4. Onde ficam os meus dados?
 

@@ -71,7 +71,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Button(nav, text="💡 Neuer Vorschlag", command=app.new_suggestion).pack(side="right")
         self.btn_discard = ttk.Button(nav, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard)
         self.btn_discard.pack(side="left", padx=(8, 0))
-        ttk.Label(nav, textvariable=app.var_info, style="Muted.TLabel").pack(side="left", padx=14)
+        app._wrapped(ttk.Label(nav, textvariable=app.var_info, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=14)      # bricht um, statt am Rand abgeschnitten zu sein
         self.needs: dict[str, tuple] = {}                    # Name -> (Überschrift, Feld): Dort steht, warum es nicht weitergeht
         self._needed = self._said = ""
 
@@ -488,6 +488,7 @@ class BeginnerPage(ttk.Frame):
         self.list_page.fill(done)
         self.btn_list.configure(text="◀ Zurück zum Bericht", command=lambda: self.go(self.step))
         self._label()
+        self.app.area_bar.later()                            # auch wer über „✓ Bericht abschließen“ kommt, steht jetzt bei „Meldungen“
 
     def complete(self):
         """Der Bericht ist draußen: zur Liste, und die Felder sind leer für den nächsten."""
@@ -536,8 +537,9 @@ class BeginnerPage(ttk.Frame):
             return
         r = self.app.report_page
         self._label()
-        self.btn_step.configure(text=r.btn_step.cget("text"), state=str(r.btn_step.cget("state")))
         no = followup.issue(self.app, r._saved_link, self.app._report) if r._saved_link else 0
+        self.btn_step.configure(text=r.btn_step.cget("text"), state=str(r.btn_step.cget("state")), style="TButton" if r._saved_link else "Accent.TButton")      # schon gemeldet: nicht mehr der nächste Schritt
+        self.btn_tell.configure(state="disabled" if no else "normal")      # er steht schon dort
         self.row_whose.look()
         alien = bool(self.row_whose.shown)
         self.lbl_done.configure(text="" if alien and self.app._belongs != whose.OTHER else f"✓ Dein Fall gehört zu Bericht Nr. {no}." if alien else f"✓ Gemeldet, danke! Er steht auch im Berichte-Repo, Nr. {no}." if no else "✓ Gemeldet, danke! Der Fall ist gespeichert." if r._saved_link else "")

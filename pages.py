@@ -139,7 +139,7 @@ class ReportPage(stepkeys.StepKeys):
         pan.pack(fill="both", expand=True)
         self.scroll = flow.Scroll(pan, app.scale, (0, 0, 8, 0))      # im kleinen Fenster passen die Felder nicht alle untereinander
         left = self.scroll.body
-        right = ttk.Frame(pan, padding=(8, 0, 0, 0))
+        right = flow.Back(pan, (8, 0, 0, 0))
         pan.add(self.scroll, weight=1)
         pan.add(right, weight=1)
 
@@ -1750,7 +1750,7 @@ class TestmodPage:
         panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
         self.nb = ttk.Notebook(pan)
-        right = ttk.Frame(pan, padding=(12, 0, 0, 0))
+        right = flow.Back(pan, (12, 0, 0, 0))
         pan.add(self.nb, weight=1)
         pan.add(right, weight=1)
         files, texts = ttk.Frame(self.nb, padding=(0, 8, 8, 0)), ttk.Frame(self.nb, padding=(0, 8, 8, 0))
@@ -2592,7 +2592,7 @@ class NewsPage:
         pan = ttk.PanedWindow(page, orient="horizontal")
         panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
-        left, right = ttk.Frame(pan, padding=(0, 0, 8, 0)), ttk.Frame(pan, padding=(8, 0, 0, 0))
+        left, right = flow.Back(pan, (0, 0, 8, 0)), flow.Back(pan, (8, 0, 0, 0))
         pan.add(left, weight=3)
         pan.add(right, weight=2)
         self.tree = app._tree(left, [("first", "Testen", 95, False), ("hint", "Betrifft", 300, True), ("kind", "Art", 70, False), ("name", "Name", 280, True), ("gap", "Text fehlt", 130, False),

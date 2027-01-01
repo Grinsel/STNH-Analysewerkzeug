@@ -4,7 +4,7 @@ Para quienes buscan errores por su cuenta en el mod Star Trek: New Horizons (STN
 
 Las carpetas, los ajustes, los casos y el archivo de inicio se siguen llamando igual que antes, aunque el nombre sea A.R.G.U.S. La herramienta nunca cambia el mod. Por eso, Fork (un programa para descargar la beta) y Steam no notan nada. Principio básico: lo que aparece en el informe está probado en el juego o demostrado en los archivos.
 
-Escribe directamente en inglés, porque en este nivel no se traduce nada. Los textos del juego entre «…» pueden quedarse en tu idioma. En negrita van aquí los botones, pestañas, campos y casillas.
+Escribe directamente en inglés, porque en este nivel no se traduce nada. Los textos del juego entre «…» pueden quedarse en tu idioma. En negrita van aquí los botones, áreas, campos y casillas.
 
 - [1. La ventana](#1-la-ventana)
 - [2. Caza de errores](#2-caza-de-errores)
@@ -26,12 +26,15 @@ Escribe directamente en inglés, porque en este nivel no se traduce nada. Los te
 
 ## 1. La ventana
 
-- Fila superior: a la izquierda, la carpeta del mod (pasa el ratón por encima para ver la ruta completa); a la derecha, **Nivel:**, **✅ Plan de pruebas**, **⚙ Ajustes** y el número de versión. El número también está en la barra de título. Al hacer clic en él se ven todas las versiones con sus cambios. Si falta sitio, cada fila de botones pasa a la línea siguiente. Nunca desaparece nada.
+- Arriba está a la izquierda el mod (pasa el ratón por encima para ver la ruta completa); a la derecha, la búsqueda, el botón con tu rol y nivel, **❓ Guía** y **⚙ Ajustes**. El número de versión está abajo del todo a la derecha y en la barra de título. Al hacer clic en él se ven todas las versiones con sus cambios.
+- La búsqueda encuentra lugares de la herramienta y tus casos. Escribe una palabra, también una antigua como «Informe de error», y un clic te lleva allí.
 - ¿Un botón solo con un símbolo? Deja el ratón un momento encima y verás lo que hace.
-- Las pestañas siguen el orden del trabajo: **🔎 Caza de errores**, **📄 Errores del registro**, **📝 Informe de error**, además de **📋 Informes** (resumen de todos los casos) y **🔄 Versiones del mod**.
-- Arrastra una pestaña por su borde derecho para ensancharla o estrecharla; un doble clic ahí la deja como antes. Si falta sitio, las últimas solo muestran su símbolo y el nombre aparece junto al ratón.
+- Debajo están las áreas: **🏠 Inicio**, **🐞 Caso**, **📋 Informes** (resumen de todos los casos), **🔬 Revisar el mod** (en este nivel: errores del registro), **🧪 Probar** (plan de pruebas y partidas) y **🔄 Versiones**. Lo que contiene cada área está una línea más abajo.
+- Las áreas se pueden reordenar con el ratón. Si falta sitio, las últimas solo muestran su símbolo y el nombre aparece junto al ratón.
+- **🏠 Inicio** muestra tarjetas para lo que haces a menudo; debajo, a la izquierda, los casos empezados y, a la derecha, lo que te espera: preguntas, informes para volver a probar y novedades del repo de informes. **Ajustar …** elige las tarjetas.
+- ¿Todavía te acuerdas de las nueve pestañas de antes? «¿Dónde está cada cosa ahora?», en la búsqueda, muestra adónde ha ido todo.
 - Abajo del todo se ve lo que la herramienta está haciendo (la línea de estado). **⏹ Cancelar** aparece arriba mientras hay algo en marcha que se puede parar.
-- Puedes cambiar **Nivel:** cuando quieras y el caso abierto se mantiene. Si un botón lleva a algo de «Experto», la herramienta te ofrece cambiar. Un análisis ya hecho se puede leer en cualquier nivel.
+- Puedes cambiar de rol y de nivel cuando quieras con el botón de arriba a la derecha, y el caso abierto se mantiene. El rol (jugador, probador de la beta, desarrollador) decide las tarjetas de «Inicio» y el orden de las áreas. Si un botón lleva a algo de «Experto», la herramienta te ofrece cambiar. Un análisis ya hecho se puede leer en cualquier nivel.
 
 ### Beta o versión pública
 
@@ -50,9 +53,11 @@ Donde las guías dicen «Beta», en los demás casos se refieren a la edición e
 
 ## 2. Caza de errores
 
-Pestaña **🔎 Caza de errores**. Los pasos están numerados y el siguiente que tiene sentido está resaltado («← siguiente»). Lo que pone «opcional» lo puedes saltar. No se bloquea nada: puedes ir a cualquier paso en cualquier momento.
+Área **🐞 Caso**. A la izquierda están los tres pasos **Describir**, **Buscar** e **Informe**, y debajo, lo que ya hay (✓) y lo que falta. Un clic te lleva al sitio. Encima pone «A continuación», con el botón que corresponde. No se bloquea nada: puedes ir a cualquier paso en cualquier momento. Este encabezado y el siguiente se llaman todavía como antes: «Caza de errores» son los dos primeros pasos e «Informe de error» es el tercero.
 
-### Paso 1: Describir
+![Área «Caso», paso 2 «Buscar»: a la izquierda los tres pasos con marcas, en el centro las coincidencias y a la derecha los lugares con el código](../en/bilder/fortgeschritten_1.png)
+
+### Describir
 
 - **＋ Nuevo caso**: cada error tiene su propio caso, aunque esté en el mismo evento (un suceso del juego). Ejemplo: un nombre que falta y unas tecnologías que faltan en STH_borg.1007 son dos casos y dos informes.
 - Describe el error o díctalo con Win + H. Puede que no funcione en todos los campos. Este texto será después el «Problema» del informe, así que basta con describirlo bien una vez.
@@ -60,7 +65,7 @@ Pestaña **🔎 Caza de errores**. Los pasos están numerados y el siguiente que
 - Ortografía: las palabras desconocidas del título, la descripción y el informe de error se subrayan en rojo en cuanto haces una pausa al escribir. Con clic derecho se ven sugerencias y **Recordar palabra**. No se cambia nada solo. Las claves, los ID de evento, las rutas, los comandos de texto, el texto entre comillas y todas las palabras de los textos del mod no se subrayan. El alemán lo revisa el diccionario de Windows; el inglés también, si está instalado, y si no, el vocabulario del juego. Todo sin internet.
 - «¿Ya informado?» Después de la búsqueda y al cargar, aparece un aviso debajo de la lista de casos si otro caso (también del archivo) menciona el mismo ID de evento o la misma clave. Solo se miran tus propios casos, no el foro.
 
-### Paso 2: Imágenes y partidas (opcional)
+### Imágenes y partidas (opcional)
 
 - En el juego pulsa Win + Shift + S y luego **📋 Imagen del portapapeles** o **🖼 Archivo …**. Usa la captura correcta: la que muestra el error, por ejemplo el tooltip (la ventanita que sale bajo el ratón) con las tecnologías, y no una ventana de evento antigua. Antes, activa en el juego `debugtooltip` en la consola; así también se ven el ID de evento y la clave interna. Escribe en la descripción lo más importante de la imagen.
 - Cada imagen nueva se añade. Con ◀ ▶ pasas de una a otra y con ✕ quitas la que se muestra.
@@ -72,7 +77,7 @@ Pestaña **🔎 Caza de errores**. Los pasos están numerados y el siguiente que
 
 Para recoger datos mientras juegas: partida, captura con `debugtooltip` y una frase de nota. Guarda los registros antes del siguiente inicio del juego, porque Stellaris los sobrescribe. En multijugador la consola está desactivada y `debugtooltip` no funciona. Entonces cuentan `error.log` y `game.log`.
 
-### Paso 3: Buscar en el mod
+### Buscar en el mod
 
 **🔎 Buscar en el mod** tarda unos segundos. La herramienta saca los **Términos de búsqueda:** de la descripción y puedes cambiarlos. Después, en **Coincidencias** aparece lo que se ha encontrado:
 
@@ -95,13 +100,13 @@ Poco espacio: en pantallas pequeñas se pliegan solos primero los textos de ayud
 
 Un clic en un resultado muestra solo ese lugar. **← Todas las coincidencias** encima (o Esc) te devuelve al texto completo, a donde estabas leyendo.
 
-### Pasos 4 y 5: Informe de error y respuesta
+### Continuar al informe
 
-Se continúa arriba, en la pestaña **📝 Informe de error**. Cuando el caso ya está informado, el último paso es **💬 Desarrollador …**, y detrás pone si hay un mensaje esperando o si debes volver a probar ([sección 8](#8-respuestas-de-los-desarrolladores)).
+**Continuar al informe** lleva al tercer paso. Cuando el caso ya está informado, arriba pone **💬 Desarrollador …**, y detrás, si hay un mensaje esperando o si debes volver a probar ([sección 8](#8-respuestas-de-los-desarrolladores)).
 
 ### Buscar errores similares
 
-**🔁 Buscar errores similares** (abajo a la derecha) busca en todo el mod más errores del mismo tipo. De momento hay un tipo: marcadores en textos cuyo objetivo nunca se guarda, p. ej. `[ziel_x.GetName]` sin `save_event_target_as = ziel_x`.
+**🔁 Buscar errores similares** (encima de las coincidencias) busca en todo el mod más errores del mismo tipo. De momento hay un tipo: marcadores en textos cuyo objetivo nunca se guarda, p. ej. `[ziel_x.GetName]` sin `save_event_target_as = ziel_x`.
 
 - Es una sospecha, no una prueba. En gris aparece lo que probablemente es inofensivo o ya tiene un caso.
 - Los hallazgos con la misma causa son una sola línea y se convierten en un único borrador. Abajo pone cuántos saldrán. Para lo ya conocido no se crea ninguno.
@@ -110,7 +115,7 @@ Se continúa arriba, en la pestaña **📝 Informe de error**. Cuando el caso ya
 
 ## 3. Informe de error
 
-Pestaña **📝 Informe de error**. A la izquierda están los campos en cuatro bloques: «Caso», «Dónde y cuándo», «Partida» y «PC». En una ventana estrecha hay menos columnas.
+Área **🐞 Caso**, paso **Informe**. En el centro están los campos en cuatro bloques: «Caso», «Dónde y cuándo», «Partida» y «PC». En una ventana estrecha hay menos columnas. A la derecha ves lo que aún falta y la publicación terminada.
 
 1. **⇦ Tomar de caza de errores** trae el título, el evento, el problema (tu texto), la partida y la captura. Los hallazgos verificados se quedan aquí, en **Coincidencias**, porque están en alemán.
 2. Rellena los campos en inglés.
@@ -172,7 +177,7 @@ Si la aplicación de Discord no hace nada al abrir un mensaje, haz clic derecho 
 
 ## 5. Errores del registro
 
-Pestaña **📄 Errores del registro**. **▶ Evaluar** lee los errores que el propio Stellaris escribe en `error.log`. En la lista también están las copias de `logs\backup`.
+Área **🔬 Revisar el mod**, **📄 Errores del registro**. **▶ Evaluar** lee los errores que el propio Stellaris escribe en `error.log`. En la lista también están las copias de `logs\backup`.
 
 - Los mensajes del mismo tipo están en una línea con la cantidad, el archivo y la línea. Al desplegar se ven uno a uno.
 - **Solo nuevos** (rojo): no existían con la versión anterior del mod. La comparación solo funciona cuando la herramienta conoce registros de dos versiones del mod. No cuentan los números de línea, las cifras ni los nombres de imperios y flotas. Si la lista está vacía solo por esta casilla, allí lo dice, con el botón **Mostrar todo**.
@@ -183,11 +188,11 @@ Pestaña **📄 Errores del registro**. **▶ Evaluar** lee los errores que el p
 
 ## 6. Gestionar los informes
 
-Se guarda automáticamente: poco después de escribir, tras la búsqueda, al crear el paquete, al cargar otro caso y al cerrar. La lista de la caza de errores muestra «último» y «creado», y el caso cargado está marcado con «◀ actual». Puedes cambiar de caso mientras la búsqueda está en marcha: el resultado va al caso para el que se inició.
+Se guarda automáticamente: poco después de escribir, tras la búsqueda, al crear el paquete, al cargar otro caso y al cerrar. La lista de casos, arriba en el área «Caso», muestra «último» y «creado», y el caso cargado está marcado con «◀ actual». Puedes cambiar de caso mientras la búsqueda está en marcha: el resultado va al caso para el que se inició.
 
 ### El resumen
 
-La pestaña **📋 Informes** muestra todos los casos en una tabla.
+El área **📋 Informes** muestra todos los casos en una tabla. En el rol «Desarrollador» se llama **✅ Tareas**, ver [Tareas para desarrolladores](#tareas-para-desarrolladores).
 
 - Arriba filtras por estado o etiqueta, o buscas; en cada encabezado que lo permite, con **▾**, también por varios valores a la vez. Las listas desplegables de arriba muestran lo mismo; si no cabe, pone «varios». Las preguntas abiertas también se filtran en «Título». Al hacer clic en un encabezado se ordena.
 - Con doble clic se abre el caso. Si estaba archivado, vuelve a la lista.
@@ -203,7 +208,19 @@ Entre paréntesis está el nombre del foro, que también aparece al pasar el rat
 - corregido en parte (violeta, no existe en el foro), el tester dice: corregido (verde claro, en el foro también Pending Beta Testing)
 - según lo previsto (Working as Intended), error de uso (User Error), corregido y rechazado (Closed)
 
-«listo» significa: el informe está terminado y solo falta pegarlo. Unir no lo cambia; con el enlace pasa a «informado». «corregido» es para el cierre por parte del equipo y se puede seguir eligiendo a mano. Los casos antiguos no tienen estado hasta que eliges uno en la pestaña Informe de error.
+«listo» significa: el informe está terminado y solo falta pegarlo. Unir no lo cambia; con el enlace pasa a «informado». «corregido» es para el cierre por parte del equipo y se puede seguir eligiendo a mano. Los casos antiguos no tienen estado hasta que eliges uno en el paso «Informe».
+
+### Tareas para desarrolladores
+
+¿Trabajas en el mod? Elige arriba a la derecha el rol «Desarrollador»; entonces **✅ Tareas** muestra por orden los informes abiertos del repo de informes: lo peor arriba y después los cierres del juego. Arriba filtras por área y por quién está trabajando en ello.
+
+![«Tareas» en el rol de desarrollador: a la izquierda los informes abiertos con estado y gravedad, a la derecha el elegido con el lugar en el código y los botones](../en/bilder/fortgeschritten_2.png)
+
+- A la derecha está el informe elegido: lugar en el código, cómo reproducirlo, partida y problema. **Siguiente ▶** pasa al siguiente.
+- **🙋 Me encargo** avisa a todos de que estás trabajando en él. Si alguien se ha adelantado, no se envía nada y pone quién. **↩ Liberar de nuevo** lo retira.
+- **❓ Pregunta …**, **✔ Corregido en desarrollo** e **Intencionado** ponen el estado correspondiente. La selección **Gravedad** dice lo grave que es el error. **↩ Deshacer** aparece después un momento arriba en la ventana.
+- Todo esto es un comentario público con tu nombre de GitHub. Para ello debes haber iniciado sesión y tener permisos en el repo de informes. Para mirar no hace falta.
+- **🌐 Traer como caso …** crea a partir de él un caso propio y **↔ Comparar el lugar** muestra el lugar en dos ediciones del mod.
 
 ### Etiquetas para muchos casos
 
@@ -227,7 +244,7 @@ Cada caso tiene un archivo `faelle\<Anlagezeit>.json` y una carpeta `fallordner\
 
 ### ¿Qué debería volver a probar?
 
-**🔁 ¿Volver a probar?** (pestaña Informes, solo beta, después de cada versión nueva) muestra los casos informados y confirmados cuyos archivos han cambiado desde que se informaron. «cambiado él mismo» significa: justo ese evento, objeto o texto. «solo cambió el archivo» significa: otra cosa del mismo archivo. Los casos con el estado «volver a probar» aparecen solos debajo: si el error ha desaparecido, al probarlo de nuevo pasa a «el tester dice: corregido»; si no, vuelve a «confirmado». Un caso solo vuelve a salir si algo cambia otra vez después de la nueva prueba.
+**🔁 ¿Volver a probar?** (área Informes, solo beta, después de cada versión nueva) muestra los casos informados y confirmados cuyos archivos han cambiado desde que se informaron. «cambiado él mismo» significa: justo ese evento, objeto o texto. «solo cambió el archivo» significa: otra cosa del mismo archivo. Los casos con el estado «volver a probar» aparecen solos debajo: si el error ha desaparecido, al probarlo de nuevo pasa a «el tester dice: corregido»; si no, vuelve a «confirmado». Un caso solo vuelve a salir si algo cambia otra vez después de la nueva prueba.
 
 ### Anotar el resultado
 
@@ -250,7 +267,7 @@ Cada caso tiene un archivo `faelle\<Anlagezeit>.json` y una carpeta `fallordner\
 
 ## 8. Respuestas de los desarrolladores
 
-Si un desarrollador escribe en el foro bajo tu publicación, pega su texto en **💬 Desarrollador …**. El botón está en la caza de errores como último paso, en cuanto el caso está informado; en el informe de error, junto a «Estado del caso»; y en «Informes», para el caso seleccionado, allí también con clic derecho. Entre paréntesis está el número de mensajes. Así el caso tiene un historial: a la izquierda todos los mensajes y a la derecha el elegido.
+Si un desarrollador escribe en el foro bajo tu publicación, pega su texto en **💬 Desarrollador …**. El botón está arriba en el área «Caso», en cuanto el caso está informado; en el paso «Informe», junto a «Estado del caso»; y en «Informes», para el caso seleccionado, allí también con clic derecho. Si el equipo pregunta algo en el repo de informes, en «Inicio» pone «1 pregunta»: un clic trae la pregunta al historial. Entre paréntesis está el número de mensajes. Así el caso tiene un historial: a la izquierda todos los mensajes y a la derecha el elegido.
 
 - **Esto es:** elige qué tipo de mensaje es: Pregunta, Error confirmado, Solución confirmada, Ya está incorporado, Eliminado, Probar, por favor, Según lo previsto, No es un error, es una sugerencia o Solo para informar. Debajo pone cómo se sigue. Si el mensaje solo nombra parte de las claves del caso, también lo dice antes de que cambies el estado.
 - Si corresponde otro estado, aparece debajo, y lo cambias con **Usar este estado**. Nunca cambia solo. Arriba en la ventana también lo ves y lo cambias; es el mismo que en el informe de error. Detrás pone cómo se llama en el foro, por ejemplo «volver a probar · Pending Beta Testing».
@@ -319,7 +336,7 @@ La casilla **También al repo de informes** está junto a «Necesita una partida
 
 ## 11. Versiones del mod
 
-La pestaña **🔄 Versiones del mod** muestra lo que es distinto entre dos ediciones del mod. **A** y **B** tienen cada uno su selección, que despliega una lista: todas las ediciones de tus ajustes y, debajo de cada una, sus versiones con número y fecha. Arriba escribes una parte del nombre, la versión o la fecha para buscar. **▶ Comparar A con B** muestra lo que es distinto en B respecto a A, solo lectura. **⇄ Intercambiar** los intercambia, **🕘 Recientes** recupera una pareja anterior. Para esto no hace falta una beta.
+El área **🔄 Versiones** muestra lo que es distinto entre dos ediciones del mod. **A** y **B** tienen cada uno su selección, que despliega una lista: todas las ediciones de tus ajustes y, debajo de cada una, sus versiones con número y fecha. Arriba escribes una parte del nombre, la versión o la fecha para buscar. **▶ Comparar A con B** muestra lo que es distinto en B respecto a A, solo lectura. **⇄ Intercambiar** los intercambia, **🕘 Recientes** recupera una pareja anterior. Para esto no hace falta una beta.
 
 - Si una carpeta tiene historial de Git, sus cinco últimas versiones están en la lista, **Mostrar las anteriores …** muestra más. Cuando hay una beta nueva, se coloca sola frente a la que ya conoces. Si has cambiado algo tú mismo en la carpeta, aparece como «con cambios propios». Sin Git solo existe la carpeta, y la herramienta compara archivo por archivo.
 - Si A es más nuevo que B, la herramienta lo dice, pero no te detiene. Si los dos son iguales, el botón está en gris. Si no hay nada para elegir, **⚙ Indicar carpetas …** lleva a la lista.
@@ -334,7 +351,7 @@ La pestaña **🔄 Versiones del mod** muestra lo que es distinto entre dos edic
 
 ## 12. Plan de pruebas
 
-**✅ Plan de pruebas**, arriba a la derecha, abre una ventana propia con los puntos que quieres comprobar en esta ronda. Puede estar en otro monitor, aunque la herramienta esté minimizada.
+**✅ Plan de pruebas**, en el área **🧪 Probar**, abre una ventana propia con los puntos que quieres comprobar en esta ronda. Puede estar en otro monitor, aunque la herramienta esté minimizada.
 
 ### Traer puntos
 
@@ -387,13 +404,13 @@ Debajo ves cuántos segundos tardó un año de juego y a partir de cuándo tarda
 **⚙ Ajustes**, arriba a la derecha, está en todos los niveles. A la izquierda eliges la sección y todo se aplica enseguida.
 
 - **General**: edición del mod, ortografía (**Subrayar palabras desconocidas**), resumen después de jugar e **Idioma**. La selección con bandera (alemán, inglés, finés) cambia toda la interfaz al momento (inglés = británico); la publicación del foro sigue en inglés. El registro de depuración, la evaluación de partidas y el CSV siguen en alemán. Para mejorar las traducciones: `sprachen.json` (texto alemán → `en`, `fi`) y luego reinicia la herramienta.
-- **Soy** (en «General»): jugador, probador de la beta o desarrollador. Los desarrolladores tienen dos líneas más en «Carpetas», para el estado de desarrollo y para la carpeta de publicación. Ninguno es público y nada de ellos llega a un informe. Tu elección aparece arriba en la ventana. Solo la ves tú.
+- **Soy** (en «General»): jugador, probador de la beta o desarrollador. Los desarrolladores tienen dos líneas más en «Carpetas», para el estado de desarrollo y para la carpeta de publicación. Ninguno es público y nada de ellos llega a un informe. Lo mismo se elige con el botón de arriba a la derecha. Solo la ves tú.
 - **Apariencia**: color, forma, tamaño, daltonismo, icono y anclar a la barra de tareas. Lo que hay está en [la apariencia en detalle](experte.md#la-apariencia-en-detalle).
-- **Carpetas**: mod, Stellaris, registros, partidas y versiones guardadas de Stellaris. ✓ significa encontrada. Si aparece ⚠ detrás de «Carpetas», alguna no se ha encontrado. Un clic en la carpeta del mod, arriba a la izquierda en la ventana principal, abre esta sección.
+- **Carpetas**: mod, Stellaris, registros, partidas y versiones guardadas de Stellaris. ✓ significa encontrada. Si aparece ⚠ detrás de «Carpetas», alguna no se ha encontrado. Un clic en el mod, arriba a la izquierda en la ventana principal, abre esta sección.
 - **Mensajes**: archivo, etiquetas, **Usar Discord** y con qué frecuencia mira la herramienta en el repo de informes.
 - **Mantenimiento**: **🔎 Revisar configuración** muestra con ✓ y ✗ si todo funciona y dice qué falta. **🧹 Limpiar carpeta de depuración** enumera todas las carpetas con título, fecha y tamaño. «⚠ el caso ya no existe» significa que ese caso ya no está. Las que selecciones van a la papelera de reciclaje tras una confirmación. El caso abierto y `fehler.log` siempre se conservan.
   **⬆ Buscar una versión nueva …** solo está en el paquete sin instalación de Python; si no, la versión nueva la trae Fork. Antes de instalar, la herramienta guarda el estado anterior, con casos, sugerencias, plan de pruebas y ajustes, en una carpeta `_sicherung_…`. No toca las imágenes ni las partidas. Antes de hacer clic en **⬆ Instalar y reiniciar**, la ventana muestra las novedades.
-  **Buscar una versión nueva una vez al día**: el paquete lo pregunta una vez, en el segundo inicio. Sin un sí, no se conecta a internet. Si hay una versión nueva, arriba a la derecha, en lugar del número de versión, aparece una flecha con la nueva, y un clic abre la misma ventana.
+  **Buscar una versión nueva una vez al día**: el paquete lo pregunta una vez, en el segundo inicio. Sin un sí, no se conecta a internet. Si hay una versión nueva, en lugar del número de versión aparece una flecha con la nueva, y un clic abre la misma ventana.
   **🧹 Limpiar copias antiguas** muestra las carpetas `_sicherung_…` con fecha y tamaño. Las que selecciones van a la papelera de reciclaje tras una confirmación; la más reciente siempre se conserva.
 - **Acerca de A.R.G.U.S.**: versión e informar de un problema.
 
@@ -419,7 +436,7 @@ La misma regla en todas partes. Siempre hay una palabra o un signo.
 
 ## 16. Registro y problemas con la herramienta
 
-Abajo a la derecha hay tres botones pequeños:
+Abajo a la derecha están **Registro**, **🛠 Informar de un problema** y el número de versión. El historial de depuración se abre desde «Informar de un problema» o con la búsqueda:
 
 - **Registro**: todos los mensajes de estado desde el inicio.
 - **Registro de depuración**: lo que has manejado en la herramienta y lo que se ejecuta en segundo plano, en directo y solo para leer. «Mostrar» elige un tipo, p. ej. caso; los errores se ven siempre. Ctrl + F busca y **📂 Abrir carpeta** lleva a los archivos. Si subes por la lista, puedes seguir leyendo con calma. Las dos ventanas recuerdan su sitio y se vuelven a abrir en el siguiente inicio si estaban abiertas al salir. La opción «Error» muestra solo lo que falló en la herramienta, con los detalles. Tras un error, el botón rojo lleva directamente allí.
@@ -430,7 +447,7 @@ Abajo a la derecha hay tres botones pequeños:
   - **🤖 Copiar el estado para una IA …** describe como texto lo que la herramienta muestra ahora, para una IA que te ayude. Lo ves antes. No incluye casos, lo que has escrito, claves ni rutas.
   - Después de un cierre inesperado, la herramienta pregunta por ello en el siguiente inicio. Esto también pasa si Windows la cierra al apagar. Si no llega a arrancar, el informe está en `debug/startfehler.md`.
 
-**📂 Debug**, en la caza de errores, abre la carpeta con todos los pasos del caso actual. Qué hay en esa carpeta y qué anota la herramienta cuando se cuelga o se cierra está en la [parte de consulta para expertos](experte.md#la-carpeta-de-depuración).
+**📂 Debug**, en «Más», dentro del área «Caso», abre la carpeta con todos los pasos del caso actual. Qué hay en esa carpeta y qué anota la herramienta cuando se cuelga o se cierra está en la [parte de consulta para expertos](experte.md#la-carpeta-de-depuración).
 
 ## 17. Límites conocidos
 

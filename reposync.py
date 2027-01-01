@@ -81,7 +81,7 @@ def since(r: dict) -> str:
     return day(last.get("date")) or day(r.get("updated"))
 
 
-ORDER = re.compile(r"^[^\w\n]{0,6}(?:status|kind|tags?)[^\w\n]{0,6}:.*$", re.I | re.M)      # Zeilen, die nur für das Repo gedacht sind. Den Status zeigt „Anderer Status“
+ORDER = re.compile(r"^[^\w\n]{0,6}(?:status|kind|severity|tags?)[^\w\n]{0,6}:.*$", re.I | re.M)      # Zeilen, die nur für das Repo gedacht sind. Den Status zeigt „Anderer Status“
 
 
 @dataclass
@@ -263,7 +263,10 @@ class Store:
         self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich, auch wenn niemand entschieden hat
         self.base = {str(k): v for k, v in part("base").items() if isinstance(v, dict)} or {k: v for k, v in self.last.items() if v.get("mine") == v.get("theirs")}      # Fall-ID -> letzter gemeinsamer Stand: beide Seiten gleich, oder der Mensch hat entschieden. Nur daran zeigt sich, welche Seite sich geändert hat
 
+    changed = 0                                              # zählt mit, damit „Meldungen“ weiß, ob sich etwas geändert hat
+
     def save(self):
+        self.changed += 1
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")
@@ -279,7 +282,7 @@ class Store:
         for r in rows:
             if r.get("kind") in ("bug", "suggestion"):       # ein Fall, der dort inzwischen ein Vorschlag ist, steht trotzdem dort
                 got = {"no": r["number"], "who": " ".join(online.text(r.get("reporter"), 40).split()), "title": online.title(r), "names": sorted(names(r))[:20], "status": status(r), "raw": online.text(r.get("status"), 40), "kind": r["kind"],
-                       "tags": [online.text(t, 40) for t in r["tags"][:12] if isinstance(t, str)] if isinstance(r.get("tags"), list) else []} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
+                       "severity": online.text(r.get("severity"), 20).lower(), "tags": [online.text(t, 40) for t in r["tags"][:12] if isinstance(t, str)] if isinstance(r.get("tags"), list) else []} | ({"bot": True} if r.get("bot") is True else {})      # bot: aus Discord übernommen, dort steht der Name von Discord
                 for link in {pullcase.address(r), pullcase.link_of(r)}:
                     self.links[flat(link)] = got
         self.save()
@@ -351,6 +354,22 @@ def editions_known(app, get=online.versions, switch=online.discord_wanted) -> No
             app.ask_what_it_is()
         app.q.put(("callback", keep))
     threading.Thread(target=work, daemon=True).start()
+
+
+def asked(app) -> set[str]:
+    """Eigene Fälle, bei denen der Bericht im Repo auf „Rückfrage“ steht. So merkt es auch, wer nie abgleicht. Antwortet der Melder dort, stellt das Repo ihn selbst wieder um."""
+    return {c.id for c in app.known_cases if not c.kind and not c.archived and (c.sent or c.belongs or not c.report) and (r := app.repo.of(c)) and r.get("kind") == "bug" and r.get("raw") == "question"}
+
+
+def collect(app, case: str) -> int:
+    """Was das Team zu diesem Fall geschrieben hat, in seinen Verlauf. Dasselbe wie „In den Verlauf“ im Abgleich, nur für einen Fall und ohne das Fenster."""
+    got = [a for a in answers(app.repo.rows, app.known_cases, app.repo.heard, app.repo.me) if a.case.id == case and not a.case.kind]
+    ok = [a.id for a in reversed(got) if app.talk_from(case, a.who, a.text, a.day, show=False)]
+    if ok:
+        app.repo.heard |= set(ok)
+        app.repo.save()
+        app.refresh_cases()
+    return len(ok)
 
 
 def own_ideas(app) -> list[cs.Case]:

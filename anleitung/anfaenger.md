@@ -8,7 +8,7 @@ Am einfachsten geht es mit dem fertigen Paket, dafür musst du nichts installier
 
 1. Öffne [die Seite mit den fertigen Paketen](https://github.com/Spock55000/STNH-ARGUS/releases/latest) und lade `ARGUS_….zip`.
 2. Rechtsklick auf die Datei, „Alle extrahieren …“. Wähle einen Ordner in deinen Dokumenten, nicht „Programme“: Dort darf das Werkzeug nichts speichern.
-3. Doppelklicke im Ordner ARGUS auf `_ARGUS_START.bat`, die erste Datei unter den Ordnern. Fragt Windows, ob die Datei gestartet werden darf, liegt das daran, dass sie nicht unterschrieben ist.
+3. Doppelklicke im Ordner ARGUS auf `_ARGUS_START.bat`, die erste Datei unter den Ordnern. Windows fragt vielleicht nach, weil sie nicht unterschrieben ist.
 
 Neue Versionen holst du später unter **⚙ Einstellungen** bei „Wartung“ mit **⬆ Nach neuer Version sehen …**. Deine Berichte bleiben.
 
@@ -29,13 +29,17 @@ Beim ersten Start siehst du drei Karten:
 
 ![Erster Start: „Willkommen bei A.R.G.U.S.“ mit den drei Karten Anfänger, Fortgeschritten und Experte, der Knopf „Hier anfangen“ ist hervorgehoben](bilder/anfaenger_1.png)
 
-Umschalten geht jederzeit, dein Bericht bleibt: **Mehr Funktionen …** oben rechts führt zu Fortgeschritten, dort bringt dich **Stufe:** zurück.
+Umschalten geht jederzeit mit dem Knopf oben rechts, auf dem deine Stufe steht. Dein Bericht bleibt. Die Sprache ist die von Windows, oben rechts stellst du sie um.
 
-Mod und Stellaris sucht das Werkzeug selbst, nach einem Ordner fragt es dich nie. Es nimmt die Fassung, die im Launcher von Stellaris eingeschaltet ist, sonst die Beta, sonst die aus dem Steam-Workshop. Steht nicht fest, was dein Ordner ist, fragt es einmal, mit zwei Knöpfen: **Aus dem Steam-Workshop** oder **Beta vom Team**. Fehlt STNH ganz, abonniere die Mod im Steam-Workshop und klicke danach auf **↻ Noch einmal suchen**. Im Bugreport steht die Fassung bei „Mod Edition“.
+Danach siehst du **🏠 Start** mit drei Karten: **🐞 Fehler melden**, **📋 Meine Meldungen** und **❓ Kurz erklärt**. Darunter steht, was auf dich wartet.
+
+![Startseite für Anfänger: drei Karten, darunter „Weitermachen“ und „Wartet auf dich“ mit einer Rückfrage](bilder/anfaenger_7.png)
+
+Mod und Stellaris sucht das Werkzeug selbst, nach einem Ordner fragt es dich nie. Es nimmt die Fassung, die im Launcher von Stellaris eingeschaltet ist, sonst die Beta, sonst die aus dem Steam-Workshop. Steht nicht fest, was dein Ordner ist, fragt es einmal, mit zwei Knöpfen: **Aus dem Steam-Workshop** oder **Beta vom Team**. Fehlt STNH ganz, abonniere die Mod im Steam-Workshop und klicke danach auf **↻ Noch einmal suchen**.
 
 ## 3. Dein erster Bericht
 
-**Weiter ▶** geht zum nächsten der vier Schritte, **◀ Zurück** zum vorigen.
+Klicke auf **🐞 Fehler melden**. **Weiter ▶** geht zum nächsten der vier Schritte, **◀ Zurück** zum vorigen.
 
 ### Schritt 1: Was ist passiert?
 
@@ -49,13 +53,13 @@ Mod und Stellaris sucht das Werkzeug selbst, nach einem Ordner fragt es dich nie
 
 ### Schritt 2: Das wurde gefunden
 
-Das Werkzeug sucht Event (Ereignis), neuesten Spielstand, Versionen und `error.log`, die Fehlerliste von Stellaris. Beim ersten Mal dauert das länger. Passen mehrere Events, klicke eines an. Findet es keines, ist das nicht schlimm. Falscher Spielstand? Nimm **Anderen Spielstand wählen …**.
+Das Werkzeug sucht Event (Ereignis), neuesten Spielstand, Versionen und `error.log`, die Fehlerliste von Stellaris. Passen mehrere Events, klicke eines an. Findet es keines, ist das nicht schlimm. Falscher Spielstand? Nimm **Anderen Spielstand wählen …**.
 
 ![Schritt 2 nach der Suche: Zeilen mit Häkchen für Event, Spielstand, Versionen, error.log und Screenshot, darunter die Liste mit zwei passenden Events](bilder/anfaenger_3.png)
 
 ### Schritt 3: Bericht prüfen
 
-Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüber eine Ampel. Orange: Es fehlt etwas Nötiges, oder es steht noch deutscher Text da. Grau: Etwas Nützliches fehlt. Grün: fertig. Fehlt die Mod-Version, erscheint dafür ein Feld. Sie steht im Hauptmenü des Spiels. Mit **◀ Zurück** änderst du. Was auf deinem Bild zu sehen ist, prüft das Werkzeug nicht.
+Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüber eine Ampel. Orange: Es fehlt etwas Nötiges, oder es steht noch deutscher Text da. Grau: Etwas Nützliches fehlt. Grün: fertig. Fehlt die Mod-Version, erscheint dafür ein Feld. Sie steht im Hauptmenü des Spiels. Was auf deinem Bild zu sehen ist, prüft das Werkzeug nicht.
 
 ![Schritt 3 mit grüner Ampel: Reich, Jahr und Karte sind ausgefüllt, darunter der fertige englische Beitrag](bilder/anfaenger_4.png)
 
@@ -64,7 +68,7 @@ Ergänze Reich, Jahr und Karte, wenn sie fehlen. Unten steht der Beitrag, darüb
 1. Öffne das Forum für Fehler mit dem Knopf oben im Fenster. Neu auf dem Discord-Server der Mod? Zuerst **↗ Einladung zum Discord-Server** ([discord.gg/pdg](https://discord.gg/pdg)).
 2. Drücke den großen Knopf und füge die Suchwörter in Discord mit Strg + V ein. Gibt es den Fehler schon, antworte dort, statt neu zu melden.
 3. Drücke wieder den Knopf und füge ein: erst den Titel, dann den Text, dann die Anhänge. Der Knopf sagt immer, was dran ist.
-4. Wähle in Discord die Tags (Schlagwörter), die der Knopf am Ende nennt, und sende den Beitrag. Weitere Nachrichten kommen als Antwort darunter.
+4. Wähle in Discord die Tags (Schlagwörter), die der Knopf am Ende nennt, und sende den Beitrag.
 5. Rechtsklick auf deinen Beitrag, „Link kopieren“. Füge den Link im Werkzeug ein und klicke auf **✓ Bericht abschließen**.
 
 ![Schritt 4: oben die Knöpfe zum Forum und zur Einladung, dann der große Knopf für den nächsten Schritt, darunter das Feld mit eingetragenem Link, der Haken „Auch ins öffentliche Berichte-Repo melden“ ist gesetzt](bilder/anfaenger_5.png)
@@ -83,7 +87,7 @@ Das ist die öffentliche Sammlung der Berichte auf GitHub. Der Haken **Auch ins 
 
 ![Fenster „Ins Berichte-Repo melden“, angemeldet: Vorschau des Berichts, unten der Knopf „🌐 Öffentlich melden“](bilder/anfaenger_6.png)
 
-**＋ Neuer Bericht** beginnt den nächsten, **💡 Neuer Vorschlag** ist für Ideen. Schreibt dir ein Entwickler, hilft in Schritt 4 **💬 Entwickler …**.
+**＋ Neuer Bericht** beginnt den nächsten, **💡 Neuer Vorschlag** ist für Ideen. Fragt das Team nach, steht „1 Rückfrage“ auf „Start“. Ein Klick zeigt die Frage: Antwort schreiben, kopieren und im Beitrag einfügen.
 
 ## 4. Wo liegen meine Daten?
 

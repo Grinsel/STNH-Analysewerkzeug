@@ -176,7 +176,8 @@ def box(width: int, height: int, radius: int, line: int, fill: str, edge: str, a
 # --------------------------------------------------------------------------
 
 class Look:
-    MIDDLE = 48                                  # so breit ist die gedehnte Mitte: je größer, desto weniger Kacheln muss Tk malen
+    MIDDLE, LONG = 48, 400                       # so hoch und so breit ist die gedehnte Mitte: je größer, desto weniger Kacheln muss Tk malen. Knöpfe und Felder sind viel breiter als hoch
+    SIDES = ("n", "s", "w", "e")
     THEME = "stnh"                               # eigenes Thema von ttk neben „clam“: So bleibt „Klassisch“ unberührt
     COPIED = (".", "TButton", "TMenubutton", "TCheckbutton", "TRadiobutton", "TEntry", "TCombobox", "TSpinbox", "TNotebook", "TNotebook.Tab", "TLabelframe", "TProgressbar", "TPanedwindow", "Sash", "TScrollbar",
               "Treeview", "Treeview.Heading", "Heading")
@@ -219,14 +220,19 @@ class Look:
         looks = {"button": (p["button"], p["border"]), "button_lit": (p["active"], p["border"]), "button_off": (p["bg"], p["border"]), "button_focus": (p["button"], p["accent"]),
                  "call": (CALL, CALL), "call_lit": (CALL_LIT, CALL_LIT), "call_focus": (CALL, p["fg"]), "stop": (stop()[0], stop()[0]), "stop_lit": (stop()[1], stop()[1]), "stop_focus": (stop()[0], p["fg"]), "on": (p["sel"], p["accent"]), "on_focus": (p["sel"], p["fg"]), "field": (p["field"], p["border"]), "field_focus": (p["field"], p["accent"]),
                  "field_off": (soft, p["border"]), "tab": (p["bg"], p["bg"]), "tab_lit": (p["head"], p["head"]), "tab_on": (p["sel"], p["sel"])}
-        wide = 2 * border + self.MIDDLE
+        wide, high = 2 * border + self.LONG, 2 * border + self.MIDDLE
         looks |= {"sky_" + n: looks[n] for n in ("button", "button_lit", "button_off", "button_focus", "field", "field_off", "field_focus")}      # dieselben für den Kopf: Um die runden Ecken liegt dort das Blau
         for name, (fill, edge) in looks.items():
-            data = base64.b64encode(box(wide, wide, self.radius, line, fill, edge, SKY[1] if name.startswith("sky_") else p["bg"]))
+            data = base64.b64encode(box(wide, high, self.radius, line, fill, edge, SKY[1] if name.startswith("sky_") else p["bg"]))
             if name in self.images:
                 self.images[name].configure(data=data)
             else:
                 self.images[name] = tk.PhotoImage(master=self.app, data=data)
+        # Der Rahmen um Textfelder und Tabellen besteht nur aus seinen vier Rändern. Die Mitte verdeckt ohnehin der Inhalt, sie zu malen kostete auf einem großen Bildschirm fast 100 ms je Seite
+        for side, part in zip(self.SIDES, ((0, 0, wide, border), (0, high - border, wide, high), (0, border, border, high - border), (wide - border, border, wide, high - border))):
+            img = self.images.setdefault(f"edge_{side}", tk.PhotoImage(master=self.app))
+            img.configure(width=part[2] - part[0], height=part[3] - part[1])
+            img.tk.call(img, "copy", self.images["field"], "-from", *part, "-to", 0, 0)
 
     def _create(self):
         """Eigenes Thema: Grundwerte von „clam“, andere Bilder und Aufbauten."""
@@ -249,7 +255,9 @@ class Look:
         st.element_create("Look.field", "image", i["field"], ("disabled", i["field_off"]), ("focus", i["field_focus"]), **inner)
         st.element_create("Sky.button", "image", i["sky_button"], ("disabled", i["sky_button_off"]), ("active", i["sky_button_lit"]), ("focus", i["sky_button_focus"]), **opts)
         st.element_create("Sky.field", "image", i["sky_field"], ("disabled", i["sky_field_off"]), ("focus", i["sky_field_focus"]), **inner)
-        st.element_create("Look.box", "image", i["field"], **opts)
+        for side in self.SIDES:
+            flat = side in "ns"
+            st.element_create(f"Look.{side}", "image", i[f"edge_{side}"], border=(border, 0) if flat else 0, sticky="we" if flat else "ns", **({"width": 2 * border} if flat else {"height": 1}))
         st.element_create("Look.tab", "image", i["tab"], ("selected", i["tab_on"]), ("active", i["tab_lit"]), **opts)
         self._layouts()
 
@@ -295,7 +303,7 @@ class Look:
         st.layout("TNotebook.Tab", inside("Look.tab", "Notebook.padding", "Notebook.label"))
         for name in ("Strip.TLabel", "Area.TLabel"):
             st.layout(name, inside("Look.tab", "Label.padding", "Label.label"))
-        st.layout("Box.TFrame", [("Look.box", {"sticky": "nswe"})])
+        st.layout("Box.TFrame", [(f"Look.{x}", {"side": {"n": "top", "s": "bottom", "w": "left", "e": "right"}[x], "sticky": "we" if x in "ns" else "ns"}) for x in self.SIDES])
 
     # ---------- Einstellen ----------
     def apply(self):
@@ -323,6 +331,7 @@ class Look:
         p, s = app.pal, self.style
         f_ui, f_bold = ("Segoe UI", 10), ("Segoe UI", 10, "bold")
         app.configure(bg=p["bg"])
+        flow.Back.paint(p["bg"])
         s.configure(".", background=p["bg"], foreground=p["fg"], fieldbackground=p["field"], font=f_ui,
                     bordercolor=p["border"], lightcolor=p["bg"], darkcolor=p["bg"], troughcolor=p["field"],
                     selectbackground=p["sel"], selectforeground=p["selfg"], insertcolor=p["fg"])
@@ -452,6 +461,7 @@ class Look:
         s.configure("TMenubutton", padding=px(8, 3), background=p["bg"])
         s.map("TMenubutton", background=[])
         s.configure("TEntry", padding=px(4, 2), background=p["bg"])
+        s.configure("Box.TFrame", background=p["field"])
         flat = {"bordercolor": p["field"], "lightcolor": p["field"], "darkcolor": p["field"]}
         s.configure("TCombobox", padding=px(4, 2), background=p["field"], arrowcolor=p["fg"], **flat)
         s.map("TCombobox", background=[], fieldbackground=[], bordercolor=[], lightcolor=[], darkcolor=[], foreground=[("disabled", p["muted"]), ("readonly", p["fg"])], arrowcolor=[("disabled", p["muted"])])

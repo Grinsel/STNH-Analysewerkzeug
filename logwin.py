@@ -22,7 +22,7 @@ from tips import tip
 # Auswahl -> Arten im Protokoll. Unter „Fehler“ stehen dazu die Einzelheiten aus debug/fehler.log. Fehler und der Start stehen bei „alles“, Fehler außerdem in jeder Auswahl.
 KINDS = {"alles": (), "Fehler": ("FEHLER",), "Bedienung": ("Knopf", "Haken", "Auswahl", "Zeilen", "Taste", "Reiter", "Eingabe", "Schritt"),
          "Fenster und Rückfragen": ("Fenster", "Antwort"), "Fall": ("Fall", "Testplan"), "KI": ("KI",), "Listen": ("Liste",),
-         "Meldungen": ("Meldung",), "Spiel": ("Spiel",)}
+         "Meldungen": ("Meldung",), "Spiel": ("Spiel",), "Leistung": ("Leistung", "Wechsel")}
 ERROR = "FEHLER"
 NOTHING = "In diesem Lauf ist im Werkzeug nichts schiefgegangen."
 

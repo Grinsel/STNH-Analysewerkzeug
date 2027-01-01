@@ -8,7 +8,7 @@ Lo más fácil es usar el paquete ya preparado, así no tienes que instalar nada
 
 1. Abre [la página con los paquetes preparados](https://github.com/Spock55000/STNH-ARGUS/releases/latest) y descarga `ARGUS_….zip`.
 2. Haz clic derecho en el archivo y elige «Extraer todo…». Elige una carpeta dentro de tus documentos, no «Archivos de programa»: allí la herramienta no puede guardar nada.
-3. En la carpeta ARGUS, haz doble clic en `_ARGUS_START.bat`, el primer archivo debajo de las carpetas. Si Windows pregunta si se puede iniciar el archivo, es porque no está firmado.
+3. En la carpeta ARGUS, haz doble clic en `_ARGUS_START.bat`, el primer archivo debajo de las carpetas. Puede que Windows pregunte, porque no está firmado.
 
 Las versiones nuevas las consigues más tarde en **⚙ Ajustes**, en «Mantenimiento», con **⬆ Buscar una versión nueva …**. Tus informes se conservan.
 
@@ -29,13 +29,17 @@ En el primer inicio ves tres tarjetas:
 
 ![Primer inicio: «Welcome to A.R.G.U.S.» con las tres tarjetas Beginner, Advanced y Expert; el botón «Start here» está resaltado](../en/bilder/anfaenger_1.png)
 
-Puedes cambiar cuando quieras y tu informe se conserva: **Más funciones …**, arriba a la derecha, te lleva a Avanzado, y allí **Nivel:** te trae de vuelta.
+Puedes cambiar cuando quieras con el botón de arriba a la derecha, en el que pone tu nivel. Tu informe se conserva. El idioma es el de Windows; arriba a la derecha lo cambias.
 
-La herramienta busca sola el mod y Stellaris, nunca te pide una carpeta. Toma la versión que está activada en el launcher de Stellaris; si no, la beta; si no, la del Steam Workshop. Si no está claro qué es tu carpeta, pregunta una vez, con dos botones: **Del Steam Workshop** o **Beta del equipo**. Si falta STNH por completo, suscríbete al mod en el Steam Workshop y después haz clic en **↻ Buscar de nuevo**. En el informe de error, la versión figura en «Mod Edition».
+Después ves **🏠 Inicio** con tres tarjetas: **🐞 Informar de un error**, **📋 Mis informes** y **❓ Explicado en breve**. Debajo está lo que te espera.
+
+![Página de inicio para principiantes: tres tarjetas y, debajo, «Continuar» y «Te espera» con una pregunta](../en/bilder/anfaenger_7.png)
+
+La herramienta busca sola el mod y Stellaris, nunca te pide una carpeta. Toma la versión que está activada en el launcher de Stellaris; si no, la beta; si no, la del Steam Workshop. Si no está claro qué es tu carpeta, pregunta una vez, con dos botones: **Del Steam Workshop** o **Beta del equipo**. Si falta STNH por completo, suscríbete al mod en el Steam Workshop y después haz clic en **↻ Buscar de nuevo**.
 
 ## 3. Tu primer informe
 
-**Siguiente ▶** pasa al siguiente de los cuatro pasos y **◀ Atrás** vuelve al anterior.
+Haz clic en **🐞 Informar de un error**. **Siguiente ▶** pasa al siguiente de los cuatro pasos y **◀ Atrás** vuelve al anterior.
 
 ### Paso 1: ¿Qué ha pasado?
 
@@ -49,13 +53,13 @@ La herramienta busca sola el mod y Stellaris, nunca te pide una carpeta. Toma la
 
 ### Paso 2: Esto es lo que se ha encontrado
 
-La herramienta busca el evento, la partida guardada más reciente, las versiones y `error.log`, la lista de errores de Stellaris. La primera vez tarda más. Si encajan varios eventos, haz clic en uno. Si no encuentra ninguno, no pasa nada. ¿La partida no es la correcta? Usa **Elegir otra partida …**.
+La herramienta busca el evento, la partida guardada más reciente, las versiones y `error.log`, la lista de errores de Stellaris. Si encajan varios eventos, haz clic en uno. Si no encuentra ninguno, no pasa nada. ¿La partida no es la correcta? Usa **Elegir otra partida …**.
 
 ![Paso 2 después de la búsqueda: líneas con marcas de verificación para evento, partida, versiones, error.log y captura de pantalla; debajo, la lista con dos eventos que encajan](../en/bilder/anfaenger_3.png)
 
 ### Paso 3: Revisar el informe
 
-Completa el imperio, el año y el mapa si faltan. Abajo está la publicación y, encima, un semáforo. Naranja: falta algo necesario o todavía hay texto en alemán. Gris: falta algo útil. Verde: listo. Si falta la versión del mod, aparece un campo para ella. Está en el menú principal del juego. Con **◀ Atrás** haces cambios. La herramienta no comprueba lo que se ve en tu imagen.
+Completa el imperio, el año y el mapa si faltan. Abajo está la publicación y, encima, un semáforo. Naranja: falta algo necesario o todavía hay texto en alemán. Gris: falta algo útil. Verde: listo. Si falta la versión del mod, aparece un campo para ella. Está en el menú principal del juego. La herramienta no comprueba lo que se ve en tu imagen.
 
 ![Paso 3 con el semáforo en verde: imperio, año y mapa están rellenados; debajo, la publicación terminada en inglés](../en/bilder/anfaenger_4.png)
 
@@ -64,7 +68,7 @@ Completa el imperio, el año y el mapa si faltan. Abajo está la publicación y,
 1. Abre el foro de errores con el botón de la parte superior de la ventana. ¿Es la primera vez que entras en el servidor de Discord del mod? Primero usa **↗ Invitación al servidor de Discord** ([discord.gg/pdg](https://discord.gg/pdg)).
 2. Pulsa el botón grande y pega las palabras de búsqueda en Discord con Ctrl + V. Si el error ya existe, responde allí en lugar de informarlo otra vez.
 3. Pulsa de nuevo el botón y pega: primero el título, luego el texto y después los archivos adjuntos. El botón siempre te dice qué toca.
-4. En Discord, elige las etiquetas que el botón menciona al final y envía la publicación. Los demás mensajes van como respuestas debajo.
+4. En Discord, elige las etiquetas que el botón menciona al final y envía la publicación.
 5. Haz clic derecho en tu publicación y elige «Copiar enlace». Pega el enlace en la herramienta y haz clic en **✓ Terminar informe**.
 
 ![Paso 4: arriba, los botones del foro y de la invitación; luego el botón grande para el siguiente paso y debajo el campo con el enlace introducido; la casilla «Also report to the public report repo» está marcada](../en/bilder/anfaenger_5.png)
@@ -83,7 +87,7 @@ Es la colección pública de informes en GitHub. La casilla **Informar también 
 
 ![Ventana «Report to the reports repo», con sesión iniciada: vista previa del informe y, abajo, el botón «🌐 Report publicly»](../en/bilder/anfaenger_6.png)
 
-**＋ Nuevo informe** empieza el siguiente y **💡 Nueva sugerencia** es para ideas. Si un desarrollador te escribe, en el paso 4 te ayuda **💬 Desarrollador …**.
+**＋ Nuevo informe** empieza el siguiente y **💡 Nueva sugerencia** es para ideas. Si el equipo pregunta algo, en «Inicio» pone «1 pregunta». Un clic muestra la pregunta: escribe la respuesta, cópiala y pégala en la publicación.
 
 ## 4. ¿Dónde están mis datos?
 

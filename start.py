@@ -21,7 +21,10 @@ from typing import Callable
 import cases as cs
 import devtalk
 import flow
+import glance
+import lang
 import places
+import reposync
 import role
 import tasks
 from lang import tr
@@ -82,13 +85,17 @@ def many(n: int, one: str, more: str) -> str:
 
 def waiting(app) -> list[tuple[str, str, Callable]]:
     """(Überschrift, Satz, wohin)"""
-    out, (asked, again) = [], cs.waiting(app.known_cases)
+    out, (asked, again) = [], cs.waiting(app.known_cases, reposync.asked(app))
+    easy = app.mode == "anfaenger"
     if asked:
-        out.append((many(len(asked), "1 Rückfrage", "{} Rückfragen"), asked[0].title, lambda: app.open_case_file(asked[0].file) if len(asked) == 1 else app.show_cases("title", (devtalk.ASKED,)) if any(c.asked for c in asked) else app.show_cases("status", (cs.ASKS,))))
+        out.append((many(len(asked), "1 Rückfrage", "{} Rückfragen"), asked[0].title, lambda: app.answer_team(asked[0]) if len(asked) == 1 else app.go_to("cases") if easy else app.show_cases("title", (devtalk.ASKED,)) if any(c.asked for c in asked) else app.show_cases("status", (cs.ASKS,))))
     if again:
         out.append((many(len(again), "1 Bericht nachtesten", "{} Berichte nachtesten"), "Laut Team behoben, bitte im Spiel prüfen", lambda: app.show_cases("status", (cs.RETEST, "in Entwicklung behoben"))))
     if n := app.cases_page.news:
-        out.append((many(n, "1 Neuigkeit im Berichte-Repo", "{} Neuigkeiten im Berichte-Repo"), "„Abgleichen“ zeigt sie", lambda: (app.go_to("cases"), app.cases_page.btn_sync.invoke())))
+        if not easy:
+            out.append((many(n, "1 Neuigkeit im Berichte-Repo", "{} Neuigkeiten im Berichte-Repo"), "„Abgleichen“ zeigt sie", lambda: (app.go_to("cases"), app.cases_page.btn_sync.invoke())))
+        elif not asked:                                      # das Fenster zum Abgleichen ist nichts für Anfänger, der Stand steht in ihrer Liste
+            out.append((many(n, "1 Neuigkeit im Berichte-Repo", "{} Neuigkeiten im Berichte-Repo"), "„Meine Meldungen“ zeigt den Stand", lambda: app.go_to("cases")))
     if app.cfg.get(app.OFFER) and app.mode != "anfaenger":
         out.append(("Neue Fassung der Mod", "Offene Berichte damit prüfen", lambda: app.go_to("news")))
     return out[:LINES]
@@ -155,7 +162,9 @@ class Page:
         self.low = ttk.Frame(body)
         self.low.pack(fill="x", pady=(round(14 * app.scale), 0))
         self.cards: dict[str, Card] = {}
-        self._wide = 0
+        self._wide, self._filled = 0, None
+        self._went: list[Callable] = []
+        self._waits: list[Callable] = []
         body.bind("<Configure>", self._sized, add="+")
 
     def shown(self) -> bool:
@@ -181,22 +190,29 @@ class Page:
         app = self.app
         self.lbl.configure(text="Woran arbeitest du?" if role.of(app.cfg) == role.DEV else "Was möchtest du tun?")
         self.btn.pack(side="right", anchor="s") if app.mode != "anfaenger" else self.btn.pack_forget()
+        on, going, waits = [(k, self.sentence(k)) for k in chosen(app.cfg, app.expert)], going_on(app), waiting(app)
+        now = on, [x[:2] for x in going], [x[:2] for x in waits], lang.current, app.cfg["theme"], app.look.form, glance.safe
+        self._went, self._waits = [x[2] for x in going], [x[2] for x in waits]      # wohin die Zeilen unten führen, das ändert sich auch bei gleichem Wortlaut
+        if now == self._filled and self.cards:
+            self.count()
+            return
+        self._filled = now
         for w in (*self.grid.winfo_children(), *self.low.winfo_children()):
             w.destroy()
         self.cards = {}
-        for k in chosen(app.cfg, app.expert):
+        for k, said in on:
             kind = CARDS[k]
-            self.cards[k] = Card(self.grid, app, kind.name, self.sentence(k), lambda kind=kind: kind.go(app), big=True)
+            self.cards[k] = Card(self.grid, app, kind.name, said, lambda kind=kind: kind.go(app), big=True)
             self.cards[k].grid()
         self._wide = self._cols(max(1, self.scroll.body.winfo_width())) if self.scroll.body.winfo_width() > 1 else 3
         self._lay()
-        for col, (title, rows, none, todo) in enumerate((("Weitermachen", going_on(app), "Kein angefangener Fall.", False), ("Wartet auf dich", waiting(app), "Gerade nichts.", True))):
+        for col, (title, rows, none, todo) in enumerate((("Weitermachen", going, "Kein angefangener Fall.", False), ("Wartet auf dich", waits, "Gerade nichts.", True))):
             f = ttk.Frame(self.low)
             f.grid(row=0, column=col, sticky="nsew", padx=(0, round(10 * app.scale)))
             self.low.columnconfigure(col, weight=1, uniform="half")
             ttk.Label(f, text=title, style="Head.TLabel").pack(anchor="w", pady=(0, round(4 * app.scale)))
-            for name, said, go in rows:
-                Card(f, app, name, said, go, todo).pack(fill="x", pady=(0, round(6 * app.scale)))
+            for n, (name, said, _) in enumerate(rows):
+                Card(f, app, name, said, lambda n=n, todo=todo: (self._waits if todo else self._went)[n](), todo).pack(fill="x", pady=(0, round(6 * app.scale)))
             if not rows:
                 ttk.Label(f, text=none, style="Muted.TLabel").pack(anchor="w")
         self.count()

@@ -12,6 +12,8 @@ from __future__ import annotations
 import tkinter as tk
 from tkinter import ttk
 
+import flow
+
 
 def share(space: int, least: list[int], wish: list[int], to: int = -1) -> list[int]:
     """Jeder Teil bekommt sein Mindestes, dann der Reihe nach, was er sich wünscht. Der Rest geht an den letzten, oder an den Teil to."""
@@ -31,7 +33,7 @@ def lines(t: tk.Text) -> int:
         return 1
 
 
-class Column(ttk.Frame):
+class Column(flow.Back):
     PARTS = 4
 
     def __init__(self, parent, scale: float, stored: list | None, changed=lambda heights: None):
@@ -45,7 +47,7 @@ class Column(ttk.Frame):
         self.bar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=self.bar.set)
         self.canvas.pack(side="left", fill="both", expand=True)
-        self.parts = [ttk.Frame(self.canvas) for _ in range(self.PARTS)]
+        self.parts = [flow.Back(self.canvas) for _ in range(self.PARTS)]
         self.grips = [ttk.Frame(self.canvas, style="Grip.TFrame", cursor="sb_v_double_arrow") for _ in range(self.PARTS - 1)]
         # Gleich eine feste Breite, _place setzt später die richtige. Sonst bestimmt der Inhalt sie, solange die Spalte nie zu sehen war, und umbrechende
         # Hinweise schieben sie ohne Ende hin und her

@@ -88,7 +88,7 @@ class Side(ttk.Frame):
         self.pack(side="left", fill="y", padx=(0, round(8 * s)))
         self.pack_propagate(False)
         ttk.Frame(page, style="Grip.TFrame", width=max(1, round(s))).pack(side="left", fill="y", padx=(0, round(8 * s)))
-        self.body = ttk.Frame(page)
+        self.body = flow.Back(page)
         self.body.pack(side="left", fill="both", expand=True)
         for n, name in STEPS.items():
             head = self.heads[n] = tip(ttk.Label(self, text=f"{n}  {tr(name)}", style="Strip.TLabel", cursor="hand2", takefocus=1), SAID[n])
