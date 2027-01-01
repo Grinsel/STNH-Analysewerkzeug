@@ -4624,5 +4624,17 @@
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Разработчик» тогда стоит среди уровней в верхнем меню. Это тот же вид, что и у роли, просто другой путь.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Показывает и отчёты, по которым в коде больше нечего делать.",
  "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Чтобы брать отчёты, спрашивать и закрывать, войди в GitHub.",
- "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Семь запросов, только чтение. Действует только на ступени «Эксперт»."
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Семь запросов, только чтение. Действует только на ступени «Эксперт».",
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{}“ hat sie nicht. Spock kann sie geben.": "Не получится: тяжесть может ставить только тот, у кого есть права в репозитории отчётов. У «{}» их нет. Их может дать Spock.",
+ "Hoch": "Высокая",
+ "Mittel": "Средняя",
+ "Niedrig": "Низкая",
+ "Nicht eingeschätzt": "Не оценена",
+ "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter.": "Игра вылетает или зависает, портится сохранение или империя не может продолжать.",
+ "Etwas geht nicht, das Spiel läuft aber weiter.": "Что-то не работает, но игра идёт дальше.",
+ "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.": "Только неверно выглядит или читается: текст, картинка, мелкая ошибка отображения.",
+ "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Насколько серьёзна ошибка? Публично ставит тяжесть, её можно изменить в любой момент. Статус остаётся.",
+ "Schreibe die Schwere in den Bericht Nr. {} …": "Записываю тяжесть в отчёт № {} …",
+ "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Отчёт № {}: тяжесть «{}» записана.",
+ "Betroffen": "Затронуто"
 }

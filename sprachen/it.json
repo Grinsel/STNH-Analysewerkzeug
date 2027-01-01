@@ -4624,5 +4624,17 @@
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Sviluppatore» compare allora tra i livelli nel menu in alto. È la stessa vista del ruolo, solo un’altra strada.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Mostra anche le segnalazioni per cui nel codice non c’è più nulla da fare.",
  "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Per prendere in carico, chiedere e chiudere, accedi a GitHub.",
- "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sette interrogazioni, in sola lettura. Vale solo nel livello «Esperto»."
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sette interrogazioni, in sola lettura. Vale solo nel livello «Esperto».",
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{}“ hat sie nicht. Spock kann sie geben.": "Non è possibile: solo chi ha i permessi nel repo delle segnalazioni può impostare la gravità. «{}» non li ha. Spock può darli.",
+ "Hoch": "Alta",
+ "Mittel": "Media",
+ "Niedrig": "Bassa",
+ "Nicht eingeschätzt": "Non valutata",
+ "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter.": "Il gioco va in crash o si blocca, un salvataggio si rompe o un impero non può proseguire.",
+ "Etwas geht nicht, das Spiel läuft aber weiter.": "Qualcosa non funziona, ma il gioco continua.",
+ "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.": "Si vede o si legge solo male: testo, immagine, piccolo errore grafico.",
+ "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Quanto è grave il bug? Imposta la gravità pubblicamente, si può cambiare in ogni momento. Lo stato resta.",
+ "Schreibe die Schwere in den Bericht Nr. {} …": "Scrivo la gravità nella segnalazione n. {} …",
+ "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Segnalazione n. {}: gravità «{}» impostata.",
+ "Betroffen": "Colpiti"
 }

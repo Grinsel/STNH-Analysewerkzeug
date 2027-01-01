@@ -4624,5 +4624,17 @@
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "Bydd “Datblygwr” wedyn gyda'r lefelau yn y ddewislen uchod. Yr un olwg â'r rôl yw hi, dim ond ffordd arall yno.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Yn dangos hefyd adroddiadau lle nad oes mwy i'w wneud yn y cod.",
  "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "I gymryd, holi a chau adroddiadau, mewngofnoda i GitHub.",
- "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Saith ymholiad, darllen yn unig. Dim ond ar lefel “Arbenigwr” mae hyn yn berthnasol."
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Saith ymholiad, darllen yn unig. Dim ond ar lefel “Arbenigwr” mae hyn yn berthnasol.",
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{}“ hat sie nicht. Spock kann sie geben.": "Nid yw hyn yn bosibl: dim ond pobl â hawliau yn y storfa adroddiadau gaiff osod y difrifoldeb yno. Nid oes gan “{}” hawliau. Gall Spock eu rhoi.",
+ "Hoch": "Uchel",
+ "Mittel": "Canolig",
+ "Niedrig": "Isel",
+ "Nicht eingeschätzt": "Heb ei asesu",
+ "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter.": "Mae'r gêm yn chwalu neu'n rhewi, mae gêm wedi'i chadw yn torri, neu ni all ymerodraeth fynd ymlaen.",
+ "Etwas geht nicht, das Spiel läuft aber weiter.": "Nid yw rhywbeth yn gweithio, ond mae'r gêm yn mynd yn ei blaen.",
+ "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.": "Dim ond yn edrych neu'n darllen yn anghywir: testun, llun, gwall arddangos bach.",
+ "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Pa mor ddrwg yw'r gwall? Yn gosod y difrifoldeb yn gyhoeddus, gellir ei newid unrhyw bryd. Mae'r statws yn aros.",
+ "Schreibe die Schwere in den Bericht Nr. {} …": "Yn ysgrifennu'r difrifoldeb i adroddiad rhif {} …",
+ "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Adroddiad rhif {}: mae'r difrifoldeb “{}” wedi'i osod.",
+ "Betroffen": "Wedi'i effeithio"
 }

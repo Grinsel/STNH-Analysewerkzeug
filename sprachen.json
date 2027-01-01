@@ -18502,5 +18502,53 @@
  "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": {
   "en": "Seven queries, read-only. Only applies at the level “Expert”.",
   "fi": "Seitsemän kyselyä, vain luku. Koskee vain tasoa ”Asiantuntija”."
+ },
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{}“ hat sie nicht. Spock kann sie geben.": {
+  "en": "This is not possible: only people with rights in the reports repo may set the severity there. “{}” does not have them. Spock can grant them.",
+  "fi": "Tämä ei onnistu: vain ne, joilla on oikeudet raporttivarastoon, voivat asettaa vakavuuden. Käyttäjällä ”{}” ei ole niitä. Spock voi antaa ne."
+ },
+ "Hoch": {
+  "en": "High",
+  "fi": "Korkea"
+ },
+ "Mittel": {
+  "en": "Medium",
+  "fi": "Keskitaso"
+ },
+ "Niedrig": {
+  "en": "Low",
+  "fi": "Matala"
+ },
+ "Nicht eingeschätzt": {
+  "en": "Not rated",
+  "fi": "Ei arvioitu"
+ },
+ "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter.": {
+  "en": "The game crashes or hangs, a savegame breaks, or an empire cannot go on.",
+  "fi": "Peli kaatuu tai jumittuu, tallennus rikkoutuu tai imperiumi ei pääse eteenpäin."
+ },
+ "Etwas geht nicht, das Spiel läuft aber weiter.": {
+  "en": "Something does not work, but the game goes on.",
+  "fi": "Jokin ei toimi, mutta peli jatkuu."
+ },
+ "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.": {
+  "en": "Only looks or reads wrong: text, picture, small display error.",
+  "fi": "Vain näyttää tai lukee väärin: teksti, kuva, pieni näyttövirhe."
+ },
+ "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": {
+  "en": "How bad is the bug? Sets the severity publicly, it can be changed at any time. The status stays.",
+  "fi": "Kuinka paha virhe on? Asettaa vakavuuden julkisesti, sitä voi muuttaa milloin vain. Tila pysyy."
+ },
+ "Schreibe die Schwere in den Bericht Nr. {} …": {
+  "en": "Writing the severity to report no. {} …",
+  "fi": "Kirjoitetaan vakavuutta raporttiin nro {} …"
+ },
+ "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": {
+  "en": "Report no. {}: severity “{}” is set.",
+  "fi": "Raportti nro {}: vakavuus ”{}” on asetettu."
+ },
+ "Betroffen": {
+  "en": "Affected",
+  "fi": "Koskee"
  }
 }

@@ -1,5 +1,24 @@
 [
  {
+  "version": "2.7.0",
+  "datum": "01.01.2027",
+  "de": [
+   "„Aufgaben“ zeigt die Schwere aus dem Berichte-Repo: Hoch, Mittel, Niedrig oder nicht eingeschätzt. Man kann danach sortieren und filtern, das Schlimmste steht oben.",
+   "Entwickler setzen sie dort mit einem Klick. Geraten wird sie nie.",
+   "Eine Zeile „Severity: …“ in einem fremden Text kann im Berichte-Repo nichts umstellen."
+  ],
+  "en": [
+   "“Tasks” shows the severity from the reports repo: high, medium, low or not rated. You can sort and filter by it, the worst is at the top.",
+   "Developers set it there with one click. It is never guessed.",
+   "A line “Severity: …” in somebody else's text cannot change anything in the reports repo."
+  ],
+  "fi": [
+   "”Tehtävät” näyttää raporttivaraston vakavuuden: korkea, keskitaso, matala tai ei arvioitu. Sen mukaan voi lajitella ja suodattaa, pahin on ylimpänä.",
+   "Kehittäjät asettavat sen siellä yhdellä napsautuksella. Sitä ei koskaan arvata.",
+   "Rivi ”Severity: …” jonkun muun tekstissä ei voi muuttaa mitään raporttivarastossa."
+  ]
+ },
+ {
   "version": "2.6.0",
   "datum": "01.01.2027",
   "de": [

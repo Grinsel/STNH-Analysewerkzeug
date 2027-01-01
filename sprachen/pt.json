@@ -4624,5 +4624,17 @@
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "“Desenvolvedor” aparece então entre os níveis no menu de cima. É a mesma visão do papel, só outro caminho.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Mostra também relatórios em que não há mais nada a fazer no código.",
  "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Para assumir, perguntar e encerrar, entre no GitHub.",
- "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sete consultas, só leitura. Vale só no nível “Especialista”."
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sete consultas, só leitura. Vale só no nível “Especialista”.",
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{}“ hat sie nicht. Spock kann sie geben.": "Não é possível: só quem tem permissões no repositório de relatórios pode definir a gravidade. “{}” não as tem. Spock pode concedê-las.",
+ "Hoch": "Alta",
+ "Mittel": "Média",
+ "Niedrig": "Baixa",
+ "Nicht eingeschätzt": "Não avaliada",
+ "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter.": "O jogo trava ou fecha, um save quebra ou um império não consegue continuar.",
+ "Etwas geht nicht, das Spiel läuft aber weiter.": "Algo não funciona, mas o jogo continua.",
+ "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.": "Só aparece ou se lê errado: texto, imagem, pequeno erro visual.",
+ "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Quão grave é o erro? Define a gravidade publicamente, pode ser mudada a qualquer momento. O status permanece.",
+ "Schreibe die Schwere in den Bericht Nr. {} …": "Gravando a gravidade no relatório nº {} …",
+ "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Relatório nº {}: gravidade “{}” registrada.",
+ "Betroffen": "Afetados"
 }

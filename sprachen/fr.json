@@ -4624,5 +4624,17 @@
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "« Développeur » figure alors parmi les niveaux dans le menu du haut. C’est la même vue que le rôle, juste un autre chemin.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Montre aussi les rapports qui ne demandent plus de travail dans le code.",
  "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Pour prendre en charge, demander et clore, connecte-toi à GitHub.",
- "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sept requêtes, en lecture seule. Valable seulement au niveau « Expert »."
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Sept requêtes, en lecture seule. Valable seulement au niveau « Expert ».",
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{}“ hat sie nicht. Spock kann sie geben.": "Impossible : seules les personnes ayant des droits dans le dépôt des rapports peuvent y définir la gravité. « {} » ne les a pas. Spock peut les donner.",
+ "Hoch": "Élevée",
+ "Mittel": "Moyenne",
+ "Niedrig": "Faible",
+ "Nicht eingeschätzt": "Non évaluée",
+ "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter.": "Le jeu plante ou se fige, une sauvegarde est cassée, ou un empire est bloqué.",
+ "Etwas geht nicht, das Spiel läuft aber weiter.": "Quelque chose ne marche pas, mais le jeu continue.",
+ "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.": "Cela s’affiche ou se lit mal : texte, image, petite erreur d’affichage.",
+ "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Quelle est la gravité du bug ? La définit publiquement, modifiable à tout moment. Le statut reste.",
+ "Schreibe die Schwere in den Bericht Nr. {} …": "Écriture de la gravité dans le rapport n° {} …",
+ "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Rapport n° {} : gravité « {} » enregistrée.",
+ "Betroffen": "Touchés"
 }

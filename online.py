@@ -29,6 +29,7 @@ INDEX = HOST + "/stnh-reports/index.json"
 RAW = "https://raw.githubusercontent.com"
 VERSIONS = RAW + "/Spock55000/stnh-reports/main/versions.json"      # welche Mod-Version zu welcher Fassung gehört, nur im Repo, nicht auf der Seite
 NEW_PLAN = "https://spock55000.github.io/stnh-reports/plan.html"      # Seite, auf der Entwickler Punkte sammeln
+LABELS = RAW + "/Spock55000/stnh-reports/main/labels.json"      # Namen und Bedeutung der Labels, siehe severities
 SETTINGS = RAW + "/Spock55000/stnh-reports/main/settings.json"      # was für alle zugleich gilt, siehe discord_wanted
 ISSUES = "https://api.github.com/repos/Spock55000/stnh-reports/issues"
 BIGGEST = 20 << 20                               # so groß darf die Liste höchstens sein
@@ -111,6 +112,20 @@ def versions() -> tuple[list[str], list[str]]:
         raise NotThere("Die Seite hat etwas geschickt, das sich nicht lesen lässt.") from exc
     take = lambda got: [v for v in got if isinstance(v, str) and HASH.fullmatch(v)][:500] if isinstance(got, list) else []
     return (take(rows.get("release")), take(rows.get("beta"))) if isinstance(rows, dict) else ([], [])
+
+
+def severities() -> dict[str, tuple[str, str]]:
+    """Schwere der Berichte, wie das Berichte-Repo sie kennt: Wert -> (Name, Bedeutung), die schlimmste zuerst. Leer, wenn es nicht zu lesen ist."""
+    try:
+        rows = json.loads(read(LABELS, 1 << 20, _StayRaw).decode("utf-8-sig"))
+    except (NotThere, ValueError):
+        return {}
+    out = {}
+    for x in rows if isinstance(rows, list) else []:
+        name = x.get("name") if isinstance(x, dict) else None
+        if isinstance(name, str) and (m := re.fullmatch(r"severity: ([a-z][a-z \-]{0,18})", name)):
+            out[m[1]] = " ".join(text(x.get("show"), 20).split()) or m[1].capitalize(), " ".join(text(x.get("description"), 200).split())
+    return dict(list(out.items())[:8])
 
 
 def discord_wanted() -> bool | None:

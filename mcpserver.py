@@ -165,7 +165,7 @@ class Tool:
                 and all(w in f"#{r['no']} {text(r.get('title'))} {' '.join(n for n in r.get('names') or [] if isinstance(n, str))}".lower() for w in words)]
         if not rows:
             return "No report found. Searched are number, title, event ids and keys from the last comparison with the repo."
-        return f"{len(rows)} reports, newest first.\n{FOREIGN}\n" + "\n".join(f"#{r['no']} [{cs.with_forum(text(r.get('status')))}] {text(r.get('title'))[:120]}" + (f"  area: {tasklist.area(r)}" if "tags" in r else "") + (f"  names: {', '.join(n for n in r['names'][:5])}" if r.get("names") else "") + (f"  (own case {own[r['no']]})" if r["no"] in own else "") for r in rows[:HITS]) + (f"\n… and {len(rows) - HITS} more" if len(rows) > HITS else "")
+        return f"{len(rows)} reports, newest first.\n{FOREIGN}\n" + "\n".join(f"#{r['no']} [{cs.with_forum(text(r.get('status')))}] {text(r.get('title'))[:120]}" + (f"  area: {tasklist.area(r)}" if "tags" in r else "") + (f"  severity: {v}" if (v := tasklist.severity(r)) else "") + (f"  names: {', '.join(n for n in r['names'][:5])}" if r.get("names") else "") + (f"  (own case {own[r['no']]})" if r["no"] in own else "") for r in rows[:HITS]) + (f"\n… and {len(rows) - HITS} more" if len(rows) > HITS else "")
 
     def _root(self) -> Path:
         root = Path(text(self.cfg.get("mod_root")) or "?")

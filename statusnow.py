@@ -143,6 +143,13 @@ def send(account, no: int, status: str, always: bool = False, more: str = "") ->
     return True
 
 
+def rate(account, no: int, word: str) -> None:
+    """Die Schwere setzen, mit denselben Regeln wie ein Status. word: wie in labels.json, „None“ nimmt sie weg."""
+    if not account.trusted():
+        raise online.NotThere(f"Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{account.login}“ hat sie nicht. Spock kann sie geben.")
+    account.comment(no, f"Severity: {word}")
+
+
 def change(app, status: str, sel: list[cs.Case], account=None, undo: bool = True) -> None:
     if app.locked or not sel or status not in choices(app, sel):
         return

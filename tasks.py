@@ -1,8 +1,9 @@
 """
 „Aufgaben“ für Entwickler: die offenen Berichte aus dem Berichte-Repo, einer nach dem anderen. Nur in der Rolle „Entwickler“ zu sehen.
 
-  area, weight, taker   Bereich, Schwere und wer daran arbeitet. Alles aus der öffentlichen Liste, dort gibt es dafür keine eigenen Felder:
-                        Der Bereich kommt aus den Tags, „übernommen“ hat ihn, wer ihn zuletzt auf „To be Fixed“ gestellt hat
+  severity              die Schwere, wie das Team sie im Berichte-Repo gesetzt hat. Geraten wird sie nie, auch nicht von einer KI
+  area, weight, taker   Bereich, wie viele es trifft und wer daran arbeitet. Dafür gibt es dort keine eigenen Felder: Der Bereich kommt aus den Tags,
+                        „übernommen“ hat ihn, wer ihn zuletzt auf „To be Fixed“ gestellt hat
   spots                 Stellen im Code, die der Bericht nennt
   sheet                 ein Bericht, wie ihn ein Entwickler braucht: zuerst Stelle, Nachstellen und Spielstand, danach der lange Text
   Page                  Liste links, Bericht rechts, darüber die Knöpfe. „Nächster“ geht der Reihe nach weiter
@@ -32,12 +33,13 @@ import signwin
 import skin
 import statusnow
 import statuspush
+import tables
 from lang import tr
 from online import text
-from tasklist import CRASH, KINDS, OPEN, OTHER, TAKEN, area
+from tasklist import CRASH, GERMAN, KINDS, OPEN, OTHER, SEVERITY, SIGNS, TAKEN, area, severity
 from tips import tip
 
-fetch = reposync.fetch
+fetch, levels = reposync.fetch, online.severities
 ALL, FREE, MINE = "alle", "frei", "meine"
 WORKING = "I am working on this."
 OLD = 30 * 60                                    # Sekunden: Danach lädt die Seite beim Öffnen neu
@@ -51,7 +53,7 @@ PLACE = re.compile(r"(?<![\w/])((?:common|events|interface|localisation|gfx|map|
 # --------------------------------------------------------------------------
 
 def weight(r: dict) -> int:
-    """Eine Schwere trägt im Berichte-Repo niemand ein. Ein Absturz geht vor, danach zählt, wie viele ihn auch haben."""
+    """Ein Absturz geht vor, danach zählt, wie viele ihn auch haben. Mit der Schwere hat das nichts zu tun, die setzt das Team."""
     n = lambda v: v if isinstance(v, int) and not isinstance(v, bool) and v > 0 else 0
     still = {a.get("by") for a in r.get("again") if isinstance(a, dict) and a.get("works") is False} if isinstance(r.get("again"), list) else set()
     return (1000 if area(r) == CRASH else 0) + n(r.get("too")) + len(still)
@@ -60,6 +62,17 @@ def weight(r: dict) -> int:
 def heavy(r: dict) -> str:
     n = weight(r) % 1000
     return " · ".join(x for x in ("💥 " + tr("Absturz") if weight(r) >= 1000 else "", f"+{n} " + tr("auch betroffen") if n else "") if x)
+
+
+def rank(r: dict, levels: dict) -> int:
+    """Platz der Schwere, die schlimmste zuerst. Nicht eingeschätzt steht immer am Ende."""
+    v = severity(r)
+    return list(levels).index(v) if v in levels else len(levels)
+
+
+def rated(v: str, levels: dict) -> str:
+    """Zeichen und Wort für die Liste. Kein farbiges Schild: So sieht nur der Status aus."""
+    return f"{SIGNS.get(v, '●')} {tr(GERMAN[v][0]) if v in GERMAN else levels[v][0]}" if v in levels else ""
 
 
 def notes(r: dict) -> list[dict]:
@@ -124,7 +137,7 @@ def sheet(r: dict) -> list[tuple[str, str]]:
 
 
 def fetch_now():
-    return fetch()                                           # erst hier nachschlagen: Die Tests tauschen fetch aus
+    return fetch(), levels()                                 # erst hier nachschlagen: Die Tests tauschen beide aus
 
 
 # --------------------------------------------------------------------------
@@ -137,6 +150,8 @@ class Page(signwin.Signing, flow.Back):
     def __init__(self, app, page: ttk.Frame, account: signin.Account | None = None):
         super().__init__(page)
         self.app, self.page, self.account, self.now, self.at = app, page, account or signin.Account(), 0, 0.0
+        self.levels = dict(SEVERITY)                         # Schweregrade, nach dem Laden die aus labels.json
+        self.ranked: dict[int, tuple[float, str]] = {}       # Nummer -> (wann, Schwere): eben gesetzt, wie sent
         self.sent: dict[int, tuple[float, str, dict]] = {}   # Nummer -> (wann, Status, Kommentar): eben geschickt, in der Liste vielleicht noch nicht zu sehen
         self.shown: dict[str, dict] = {}
         self.pack(fill="both", expand=True)
@@ -167,7 +182,7 @@ class Page(signwin.Signing, flow.Back):
         left, right = flow.Back(pan, (0, 0, 6, 0)), flow.Back(pan, (6, 0, 0, 0))
         pan.add(left, weight=1)
         pan.add(right, weight=1)
-        self.tree = app._tree(left, (("no", "Nr.", 50, False), ("title", "Titel", 250, True), ("status", "Status", 130, False), ("area", "Bereich", 130, False), ("weight", "Schwere", 125, False), ("who", "Wer", 100, False), ("day", "Gemeldet", 90, False)), name="tasks", picks=("area", "status", "who"), count=True)
+        self.tree = app._tree(left, (("no", "Nr.", 50, False), ("title", "Titel", 250, True), ("status", "Status", 130, False), ("severity", "Schwere", 100, False), ("area", "Bereich", 130, False), ("weight", "Betroffen", 125, False), ("who", "Wer", 100, False), ("day", "Gemeldet", 90, False)), name="tasks", picks=("severity", "area", "status", "who"), count=True)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look_at())
         self.tree.bind("<Double-1>", lambda e: self.tree.identify_row(e.y) and self.now and postlink.report(app, self.now, True))
         self.skin = skin.Skin(app, self.tree, ("weight", round(10 * s), lambda row: ""), ("status", self._pill))
@@ -183,7 +198,11 @@ class Page(signwin.Signing, flow.Back):
         self.btn_ask = tip(ttk.Button(row, text="❓ Rückfrage …", command=lambda: self.put(cs.ASKS)), "Stellt öffentlich eine Frage unter dem Bericht.")
         self.btn_done = tip(ttk.Button(row, text="✔ In Entwicklung behoben", command=lambda: self.put("in Entwicklung behoben")), "Stellt den Bericht öffentlich auf „Fixed in Dev“.")
         self.btn_not = tip(ttk.Button(row, text="So gewollt", command=lambda: self.put("so gewollt")), "Kein Fehler: schließt den Bericht öffentlich ab, nach einer Rückfrage.")
-        self.btns = (self.btn_take, self.btn_ask, self.btn_done, self.btn_not)
+        self.btn_rank = tip(ttk.Menubutton(row, text="Schwere"), "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.")
+        self.btn_rank.menu = tables.new_menu(self.btn_rank)
+        self.btn_rank.menu.configure(postcommand=self._fill_rank)
+        self.btn_rank.configure(menu=self.btn_rank.menu)
+        self.btns = (self.btn_take, self.btn_ask, self.btn_done, self.btn_not, self.btn_rank)
         for b in self.btns:
             b.pack(side="left", padx=(0, near))
         more = ttk.Frame(right)
@@ -247,7 +266,9 @@ class Page(signwin.Signing, flow.Back):
             self.fill()
             self.lbl.configure(text=str(exc))
             return
-        self.app.repo.take(*got)
+        rows, found = got
+        self.levels = found or self.levels
+        self.app.repo.take(*rows)
         self.app.cases_page.fill()
         self.fill()
 
@@ -257,14 +278,18 @@ class Page(signwin.Signing, flow.Back):
             when, raw, note = self.sent.get(r["number"], (0, "", {}))
             if raw and r.get("status") != raw and time.time() - when < CALM:
                 r["status"], r["notes"] = raw, [*notes(r), note]
+            when, v = self.ranked.get(r["number"], (0, ""))
+            if time.time() - when < CALM:
+                r["severity"] = v
 
     def fill(self):
         self._fresh()
         n, who = self.cmb_area.current(), (ALL, FREE, MINE)[max(0, self.cmb_who.current())]
         rows = tasks(self.app.repo.rows, (*KINDS, OTHER)[n - 1] if n > 0 else "", who, self.me, self.var_done.get(), self.now)
         self.shown = {str(r["number"]): r for r in rows}
-        value = lambda r: (r["number"], online.title(r), tr(reposync.status(r)), area(r), heavy(r), taker(r), reposync.day(r.get("created")))
-        rows.sort(key=lambda r: (-weight(r), r["number"]))   # Abstürze zuerst, sonst der Reihe nach, wie sie gemeldet wurden. Andere Spalten sortiert die Tabelle selbst
+        self.tree.table.ranks = {"severity": tuple(rated(v, self.levels) for v in self.levels)}
+        value = lambda r: (r["number"], online.title(r), tr(reposync.status(r)), rated(severity(r), self.levels), area(r), heavy(r), taker(r), reposync.day(r.get("created")))
+        rows.sort(key=lambda r: (rank(r, self.levels), -weight(r), r["number"]))      # erst nach der Schwere, dann Abstürze, sonst der Reihe nach, wie sie gemeldet wurden. Andere Spalten sortiert die Tabelle selbst
         self.tree.delete(*self.tree.get_children())
         for r in rows:
             self.tree.insert("", "end", iid=str(r["number"]), values=value(r))
@@ -294,6 +319,8 @@ class Page(signwin.Signing, flow.Back):
     def show(self):
         r = self.row
         self.head.configure(text=f"#{r['number']}  {online.title(r)}" if r else tr("Kein Bericht gewählt"))
+        said = rated(severity(r), self.levels)
+        self.btn_rank.configure(text=f"{tr('Schwere')}: {said}" if said else "Schwere")
         t = self.txt
         self.app._set_text(t, "")
         for name, said in sheet(r) if r else ():
@@ -337,6 +364,35 @@ class Page(signwin.Signing, flow.Back):
         w = pullcase.Window(self.app)
         w.var.set(str(self.now))
         w.find()
+
+    # ---------- Schwere ----------
+    def _fill_rank(self):
+        m, p = self.btn_rank.menu, self.app.pal
+        m.delete(0, "end")
+        m.configure(bg=p["field"], fg=p["fg"], activebackground=p["sel"], activeforeground=p["selfg"])
+        m.now = tk.StringVar(m, severity(self.row))
+        for v, (name, about) in self.levels.items():
+            word, hint = (tr(x) for x in GERMAN[v]) if v in GERMAN else (name, about)
+            m.add_radiobutton(label=f"{SIGNS.get(v, '●')} {word}:  {hint}", value=v, variable=m.now, command=lambda v=v: self.rate(v))
+        m.add_separator()
+        m.add_radiobutton(label=tr("Nicht eingeschätzt"), value="", variable=m.now, command=lambda: self.rate(""))
+
+    def rate(self, v: str):
+        """Dieselbe Art Kommentar wie beim Status, eine Zeile „Severity: …“. Auf GitHub stehen immer die englischen Wörter."""
+        no = self.now
+        if not self.row or self.busy or not self.account.login or v == severity(self.row) or v and v not in self.levels:
+            return
+        self.lbl.configure(text=f"Schreibe die Schwere in den Bericht Nr. {no} …")
+        self._work(lambda: statusnow.rate(self.account, no, self.levels[v][0] if v else "None"), lambda got, exc: self._rated(no, v, exc))
+
+    def _rated(self, no: int, v: str, exc):
+        self.app.activity.note("Berichte-Repo", f"#{no}: Schwere {'nicht ' if exc else ''}geschickt")
+        if exc:
+            self.lbl.configure(text=str(exc))
+            return
+        self.ranked[no] = time.time(), v
+        self.fill()
+        self.lbl.configure(text=f"Bericht Nr. {no}: Schwere „{tr(GERMAN[v][0]) if v in GERMAN else self.levels[v][0] if v else tr('Nicht eingeschätzt')}“ ist eingetragen.")
 
     # ---------- Schreiben ----------
     def take(self):

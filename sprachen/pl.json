@@ -4624,5 +4624,17 @@
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "„Deweloper” jest wtedy wśród poziomów w górnym menu. To ten sam widok co rola, tylko inna droga.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Pokazuje też zgłoszenia, przy których w kodzie nie ma już nic do zrobienia.",
  "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Aby przejmować, pytać i zamykać, zaloguj się do GitHuba.",
- "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Siedem zapytań, tylko do odczytu. Działa tylko na poziomie „Ekspert”."
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Siedem zapytań, tylko do odczytu. Działa tylko na poziomie „Ekspert”.",
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{}“ hat sie nicht. Spock kann sie geben.": "To niemożliwe: wagę może ustawiać tylko ktoś z uprawnieniami w repozytorium zgłoszeń. „{}” ich nie ma. Spock może je nadać.",
+ "Hoch": "Wysoka",
+ "Mittel": "Średnia",
+ "Niedrig": "Niska",
+ "Nicht eingeschätzt": "Nieoceniona",
+ "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter.": "Gra się zawiesza lub wyłącza, zapis gry się psuje albo imperium nie może iść dalej.",
+ "Etwas geht nicht, das Spiel läuft aber weiter.": "Coś nie działa, ale gra toczy się dalej.",
+ "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.": "Tylko źle wygląda lub się czyta: tekst, obraz, drobny błąd wyświetlania.",
+ "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Jak poważny jest błąd? Ustawia wagę publicznie, można ją zmienić w każdej chwili. Status zostaje.",
+ "Schreibe die Schwere in den Bericht Nr. {} …": "Zapisuję wagę w zgłoszeniu nr {} …",
+ "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Zgłoszenie nr {}: ustawiono wagę „{}”.",
+ "Betroffen": "Dotyczy"
 }

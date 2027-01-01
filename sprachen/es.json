@@ -4624,5 +4624,17 @@
  "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": "«Desarrollador» aparece entonces entre los niveles del menú superior. Es la misma vista que el rol, solo otro camino.",
  "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": "Muestra también informes en los que ya no hay nada que hacer en el código.",
  "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": "Para asumir, preguntar y cerrar, inicia sesión en GitHub.",
- "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Siete consultas, solo lectura. Solo vale en el nivel «Experto»."
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": "Siete consultas, solo lectura. Solo vale en el nivel «Experto».",
+ "Das geht nicht: Nur wer im Berichte-Repo Rechte hat, darf dort die Schwere setzen. „{}“ hat sie nicht. Spock kann sie geben.": "No es posible: solo quien tiene permisos en el repositorio de informes puede poner la gravedad. «{}» no los tiene. Spock puede darlos.",
+ "Hoch": "Alta",
+ "Mittel": "Media",
+ "Niedrig": "Baja",
+ "Nicht eingeschätzt": "Sin valorar",
+ "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt oder ein Reich kommt nicht weiter.": "El juego se cierra o se cuelga, una partida se estropea o un imperio no puede seguir.",
+ "Etwas geht nicht, das Spiel läuft aber weiter.": "Algo no funciona, pero el juego sigue.",
+ "Sieht nur falsch aus oder liest sich falsch: Text, Bild, kleiner Anzeigefehler.": "Solo se ve o se lee mal: texto, imagen, pequeño error visual.",
+ "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "¿Qué tan grave es el error? Pone la gravedad públicamente y se puede cambiar en cualquier momento. El estado no cambia.",
+ "Schreibe die Schwere in den Bericht Nr. {} …": "Escribiendo la gravedad en el informe n.º {} …",
+ "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Informe n.º {}: gravedad «{}» registrada.",
+ "Betroffen": "Afectados"
 }
