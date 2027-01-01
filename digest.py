@@ -179,7 +179,7 @@ class Preview(tk.Toplevel):
         self.bind("<Destroy>", self._forget)
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         self._look()
 
     # ---------- je Fenster ----------

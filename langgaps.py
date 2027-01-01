@@ -240,7 +240,7 @@ class Window(tk.Toplevel):
         self.badge = ttk.Label(row, text="", style="Badge.TLabel")
         self.badge.pack(side="left")
         ttk.Button(row, text="Schließen", command=self.destroy).pack(side="right")
-        self.var_info = tk.StringVar(self, "Beide Knöpfe legen eine Datei an und hängen sie an den Bugreport. Die Mod bleibt, wie sie ist.")
+        self.var_info = tk.StringVar(self, "Beide Knöpfe legen eine Datei an und hängen sie an den Bericht. Die Mod bleibt, wie sie ist.")
         app._wrapped(ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel")).pack(side="bottom", fill="x", pady=(6, 0))
         self.var_used = tk.BooleanVar(self, False)
         self.chk = ttk.Checkbutton(f, text="nur Texte, die das Skript nennt", variable=self.var_used, command=self.show)
@@ -250,7 +250,7 @@ class Window(tk.Toplevel):
         self.tree.bind("<space>", lambda e: self.toggle(self.tree.selection()))
         self.bind("<Escape>", lambda e: self.destroy())
         self.raw = tk.Text(self)                             # was die KI gerade schreibt, bleibt unsichtbar
-        app.apply_theme()
+        app.dress(self)
         self._load()
         self._look()
 
@@ -338,7 +338,7 @@ class Window(tk.Toplevel):
             self.var_info.set(f"Die Datei ließ sich nicht schreiben: {exc}")
             return
         self._attach(path)
-        self.var_info.set(f"{n} Lücken gespeichert und an den Bugreport gehängt: {path.name}")
+        self.var_info.set(f"{n} Lücken gespeichert und an den Bericht gehängt: {path.name}")
 
     def requests(self) -> int:
         """So viele Anfragen werden es höchstens: jede Portion einmal, was nicht stimmte, noch einmal einzeln."""
@@ -369,7 +369,7 @@ class Window(tk.Toplevel):
         def finish(stopped: bool):
             if path.is_file():
                 self._attach(path)
-            text = (f"{'Angehalten. ' if stopped else ''}{state['n']} Lücken übersetzt, {sum(g.count(x, only_used=used) for x in langs) - state['n']} sind leer. Bitte gegenlesen, sie sind an den Bugreport gehängt: {path.name}"
+            text = (f"{'Angehalten. ' if stopped else ''}{state['n']} Lücken übersetzt, {sum(g.count(x, only_used=used) for x in langs) - state['n']} sind leer. Bitte gegenlesen, sie sind an den Bericht gehängt: {path.name}"
                     if path.is_file() else "Es kam keine brauchbare Übersetzung.")
             app.var_info.set(text)
             if self.winfo_exists():

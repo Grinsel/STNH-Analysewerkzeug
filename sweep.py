@@ -607,7 +607,7 @@ class Window(tk.Toplevel):
         self.raw = tk.Text(self)                             # was die KI gerade schreibt, bleibt unsichtbar
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: not self.app._busy and self.close())      # läuft etwas, bricht ein versehentliches Esc es nicht ab
-        app.apply_theme()
+        app.dress(self)
         self.load()
         self._look()
 
@@ -1183,7 +1183,7 @@ class Judge(tk.Toplevel):
         ttk.Button(low, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.bind("<Escape>", lambda e: self.destroy())
         self.bind("<Return>", lambda e: self.save())
-        app.apply_theme()
+        app.dress(self)
         self.geometry(f"+{win.winfo_rootx() + int(80 * s)}+{win.winfo_rooty() + int(120 * s)}")
         self.look()
         ent.focus_set()
@@ -1222,7 +1222,7 @@ class Rates(tk.Toplevel):
         for (model, kind), r in sorted(got.items(), key=lambda x: (x[0][0] == verdicts.OWN, x[0][0], x[0][1] != "", x[0][1])):
             self.tree.insert("", "end", values=(tr(model) if model == verdicts.OWN or model in cards.LOCAL.values() else model or "?", tr(kind) if kind else tr("alle zusammen"), r.yes, r.no, r.unclear, r.left, r.percent or "–"))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
 
 
 def show(app) -> Window:

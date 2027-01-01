@@ -297,7 +297,7 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.bind("<Destroy>", self._forget)
-        app.apply_theme()
+        app.dress(self)
         self.go(0)
 
     # ---------- Punkte ----------
@@ -479,7 +479,7 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
     def close(self):
         self.save()
         if self.file and self.app.mode == "anfaenger":
-            self.app.var_info.set("Vorschlag gespeichert. Du findest ihn unter „Mehr Funktionen …“ im Reiter „Meldungen“.")
+            self.app.var_info.set("Vorschlag gespeichert. Du findest ihn ab „Fortgeschritten“ in „Meldungen“.")
         self.destroy()
 
     def _forget(self, e):

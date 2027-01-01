@@ -171,7 +171,7 @@ def summary(d: dict, before: dict, title: str, others: list[str]) -> str:
         if text := rep.get("txt", {}).get(k):
             out += ["", f"{tr('BUGREPORT')}, {tr(label)}", text]
     out += ["", tr("ANHÄNGE (+ = kommt dazu)")]
-    kinds = [("Bilder in der Fehlersuche", d.get("images", []), before.get("images", []))] + [(label, rep.get(k, []), was.get(k, [])) for k, label in LISTS]
+    kinds = [("Bilder am Fall", d.get("images", []), before.get("images", []))] + [(label, rep.get(k, []), was.get(k, [])) for k, label in LISTS]
     for label, now, old in kinds:
         out.append(f"{tr(label)}: " + (", ".join(("" if p in old else "+ ") + Path(p).name for p in now) or "–"))
     return "\n".join(out + ["", tr("INS ARCHIV"), *(f"• {t}" for t in others)])
@@ -260,7 +260,7 @@ class Window(tk.Toplevel):
         self.txt.master.pack(fill="both", expand=True)
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.show()
 
     def show(self):

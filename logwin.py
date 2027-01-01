@@ -75,7 +75,7 @@ class Window(tk.Toplevel):
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         self.follow()
 
     def build(self):

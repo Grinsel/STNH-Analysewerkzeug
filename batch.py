@@ -86,7 +86,7 @@ class Ask(tk.Toplevel):
         self.btn.pack(side="right")
         ttk.Button(row, text="Abbrechen", style="Stop.TButton", command=self.destroy).pack(side="right", padx=8)
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.geometry(f"+{app.winfo_rootx() + 80}+{app.winfo_rooty() + 120}")
 
     def start(self):
@@ -198,7 +198,7 @@ class Batch(tk.Toplevel):
             self.list.insert("", "end", iid=c.id, values=(app.label(c), ""))
         for c, why in skipped:
             self.list.insert("", "end", values=(app.label(c), tr("übersprungen") + ": " + tr(why)))
-        app.apply_theme()
+        app.dress(self)
         self.protocol("WM_DELETE_WINDOW", self.halt)
         self._keep()
         app.batch = self

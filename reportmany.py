@@ -129,7 +129,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.tree.bind("<space>", lambda e: self.toggle(next(iter(self.tree.selection()), "")))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         self.fill()
         if self.items:
             self.tree.selection_set("0")

@@ -209,7 +209,7 @@ class Plans(tk.Toplevel):
         self.tree.configure(height=4)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
 
         def work():
             try:

@@ -64,7 +64,7 @@ TEXTS: dict[str, str | tuple[str, str]] = {
     "Neuester": "Hängt deinen neuesten Spielstand an.",
     "Wählen …": "Wählt einen bestimmten Spielstand aus.",
     "Dateien …": "Hängt weitere Dateien an den Bericht.",
-    "Aus Fehlersuche": "Übernimmt die Bilder aus der Fehlersuche.",
+    "Aus Fehlersuche": "Übernimmt die Bilder, die am Fall hängen.",
     "error.log anhängen:": "Legt das Fehlerprotokoll des Spiels bei. Dein Benutzername wird vorher herausgenommen.",
     "game.log-Auszug": "Legt die letzten Zeilen des Spielprotokolls bei. Dein Benutzername wird vorher herausgenommen.",
     "Lösung in der Testmod getestet": "Sagt im Bericht, dass die Lösung im Spiel schon funktioniert hat.",
@@ -82,7 +82,7 @@ TEXTS: dict[str, str | tuple[str, str]] = {
     "💥 Stellaris-Absturz anhängen …": "Sucht den Absturzbericht des Spiels und legt ihn bei. Vorher siehst du, was darin steht.",
     # Meldungen
     "💡 Neuer Vorschlag": "Beginnt einen Verbesserungsvorschlag. Gesendet wird nichts.",
-    "Fall öffnen": ("Öffnet den markierten Fall in der Fehlersuche.", ROW),
+    "Fall öffnen": ("Öffnet den markierten Fall.", ROW),
     "↗ Beitrag": ("Öffnet den Beitrag oder Bericht zu diesem Fall.", "Dieser Fall ist noch nirgends gemeldet."),
     "⚖ Vorsortieren …": ("Lässt eine KI die Entwürfe durchsehen: Was ist wahrscheinlich ein Fehler, was nicht? Vorher steht da, was es kostet.", BUSY),
     "⧉ Zusammenlegen …": ("Macht aus mehreren Fällen einen. Vorher siehst du, was übernommen wird.", "Markiere zuerst mindestens zwei Fälle."),

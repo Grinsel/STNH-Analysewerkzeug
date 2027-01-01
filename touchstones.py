@@ -150,7 +150,7 @@ class Window(tk.Toplevel):
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.version = ""
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.fill()
 
     def fill(self):

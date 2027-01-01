@@ -117,7 +117,7 @@ class Question(tk.Toplevel):
         self.btn_yes.pack(side="right", padx=8)
         self.protocol("WM_DELETE_WINDOW", lambda: self.answer(False))
         self.bind("<Escape>", lambda e: self.answer(False))
-        app.apply_theme()
+        app.dress(self)
         x, y = parent.winfo_rootx() + parent.winfo_width() // 2 - int(250 * app.scale), parent.winfo_rooty() + int(180 * app.scale)
         self.geometry(f"+{x}+{y}")
         self.btn_no.focus_set()                              # Enter soll nichts kosten

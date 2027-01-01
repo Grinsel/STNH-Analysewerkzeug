@@ -344,7 +344,7 @@ class Window(tk.Toplevel):
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         app._set_text(self.txt, self.store.draft["text"])
         self.load()
         self.typed(save=False)

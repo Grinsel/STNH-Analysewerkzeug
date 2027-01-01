@@ -125,7 +125,7 @@ class Picker(tk.Toplevel):
             ttk.Label(f, text="„Vorschlag nehmen“ gibt jedem Fall ohne Tags seinen eigenen Vorschlag. Vorhandene Tags bleiben.", style="Muted.TLabel", wraplength=int(420 * app.scale), justify="left").pack(anchor="w", pady=(8, 0))
         self.bind("<Escape>", lambda e: self.destroy())
         self.bind("<Return>", lambda e: self.finish())
-        app.apply_theme()
+        app.dress(self)
         self.geometry(f"+{app.winfo_pointerx() - 40}+{max(0, app.winfo_pointery() - 60)}")
         self.show(chosen)
 

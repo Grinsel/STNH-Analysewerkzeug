@@ -188,7 +188,7 @@ class Window(tk.Toplevel):
         self.box.pack(fill="both", expand=True, pady=(12, 0))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         kept = app.cfg.get("setup_step")
         self.at = KEYS.index(step if step in KEYS else kept if kept in KEYS else KEYS[0])
         self.go(self.at)

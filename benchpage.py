@@ -154,7 +154,7 @@ class Window(tk.Toplevel):
         self.bind("<Configure>", lambda e: e.widget is self and self.fit_models(), add="+")
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: not self.engine and self.close())      # läuft etwas, bricht ein versehentliches Esc es nicht ab
-        app.apply_theme()
+        app.dress(self)
         self.paint()
         for t in (self.tree, self.tasks):
             t.tag_configure("good", foreground=app.pal["ok"])
@@ -720,7 +720,7 @@ class Preview(tk.Toplevel):
         self.txt.master.pack(fill="both", expand=True)
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         app._dark_titlebar(self)
         self.show()
 

@@ -710,11 +710,12 @@ def mark_from_anywhere(win: tk.Toplevel, tree: ttk.Treeview):
     return pressed
 
 
-def paint() -> None:
-    """Nach einem Wechsel der Farbe."""
+def paint(root: tk.Misc) -> None:
+    """Nach einem Wechsel der Farbe alle, sonst nur die in einem neuen Fenster."""
     for t in list(_all):
         try:
-            t.paint()
+            if root.master is None or str(t.tree).startswith(f"{root}."):
+                t.paint()
         except tk.TclError:
             _all.discard(t)
 

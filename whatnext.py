@@ -183,7 +183,7 @@ class Take(tk.Toplevel):
         self.tree.selection_set([str(i) for i, c in enumerate(self.rows) if any(c is x for x in want)])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.look()
 
     def chosen(self) -> list[modnews.Change]:

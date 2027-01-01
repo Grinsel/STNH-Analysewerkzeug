@@ -217,7 +217,7 @@ class Window(tk.Toplevel):
         self.txt.configure(state="disabled")
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.start()
 
     def start(self):

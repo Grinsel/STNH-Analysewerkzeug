@@ -159,9 +159,10 @@ def error_logs(log_dir: Path) -> list[Path]:
 class LogVersions:
     """Mod-Version, mit der ein Log entstanden ist: laut Git-Verlauf, sonst (nur beim aktuellen Log) die installierte."""
 
-    def __init__(self, mod_root: Path, installed: str, played=lambda when: True):
-        """played(Zeitpunkt): War damals diese Fassung eingestellt? Ein Log der anderen gehört nicht in den Vergleich."""
-        self.mod, self.installed, self.played = Path(mod_root), installed, played
+    def __init__(self, mod_root: Path, installed: str, played=lambda when: True, began: float = 0.0):
+        """played(Zeitpunkt): War damals diese Fassung eingestellt? Ein Log der anderen gehört nicht in den Vergleich.
+        began: Beginn der letzten Partie. Das Spiel liest die Mod beim Start. Wird sie währenddessen aktualisiert, spielt man trotzdem noch die alte."""
+        self.mod, self.installed, self.played, self.began = Path(mod_root), installed, played, began
         self.log = vs.reflog(self.mod)
         self._names: dict[str, str] = {}
 
@@ -169,6 +170,8 @@ class LogVersions:
         when, sha = path.stat().st_mtime, ""
         if not self.played(when):
             return ""
+        if self.began and when >= self.began and path.parent.name != "backup":
+            when = self.began
         for ts, s in self.log:
             if ts <= when:
                 sha = s

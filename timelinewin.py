@@ -57,7 +57,7 @@ class Window(tk.Toplevel):
         self.tree.log_ids = True                             # Namen von Reichen gehören nicht ins Protokoll
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
 
     def destroy(self):
         self.stop = True

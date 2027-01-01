@@ -684,6 +684,7 @@ class App(tk.Tk):
             self.style.theme_use("clam")
         except tk.TclError:
             pass
+        self._engines_told = None
         self.look, self.header = look.Look(self), look.Header(self)
         self.pace = pace.Pace(self)
         self._round, self._gone = 0, False                   # _gone: Der Index war da und ist aus dem Speicher, siehe let_go
@@ -1052,32 +1053,23 @@ class App(tk.Tk):
         self.header.show(self._header_line())
         self.minsize(int(1000 * self.scale), int((650 + look.Header.HIGH * self.look.modern) * self.scale))
         zoom.clamp(self, self)
-        for lb in getattr(self, "texts_extra", []):
-            lb.configure(bg=p["field"], fg=p["fg"], selectbackground=p["sel"], selectforeground=p["selfg"])
-        for t in self.texts:
-            t.configure(bg=p["field"], fg=p["fg"], insertbackground=p["fg"], selectbackground=p["sel"],
-                        selectforeground=p["selfg"], highlightthickness=0)
-            t.tag_configure("hit", background=p["hit"])
-            t.tag_configure("head", foreground=p["fg"])
+        self._dress_texts(self)
         trees = [self.tree, self.bug_tree, self.deps_page.tree] + ([self.testmod_page.tree] if hasattr(self, "testmod_page") else []) + \
             ([self.news_page.tree] if hasattr(self, "news_page") else []) + \
             ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else []) + \
             ([self.cases_page.tree] if hasattr(self, "cases_page") else []) + ([self.tasks_page.tree] if hasattr(self, "tasks_page") else []) + \
             ([self.audit_page.tree] if hasattr(self, "audit_page") else [])
-        if self._devtalk and self._devtalk.winfo_exists():
-            self._devtalk.fill()                             # die Nachrichten tragen ihre Farben selbst
-        if self._testplan and self._testplan.winfo_exists():
-            self._testplan.panel.paint()
-            t = self._testplan.tree
-            for tag, colour in (("head", "fg"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
-                t.tag_configure(tag, foreground=p[colour])
-        tables.paint()
+        for win in (self._devtalk, self._testplan):
+            if win and win.winfo_exists():
+                win.repaint()
+        tables.paint(self)
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
             for kind in ("Text", "Skript", "Event", "Objekt"):      # welche Art es ist, steht in der Spalte
                 tree.tag_configure(kind, foreground=p["fg"])
             tree.tag_configure("Log", foreground=p["bad"])
+            tree.tag_configure("FIRST", background="#4a3311" if self.dark else "#ffe6c2", foreground=p["fg"])      # „1 zuerst“: zu tun, kein Fehler
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
             self.cases_page.skin.later()
@@ -1091,6 +1083,28 @@ class App(tk.Tk):
         for win in self.windows():
             self._dark_titlebar(win)
         self._on_engines(getattr(self, "_engines", ([], False)), self.engines_known)
+
+    def _dress_texts(self, root: tk.Misc) -> None:
+        """Farben der Textfelder unter root."""
+        p = self.pal
+        under = lambda w: root is self or str(w).startswith(f"{root}.")
+        for lb in filter(under, getattr(self, "texts_extra", [])):
+            lb.configure(bg=p["field"], fg=p["fg"], selectbackground=p["sel"], selectforeground=p["selfg"])
+        for t in filter(under, self.texts):
+            t.configure(bg=p["field"], fg=p["fg"], insertbackground=p["fg"], selectbackground=p["sel"],
+                        selectforeground=p["selfg"], highlightthickness=0)
+            t.tag_configure("hit", background=p["hit"])
+            t.tag_configure("head", foreground=p["fg"])
+
+    def dress(self, win: tk.Misc) -> None:
+        """Ein neues Fenster oder ein neuer Teil: nur ihn einfärben. Alles andere trägt seine Farben schon, das Ganze ist apply_theme."""
+        self._dress_texts(win)
+        tables.paint(win)
+        if hasattr(win, "repaint"):
+            win.repaint()
+        flow.renew(win)
+        if isinstance(win, tk.Toplevel):
+            self._dark_titlebar(win)
 
     def _header_line(self) -> str:
         """Fassung, Mod- und Spielversion und die eigene Rolle für die Kopfzeile. Nur hier im Fenster, in Berichte kommt die Rolle nicht."""
@@ -1217,8 +1231,8 @@ class App(tk.Tk):
         self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
-        self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", style="Stop.TButton", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
-        self.btn_side = ttk.Button(top, text="", style="Small.TButton", command=self.side_go)      # nur zu sehen, solange etwas nebenher läuft
+        self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", style="SkyStop.TButton", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
+        self.btn_side = ttk.Button(top, text="", style="Sky.TButton", command=self.side_go)      # nur zu sehen, solange etwas nebenher läuft
         for kind in ("TButton", "TMenubutton"):
             self.bind_class(kind, "<Button-1>", self._why_held, add="+")
         self.progress = ttk.Progressbar(top, mode="indeterminate", length=int(20 * self.scale))
@@ -1228,7 +1242,7 @@ class App(tk.Tk):
         self._proc = None        # laufender Claude- oder Codex-Prozess
         self._pictures: list = []                             # Bilder, die Codex mit der nächsten Anfrage bekommt
 
-        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Der Debug-Verlauf öffnet sich aus „Problem melden“ oder über die Suche oben.
+        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Unten steht für beide ein Symbol.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         logf.pack(side="bottom", fill="x")
         self.log_windows: dict[str, logwin.Window] = {}
@@ -1238,8 +1252,10 @@ class App(tk.Tk):
         self.btn_trouble = tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
                                "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.")
         self.btn_trouble.pack(side="right", padx=(6, 0))
-        tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=self.show_log),
-            "Alle Meldungen seit dem Start.").pack(side="right", padx=6)
+        for sign, name, said, go in (("🩺", "Debug-Verlauf", "Debug-Verlauf: was du bedient hast und was im Hintergrund läuft.", lambda: logwin.trace(self)), ("📜", "Protokoll", "Protokoll: alle Meldungen seit dem Start.", self.show_log)):
+            b = tip(ttk.Button(logf, text=sign, style="Small.TButton", width=3, command=go), said)
+            b.log_name = name
+            b.pack(side="right", padx=(6, 0))
         self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
         for a in reversed(list(ais.table().values())):
             self.badges[a.id] = lbl = ttk.Label(logf, text=f"{'Ollama' if ais.local(a.id) else a.name}: ?", style="Badge.TLabel")
@@ -1579,14 +1595,14 @@ class App(tk.Tk):
             win.txt.focus_set()
             return win
         if not self.txt_desc.get("1.0", "end").strip():
-            self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
+            self.notice("Fall", "Bitte zuerst den Fehler beschreiben.")
             return None
         return win or paste_box.Window(self)
 
     def engine_name(self, engine: str) -> str:
         return self._pasted_by if engine == "paste" and self._pasted_by else a.name if (a := ais.get(engine)) else engine
 
-    def _report_tab(self, nb, title: str = "Bugreport") -> tuple[tk.Text, tk.Text]:
+    def _report_tab(self, nb, title: str = "Bericht") -> tuple[tk.Text, tk.Text]:
         rep = ttk.Frame(nb, padding=6)
         nb.add(rep, text=title)
         ttk.Label(rep, text="Für dich (Deutsch)", style="Head.TLabel").pack(anchor="w", pady=(0, 2))
@@ -1719,7 +1735,7 @@ class App(tk.Tk):
         self.var_task = _TextVar(self.txt_task)
         hint("Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. "
              "Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den "
-             "Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.", trow)
+             "Bericht. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.", trow)
         self.shelf.add(hard, trow)
 
         left = third
@@ -3261,7 +3277,7 @@ class App(tk.Tk):
         # Bildtext, Zitate oder eigene Suchbegriffe: Textsuche behält Gewicht, auch wenn ein Schlüssel genannt ist
         text_search = bool(manual_edit or bugsearch.screen_texts(desc) or re.search(r'[„"“»]', desc))
         if not terms and not asked and not event_ids:
-            self.notice("Fehlersuche", "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.")
+            self.notice("Fall", "Bitte zuerst eine Fehlerbeschreibung oder Suchbegriffe eingeben.")
             return
         if not manual:
             self._auto_terms = ", ".join(terms + asked)
@@ -3610,15 +3626,15 @@ class App(tk.Tk):
             return
         desc = self.txt_desc.get("1.0", "end").strip()
         if not desc:
-            self.notice("Fehlersuche", "Bitte zuerst den Fehler beschreiben.")
+            self.notice("Fall", "Bitte zuerst den Fehler beschreiben.")
             return
         hard = self.var_complex.get()
         here, deep, online = ais.local(engine), ais.deep(engine), ais.online(engine)
         if hard and here:
-            self.notice("Fehlersuche", self.ONLY_CLAUDE)
+            self.notice("Fall", self.ONLY_CLAUDE)
             return
         if not self._bug_ctx_text and not hard and engine != "paste":
-            self.notice("Fehlersuche", "Bitte zuerst „Im Mod suchen“ ausführen.")
+            self.notice("Fall", "Bitte zuerst „Im Mod suchen“ ausführen.")
             return
         # Komplexes Thema: die lokale KI prüft nicht mit; ein zweiter Claude-Durchgang nur bei Prüfer „Claude“
         reviewer = self.reviewer() if review is None else review
@@ -3641,7 +3657,7 @@ class App(tk.Tk):
         no_local = hasattr(self, "_engines") and not self._engines[0]
         if here and no_local:
             if self.batch:
-                self.notice("Fehlersuche", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
+                self.notice("Fall", "Es ist kein lokales Modell da. Läuft Ollama? Mit Claude geht die Analyse auch ohne.")
             else:
                 setupwin.need(self, engine)
             return
@@ -3649,7 +3665,7 @@ class App(tk.Tk):
             return
         if online and not cloud.ready(engine):
             if self.batch:
-                self.notice("Fehlersuche", f"Für {me} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.")
+                self.notice("Fall", f"Für {me} ist kein Schlüssel hinterlegt. Eintragen unter ⚙ Einstellungen, „KI“.")
             else:
                 setupwin.need(self, engine)
             return
@@ -3730,7 +3746,7 @@ class App(tk.Tk):
         self._claims, self._replaced = [], False
         evidence = "\n".join((ctx, desc, task))
         if here and not chain.has_script_evidence(ctx) and not chain.is_text_issue(desc, task, ctx):
-            self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) "
+            self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten („Mod prüfen“, „Log-Fehler“) "
                               "oder Claude nehmen." if self.report_page.multiplayer else
                               "Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem "
                               "Debug-Tooltip ergänzen oder Claude nehmen.")
@@ -4054,7 +4070,7 @@ class App(tk.Tk):
             de, en = split_answer(final)
             if gap:
                 de = tr(("Belege fehlen: Die KI hat keine Ursache gefunden. " if origin or online else "Belege fehlen: Die lokale KI hat keine Ursache gefunden. ") + "Unten steht, was als Nächstes zu prüfen ist. "
-                        "Das kommt nicht in den Bugreport.") + "\n\n" + de
+                        "Das kommt nicht in den Bericht.") + "\n\n" + de
                 en = self._bug_report_en(desc)                  # sonst bliebe der Text einer früheren Analyse stehen
                 self.var_info.set(self.var_info.get() + " · Belege fehlen")
             elif v:
@@ -4365,7 +4381,7 @@ class App(tk.Tk):
         self._wrapped(ttk.Label(body, style="Muted.TLabel", text="Der offene Fall gilt als Textfehler." if text else
                                 "Der offene Fall gilt nicht als Textfehler. Dafür müssen Beschreibung oder Auftrag von einem Text, Namen oder einer Übersetzung sprechen.")).pack(fill="x", pady=(12, 0))
         win.bind("<Escape>", lambda e: win.destroy())
-        self.apply_theme()
+        self.dress(win)
 
     def _big_window(self, key: str, field: tk.Text, title: str, ask=None):
         """Dasselbe Feld in groß. Beide zeigen immer denselben Text."""
@@ -4390,7 +4406,7 @@ class App(tk.Tk):
         t = self._textbox(body, mono=False)
         t.master.pack(fill="both", expand=True)
         win.bind("<Destroy>", lambda e: e.widget is t and t in self.texts and self.texts.remove(t))
-        self.apply_theme()
+        self.dress(win)
         t.insert("1.0", field.get("1.0", "end-1c"))
         self._mirror(field, t)
         self._mirror(t, field)
@@ -5300,7 +5316,8 @@ class App(tk.Tk):
         """known: False, solange noch niemand nachgesehen hat. Dann ist nichts grau."""
         self._engines, self.engines_known = payload, known
         models, has_claude = payload
-        if known:
+        if known and payload != self._engines_told:          # aufgerufen wird es auch nach einem Wechsel der Farbe, da hat niemand nachgesehen
+            self._engines_told = payload
             self.activity.note("KI", f"Modelle: {', '.join(models) or 'keine'}; Claude Code: {'da' if has_claude else 'nicht gefunden'}")
         p = self.pal
         name = self.model()

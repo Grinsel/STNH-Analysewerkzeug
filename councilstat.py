@@ -141,7 +141,7 @@ class Window(tk.Toplevel):
         self.lbl.pack(side="left", fill="x", expand=True)
         self.tree = app._tree(f, (("empire", "Reich", 280, True), ("old", "Im Rat ab Stufe 4", 130, False), ("bare", "ohne Unterklasse", 130, False), ("share", "Anteil", 80, False), ("cls", "Klassen", 180, True)), name="councilstat")
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         if self.saves:
             self.cmb.current(0)
         else:

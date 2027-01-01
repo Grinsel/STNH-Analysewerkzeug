@@ -69,7 +69,7 @@ class Window(tk.Toplevel):
         self.tree = app._tree(f, self.COLUMNS)
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.count())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.load()
 
     def load(self):

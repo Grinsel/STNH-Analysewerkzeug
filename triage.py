@@ -204,7 +204,7 @@ class Window(tk.Toplevel):
             self.plan[c.id] = self._stored(c)
             self.on[c.id] = bool(self.plan[c.id].get("way"))
             self.show(c.id)
-        app.apply_theme()
+        app.dress(self)
         self.count()
         self._look()
 
@@ -272,7 +272,7 @@ class Window(tk.Toplevel):
                 self._keep(i, {"way": way, "wait": ""} if way != self.plan[i].get("way") else {"way": way})
                 self.show(i)
         self.count()
-        self.var_info.set("Komplexe Themen gehen nur mit Claude. Das Häkchen dazu steht in der Fehlersuche." if stuck else "")
+        self.var_info.set("Komplexe Themen gehen nur mit Claude. Das Häkchen dazu steht im Fall unter „Suchen“." if stuck else "")
 
     def _keep(self, i: str, new: dict):
         """Ändern und im Entwurf speichern."""

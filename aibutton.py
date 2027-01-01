@@ -220,7 +220,7 @@ class Answer(tk.Toplevel):
         self.app = app
         self.bind("<Escape>", lambda e: self.destroy())
         self.bind("<Return>", lambda e: self.go())
-        app.apply_theme()
+        app.dress(self)
         self.geometry(f"+{over.winfo_rootx() + int(80 * app.scale)}+{over.winfo_rooty() + int(120 * app.scale)}")
         self.btn.focus_set()
 

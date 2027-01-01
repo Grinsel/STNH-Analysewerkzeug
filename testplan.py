@@ -465,7 +465,7 @@ class Window(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.panel.shut() if self.panel.open else self.close())        # die Notiz ist dann schon gespeichert
         self.set_top()
-        app.apply_theme()
+        app.dress(self)
         self._last_file()
         self.fill()
         self.show_saved()
@@ -474,6 +474,11 @@ class Window(tk.Toplevel):
             self.var_info.set(f"testplan.json war nicht lesbar und liegt jetzt als {plan.broken} daneben. Es geht mit einer leeren Liste weiter.")
 
     # ---------- Fenster ----------
+    def repaint(self):
+        self.panel.paint()
+        for tag, colour in (("head", "fg"), (OK, "ok"), (BUG, "bad"), (SKIP, "muted"), (LATER, "warn")):
+            self.tree.tag_configure(tag, foreground=self.app.pal[colour])
+
     def set_top(self):
         self.attributes("-topmost", self.var_top.get())
         self._option("testplan_top", self.var_top.get())
@@ -1212,7 +1217,7 @@ class Link(tk.Toplevel):
         self.known = sorted((c for c in app.known_cases if not c.kind and followup.reported(app, c.id)), key=lambda c: (c.archived, [-ord(x) for x in c.id]))      # Archiviertes zuletzt
         self.var.trace_add("write", lambda *_: self.fill())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.fill()
         want = point["linked"] or (like.id if (like := win.like(point)) else "")
         if self.tree.exists(want):
@@ -1273,7 +1278,7 @@ class Empire(tk.Toplevel):
         ttk.Button(row, text="Eintragen", style="Touch.TButton", command=self.save).pack(side="right")
         ttk.Button(row, text="So lassen", style="Touch.TButton", command=self.destroy).pack(side="right", padx=8)
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
 
     def save(self):
         win, old, new = self.win, self.known[self.cmb.current()], self.var.get().strip()
@@ -1334,7 +1339,7 @@ class Edit(tk.Toplevel):
             t.bind("<Destroy>", lambda e, t=t: t in app.texts and app.texts.remove(t))
         self.had = self.typed()
         self.bind("<Escape>", lambda e: self.leave())
-        app.apply_theme()
+        app.dress(self)
 
     def typed(self) -> dict[str, str]:
         return {k: v.get().strip() for k, v in self.vars.items()} | {k: t.get("1.0", "end").strip() for k, t in self.txt.items()}

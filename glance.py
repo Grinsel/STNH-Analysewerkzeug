@@ -142,12 +142,12 @@ def build(d: dict) -> dict:
     elif at == YELLOW:
         found = [p["text"] + " (unklar geblieben)" for p in points if p["level"] == ORANGE] + open_points(ai) if verdict != "KORRIGIERT" else [p["text"] + " (unklar geblieben)" for p in points if p["level"] == ORANGE]
         out["open"] = list(dict.fromkeys([short(x, 180) for x in d.get("claims", []) if "gibt es" in x] + found))[:OPEN]
-        out["now"] = ("Claudes Fassung hat niemand mehr geprüft: im Spiel testen, dann in den Bugreport übernehmen." if verdict == "KORRIGIERT" else
+        out["now"] = ("Claudes Fassung hat niemand mehr geprüft: im Spiel testen, dann in den Bericht übernehmen." if verdict == "KORRIGIERT" else
                       "Es gab keine Gegenprüfung: im Spiel testen oder noch einmal mit Prüfer analysieren, dann melden." if not verdict else
-                      "Die offenen Punkte im Spiel oder in den Dateien prüfen. Was stimmt, kann in den Bugreport." if out["open"] else
+                      "Die offenen Punkte im Spiel oder in den Dateien prüfen. Was stimmt, kann in den Bericht." if out["open"] else
                       "Die Gegenprüfung war nicht eindeutig: Einwände unten lesen und im Spiel testen, dann melden.")
     else:
-        out["now"] = "Kurz im Spiel nachsehen, dann in den Bugreport übernehmen und melden."
+        out["now"] = "Kurz im Spiel nachsehen, dann in den Bericht übernehmen und melden."
     return out
 
 
@@ -158,8 +158,8 @@ def stopped(why: str = "") -> dict:
 
 def next_step(d: dict, reported: bool) -> str:
     """Was jetzt zu tun ist. Ein schon gemeldeter Fall wird nie noch einmal gemeldet."""
-    now = str(d.get("now", ""))
-    if not reported or d.get("plain") or "melde" not in now.lower() and "in den Bugreport" not in now:
+    now = str(d.get("now", "")).replace("in den Bugreport", "in den Bericht")      # so steht es in Fällen bis 2.9
+    if not reported or d.get("plain") or "melde" not in now.lower() and "in den Bericht" not in now:
         return now
     return "Der Fall ist schon gemeldet. Neues dazu im Beitrag schreiben, Antworten unter „💬 Entwickler …“ festhalten."
 
@@ -196,7 +196,7 @@ class Missing(tk.Toplevel):
         app._wrapped(ttk.Label(f, text="\n".join(f"• {tr(x)}" for x in self.lines), justify="left")).pack(fill="x", pady=8)
         app._wrapped(ttk.Label(f, text=next_step(got, bool(case.link) or case.status not in cs.UNSENT), style="Muted.TLabel", justify="left")).pack(fill="x")
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
 
 
 class Box(tk.Frame):

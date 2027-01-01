@@ -44,7 +44,7 @@ class Window(tk.Toplevel):
             ttk.Label(row, text=f"{n}.", style="Head.TLabel", width=3).pack(side="left", anchor="n")
             app._wrapped(ttk.Label(row, text=text)).pack(side="left", fill="x", expand=True)
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         which = brand.chosen(app.cfg)
 
         def work():

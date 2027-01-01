@@ -62,7 +62,71 @@ class Collect(unittest.TestCase):
         self.assertTrue(ag.collect(self.start, self.now, self.base / "fehlt", self.saves, self.stands, el.LogVersions(self.base, ""), []).empty)
 
 
+class Causes(unittest.TestCase):
+    SHIPS = ("saber", "sovereign", "steamrunner", "akira", "nova", "galaxy", "nebula", "defiant", "intrepid", "excelsior")
+
+    def entries(self, *more):
+        return [el.Entry("namelist.cpp:834", f"Name list [LITHOID2] does not have any names for ship size [{x}]!") for x in self.SHIPS] + list(more)
+
+    def test_one_line_and_every_value(self):
+        c, = ag.causes(self.entries())
+        self.assertEqual((c.text, c.values), ("Name list [LITHOID2] does not have any names for ship size […]!", list(self.SHIPS)))
+        d = ag.draft(ag.Left(0, 60), self.entries(), "", "beta", "aaaa1111", "")
+        self.assertTrue(all(x in d["desc"] for x in self.SHIPS))                            # nichts abgeschnitten
+        self.assertNotIn("saber", d["title"])
+        self.assertIn("LITHOID2", d["title"])
+
+    def test_other_places_and_other_words_stay_apart(self):
+        other = el.Entry("namelist.cpp:900", self.entries()[0].text), el.Entry("x.cpp:1", "Unknown trigger foo in common/a.txt line: 3")
+        self.assertEqual([len(c.entries) for c in ag.causes(self.entries(*other))], [10, 1, 1])
+        two = [el.Entry("a", x) for x in ("one two three", "one TWO three", "ONE two three")]     # das dritte wechselt an anderer Stelle
+        self.assertEqual([len(c.entries) for c in ag.causes(two)], [2, 1])
+        self.assertEqual(len(ag.causes([el.Entry("a", "kurz x"), el.Entry("a", "kurz y")])), 2)
+
+    def test_the_version_that_was_played(self):
+        """Fork holt eine neue Beta, während das Spiel läuft."""
+        with tempfile.TemporaryDirectory() as d:
+            log = put(Path(d) / "error.log", "x", 5000)
+            with mock.patch.object(el.vs, "reflog", lambda m: [(1000, "alt"), (4000, "neu")]), mock.patch.object(el.vs, "subject_of", lambda m, s: s):
+                self.assertEqual(el.LogVersions(Path(d), "", began=3000).of(log), "alt")
+                self.assertEqual(el.LogVersions(Path(d), "").of(log), "neu")
+
+
 class InTheTool(AppCase):
+    def test_one_case_or_one_for_each_cause(self):
+        app, left = self.app, self.left()
+        left.errors = [el.Entry("n.cpp:1", f"No name for ship size [{x}] here") for x in ("a", "b", "c")] + [el.Entry("x.cpp:2", "Something else is broken"), el.Entry("y.cpp:3", "And this as well")]
+        w = ag.Window(app, left)
+        w.tree.selection_set(("0", "1", "2"))
+        app.update()
+        self.assertEqual((w.var_each.get(), w.btn.cget("text")), (False, "→ 1 Entwurf anlegen"))      # dasselbe Muster
+        w.tree.selection_set(tuple("01234"))
+        app.update()
+        self.assertEqual((w.var_each.get(), w.btn.cget("text")), (True, "→ 3 Entwürfe anlegen"))
+        w.btn.invoke()
+        self.wait(lambda: "3 Entwürfe angelegt" in app.var_info.get() and len([1 for f in app.CASES.glob("*.json") if json.loads(f.read_text(encoding="utf-8")).get("bugreport", {}).get("saves")]) == 3)
+        got = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(app.CASES.glob("*.json"))]
+        self.assertEqual(sorted(len(x["log_ids"]) for x in got if x.get("log_ids")), [1, 1, 3])
+        self.assertEqual(sum(len(x.get("images") or []) for x in got), 1)                     # Bilder nur einmal
+
+    def test_own_choice_stays(self):
+        app, left = self.app, self.left()
+        w = ag.Window(app, left)
+        w.var_each.set(False)
+        w.choose()
+        w.tree.selection_set(w.tree.get_children())
+        app.update()
+        self.assertEqual(w.btn.cget("text"), "→ 1 Entwurf anlegen")
+        w.destroy()
+
+    def test_the_version_is_read_when_the_game_starts(self):
+        app, watch = self.app, ag.Watch(self.app, lambda: True)
+        gui_file = Path(app.cfg["mod_root"]) / "interface" / "frontend.gui"
+        app.version = "Beta (1a1a2984)"                                                       # noch vom Start des Werkzeugs
+        put(gui_file, 'name = "stnh_version"\ntext = "Beta (b834c4ad)"', time.time() - 99)
+        watch.start = time.time()
+        self.assertEqual(watch.loaded(), "b834c4ad")
+
     def left(self):
         now = time.time()
         log = put(Path(self.app.cfg["log_dir"]) / "error.log", MORE, now)

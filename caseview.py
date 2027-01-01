@@ -187,8 +187,8 @@ class Bar(ttk.Frame):
         self.cmb.pack(side="right", padx=near)
         self.btn = ttk.Button(self, style="Accent.TButton", command=lambda: self.go and self.go())
         self.btn.log_name = "Nächster Schritt"
-        self.lbl = app._wrapped(ttk.Label(self, style="Head.TLabel"))
-        self.lbl.pack(side="left", fill="x", expand=True)
+        self.lbl = app._wrapped(ttk.Label(self, style="Next.TLabel"))
+        self.lbl.pack(side="left", fill="x", expand=True, padx=(0, near))
         flow.Wrap(self, app.scale)
 
     def fill(self):

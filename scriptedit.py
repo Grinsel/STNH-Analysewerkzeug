@@ -128,7 +128,7 @@ class Window(tk.Toplevel):
         self.bind("<Escape>", lambda e: self.find.winfo_manager() and self.hide_find())
         self.bind("<FocusIn>", lambda e: e.widget is self and self.look_outside())
         self.protocol("WM_DELETE_WINDOW", self.close)
-        app.apply_theme()
+        app.dress(self)
         self._colours()
         devtalk.rich(self.sol, app.testmod_page.solution() or tr("Dieser Fall hat noch keine Analyse mit einer Lösung."))
         self._load_original()

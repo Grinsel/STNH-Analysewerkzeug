@@ -97,7 +97,7 @@ class Settings(tk.Toplevel):
         self.bind("<Escape>", lambda e: self.close())
         self.now = ""
         self.open(page if page in self.keys else app.cfg.get("settings_page") if app.cfg.get("settings_page") in self.keys else "general")
-        app.apply_theme()                                    # ruft auch relabel
+        app.dress(self)
         self.relabel()
         self.update_idletasks()
         places.remember(app, self, "settings_size", (self.winfo_reqwidth(), self.winfo_reqheight()))
@@ -186,7 +186,7 @@ class Settings(tk.Toplevel):
         self.cmb_edition = self._box(place, 34, lambda i: self._choose_edition())
         self.lbl_misfit = ttk.Label(page, wraplength=int(680 * app.scale), justify="left")
         self.lbl_misfit.pack(anchor="w")
-        self.var_spell = self._switch(page, "Unbekannte Wörter unterstreichen", "In Titel, Beschreibung und Bugreport. Rechtsklick zeigt Vorschläge.", "spell", command=self._spell)
+        self.var_spell = self._switch(page, "Unbekannte Wörter unterstreichen", "In Titel, Beschreibung und Bericht. Rechtsklick zeigt Vorschläge.", "spell", command=self._spell)
         self.lbl_spell = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
         self.lbl_spell.pack(anchor="w", pady=(0, 6))
         self.var_after = self._switch(page, "Übersicht nach dem Spielen", "Zeigt nach dem Beenden von Stellaris, was die Partie hinterlassen hat.", "after_game")
@@ -325,7 +325,7 @@ class Settings(tk.Toplevel):
         self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
 
-    HOW = "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen."
+    HOW = "1. Im Fall unter „Suchen“ „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen."
 
     def _page_ai(self, page):
         self.roll = flow.Scroll(page, self.app.scale, (0, 0, int(20 * self.app.scale), 0))        # der Bereich ist höher als die anderen, das Fenster soll nicht mitwachsen
@@ -467,7 +467,7 @@ class Settings(tk.Toplevel):
     def _cloud(self, page, p: cloud.Provider):
         """Eine KI im Internet: Schlüssel, Modell, Verbindung prüfen. Das Feld zeigt den gespeicherten Schlüssel nie."""
         app, s = self.app, self.app.scale
-        place = self.item(page, p.name, f"Mit deinem eigenen Schlüssel von {p.company}. Danach gibt es in der Fehlersuche den Knopf „Mit {p.name} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.", under=True)
+        place = self.item(page, p.name, f"Mit deinem eigenen Schlüssel von {p.company}. Danach gibt es im Fall unter „Suchen“ den Knopf „Mit {p.name} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.", under=True)
         row = ttk.Frame(place)
         row.pack(fill="x")
         ttk.Label(row, text="Schlüssel:").pack(side="left")

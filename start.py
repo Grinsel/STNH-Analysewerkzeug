@@ -301,7 +301,7 @@ class Adjust(tk.Toplevel):
         self.rows.pack(fill="both", expand=True)
         self.bind("<Escape>", lambda e: self.destroy())
         self.fill()
-        app.apply_theme()
+        app.dress(self)
 
     def fill(self):
         for w in self.rows.winfo_children():

@@ -172,7 +172,7 @@ class Out(signwin.Signing, tk.Toplevel):
         self.preview(f)
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
 
     # ---------- Aufbau ----------
     def foot(self, f):

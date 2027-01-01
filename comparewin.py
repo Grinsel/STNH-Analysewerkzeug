@@ -157,7 +157,7 @@ class Window(tk.Toplevel):
         self.btn_state.menu.configure(postcommand=self.fill_states)
         self.btn_state.configure(menu=self.btn_state.menu)
         self.btn_state.pack(side="left", padx=(6, 0))
-        self.btn_ai = tip(ttk.Button(low, text="🤖 An KI geben", command=self.to_ai), "Legt den Unterschied als Auftrag in die Fehlersuche. Gefragt wird die KI erst, wenn du dort auf ihren Knopf klickst.")
+        self.btn_ai = tip(ttk.Button(low, text="🤖 An KI geben", command=self.to_ai), "Legt den Unterschied als Auftrag in den Fall, unter „Suchen“. Gefragt wird die KI erst, wenn du dort auf ihren Knopf klickst.")
         self.btn_copy = tip(ttk.Button(low, text="📋 Kopieren", command=self.copy), "Kopiert die Stellen mit ihren Unterschieden.")
         self.btn_copy.pack(side="left", padx=(6, 0))
         flow.Wrap(low, s)
@@ -184,7 +184,7 @@ class Window(tk.Toplevel):
         self.mid.bind("<Configure>", lambda e: self.arrange(e.width))
         self.bind("<Escape>", lambda e: self.drop.shut() if self.drop.of else self.destroy())
         self.bind("<Configure>", lambda e: e.widget is self and self.drop.follow(), add="+")
-        app.apply_theme()
+        app.dress(self)
         self.look()
         self.load()
 
@@ -324,7 +324,7 @@ class Window(tk.Toplevel):
         if not self.book.sources:
             return "Es ist noch keine Fassung eingetragen.", "Das geht unter ⚙ Einstellungen, „Ordner“."
         if not self.names and not self.files:
-            return "Der Bericht nennt keine Stelle, die sich vergleichen lässt.", "Such in der Fehlersuche nach einem Wort daraus. Mit Rechtsklick auf einen Treffer kommst du wieder hierher."
+            return "Der Bericht nennt keine Stelle, die sich vergleichen lässt.", "Such im Fall unter „Suchen“ nach einem Wort daraus. Mit Rechtsklick auf einen Treffer kommst du wieder hierher."
         if not a.source:
             return f"Die gemeldete Fassung {self.version or '?'} liegt nicht auf deinem PC.", "Wähle bei „Gemeldet zu“ eine andere, die ihr nahe kommt."
         if not a.now or not b.now:
@@ -332,7 +332,7 @@ class Window(tk.Toplevel):
         if standpick.key(a.now) == standpick.key(b.now):
             return "Beide Seiten sind derselbe Stand.", "Eine neuere Fassung ist nicht da. Wähle auf einer Seite eine andere."
         if not n:
-            return "Keine der genannten Stellen gibt es in diesen beiden Fassungen.", "Such in der Fehlersuche nach einem Wort aus dem Bericht. Mit Rechtsklick auf einen Treffer kommst du wieder hierher."
+            return "Keine der genannten Stellen gibt es in diesen beiden Fassungen.", "Such im Fall unter „Suchen“ nach einem Wort aus dem Bericht. Mit Rechtsklick auf einen Treffer kommst du wieder hierher."
         return ("1 Stelle geändert" if n == changed == 1 else f"{changed} von {n} Stellen geändert") if changed else "Die genannten Stellen sind unverändert.", "Ob der Fehler weg ist, zeigt nur das Spiel." if changed else "Der Fehler ist wahrscheinlich noch da."
 
     def look(self):
@@ -427,4 +427,4 @@ class Window(tk.Toplevel):
         app.var_task.set("\n\n".join(x for x in (app.var_task.get().strip(), text[:LONG] + (" …" if len(text) > LONG else "")) if x))
         app.show_step(2)
         app.lift()
-        app.var_info.set("Der Unterschied steht jetzt als Auftrag in der Fehlersuche. Gesendet wird erst, wenn du dort auf eine KI klickst.")
+        app.var_info.set("Der Unterschied steht jetzt als Auftrag im Fall unter „Suchen“. Gesendet wird erst, wenn du dort auf eine KI klickst.")

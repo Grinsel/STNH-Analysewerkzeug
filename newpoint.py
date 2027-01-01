@@ -197,7 +197,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.show_plans()
-        app.apply_theme()
+        app.dress(self)
         self.look()
         self.load()
         self.txt.focus_set() if title else self.ent.focus_set()

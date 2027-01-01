@@ -172,7 +172,7 @@ class Window(tk.Toplevel):
         self.rows.bind("<space>", self.toggle)
         self.rows.bind("<<TreeviewSelect>>", lambda e: self.show_there())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.fill()
         if self.list:
             self.tree.selection_set("0")

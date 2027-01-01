@@ -6,7 +6,7 @@ Der Mod-Ordner wird **nur gelesen**, Fork bekommt also keine Änderungen zu sehe
 Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt), im Paket ohne Python-Installation auf `_ARGUS_START.bat`. Nur Python-Standardbibliothek.
 **⚙ Einstellungen** oben rechts: Sprache, Farbe (Hell, Hellgrau, Grau, Schwarz, Dunkelblau, Sternentag, Sternennacht), Form (Klassisch, Eckig, Rund), Icon (Fadenkreuz, Ring) und alle Ordner. Wird sofort gespeichert.
 
-## Reiter „🔎 Fehlersuche“ – Spielfehler aus einer Beschreibung finden
+## Bereich „Fall“, „Beschreiben“ und „Suchen“ – Spielfehler aus einer Beschreibung finden
 
 0. Optional Screenshot: im Spiel **Win + Shift + S** → Bereich wählen → im Werkzeug
    **📋 Bild aus Zwischenablage**. Das lokale Bildmodell (`qwen3-vl:8b-instruct`) liest Event-ID,
@@ -23,7 +23,7 @@ Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt), i
    → Verweise darin (z. B. `deficit_modifier = sr_crew_deficit` in `common/static_modifiers`).
    Die Suchbegriffe stehen danach im Feld „Suchbegriffe“ und lassen sich anpassen (Komma-getrennt).
    **Auftrag an die KI** (optional): eine gezielte Frage, z. B. „Prüfe, ob die Technologien in der Option
-   wirklich vergeben werden“. Geht in Suche, Analyse und Gegenprüfung, nicht in den Bugreport.
+   wirklich vergeben werden“. Geht in Suche, Analyse und Gegenprüfung, nicht in den Bericht.
    Beim Diktieren geht auch eine Zeile in der Beschreibung, die mit „Auftrag:“ beginnt.
    **Lokale KI langsam?** Läuft Stellaris, belegt es Grafikspeicher; passt das Modell (≈ 18 GB plus Kontext)
    nicht mehr ganz in die 24 GB der 4090, rechnet der Prozessor mit – dann kommen nur noch wenige Zeichen
@@ -33,7 +33,7 @@ Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt), i
 3. **🖥 Lokal analysieren** – die lokale KI bekommt Beschreibung + gefundene Codeblöcke.
    **☁ Mit Claude analysieren** – Claude Code bekommt dasselbe und darf zusätzlich selbst in Mod und
    Vanilla suchen (nur lesend). Kostet Claude-Kontingent, findet aber mehr.
-4. Reiter **Bugreport**: deutsche Zusammenfassung + englischer Discord-Text mit Kopierknopf.
+4. Schritt **Bericht**: deutsche Zusammenfassung + englischer Discord-Text mit Kopierknopf.
 
 Absicherung gegen falsche KI-Aussagen:
 - **Gesicherter Befund** (ohne KI): Der gelesene Screenshot-Text wird mit dem Lokalisierungstext verglichen.
@@ -44,10 +44,10 @@ Absicherung gegen falsche KI-Aussagen:
   werden nach Event-ID und Schlüsseln durchsucht.
 - **Gegenprüfung**: Nach der Analyse prüft ein zweiter Durchgang (Prüfer: lokal oder Claude) die Aussagen
   gegen die Belege. Bei Einwänden wird überarbeitet, höchstens `review_rounds` Runden (Standard 2).
-  Das Urteil (BESTÄTIGT / TEILWEISE / WIDERLEGT) steht oben im deutschen Bugreport.
+  Das Urteil (BESTÄTIGT / TEILWEISE / WIDERLEGT) steht oben im deutschen Bericht.
   Für wichtige Meldungen Prüfer = Claude wählen: ein anderes Modell übersieht andere Dinge.
 
-## Reiter „🌐 Lokalisierung“ – fehlende Texte finden
+## „Mod prüfen“ › „🌐 Lokalisierung“ – fehlende Texte finden
 
 **▶ Scannen** (je nach Rechner etwa 10–40 s, ohne KI). Klick auf einen Eintrag zeigt Skriptzeile, EN/DE-Einträge und verwandte
 Schlüssel. Mehrere Einträge markieren (Strg/Shift) ergibt einen Sammelbericht.
@@ -88,9 +88,9 @@ Für den Knopf **☁ Mit Claude analysieren** braucht das Werkzeug den Befehl `c
 3. Einmal `claude` starten und im Browser mit deinem Claude-Konto anmelden, dann `/exit`.
 4. Im Werkzeug auf **↻** klicken → „● Claude Code“.
 
-## Reiter „📝 Bugreport“ – fertiger Forumsbeitrag
+## Bereich „Fall“, Schritt „Bericht“ – fertiger Forumsbeitrag
 
-Reihenfolge der Reiter = Ablauf: Fehlersuche/Lokalisierung → Testmod → Bugreport.
+Ablauf: Beschreiben und Suchen → in der Testmod ausprobieren → Bericht.
 - Map: Auswahl 1400+ Map, 1400+ Map with borders, 3K Map – oder selbst eintragen.
 - Zuständig: Liste der Entwickler oder „unknown“.
 - Leere Felder zeigen einen grauen Hinweis, was hineingehört.
@@ -119,7 +119,7 @@ Reihenfolge der Reiter = Ablauf: Fehlersuche/Lokalisierung → Testmod → Bugre
 4. **📦 Paket-Ordner**: `bugreports\<Datum>_<Titel>\` mit bugreport.txt, Spielständen, Screenshots, error.log.
    Den Inhalt mit dem Schritt-Knopf einfügen oder ins Discord-Fenster ziehen. Kein Bot, kein fremder Dienst.
 
-## Reiter „🧪 Testmod“ – Korrekturen ausprobieren, ohne Fork zu stören
+## „Testen“ › „🧪 Testmod“ – Korrekturen ausprobieren, ohne Fork zu stören
 - **Vorschläge der KI-Analyse**: Die Analyse schreibt Textänderungen in einem festen Format
   (`DE SCHLÜSSEL: "Text"`). Sie erscheinen hier als Liste. Markieren (Strg/Umschalt für mehrere) →
   „Markierte als Textkorrektur speichern“, oder „In die Felder laden“ zum Nachbessern.

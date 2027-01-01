@@ -232,7 +232,7 @@ class Window(tk.Toplevel):
         self.bind("<Escape>", lambda e: self.destroy())
         self.tree.selection_set("0")
         self.look()
-        app.apply_theme()
+        app.dress(self)
 
     def chosen(self) -> Crash | None:
         return next((self.found[int(i)] for i in self.tree.selection()), None)

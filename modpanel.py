@@ -279,7 +279,7 @@ class Search(tk.Toplevel):
         self.tree.bind("<space>", lambda e: self.toggle(self.tree.selection()))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         say = lambda text: app.q.put(("callback", lambda: self.winfo_exists() and self.lbl.configure(text=text)))
 
         def work():

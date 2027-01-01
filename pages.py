@@ -893,7 +893,7 @@ class ReportPage(stepkeys.StepKeys):
         for img in self.app.images:
             self.add_shot(img)
         if not self.app.images:
-            messagebox.showinfo("Screenshot", "In der Fehlersuche ist kein Bild angehängt.")
+            messagebox.showinfo("Screenshot", "Am Fall hängt kein Bild.")
 
     def bring_shots(self):
         """Bilder der Fehlersuche kommen von selbst, auch später angehängte, bis jemand die Liste hier selbst ändert. So kommt Entferntes nicht wieder.
@@ -904,8 +904,8 @@ class ReportPage(stepkeys.StepKeys):
         for img in list(self.app.images):
             self.add_shot(img)
         if n := len(self.shots) - before:
-            self.app.var_info.set("1 Bild aus der Fehlersuche übernommen. ✕ nimmt es nur aus dem Bericht." if n == 1 else
-                                  f"{n} Bilder aus der Fehlersuche übernommen. ✕ nimmt sie nur aus dem Bericht.")
+            self.app.var_info.set("1 Bild vom Fall übernommen. ✕ nimmt es nur aus dem Bericht." if n == 1 else
+                                  f"{n} Bilder vom Fall übernommen. ✕ nimmt sie nur aus dem Bericht.")
 
     def typed(self) -> dict[str, str]:
         """Felder mit eigenem Inhalt. Was das Werkzeug von selbst eingetragen hat, zählt nicht."""
@@ -1178,7 +1178,7 @@ class ReportPage(stepkeys.StepKeys):
         model = app.model()
         case = app.case_id()                       # dorthin kommt die Übersetzung, auch wenn dann ein anderer Fall offen ist
         self.btn_tr.configure(state="disabled")
-        app.var_info.set(f"Übersetze Bugreport mit {model} …")
+        app.var_info.set(f"Übersetze Bericht mit {model} …")
 
         def work():
             try:
@@ -1216,7 +1216,7 @@ class ReportPage(stepkeys.StepKeys):
         self.app.jlog("Bugreport übersetzt", meta={"nicht übersetzt": ", ".join(skipped)},
                       files={"uebersetzung_antwort.json": json.dumps(out, ensure_ascii=False, indent=1)})
         names = dict(self.FIELDS) | {"summary": "Kurzfassung", "problem": "Problem", "cause": "Ursache", "fix": "Lösung"}
-        self.app.var_info.set("Bugreport übersetzt – Code und Spieltexte in „…“ unverändert. Bitte gegenlesen."
+        self.app.var_info.set("Bericht übersetzt – Code und Spieltexte in „…“ unverändert. Bitte gegenlesen."
                               + (f" Nicht übersetzt (bitte von Hand): {', '.join(names.get(k, k) for k in skipped)}"
                                  if skipped else ""))
         self.preview()
@@ -1654,7 +1654,7 @@ class ReportPage(stepkeys.StepKeys):
             return
         r = self.build()
         if not r.title.strip():
-            self._tell("Bugreport", "Bitte zuerst einen Titel eingeben.")
+            self._tell("Bericht", "Bitte zuerst einen Titel eingeben.")
             then(None)
             return
         app.save_cfg()
@@ -1679,11 +1679,11 @@ class ReportPage(stepkeys.StepKeys):
         self._packing = False
         self._update_step_label()
         if got is None:
-            self._tell("Bugreport", f"Das ging nicht: {why}")
+            self._tell("Bericht", f"Das ging nicht: {why}")
             then(None)
             return
         folder, named, big = got
-        self.app.var_info.set(f"Bugreport-Paket: {folder}")
+        self.app.var_info.set(f"Paket zum Bericht: {folder}")
         if self.app.case_id(create=False) != case:       # inzwischen ist ein anderer Fall offen: nichts kopieren, der Ordner liegt bereit
             return
         self.app.jlog("Bugreport-Paket erstellt", meta={"Ordner": str(folder), "Nachrichten": len(r.parts())},
@@ -1692,15 +1692,15 @@ class ReportPage(stepkeys.StepKeys):
         if left:
             self._not_clean(left)
         if named:
-            self._tell("Bugreport", f"Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {', '.join(named)}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.")
+            self._tell("Bericht", f"Bitte vor dem Senden prüfen: Dein Benutzername steht noch in {', '.join(named)}.\n\nEs kann auch ein gewöhnliches Wort sein. Das Werkzeug ändert diese Dateien nicht.")
         then((folder, r, big))
 
     def _not_clean(self, left: list[Path]):
         """Diese Spielstände sind nicht im Paket. Mit aktiver Taste nur ein Hinweis, sonst mit dem Weg zur Seite."""
         text = f"Nicht im Paket: {', '.join(p.name for p in left)}. Das Werkzeug konnte die Spielernamen nicht sicher herausnehmen."
         if self.var_hotkey.get():
-            self._tell("Bugreport", text)
-        elif messagebox.askyesno("Bugreport", followup.join(text, "Eine Seite im Browser kann es versuchen, die Datei bleibt dabei auf deinem PC. Danach hängst du sie selbst an. Seite und Ordner jetzt öffnen?")):
+            self._tell("Bericht", text)
+        elif messagebox.askyesno("Bericht", followup.join(text, "Eine Seite im Browser kann es versuchen, die Datei bleibt dabei auf deinem PC. Danach hängst du sie selbst an. Seite und Ordner jetzt öffnen?")):
             webbrowser.open(cleansave.PAGE)
             self._open(left[0].parent)
 
@@ -1714,7 +1714,7 @@ class ReportPage(stepkeys.StepKeys):
         if len(r.parts()) > 1 and outlets.discord():
             msg += (f"\n\nDer Beitrag hat {len(r.parts())} Nachrichten. Das Forum hat eine Sperre von 5 s: "
                     "der Knopf für die nächste Nachricht wird nach dem Kopieren kurz gesperrt.")
-        messagebox.showinfo("Bugreport", msg)
+        messagebox.showinfo("Bericht", msg)
         self._open(folder)
 
 
@@ -1729,7 +1729,7 @@ def app_split(text: str) -> tuple[str, str]:
 class TestmodPage:
     RESULT_LABEL = {"ok": "✓ funktioniert", "fail": "✗ geht nicht", "changed": "⚠ nach Test geändert", "": "– ungetestet"}
 
-    HEADS = {1: "1. Datei oder Text holen", 2: "2. Ändern", 3: "3. Im Spiel testen", 4: "4. Ergebnis eintragen", 5: "5. In den Bugreport"}
+    HEADS = {1: "1. Datei oder Text holen", 2: "2. Ändern", 3: "3. Im Spiel testen", 4: "4. Ergebnis eintragen", 5: "5. In den Bericht"}
     UNTOUCHED = "noch unverändert"
     UPDATED = "Original geändert (Update!)"
 
@@ -2380,7 +2380,7 @@ class TestmodPage:
         if result == "fail":
             from tkinter import simpledialog
             note = simpledialog.askstring("Testergebnis", "Was hat das Spiel gezeigt? (optional, kurz – kommt als "
-                                                          "eine Zeile in den Bugreport)", parent=self.app) or ""
+                                                          "eine Zeile in den Bericht)", parent=self.app) or ""
         case = self.app.case_id()
         for r in rels:
             self.tm.mark("file", r, result, note, case=case)
@@ -2466,9 +2466,9 @@ class TestmodPage:
             if other_rels or other_keys or other_fail:
                 lines = [f"✓ {r}" for r in other_rels] + [f"✓ {k}" for k in other_keys] + \
                         [f"✗ {a['id']}" for a in other_fail]
-                if messagebox.askyesno("Bugreport", "In der Testmod gibt es außerdem Einträge aus einem anderen "
+                if messagebox.askyesno("Bericht", "In der Testmod gibt es außerdem Einträge aus einem anderen "
                                                     "Fall (z. B. weil der Fall neu geladen wurde):\n\n  "
-                                       + "\n  ".join(lines[:12]) + "\n\nMit in diesen Bugreport übernehmen?"):
+                                       + "\n  ".join(lines[:12]) + "\n\nMit in diesen Bericht übernehmen?"):
                     rels += other_rels
                     sel_keys += other_keys
                     self._extra_fail_cases = {a["case"] for a in other_fail}
@@ -2476,7 +2476,7 @@ class TestmodPage:
                 if not (all_rels or all_keys):
                     messagebox.showinfo("Testmod", "In diesem Fall gibt es noch keine Änderungen in der Testmod.")
                     return
-                if not messagebox.askyesno("Bugreport", "Noch nichts als „✓ funktioniert“ markiert.\n\n"
+                if not messagebox.askyesno("Bericht", "Noch nichts als „✓ funktioniert“ markiert.\n\n"
                                                         "Alle Änderungen dieses Falls als UNGETESTET übernehmen?"):
                     return
                 rels, sel_keys = all_rels, all_keys
@@ -2505,7 +2505,7 @@ class TestmodPage:
         cur = page.txt["fix"].get("1.0", "end").strip()
         if cur and cur != new:
             ans = messagebox.askyesnocancel(
-                "Bugreport", "Im Feld „Suggested fix“ steht schon etwas.\n\n"
+                "Bericht", "Im Feld „Suggested fix“ steht schon etwas.\n\n"
                              "Ja = ersetzen\nNein = darunter anhängen\nAbbrechen = nichts tun")
             if ans is None:
                 return
@@ -2515,7 +2515,7 @@ class TestmodPage:
         page.var_tested.set(tested)
         page.preview()
         self.app.jlog("Testmod → Bugreport", new, meta={"getestet": "ja" if tested else "nein"})
-        self.app.var_info.set(f"In den Bugreport übernommen: {len(rels)} Datei(en), {len(sel_keys)} Textkorrektur(en)"
+        self.app.var_info.set(f"In den Bericht übernommen: {len(rels)} Datei(en), {len(sel_keys)} Textkorrektur(en)"
                               + ("" if tested else " – NICHT alles als funktioniert markiert"))
         self.app.main.select(self.app.page_rep)
 
@@ -2902,7 +2902,7 @@ class NewsPage:
         self.shown.sort(key=whatnext.order)
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
-            self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
+            self.tree.insert("", "end", iid=str(i), tags=("FIRST",) if c.hint else (),
                              values=(tr(whatnext.LEVELS[whatnext.level(c)]), whatnext.about(c), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file))
 
     def show(self):

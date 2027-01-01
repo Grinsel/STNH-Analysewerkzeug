@@ -62,7 +62,7 @@ class Pick(tk.Toplevel):
         self.fill()
         for key in ("<Escape>", "<Return>"):
             self.bind(key, lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.geometry(f"+{max(0, app.winfo_pointerx() - 40)}+{max(0, app.winfo_pointery() + 12)}")
         first = self.entry or next((w for w in self.area.body.winfo_children()), None)
         if first:
@@ -117,7 +117,7 @@ class Name(tk.Toplevel):
         self.var.trace_add("write", lambda *_: self.look())
         self.bind("<Return>", lambda e: self.save())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.geometry(f"+{max(0, app.winfo_pointerx() - 60)}+{max(0, app.winfo_pointery() - 60)}")
         self.look()
         e.focus_set()

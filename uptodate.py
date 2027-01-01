@@ -222,7 +222,7 @@ class Window(tk.Toplevel):
         whatnext.reports(app, self.tree, lambda row: _Hint({int(row): self.tree.set(row, "title")}), True)
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         self.load()
 
     # ---------- Laden ----------

@@ -101,7 +101,7 @@ class Ask(tk.Toplevel):
             self.box.master.pack(fill="both", expand=True)
             self.box.bind("<Destroy>", lambda e, t=self.box: t in app.texts and app.texts.remove(t))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.box.focus_set()
 
     def go(self):

@@ -85,7 +85,7 @@ class Window(tk.Toplevel):
         self.better.bind("<KeyRelease>", lambda e: self.show())
         self.var.trace_add("write", lambda *_: self.search())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.search()
         self.ent.focus_set()
 

@@ -60,4 +60,4 @@ class Window(tk.Toplevel):
             box.bind("<Destroy>", lambda e, t=box: t in app.texts and app.texts.remove(t))
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Danach die KI neu starten und zum Beispiel fragen: „Lies meinen neuesten Fall in argus.“ Ausschalten geht jederzeit mit dem Schalter in den Einstellungen, es wirkt sofort.")).pack(fill="x", pady=(4, 0))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)

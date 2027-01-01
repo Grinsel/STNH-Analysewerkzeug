@@ -564,7 +564,7 @@ class Window(tk.Toplevel):
             t.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.only.bind("<Double-1>", lambda e: self.only.identify_row(e.y) and self.open_case())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.load()
 
     # ---------- Laden ----------

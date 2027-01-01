@@ -214,7 +214,7 @@ class Window(tk.Toplevel):
         self.txt.master.pack(fill="both", expand=True)
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.show()
 
     def pick(self, more: list):

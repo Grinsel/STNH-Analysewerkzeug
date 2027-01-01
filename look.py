@@ -74,7 +74,7 @@ SAFE = {"light": ("#0a55b0", "#a83c00", "#6a5800"), "lightgray": ("#083f86", "#7
 # auseinanderzuhalten, tests/test_colours.py rechnet es nach. Davor steht immer − oder +
 SIDES = {"light": ("#b4cbff", "#29a79b"), "lightgray": ("#a2bbf0", "#24a397"), "gray": ("#0b379b", "#29787a"), "black": ("#0e3183", "#116c65"), "blue": ("#033097", "#06706d"),
          "starday": ("#b4cbff", "#29a79b"), "starnight": ("#052d8a", "#087672"), "contrast": ("#022984", "#028074")}
-STOPS = ("Stop.TButton", "SmallStop.TButton", "TouchStop.TButton")
+STOPS = ("Stop.TButton", "SmallStop.TButton", "TouchStop.TButton", "SkyStop.TButton")      # Sky: im Kopf, dort liegt Nachtblau hinter den Ecken
 CLASSIC, SQUARE, ROUND = "classic", "square", "round"
 FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
 FIRST = ("starnight", ROUND)                      # Farbe und Form beim ersten Start und nach „Auf Standard zurücksetzen“
@@ -404,6 +404,7 @@ class Look:
         s.configure("Bare.TNotebook", tabmargins=0)
         s.configure("Strip.TLabel", background=p["head"], foreground=p["muted"], font=f_bold, padding=(12, 4), bordercolor=p["border"], relief="flat")
         s.map("Strip.TLabel", background=[("selected", p["field"]), ("active", p["active"])], foreground=[("selected", p["fg"])])
+        s.configure("Next.TLabel", background="#%02x%02x%02x" % mix(rgb(p["bg"]), rgb(p["accent"]), .24), foreground=p["fg"], font=f_bold, padding=(10, 4))      # „Als Nächstes“ im Fall
         s.configure("Card.TFrame", background=p["field"])      # die Karten der Startseite
         s.configure("Card.TLabel", background=p["field"], foreground=p["muted"])
         s.configure("CardHead.TLabel", background=p["field"], foreground=p["fg"], font=f_bold)
@@ -455,6 +456,7 @@ class Look:
             s.configure(name, background=p["bg"], foreground=STOP_INK)
             s.map(name, background=[], foreground=[("disabled", p["muted"])])
         s.configure("SmallStop.TButton", padding=px(7, 1))
+        s.configure("SkyStop.TButton", background=SKY[1])
         s.map("Accent.TButton", foreground=[("disabled", p["muted"])])
         s.map("TouchOn.TButton", background=[])
         s.map("TouchLowOn.TButton", background=[])

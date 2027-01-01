@@ -77,7 +77,7 @@ class Window(tk.Toplevel):
         if far := ms.foreign(Path(app.cfg.get("game_root") or "")):
             self.lbl_far.configure(text=f"Im Spielordner liegt etwas, das nicht zu Stellaris gehört: {', '.join(far)}. Es kann das Spiel beschleunigen und verfälscht die Messung, wenn es nicht bei allen Läufen gleich ist.")
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.show()
         self.versions()
         self.after(300, self.look)

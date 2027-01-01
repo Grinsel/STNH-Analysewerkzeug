@@ -107,7 +107,7 @@ class Window(tk.Toplevel):
             self.txt.insert("1.0", str(kept.get("text") or ""))
         self.bind("<Escape>", lambda e: self.close())
         self.protocol("WM_DELETE_WINDOW", self.close)
-        app.apply_theme()
+        app.dress(self)
         self.look()
         self.txt.focus_set()
 
@@ -189,7 +189,7 @@ class Answers(tk.Toplevel):
         self.txt.master.pack(fill="both", expand=True)
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.cmb.current(len(answers) - 1)
         self.show()
 

@@ -803,11 +803,11 @@
   "en": "(no event in this case)",
   "fi": "(tapauksessa ei ole eventtiä)"
  },
- "Übersetze Bugreport mit {} …": {
+ "Übersetze Bericht mit {} …": {
   "en": "Translating bug report with {} …",
   "fi": "Käännetään vikaraporttia mallilla {} …"
  },
- "Bugreport übersetzt – Code und Spieltexte in „…“ unverändert. Bitte gegenlesen.{}": {
+ "Bericht übersetzt – Code und Spieltexte in „…“ unverändert. Bitte gegenlesen.{}": {
   "en": "Bug report translated – code and game texts in „…“ unchanged. Please proofread.{}",
   "fi": "Vikaraportti käännetty – koodi ja pelitekstit merkeissä „…“ ennallaan. Tarkista teksti.{}"
  },
@@ -819,13 +819,9 @@
   "en": "Further attachments: {}",
   "fi": "Muut liitteet: {}"
  },
- "Bugreport-Paket: {}": {
+ "Paket zum Bericht: {}": {
   "en": "Bug report package: {}",
   "fi": "Vikaraporttipaketti: {}"
- },
- "Bugreport": {
-  "en": "Bug report",
-  "fi": "Vikaraportti"
  },
  "Datei": {
   "en": "File",
@@ -887,11 +883,11 @@
   "en": "{} text fix(es) from the analysis saved – restart the game.",
   "fi": "{} tekstikorjausta analyysista tallennettu – käynnistä peli uudelleen."
  },
- "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en)": {
+ "In den Bericht übernommen: {} Datei(en), {} Textkorrektur(en)": {
   "en": "Added to the bug report: {} file(s), {} text fix(es)",
   "fi": "Lisätty vikaraporttiin: {} tiedostoa, {} tekstikorjausta"
  },
- "In den Bugreport übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": {
+ "In den Bericht übernommen: {} Datei(en), {} Textkorrektur(en) – NICHT alles als funktioniert markiert": {
   "en": "Added to the bug report: {} file(s), {} text fix(es) – NOT everything is marked as working",
   "fi": "Lisätty vikaraporttiin: {} tiedostoa, {} tekstikorjausta – KAIKKEA ei ole merkitty toimivaksi"
  },
@@ -966,10 +962,6 @@
  "Screenshots": {
   "en": "Screenshots",
   "fi": "Kuvakaappaukset"
- },
- "In der Fehlersuche ist kein Bild angehängt.": {
-  "en": "No image is attached in Bug hunting.",
-  "fi": "Vianetsintään ei ole liitetty kuvaa."
  },
  "Deutsche Fassung wiederhergestellt.": {
   "en": "Original version restored.",
@@ -1435,11 +1427,11 @@
   "en": "Test result",
   "fi": "Testitulos"
  },
- "Was hat das Spiel gezeigt? (optional, kurz – kommt als eine Zeile in den Bugreport)": {
+ "Was hat das Spiel gezeigt? (optional, kurz – kommt als eine Zeile in den Bericht)": {
   "en": "What did the game show? (optional, short – goes into the bug report as one line)",
   "fi": "Mitä peli näytti? (valinnainen, lyhyt – tulee vikaraporttiin yhtenä rivinä)"
  },
- "In der Testmod gibt es außerdem Einträge aus einem anderen Fall (z. B. weil der Fall neu geladen wurde):\n\n  {}\n\nMit in diesen Bugreport übernehmen?": {
+ "In der Testmod gibt es außerdem Einträge aus einem anderen Fall (z. B. weil der Fall neu geladen wurde):\n\n  {}\n\nMit in diesen Bericht übernehmen?": {
   "en": "The test mod also contains entries from another case (e.g. because the case was reloaded):\n\n  {}\n\nInclude them in this bug report?",
   "fi": "Testimodissa on myös toisen tapauksen merkintöjä (esim. koska tapaus ladattiin uudelleen):\n\n  {}\n\nOtetaanko ne mukaan tähän vikaraporttiin?"
  },
@@ -1539,11 +1531,11 @@
   "en": "{} already belongs to another case – updated there (Test mod tab).",
   "fi": "{} kuuluu jo toiseen tapaukseen – päivitetty siellä (Testimodi-välilehti)."
  },
- "{} Text(e) im Bugreport – {} davon nicht als im Spiel geprüft markiert, der Bericht sagt darum nicht „tested“": {
+ "{} Text(e) im Bericht – {} davon nicht als im Spiel geprüft markiert, der Bericht sagt darum nicht „tested“": {
   "en": "{} text(s) in the bug report – {} of them not marked as checked in the game, so the report does not say ‘tested’",
   "fi": "{} tekstiä vikaraportissa – {} niistä ei ole merkitty pelissä tarkistetuiksi, joten raportissa ei lue ”tested”"
  },
- "{} Text(e) im Bugreport": {
+ "{} Text(e) im Bericht": {
   "en": "{} text(s) in the bug report",
   "fi": "{} tekstiä vikaraportissa"
  },
@@ -3219,7 +3211,7 @@
   "en": "The case folder with the copies of images and save games is deleted as well.",
   "fi": "Myös tapauskansio kuvien ja tallennusten kopioineen poistetaan."
  },
- "Debug-Protokoll und Bugreport-Ordner bleiben.": {
+ "Debug-Protokoll und Ordner der Berichte bleiben.": {
   "en": "Debug log and bug report folders stay.",
   "fi": "Virheenkorjausloki ja vikailmoituskansiot säilyvät."
  },
@@ -3727,11 +3719,11 @@
   "en": "Leave empty = terms are taken from the description and the task. Separate with commas.",
   "fi": "Jätä tyhjäksi = hakusanat otetaan kuvauksesta ja tehtävästä. Erota pilkuilla."
  },
- "Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den Bugreport. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.": {
+ "Optional, z. B. „Prüfe, ob die Technologien in der Option wirklich vergeben werden“. Geht an die KI (Analyse und Gegenprüfung) und in die Suche, nicht in den Bericht. Alternativ in der Beschreibung eine Zeile mit „Auftrag:“ beginnen.": {
   "en": "Optional, e.g. ‘Check whether the technologies in the option are really granted’. Goes to the AI (analysis and cross-check) and into the search, not into the bug report. Alternatively start a line in the description with ‘Auftrag:’.",
   "fi": "Valinnainen, esim. ”Tarkista, annetaanko vaihtoehdon teknologiat todella”. Menee tekoälylle (analyysi ja ristiintarkistus) ja hakuun, ei vikaraporttiin. Vaihtoehtoisesti aloita kuvauksen rivi sanalla ”Auftrag:”."
  },
- "Belege fehlen: Die lokale KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
+ "Belege fehlen: Die lokale KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bericht.": {
   "en": "Evidence missing: The local AI found no cause. Below is what to check next. This does not go into the bug report.",
   "fi": "Todisteet puuttuvat: Paikallinen tekoäly ei löytänyt syytä. Alla lukee, mitä seuraavaksi pitää tarkistaa. Tämä ei mene vikaraporttiin."
  },
@@ -3758,10 +3750,6 @@
  "Im Mehrspieler gibt es keine Konsole und darum keine Event-ID. Ein Text aus dem Fenster genügt, das error.log hängt das Werkzeug von selbst an.": {
   "en": "Multiplayer has no console, so there is no event ID. A text from the window is enough, the tool attaches the error.log by itself.",
   "fi": "Moninpelissä ei ole konsolia eikä siksi tapahtumatunnusta. Ikkunan teksti riittää, työkalu liittää error.login itse."
- },
- "Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) oder Claude nehmen.": {
-  "en": "Note: No event and no trigger chain found – better evaluate the error.log (tab ‘Log errors’) or use Claude.",
-  "fi": "Huomio: Tapahtumaa tai laukaisuketjua ei löytynyt – tarkista mieluummin error.log (välilehti ”Lokivirheet”) tai käytä Claudea."
  },
  "Einnahmen aus Spielstand": {
   "en": "Income from save",
@@ -3794,10 +3782,6 @@
  "Kopiert. So geht es weiter: 1. In Discord einfügen und senden.  2. Rechtsklick auf den Beitrag → Thread erstellen. Das muss nicht sein, aber so lässt sich der Vorschlag besser verfolgen.  3. Unten den Link eintragen.": {
   "en": "Copied. Next steps: 1. Paste and send it in Discord.  2. Right-click the post → Create Thread. This is optional, but makes the suggestion easier to follow.  3. Enter the link below.",
   "fi": "Kopioitu. Näin jatketaan: 1. Liitä ja lähetä Discordissa.  2. Napsauta viestiä hiiren oikealla → Luo ketju. Tämä ei ole pakollista, mutta ehdotusta on helpompi seurata.  3. Lisää linkki alle."
- },
- "Vorschlag gespeichert. Du findest ihn unter „Mehr Funktionen …“ im Reiter „Meldungen“.": {
-  "en": "Suggestion saved. You find it under ‘More features …’ in the tab ‘Reports’.",
-  "fi": "Ehdotus tallennettu. Löydät sen kohdasta ”Lisää toimintoja …” välilehdeltä ”Ilmoitukset”."
  },
  "„Im Spiel?“ laut Spielstand:": {
   "en": "‘In game?’ according to save:",
@@ -5055,10 +5039,6 @@
   "en": "Please select one or more rows first.",
   "fi": "Valitse ensin yksi tai useampi rivi."
  },
- "Komplexe Themen gehen nur mit Claude. Das Häkchen dazu steht in der Fehlersuche.": {
-  "en": "Complex topics only work with Claude. The checkbox for it is on the bug search page.",
-  "fi": "Monimutkaiset aiheet onnistuvat vain Claudella. Valintaruutu on virheenhaussa."
- },
  "Ein Entwurf ließ sich nicht speichern. Gibt es ihn noch?": {
   "en": "A draft could not be saved. Does it still exist?",
   "fi": "Luonnosta ei voitu tallentaa. Onko se vielä olemassa?"
@@ -5691,14 +5671,6 @@
   "en": "The tool does not know this message. It is shown as the game wrote it.",
   "fi": "Työkalu ei tunne tätä viestiä. Se on sellaisena kuin peli sen kirjoitti."
  },
- "1 Bild aus der Fehlersuche übernommen. ✕ nimmt es nur aus dem Bericht.": {
-  "en": "1 picture taken over from the bug search. ✕ only removes it from the report.",
-  "fi": "1 kuva otettu virheenhausta. ✕ poistaa sen vain raportista."
- },
- "{} Bilder aus der Fehlersuche übernommen. ✕ nimmt sie nur aus dem Bericht.": {
-  "en": "{} pictures taken over from the bug search. ✕ only removes them from the report.",
-  "fi": "{} kuvaa otettu virheenhausta. ✕ poistaa ne vain raportista."
- },
  "Den Fundstellen fehlt die Vorprüfung: Es wird neu gesucht, danach beginnt die Analyse.": {
   "en": "The findings lack the pre-check: searching again, then the analysis starts.",
   "fi": "Löydöksistä puuttuu esitarkistus: haetaan uudelleen, sitten analyysi alkaa."
@@ -5754,10 +5726,6 @@
  "INS ARCHIV": {
   "en": "TO THE ARCHIVE",
   "fi": "ARKISTOON"
- },
- "Bilder in der Fehlersuche": {
-  "en": "Pictures in the bug search",
-  "fi": "Kuvat virheenhaussa"
  },
  "Dateien": {
   "en": "Files",
@@ -5887,7 +5855,7 @@
   "en": "🖥  Translate {} gaps (local)",
   "fi": "🖥  Käännä {} aukkoa (paikallinen)"
  },
- "Beide Knöpfe legen eine Datei an und hängen sie an den Bugreport. Die Mod bleibt, wie sie ist.": {
+ "Beide Knöpfe legen eine Datei an und hängen sie an den Bericht. Die Mod bleibt, wie sie ist.": {
   "en": "Both buttons create a file and attach it to the bug report. The mod stays as it is.",
   "fi": "Molemmat painikkeet luovat tiedoston ja liittävät sen virheraporttiin. Modi pysyy ennallaan."
  },
@@ -5923,7 +5891,7 @@
   "en": "The file could not be written: {}",
   "fi": "Tiedostoa ei voitu kirjoittaa: {}"
  },
- "{} Lücken gespeichert und an den Bugreport gehängt: {}": {
+ "{} Lücken gespeichert und an den Bericht gehängt: {}": {
   "en": "{} gaps saved and attached to the bug report: {}",
   "fi": "{} aukkoa tallennettu ja liitetty virheraporttiin: {}"
  },
@@ -5931,7 +5899,7 @@
   "en": "Translating gaps … {}/{}",
   "fi": "Käännetään aukkoja … {}/{}"
  },
- "{} Lücken übersetzt, {} sind leer. Bitte gegenlesen, sie sind an den Bugreport gehängt: {}": {
+ "{} Lücken übersetzt, {} sind leer. Bitte gegenlesen, sie sind an den Bericht gehängt: {}": {
   "en": "{} gaps translated, {} are empty. Please proofread, they are attached to the bug report: {}",
   "fi": "{} aukkoa käännetty, {} tyhjää. Oikolue, ne on liitetty virheraporttiin: {}"
  },
@@ -6103,7 +6071,7 @@
   "en": "Do not report. The cross-check considers the cause wrong: read the objections below and analyse again, preferably with Claude.",
   "fi": "Älä ilmoita. Ristiintarkistus pitää syytä vääränä: lue vastaväitteet alta ja analysoi uudelleen, mieluiten Claudella."
  },
- "Claudes Fassung hat niemand mehr geprüft: im Spiel testen, dann in den Bugreport übernehmen.": {
+ "Claudes Fassung hat niemand mehr geprüft: im Spiel testen, dann in den Bericht übernehmen.": {
   "en": "Nobody checked Claude's version again: test it in the game, then take it over into the bug report.",
   "fi": "Clauden versiota ei ole tarkistettu uudelleen: testaa pelissä, siirrä sitten virheraporttiin."
  },
@@ -6111,7 +6079,7 @@
   "en": "There was no cross-check: test it in the game or analyse again with a checker, then report.",
   "fi": "Ristiintarkistusta ei tehty: testaa pelissä tai analysoi uudelleen tarkistajan kanssa, ilmoita sitten."
  },
- "Die offenen Punkte im Spiel oder in den Dateien prüfen. Was stimmt, kann in den Bugreport.": {
+ "Die offenen Punkte im Spiel oder in den Dateien prüfen. Was stimmt, kann in den Bericht.": {
   "en": "Check the open points in the game or in the files. What is right can go into the bug report.",
   "fi": "Tarkista avoimet kohdat pelissä tai tiedostoissa. Oikeat voi siirtää virheraporttiin."
  },
@@ -6119,7 +6087,7 @@
   "en": "The cross-check was not conclusive: read the objections below and test in the game, then report.",
   "fi": "Ristiintarkistus ei ollut yksiselitteinen: lue vastaväitteet alta ja testaa pelissä, ilmoita sitten."
  },
- "Kurz im Spiel nachsehen, dann in den Bugreport übernehmen und melden.": {
+ "Kurz im Spiel nachsehen, dann in den Bericht übernehmen und melden.": {
   "en": "Have a quick look in the game, then take it over into the bug report and report it.",
   "fi": "Katso nopeasti pelissä, siirrä sitten virheraporttiin ja ilmoita."
  },
@@ -7643,7 +7611,7 @@
   "en": "read",
   "fi": "luettu"
  },
- "derselbe Status wie im Bugreport": {
+ "derselbe Status wie im Bericht": {
   "en": "the same status as in the bug report",
   "fi": "sama tila kuin virheraportissa"
  },
@@ -7739,7 +7707,7 @@
   "en": "Underline unknown words",
   "fi": "Alleviivaa tuntemattomat sanat"
  },
- "In Titel, Beschreibung und Bugreport. Rechtsklick zeigt Vorschläge.": {
+ "In Titel, Beschreibung und Bericht. Rechtsklick zeigt Vorschläge.": {
   "en": "In title, description and bug report. Right-click shows suggestions.",
   "fi": "Otsikossa, kuvauksessa ja virheraportissa. Hiiren oikea painike näyttää ehdotukset."
  },
@@ -9091,7 +9059,7 @@
   "en": "other AI",
   "fi": "muu tekoäly"
  },
- "Belege fehlen: Die KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bugreport.": {
+ "Belege fehlen: Die KI hat keine Ursache gefunden. Unten steht, was als Nächstes zu prüfen ist. Das kommt nicht in den Bericht.": {
   "en": "Evidence missing: The AI found no cause. Below is what to check next. This does not go into the bug report.",
   "fi": "Todisteet puuttuvat: Tekoäly ei löytänyt syytä. Alla on, mitä tarkistaa seuraavaksi. Tämä ei mene vikailmoitukseen."
  },
@@ -9186,10 +9154,6 @@
  "Weitere KI": {
   "en": "Other AI",
   "fi": "Muu tekoäly"
- },
- "Mit deinem eigenen Schlüssel von {}. Danach gibt es in der Fehlersuche den Knopf „Mit {} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.": {
-  "en": "With your own key from {}. Then bug hunting has the button “Analyse with {}”. The key is only kept in the Windows Credential Manager.",
-  "fi": "Omalla avaimellasi: {}. Sen jälkeen vianetsinnässä on painike ”Analysoi: {}”. Avain on vain Windowsin tunnistetietojen hallinnassa."
  },
  "☁  Mit {} analysieren": {
   "en": "☁  Analyse with {}",
@@ -9763,7 +9727,7 @@
   "en": "4. Enter the result",
   "fi": "4. Kirjaa tulos"
  },
- "5. In den Bugreport": {
+ "5. In den Bericht": {
   "en": "5. Into the bug report",
   "fi": "5. Virheraporttiin"
  },
@@ -10142,10 +10106,6 @@
  "Prompt kopiert. Im Browser einfügen, dazu die Bilder ins Eingabefeld ziehen. Die Antwort kommt mit „📥 KI-Antwort einfügen …“ hierher.": {
   "en": "Prompt copied. Paste it in the browser and drag the images into the input field. The answer comes here with “📥 Paste AI answer …”.",
   "fi": "Kehote kopioitu. Liitä se selaimeen ja vedä kuvat syöttökenttään. Vastaus tuodaan tänne toiminnolla ”📥 Liitä tekoälyn vastaus …”."
- },
- "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen.": {
-  "en": "1. In the troubleshooting tab open “📋 Copy prompt” and choose “for the browser”.\n2. Paste it into ChatGPT in the browser and drag images of the bug into the input field.\n3. Copy the whole answer and bring it into the case with “📥 Paste AI answer …”.",
-  "fi": "1. Avaa vianetsinnässä kehotteen kopiointi ja valitse selain.\n2. Liitä se ChatGPT:hen selaimessa ja vedä virheen kuvat syöttökenttään.\n3. Kopioi koko vastaus ja tuo se tapaukseen toiminnolla ”📥 Liitä tekoälyn vastaus …”."
  },
  "nach dem Melden": {
   "en": "after reporting",
@@ -15915,10 +15875,6 @@
   "en": "Attaches more files to the report.",
   "fi": "Liittää raporttiin lisää tiedostoja."
  },
- "Übernimmt die Bilder aus der Fehlersuche.": {
-  "en": "Takes over the images from bug hunting.",
-  "fi": "Tuo kuvat vianetsinnästä."
- },
  "Legt das Fehlerprotokoll des Spiels bei. Dein Benutzername wird vorher herausgenommen.": {
   "en": "Adds the game’s error log. Your user name is removed first.",
   "fi": "Liittää mukaan pelin virhelokin. Käyttäjänimesi poistetaan ensin."
@@ -15982,10 +15938,6 @@
  "Beginnt einen Verbesserungsvorschlag. Gesendet wird nichts.": {
   "en": "Starts a suggestion for improvement. Nothing is sent.",
   "fi": "Aloittaa parannusehdotuksen. Mitään ei lähetetä."
- },
- "Öffnet den markierten Fall in der Fehlersuche.": {
-  "en": "Opens the marked case in bug hunting.",
-  "fi": "Avaa merkityn tapauksen vianetsinnässä."
  },
  "Öffnet den Beitrag oder Bericht zu diesem Fall.": {
   "en": "Opens the post or report for this case.",
@@ -16619,10 +16571,6 @@
   "en": "Creates one item with number and title.",
   "fi": "Luo kohdan, jossa on numero ja otsikko."
  },
- "Legt den Unterschied als Auftrag in die Fehlersuche. Gefragt wird die KI erst, wenn du dort auf ihren Knopf klickst.": {
-  "en": "Puts the difference into bug search as a task. The AI is only asked once you click its button there.",
-  "fi": "Vie eron virheenhakuun tehtäväksi. Tekoälyltä kysytään vasta, kun napsautat siellä sen painiketta."
- },
  "Kopiert die Stellen mit ihren Unterschieden.": {
   "en": "Copies the places with their differences.",
   "fi": "Kopioi kohdat eroineen."
@@ -16634,10 +16582,6 @@
  "Dazu hast du keinen eigenen Fall.": {
   "en": "You have no case of your own for this.",
   "fi": "Sinulla ei ole tähän omaa tapausta."
- },
- "Der Unterschied steht jetzt als Auftrag in der Fehlersuche. Gesendet wird erst, wenn du dort auf eine KI klickst.": {
-  "en": "The difference is now in bug search as a task. It is only sent once you click an AI there.",
-  "fi": "Ero on nyt virheenhaussa tehtävänä. Se lähetetään vasta, kun napsautat siellä tekoälyä."
  },
  "Die Fassung, zu der gemeldet wurde. Liegt sie nicht auf deinem PC, wähle hier eine andere.": {
   "en": "The version that was reported. If it is not on your PC, choose another one here.",
@@ -16679,10 +16623,6 @@
   "en": "You can do that under ⚙ Settings, “Folders”.",
   "fi": "Sen voi tehdä kohdassa ⚙ Asetukset, ”Kansiot”."
  },
- "Such in der Fehlersuche nach einem Wort daraus. Mit Rechtsklick auf einen Treffer kommst du wieder hierher.": {
-  "en": "Search for a word from it in bug search. A right-click on a hit brings you back here.",
-  "fi": "Hae virheenhaussa jotakin sen sanaa. Osuman hiiren oikea painike tuo sinut takaisin tänne."
- },
  "Die gemeldete Fassung {} liegt nicht auf deinem PC.": {
   "en": "The reported version {} is not on your PC.",
   "fi": "Ilmoitettua versiota {} ei ole koneellasi."
@@ -16702,10 +16642,6 @@
  "Keine der genannten Stellen gibt es in diesen beiden Fassungen.": {
   "en": "None of the named places exist in these two versions.",
   "fi": "Mitään mainituista kohdista ei ole näissä kahdessa versiossa."
- },
- "Such in der Fehlersuche nach einem Wort aus dem Bericht. Mit Rechtsklick auf einen Treffer kommst du wieder hierher.": {
-  "en": "Search for a word from the report in bug search. A right-click on a hit brings you back here.",
-  "fi": "Hae virheenhaussa jotakin raportin sanaa. Osuman hiiren oikea painike tuo sinut takaisin tänne."
  },
  "Die genannten Stellen sind unverändert.": {
   "en": "The named places are unchanged.",

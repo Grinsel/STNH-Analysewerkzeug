@@ -265,7 +265,7 @@ class Window(tk.Toplevel):
         self.tree.log_ids = True                             # Titel und Dateinamen gehören nicht ins Protokoll
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.look())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.fill()
         if self.rows and self.account.login:
             def look():
@@ -412,7 +412,7 @@ class Pictures(tk.Toplevel):
         ttk.Button(f, text="Abbrechen", style="Stop.TButton", command=self.close).pack(side="right", padx=8)
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        win.app.apply_theme()
+        win.app.dress(self)
 
     def close(self):
         if not self.sending:

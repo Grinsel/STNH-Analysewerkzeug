@@ -263,7 +263,7 @@ class Window(tk.Toplevel):
         self.txt.master.pack(fill="both", expand=True)
         self.txt.bind("<Destroy>", lambda _: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda _: self.destroy())
-        app.apply_theme()
+        app.dress(self)
 
     def _work(self, job, done):
         """job im Hintergrund, done(Ergebnis, Meldung) danach im Fenster, falls es noch offen ist."""

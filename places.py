@@ -158,7 +158,7 @@ class Mirror(tk.Toplevel):
         remember(app, self, key, (int(760 * s), int(700 * s)))
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
         self.follow()
 
     def follow(self):

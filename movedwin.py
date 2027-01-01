@@ -115,7 +115,7 @@ class Window(tk.Toplevel):
             b.grid(row=n, column=1, sticky="ew", padx=14, pady=3)
             ttk.Label(body, text=more, style="Muted.TLabel").grid(row=n, column=2, sticky="w")
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
 
     def where(self, x: finder.Spot) -> str:
         """„Bereich › Seite“, wie es heute dort steht."""

@@ -248,7 +248,7 @@ class Window(tk.Toplevel):
         ttk.Button(row, text="Schließen", command=self.close).pack(side="right", padx=8)
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         import gui
         code = lang.current
 

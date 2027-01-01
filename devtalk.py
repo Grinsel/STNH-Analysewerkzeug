@@ -282,6 +282,10 @@ class Cards(flow.Scroll):
         super().__init__(parent, app.scale)
         self.app, self.choose, self.drop, self.cards = app, choose, drop, []
 
+    def repaint(self):
+        """Die Nachrichten tragen ihre Farben selbst."""
+        self.fill()
+
     def fill(self, items: list[dict], at: int):
         p = self.app.pal
         self.canvas.configure(bg=p["bg"])
@@ -340,7 +344,7 @@ class Window(tk.Toplevel):
         self.cmb_status = ttk.Combobox(row, state="readonly", width=38, height=len(cs.STATUS), values=[cs.with_forum(x) for x in cs.STATUS])
         self.cmb_status.pack(side="left", padx=6)
         self.cmb_status.bind("<<ComboboxSelected>>", lambda e: self.set_status(cs.STATUS[self.cmb_status.current()]))
-        ttk.Label(row, text="derselbe Status wie im Bugreport", style="Muted.TLabel").pack(side="left")
+        ttk.Label(row, text="derselbe Status wie im Bericht", style="Muted.TLabel").pack(side="left")
         self.var_new = tk.BooleanVar(self, False)
         tip(ttk.Checkbutton(row, text="Braucht ein neues Spiel", variable=self.var_new, command=lambda: self.set_new_game(self.var_new.get())), "Die Korrektur wirkt nicht in einem laufenden Spielstand, zum Beispiel bei Änderungen an der Karte.").pack(side="left", padx=(12, 0))
 
@@ -440,7 +444,7 @@ class Window(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.arrange(int(1100 * s))
-        app.apply_theme()
+        app.dress(self)
         first = next((i for i, x in enumerate(self.items) if state(x) == "offen"), len(self.items) - 1)
         self.at = first
         self._put(self.items[first] if self.items else {})

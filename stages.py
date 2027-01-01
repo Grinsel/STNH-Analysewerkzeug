@@ -228,7 +228,7 @@ class Window(tk.Toplevel):
             self.again = ttk.Button(low, text="Von vorn", command=self.restart)
             self.again.pack(side="left", padx=8)
             self.var_info.set("Fertige Schritte sind gespeichert. Änderst du ihren Text, werden sie neu bearbeitet.")
-        app.apply_theme()
+        app.dress(self)
         self.count()
 
     def add(self, s: dict) -> ttk.Entry:

@@ -367,7 +367,7 @@ class Window(tk.Toplevel):
         self.txt.bind("<Destroy>", lambda e: self.txt in app.texts and app.texts.remove(self.txt))
         self.bind("<Escape>", lambda e: self.destroy())
         self.bind("<<ThemeChanged>>", lambda e: e.widget is self and self.pick(), add="+")
-        app.apply_theme()
+        app.dress(self)
         self.fill()
 
     @staticmethod

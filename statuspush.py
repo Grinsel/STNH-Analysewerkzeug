@@ -135,7 +135,7 @@ class Window(signwin.Signing, tk.Toplevel):
             self.tree.insert("", "end", iid=str(i), values=self.values(x))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         self.look()
         self.ask_may()
 

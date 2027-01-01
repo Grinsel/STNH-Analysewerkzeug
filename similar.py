@@ -317,7 +317,7 @@ class Window(tk.Toplevel):
         self.tree.tag_configure("off", foreground=app.pal["muted"])
         self.tree.bind("<<TreeviewSelect>>", lambda e: self.show())
         self.bind("<Escape>", lambda e: self.destroy())
-        app.apply_theme()
+        app.dress(self)
 
     def run(self):
         app, (mod, game) = self.app, self.app._paths()

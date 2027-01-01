@@ -204,7 +204,7 @@ class Window(signwin.Signing, tk.Toplevel):
         self.box.configure(state="disabled")
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        app.apply_theme()
+        app.dress(self)
         self.lbl_warn.configure(text="\n".join(tr(w) for w in self.warnings()))
         self.look()
         self.ask_may()
@@ -239,7 +239,7 @@ class Window(signwin.Signing, tk.Toplevel):
                 if pictures and not self.choice:
                     self.choice = attach.Choice(self.under, self.app, shots)
                     self.choice.pack(side="bottom", fill="x", pady=(6, 0), before=self.lbl_warn)
-                    self.app.apply_theme()
+                    self.app.dress(self.choice)
                 if self.may:
                     self.chk_status.configure(text=f"Danach als Kommentar mitgeben: Status: {self.order}")
                     self.chk_status.pack(side="bottom", anchor="w", pady=(6, 0), before=self.lbl_warn)

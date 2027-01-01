@@ -2,6 +2,8 @@
 Wie schnell und wie sparsam ist das Werkzeug? Steht im Debug-Verlauf und im Problembericht.
 
   Pace.turn    eine Seite geht auf. Gemessen wird vom Klick, bis alles gezeichnet ist. Ab SLOW steht es im Verlauf
+  Pace.opened  dasselbe für ein Fenster
+  Pace.dragged Ruckeln beim Ziehen von Fenstern und Trennlinien: die längste Pause, bis alles nachgezogen ist
   Pace.pages   Seite -> (wie oft, längste Zeit in ms, Summe)
   Pace.tell    alle EVERY Minuten eine Zeile mit Arbeitsspeicher und Prozessorzeit, beim Beenden eine Zusammenfassung
   Pace.moved   Fenster auf einen anderen Bildschirm oder in eine andere Größe gebracht
@@ -13,11 +15,14 @@ from __future__ import annotations
 
 import sys
 import time
+import tkinter as tk
 
+import lang
 import winhelp
 from lang import num
 
 SLOW = 150                                       # ms, ab hier merkt man einen Wechsel
+JERKY = 60                                       # ms je Bewegung, ab hier ruckelt es
 EVERY = 5                                        # Minuten zwischen zwei Zeilen zur Leistung
 REST, PLAYING = 15 * 60, 2 * 60                  # Sekunden ohne Bedienung, bis der Index der Mod aus dem Speicher geht, und wenn Stellaris läuft
 
@@ -41,18 +46,25 @@ def memory() -> float:
 class Pace:
     def __init__(self, app):
         self.app, self.pages, self._from, self._run = app, {}, 0.0, 0
-        self.touched, self.most = time.monotonic(), 0.0
+        self.touched, self.most, self._clicked = time.monotonic(), 0.0, 0.0
         self._began = self._told = time.monotonic()
         self._used = time.process_time()
         self._where, self._job = "", None
         for seq in ("<KeyPress>", "<ButtonPress>", "<MouseWheel>"):
             app.bind_all(seq, self.touch, add="+")
         app.bind("<Configure>", self._shifted, add="+")
+        app.bind_class("Toplevel", "<Map>", self.opened, add="+")
+        app.bind_class("Toplevel", "<Configure>", lambda e: self.dragged(e.widget), add="+")
+        app.bind_class("TPanedwindow", "<B1-Motion>", lambda e: self.dragged(e.widget, "Trennlinie"), add="+")
+        self._seen: set[str] = set()                         # Fenster, die schon einmal aufgingen
+        self._drag: list | None = None                       # [was, längste Pause in s, wie oft, Aufgabe für das Ende]
         app.after(EVERY * 60_000, self._regular)
 
     # ---------- Ruhe ----------
-    def touch(self, _=None) -> None:
+    def touch(self, e=None) -> None:
         self.touched = time.monotonic()
+        if e is not None and str(e.type) in ("4", "ButtonPress", "2", "KeyPress"):
+            self._clicked = time.perf_counter()
 
     def still(self) -> float:
         """Sekunden ohne Bedienung."""
@@ -93,6 +105,7 @@ class Pace:
 
     def _shifted(self, e) -> None:
         if e.widget is self.app:
+            self.dragged(e.widget)
             if self._job:
                 self.app.after_cancel(self._job)
             self._job = self.app.after(1500, self.moved)     # erst, wenn es steht
@@ -116,8 +129,11 @@ class Pace:
         start = self._from if now - self._from < 1 else now
         self._from, self._run = 0.0, self._run + 1
         run = self._run
+        self._when_drawn(lambda: self._done(page, start, run))
+
+    def _when_drawn(self, then) -> None:
         # erst kommt alles an die Reihe, was die Seite noch ordnet und malt. Ein zweites Mal, weil Ordnen neues Malen auslöst
-        self.app.after_idle(lambda: self.app.after(1, lambda: self.app.after_idle(lambda: self._done(page, start, run))))
+        self.app.after_idle(lambda: self.app.after(1, lambda: self.app.after_idle(then)))
 
     def _done(self, page: str, start: float, run: int) -> None:
         if run != self._run:                                 # inzwischen ging schon die nächste auf
@@ -127,3 +143,38 @@ class Pace:
         self.pages[page] = n + 1, max(most, took), total + took
         if took >= SLOW:
             self.app.activity.note("Wechsel", f"{page}: {took} ms")
+
+    # ---------- Fenster ----------
+    def opened(self, e) -> None:
+        """Ein Fenster steht zum ersten Mal da. Nicht beim Zurückholen aus der Taskleiste."""
+        name = str(e.widget)
+        if name in self._seen or not isinstance(e.widget, tk.Toplevel) or e.widget.overrideredirect():
+            return
+        self._seen.add(name)
+        now = time.perf_counter()
+        start = self._clicked if now - self._clicked < 3 else now      # vom Klick an
+        self._clicked = 0.0
+        title = lang._titles.get(e.widget) or e.widget.title()
+        self._when_drawn(lambda: self._tell_opened(title, start))
+
+    def _tell_opened(self, title: str, start: float) -> None:
+        took = round((time.perf_counter() - start) * 1000)
+        if took >= SLOW:
+            self.app.activity.note("Wechsel", f"Fenster „{title}“: {took} ms")
+
+    def dragged(self, w, what: str = "Fenster") -> None:
+        """Jede Bewegung: Wie lange dauert es, bis alles nachgezogen ist? Ein Fenster, das nur aufgeht, zählt nicht."""
+        now = time.perf_counter()
+        if self._drag is None:
+            self._drag = [what, 0.0, 0, None]
+        d = self._drag
+        d[2] += 1
+        if d[3]:
+            self.app.after_cancel(d[3])
+        d[3] = self.app.after(700, self._tell_dragged)
+        self.app.after_idle(lambda: d.__setitem__(1, max(d[1], time.perf_counter() - now)))
+
+    def _tell_dragged(self) -> None:
+        (what, most, n, _), self._drag = self._drag, None
+        if n >= 5 and most >= JERKY / 1000:
+            self.app.activity.note("Leistung", f"{what} gezogen: {n} Schritte, der langsamste {most * 1000:.0f} ms")
