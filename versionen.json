@@ -1,5 +1,21 @@
 [
  {
+  "version": "2.5.2",
+  "datum": "01.01.2027",
+  "de": [
+   "Zwischen den Seiten wechselt man deutlich schneller, vor allem in einem großen Fenster mit starker Vergrößerung. Dort war es zuletzt fast eine Sekunde.",
+   "Der Debug-Verlauf nennt jeden Wechsel, der länger als 150 Millisekunden dauert."
+  ],
+  "en": [
+   "Switching between pages is much faster, especially in a large window with strong scaling. There it had recently taken almost a second.",
+   "The debug log names every switch that takes longer than 150 milliseconds."
+  ],
+  "fi": [
+   "Sivujen välillä vaihtaminen on selvästi nopeampaa, etenkin suuressa ikkunassa ja suurella skaalauksella. Siellä se kesti viime aikoina lähes sekunnin.",
+   "Virheenjäljitysloki mainitsee jokaisen vaihdon, joka kestää yli 150 millisekuntia."
+  ]
+ },
+ {
   "version": "2.5.1",
   "datum": "01.01.2027",
   "de": [

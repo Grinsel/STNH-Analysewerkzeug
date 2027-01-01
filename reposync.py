@@ -263,7 +263,10 @@ class Store:
         self.last = {str(k): v for k, v in part("last").items() if isinstance(v, dict)}      # Fall-ID -> beide Stände beim letzten Abgleich, auch wenn niemand entschieden hat
         self.base = {str(k): v for k, v in part("base").items() if isinstance(v, dict)} or {k: v for k, v in self.last.items() if v.get("mine") == v.get("theirs")}      # Fall-ID -> letzter gemeinsamer Stand: beide Seiten gleich, oder der Mensch hat entschieden. Nur daran zeigt sich, welche Seite sich geändert hat
 
+    changed = 0                                              # zählt mit, damit „Meldungen“ weiß, ob sich etwas geändert hat
+
     def save(self):
+        self.changed += 1
         try:
             self.file.parent.mkdir(parents=True, exist_ok=True)
             new = self.file.with_suffix(".tmp")

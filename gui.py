@@ -95,6 +95,7 @@ import look
 import logs
 import outlets
 import pages
+import pace
 import pasted as paste_box
 import places
 import playwin
@@ -146,7 +147,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "2.5.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "2.5.2"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -680,6 +681,7 @@ class App(tk.Tk):
         except tk.TclError:
             pass
         self.look, self.header = look.Look(self), look.Header(self)
+        self.pace = pace.Pace(self)
         self._build()
         self.apply_theme()
         self._mark_language()
@@ -5866,6 +5868,7 @@ class App(tk.Tk):
 
     def _tab_changed(self):
         sel = self.main.select()
+        self.pace.turn(self.strip_german(sel).strip() or "?")
         if hasattr(self, "news_page") and sel == str(self.page_news):
             self.news_page.refresh()
         if hasattr(self, "start_page") and sel == str(self.page_start):
@@ -5875,7 +5878,7 @@ class App(tk.Tk):
                 self.clock.visit()
         if hasattr(self, "cases_page") and sel == str(self.page_cases):
             self.look_again()
-            self.cases_page.fill()
+            self.cases_page.fill(again=True)
             if getattr(self, "clock", None):
                 self.clock.visit()
         if hasattr(self, "tasks_page") and sel == str(self.page_tasks):
