@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Nachtauftrag läuft. G336 (2.5.1) und G337 (2.5.2) fertig, als Nächstes G341.
+Status: Nachtauftrag läuft. G336, G337, G341 und G342 fertig (2.5.1 bis 2.7.0), als Nächstes G338.
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -563,5 +563,57 @@ Dazu: Aufgefrischt wird nur die Seite, die aufgeht, und „Start“ und „Meldu
 **Ziel nicht ganz erreicht:** Unter 100 ms sind Start, Log-Fehler, Events & Flags und Texte. Fall, Bericht, Meldungen und Lokalisierung brauchen dort 127 bis 173 ms, das ist reines Malen ohne Grafikkarte. Auf Spocks Rechner sollte es schneller sein, das kann ich nicht messen. Der Debug-Verlauf nennt jetzt jeden Wechsel ab 150 ms, zum Beispiel „Wechsel  📋 Meldungen: 182 ms“. Bitte einmal damit arbeiten und die Zeilen schicken.
 
 Das erste Öffnen einer Seite dauert 170 bis 500 ms. Im Leerlauf vorbereiten geht nicht unsichtbar: Tk ordnet eine Seite erst, wenn sie zu sehen ist, das Fenster würde einmal durchblättern.
+
+### G341: Sparsamer im Hintergrund (2.6.0)
+
+**Was läuft von selbst?** Gezählt auf Windows bei GitHub, zehn Minuten ohne Bedienung, „Fall“ offen, Stufe Experte:
+
+| Was | wie oft | vorher in 10 Minuten | nachher | nötig? |
+|---|---|---|---|---|
+| Ergebnisse aus dem Hintergrund abholen, Leiste und nächster Schritt | 10-mal je Sekunde | rund 5 s | 1,6 s | Abholen ja. Die Anzeige zieht nur noch sofort nach, wenn jemand etwas bedient, sonst zweimal je Sekunde |
+| Speicher aufräumen (`cleaner`) | alle 3 s | rund 2,7 s | 0,13 s | nur, wenn genug Neues entstanden ist, sonst einmal je Minute |
+| Zeile „Was geht an die KI?“ | alle 0,7 s | 0,2 s | 0,2 s | ja, billig |
+| Offenen Fall sichern, wenn er sich geändert hat | alle 0,7 s | 0,2 s | 0,2 s | ja |
+| Läuft Stellaris? | alle 15 s | 0,1 s | 0,1 s | ja, für die Spiel-Logs |
+| Lebenszeichen gegen Hänger | 2-mal je Sekunde | kaum messbar | gleich | ja |
+| Rechtschreibung | alle paar Sekunden, nur sichtbare Felder | kaum messbar | gleich | ja |
+| Berichte-Repo ansehen | alle 30 Minuten, in einem Thread | nicht gemessen, kein Netz im Test | gleich | einstellbar |
+| KIs abfragen | beim Start und auf Knopfdruck | – | gleich | ja |
+| Vorschau des Berichts | bei jeder Änderung an einem Feld, rund 3 ms | – | gleich | ja |
+
+**Vorher und nachher:**
+
+| | Prozessorzeit vorher | nachher | Speicher vorher | nachher |
+|---|---|---|---|---|
+| 10 Minuten ohne Bedienung | 10,8 s (1,8 % eines Kerns) | **4,2 s (0,7 %)** | 70 MB | 70 MB |
+| danach alle Seiten geöffnet | 13,6 s insgesamt | 6,5 s | 70 MB | 70 MB |
+| verkleinert, 1 Minute | 0,84 s | **0,34 s** | 75 MB | 75 MB |
+
+**Der große Brocken ist der Index der Mod.** Mit der echten Mod gemessen, ohne Fenster: Nach einer Suche belegt das Werkzeug rund **500 MB** statt 23, bisher bis zum Schließen. Jetzt geht der Index aus dem Speicher, wenn eine Viertelstunde niemand etwas bedient hat, und schon nach zwei Minuten, wenn Stellaris läuft. Danach waren es noch 134 MB. Die nächste Suche liest ihn neu, hier in 2 Sekunden.
+
+Er bleibt, solange etwas läuft, ein Fenster offen ist, die Liste der Lokalisierung gefüllt ist oder „Texte & Vorschau“ offen ist. Klickt man danach auf einen Treffer, liest das Werkzeug ihn im Hintergrund nach, damit wieder der ganze Block zu sehen ist.
+
+**Nicht freigegeben, lieber gelassen:** Ergebnisse von MIDAS (das Fenster hält sie nur, solange es offen ist) und geladene Spielstände (sie gehören zum offenen Fall).
+
+**Debug-Verlauf**, neue Art „Leistung“ unter „Zeigen“:
+
+- alle fünf Minuten Speicher und Prozessorzeit
+- jeder Wechsel ab 150 ms
+- Umzug auf einen anderen Bildschirm und neue Fenstergröße, mit Auflösung und Vergrößerung
+- beim Beenden Laufzeit, höchster Speicher und die fünf langsamsten Seiten
+
+Bildschirm, Größe und die Zusammenfassung stehen auch in „Problem melden“. Namen und Pfade sind nicht dabei.
+
+### G342: Schwere in „Aufgaben“ (2.7.0)
+
+- Spalte „Schwere“ mit Zeichen und Wort: ▲ Hoch, ◆ Mittel, ▽ Niedrig. Kein farbiges Schild, damit es nicht wie ein Status aussieht. Leer steht beim Sortieren in beiden Richtungen unten.
+- Ohne eigene Sortierung steht das Schlimmste oben, danach Abstürze, danach der Reihe nach.
+- Setzen über den Knopf „Schwere“, als Zeile `Severity: High` und ohne Rückfrage. Nur mit Anmeldung und Rechten, der Status bleibt.
+- Die Stufen liest das Werkzeug beim Laden aus `labels.json`. Kommt eine dazu, erscheint sie von selbst, dann mit dem englischen Namen.
+- Die frühere Spalte „Schwere“ heißt jetzt „Betroffen“ (Absturz, wie viele ihn auch haben).
+- `search_reports` im MCP-Zugang nennt die Schwere mit.
+- **Nebenbei gefunden:** Stand in einem übernommenen Text eine Zeile „Severity: High“, hätte sie im Berichte-Repo gewirkt, wenn jemand aus dem Team ihn meldet. Solche Zeilen entschärft das Werkzeug jetzt wie schon bei „Status:“.
+
+Bild: `bilder/runde40_schwere.png`, alles darauf ist erfunden. Nicht an einem echten Bericht geprüft.
 
 Nächste freie Nummer: G343.
