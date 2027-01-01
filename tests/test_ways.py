@@ -181,6 +181,29 @@ class Uncomfortable(Way):
         self.assertIn("Anfänger", app.btn_role.cget("text"))
 
 
+class Language(Way):
+    def test_the_first_start_speaks_the_language_of_windows(self):
+        import gui
+        with mock.patch.object(gui, "CONFIG_FILE", self.app.CASES.parent / "gibt_es_nicht.json"):
+            for code in ("en", "fr"):
+                with mock.patch.object(lang, "system", lambda code=code: code):
+                    self.assertEqual(gui.load_config()["lang"], code)
+        self.assertIn(lang.system(), lang.LANGS)
+
+    def test_it_can_be_changed_on_the_very_first_page(self):
+        app = self.app
+        app.deiconify()
+        app.cfg["choose_level"] = True
+        app.set_mode("anfaenger")
+        self.settle()
+        self.assertTrue(app.cards.picker.winfo_ismapped())
+        app.set_language("en")
+        self.settle()
+        self.assertEqual(app.cards.btns["anfaenger"].cget("text"), lang.tr("Hier anfangen"))
+        self.assertNotEqual(lang.tr("Hier anfangen"), "Hier anfangen")
+        app.set_language("de")
+
+
 class Known(unittest.TestCase):
     def test_waiting_counts_each_case_once(self):
         c = cs.Case(id="a", title="t", status=cs.ASKS, link="", asked=True)

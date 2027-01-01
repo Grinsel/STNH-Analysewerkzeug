@@ -5,17 +5,20 @@
   "de": [
    "Stellt das Team eine Frage zu deinem Bericht, steht sie auf der Startseite unter „Wartet auf dich“, auch für Anfänger. Ein Klick zeigt die Frage und wie man antwortet.",
    "„Meine Meldungen“ zeigt den Status aus dem Berichte-Repo.",
-   "Übernehmen zwei Entwickler gleichzeitig denselben Bericht, merkt der zweite es, und es geht nichts doppelt hinaus."
+   "Übernehmen zwei Entwickler gleichzeitig denselben Bericht, merkt der zweite es, und es geht nichts doppelt hinaus.",
+   "Beim allerersten Start spricht das Werkzeug die Sprache von Windows. Umstellen geht gleich auf der ersten Seite."
   ],
   "en": [
    "If the team asks a question about your report, it is on the start page under “Waiting for you”, also for beginners. One click shows the question and how to answer.",
    "“My reports” shows the status from the reports repo.",
-   "If two developers take the same report at the same time, the second one notices, and nothing goes out twice."
+   "If two developers take the same report at the same time, the second one notices, and nothing goes out twice.",
+   "At the very first start, the tool speaks the language of Windows. It can be changed right on the first page."
   ],
   "fi": [
    "Jos tiimi kysyy jotain raportistasi, kysymys näkyy aloitussivulla kohdassa ”Odottaa sinua”, myös aloittelijoille. Napsautus näyttää kysymyksen ja vastaustavan.",
    "”Omat ilmoitukset” näyttää raporttivaraston tilan.",
-   "Jos kaksi kehittäjää ottaa saman raportin yhtä aikaa, jälkimmäinen huomaa sen, eikä mitään lähde kahdesti."
+   "Jos kaksi kehittäjää ottaa saman raportin yhtä aikaa, jälkimmäinen huomaa sen, eikä mitään lähde kahdesti.",
+   "Ensimmäisellä käynnistyskerralla työkalu käyttää Windowsin kieltä. Sen voi vaihtaa heti ensimmäisellä sivulla."
   ]
  },
  {

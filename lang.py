@@ -54,6 +54,22 @@ _heads: list[tuple] = []         # (Treeview, Spalte, deutscher Text)
 _titles: "weakref.WeakKeyDictionary[tk.Misc, str]" = weakref.WeakKeyDictionary()
 
 
+def system() -> str:
+    """Sprache von Windows, wenn es sie hier gibt, sonst Englisch: Für den ersten Start, solange niemand gewählt hat."""
+    import locale
+    import sys
+    try:
+        if sys.platform == "win32":
+            import ctypes
+            name = locale.windows_locale.get(ctypes.WinDLL("kernel32").GetUserDefaultUILanguage(), "")
+        else:
+            name = locale.getlocale()[0] or ""
+    except (OSError, ValueError, AttributeError):
+        name = ""
+    code = name.replace("-", "_").split("_")[0].lower()
+    return code if code in LANGS and code != EGG else "en"
+
+
 def load() -> None:
     global _table
     try:

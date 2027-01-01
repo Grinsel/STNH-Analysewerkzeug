@@ -261,6 +261,7 @@ def load_config() -> dict:
     except FileNotFoundError:
         cfg["mode"], cfg["levels_told"] = "anfaenger", True      # erster Start
         cfg["choose_level"], cfg["setup_seen"] = True, False
+        cfg["lang"] = lang.system()                          # umstellen geht gleich auf der ersten Seite
         cfg["theme"], cfg["form"] = look.FIRST
         cfg["mod_root"] = ""                                 # auch der übliche Ordner kann ein Entwicklungsstand sein: Es gilt nur, was locate sicher erkennt
     except (OSError, ValueError):
