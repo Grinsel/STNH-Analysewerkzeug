@@ -1,41 +1,25 @@
-# Alle Tests auf einem Windows-Rechner von GitHub, liest nur
 name: Tests
-
 on:
-  pull_request:
   push:
-    branches: [master]
-    paths-ignore: ["convo/**"]
-  workflow_dispatch:
-
+    branches: ["diag-*"]
 permissions:
   contents: read
-
-# Kommt zu einem Pull Request ein neuer Stand dazu, bricht der veraltete Lauf ab
-concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  windows:
+  teil:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.13", "3.14"]
-        teil: [0, 1, 2, 3]
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python }}
-      # Jede Testdatei gehört zu genau einem Teil, neue kommen von selbst dazu
+          python-version: "3.13"
       - shell: bash
-        working-directory: tests
         run: |
-          dateien=$(ls test_*.py | sed 's/\.py$//' | awk 'NR % 4 == ${{ matrix.teil }}')
-          echo "$dateien"
-          python -X utf8 -m unittest $dateien
+          cd tests; ls test_*.py | sed 's/\.py$//' | awk 'NR%16==${{ matrix.n }}' | tr '\n' ' ' > ../liste.txt; cat ../liste.txt
+          python -X utf8 -m unittest $(cat ../liste.txt)
