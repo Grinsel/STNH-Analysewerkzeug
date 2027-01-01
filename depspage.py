@@ -1,6 +1,7 @@
 """Unterreiter „Abhängigkeiten“ in der Fehlersuche: aufklappbarer Baum, darunter die Codestelle."""
 from __future__ import annotations
 
+import flow
 import os
 import sys
 import threading
@@ -54,7 +55,7 @@ class DepsPage:
         pan = ttk.PanedWindow(page, orient="vertical")
         panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True, pady=(4, 0))
-        fr = ttk.Frame(pan)
+        fr = flow.Back(pan)
         pan.add(fr, weight=3)
         cols = (("was", 0), ("wo", 115), ("note", 175), ("ort", 225))
         self.tree = ttk.Treeview(fr, columns=[c[0] for c in cols[1:]], show="tree headings", selectmode="browse")

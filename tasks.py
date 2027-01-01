@@ -19,6 +19,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 import cases as cs
+import flow
 import look as looks
 import online
 import panes
@@ -130,7 +131,7 @@ def fetch_now():
 # Seite
 # --------------------------------------------------------------------------
 
-class Page(signwin.Signing, ttk.Frame):
+class Page(signwin.Signing, flow.Back):
     LESS = True
 
     def __init__(self, app, page: ttk.Frame, account: signin.Account | None = None):
@@ -163,7 +164,7 @@ class Page(signwin.Signing, ttk.Frame):
         pan = self.pan = ttk.PanedWindow(self, orient="horizontal")
         panes.Panes(pan, s)
         pan.pack(fill="both", expand=True)
-        left, right = ttk.Frame(pan, padding=(0, 0, 6, 0)), ttk.Frame(pan, padding=(6, 0, 0, 0))
+        left, right = flow.Back(pan, (0, 0, 6, 0)), flow.Back(pan, (6, 0, 0, 0))
         pan.add(left, weight=1)
         pan.add(right, weight=1)
         self.tree = app._tree(left, (("no", "Nr.", 50, False), ("title", "Titel", 250, True), ("status", "Status", 130, False), ("area", "Bereich", 130, False), ("weight", "Schwere", 125, False), ("who", "Wer", 100, False), ("day", "Gemeldet", 90, False)), name="tasks", picks=("area", "status", "who"), count=True)

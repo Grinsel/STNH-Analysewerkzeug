@@ -1,6 +1,7 @@
 """Reiter „Log-Fehler“: error.log gruppiert, neue Fehler seit der letzten Mod-Version, ein Klick macht einen Fall daraus."""
 from __future__ import annotations
 
+import flow
 import threading
 from pathlib import Path
 import tkinter as tk
@@ -73,7 +74,7 @@ class LogPage:
         pan = ttk.PanedWindow(page, orient="vertical")
         panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
-        fr = ttk.Frame(pan)
+        fr = flow.Back(pan)
         pan.add(fr, weight=3)
         cols = (("n", "Anzahl", 70), ("new", "Neu", 70), ("ort", "Datei : Zeile", 380), ("case", "Fall", 110))
         self.tree = ttk.Treeview(fr, columns=[c[0] for c in cols], show="tree headings", selectmode="browse")

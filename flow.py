@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import time
 import tkinter as tk
+import weakref
 from tkinter import ttk
 
 
@@ -32,7 +33,29 @@ class Calm:
         return self
 
 
-class Hold(ttk.Frame):
+class Back(tk.Frame):
+    """Ein Rahmen, der nur etwas enthält. ttk.Frame malt seine ganze Fläche, auch wenn Inhalt darüber liegt. Bei fünf bildschirmgroßen ineinander merkt man das an jedem Wechsel einer Seite, dieser malt nur, was zu sehen ist.
+    padding wie bei ttk, es verteilt sich aber auf beide Seiten gleich. Die Farbe kommt von paint()."""
+    _all: "weakref.WeakSet[Back]" = weakref.WeakSet()
+    _ground = ""
+
+    def __init__(self, parent, padding=0, **kw):
+        p = [int(float(x)) for x in (padding if isinstance(padding, (tuple, list)) else str(padding).split())] or [0]
+        left, top, right, low = (p * 4)[:4] if len(p) != 2 else (*p, *p)
+        super().__init__(parent, borderwidth=0, highlightthickness=0, padx=(left + right) // 2, pady=(top + low) // 2, **({"bg": Back._ground} if Back._ground else {}), **kw)
+        Back._all.add(self)
+
+    @classmethod
+    def paint(cls, colour: str) -> None:
+        cls._ground = colour
+        for w in list(cls._all):
+            try:
+                w.configure(bg=colour)
+            except tk.TclError:                              # sein Fenster ist schon zu
+                cls._all.discard(w)
+
+
+class Hold(Back):
     """Ein Platz, dessen Inhalt beim Ziehen am Fenster stehen bleibt: Erst zieht nur der Rahmen mit, der Inhalt ordnet sich, sobald kurz Ruhe ist, dazwischen in
     Abständen, die der Rechner auch schafft. Ein einzelner Größenwechsel wirkt sofort. Der Inhalt entsteht mit hold(...) und bekommt keinen eigenen Platz mit pack."""
     REST, LONG, CLOSE, STEPS = .06, .25, 1.0, 2              # so lange Ruhe; so lange wartet es beim Ziehen wenigstens; so dicht folgen Schritte beim Ziehen aufeinander, auch auf einem langsamen Rechner; und ab so vielen ist es eins
@@ -287,7 +310,7 @@ class Wrap(Calm):
             row.configure(height=high)
 
 
-class Scroll(Calm, ttk.Frame):
+class Scroll(Calm, Back):
     """Rahmen, der rollt, wenn sein Inhalt höher ist als der Platz. Sonst ist er so hoch wie der Platz, und vom Rollbalken ist nichts zu sehen. Der Inhalt kommt in body."""
 
     def __init__(self, parent, scale: float = 1.0, padding=0):
@@ -297,9 +320,9 @@ class Scroll(Calm, ttk.Frame):
         self.canvas.configure(yscrollcommand=self.bar.set)
         self.canvas.pack(side="left", fill="both", expand=True)
         # Die Hülle ist so hoch wie der Inhalt, wenigstens so hoch wie der Platz. Das führt Tk selbst nach und meldet es, wenn der Inhalt später wächst
-        self.hull = ttk.Frame(self.canvas)
+        self.hull = Back(self.canvas)
         self.hull.columnconfigure(0, weight=1)
-        self.body = ttk.Frame(self.hull, padding=padding)
+        self.body = Back(self.hull, padding)
         self.body.grid(row=0, column=0, sticky="nsew")
         self.item = self.canvas.create_window(0, 0, anchor="nw", window=self.hull, width=round(500 * scale))      # layout setzt die richtige. Ohne feste Breite schöben umbrechende Hinweise sie hin und her
         self._job = self._last = self._want = None

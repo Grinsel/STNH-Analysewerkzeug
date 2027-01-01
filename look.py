@@ -331,6 +331,7 @@ class Look:
         p, s = app.pal, self.style
         f_ui, f_bold = ("Segoe UI", 10), ("Segoe UI", 10, "bold")
         app.configure(bg=p["bg"])
+        flow.Back.paint(p["bg"])
         s.configure(".", background=p["bg"], foreground=p["fg"], fieldbackground=p["field"], font=f_ui,
                     bordercolor=p["border"], lightcolor=p["bg"], darkcolor=p["bg"], troughcolor=p["field"],
                     selectbackground=p["sel"], selectforeground=p["selfg"], insertcolor=p["fg"])

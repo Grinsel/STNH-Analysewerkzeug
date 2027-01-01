@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import flow
 import threading
 import time
 from pathlib import Path
@@ -60,7 +61,7 @@ class AuditPage:
         pan = ttk.PanedWindow(page, orient="vertical")
         panes.Panes(pan, app.scale)
         pan.pack(fill="both", expand=True)
-        fr = ttk.Frame(pan)
+        fr = flow.Back(pan)
         pan.add(fr, weight=3)
         cols = (("level", "Sicherheit", 110), ("n", "Stellen", 70), ("ort", "Datei : Zeile", 420), ("note", "Bemerkung", 520))
         self.tree = ttk.Treeview(fr, columns=[c[0] for c in cols], show="tree headings", selectmode="browse")
