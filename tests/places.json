@@ -545,6 +545,13 @@
    "⏹ Suche anhalten"
   ]
  },
+ "movedwin.Window": {
+  "place": "Kommt von selbst",
+  "kind": "Fenster",
+  "items": [
+   "Verstanden"
+  ]
+ },
  "myreports.Page": {
   "place": "Meldungen",
   "kind": "Teil",

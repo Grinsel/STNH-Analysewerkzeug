@@ -4640,5 +4640,15 @@
  "Alle offenen Berichte sind übernommen.": "Wszystkie otwarte zgłoszenia są przejęte.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Ktoś był szybszy: zgłoszenie nr {} ma teraz status „{}”. Nic nie wysłano.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – szybciej: zgłoszenie nr {} ma teraz status „{}”. Nic nie wysłano.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nowa wersja beta {} (poprzednio {}). To, co na ciebie czeka, jest na stronie „Start”."
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nowa wersja beta {} (poprzednio {}). To, co na ciebie czeka, jest na stronie „Start”.",
+ "Was ist jetzt wo?": "Co jest teraz gdzie?",
+ "🧭 Was ist jetzt wo?": "🧭 Co jest teraz gdzie?",
+ "Was früher dort war, ist jetzt hier": "Co było tam, jest teraz tu",
+ "Aus neun Reitern sind sechs Bereiche geworden. Es fehlt nichts. Ein Klick führt hin, und die Suche oben im Fenster findet alles auch unter dem alten Namen.": "Z dziewięciu kart powstało sześć obszarów. Niczego nie brakuje. Jedno kliknięcie prowadzi na miejsce, a wyszukiwanie u góry okna znajduje wszystko także pod starą nazwą.",
+ "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Twoje przypadki, plany testów i ustawienia są bez zmian.",
+ " Eine Sicherung liegt in „{}“.": " Kopia zapasowa leży w „{}”.",
+ "Früher": "Dawniej",
+ "Auch als Karte auf „Start“.": "Także jako kafelek na stronie „Start”.",
+ "Das Modell wählst du bei „Analysieren“.": "Model wybierasz obok „Analizuj”.",
+ "früher umzug reiter alt neu": "dawniej przeniesione karta stare nowe"
 }

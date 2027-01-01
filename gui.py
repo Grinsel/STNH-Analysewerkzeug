@@ -82,6 +82,7 @@ import level
 import localtools
 import locate
 import modlist
+import movedwin
 import modnews
 import modpanel
 import newversion
@@ -148,7 +149,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "2.8.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "2.9.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -172,6 +173,7 @@ DEFAULTS = {
     "setup_seen": True,          # „Experte einrichten“ ging schon einmal auf. Wer „Experte“ schon benutzt, sieht es nicht von selbst
     "setup_step": "",            # dort geht es weiter
     "setup_skipped": [],
+    "moved_told": False,         # der Umzug zu Version 2 ist erklärt (movedwin)
     "levels_told": False,        # schon gesagt, was aus „Fortgeschritten“ nach „Experte“ umgezogen ist (level.moved)
     "mode": "experte",           # anfaenger, fortgeschritten (ohne Testmod), experte; beim ersten Start: anfaenger
     "review": True,              # Gegenprüfung nach jeder Analyse
@@ -1334,6 +1336,10 @@ class App(tk.Tk):
             w.gate = lambda: ais.used(self, ais.LOCAL)
         again.gate = lambda: bool(ais.order(self))
         self.shelf.add(row, bench_, again, self.cmb_model, name)
+
+    def show_moved(self):
+        """Wo das Frühere jetzt ist, auch später noch."""
+        movedwin.Window(self)
 
     def show_bench(self):
         return benchpage.show(self)
@@ -6003,6 +6009,7 @@ def main():
     run.start()
     restart = False
     try:
+        kept = movedwin.keep(APP_DIR, load_config())        # bevor die neue Oberfläche etwas speichert
         app = App()
         threading.excepthook = lambda a: a.exc_value and (errors.error("", trace(a.exc_value)), app.q.put(("callback", app.show_failure)))
         app.watch(run, ended_badly)
@@ -6015,7 +6022,7 @@ def main():
         app.clock = autosync.Clock(app)
         app.clock.start()
         if app.cfg.get("levels_told") and not ended_badly:    # nicht zwei Fragen beim selben Start
-            app.after(3000, lambda: newversion.started(app))
+            app.after(1500, lambda: movedwin.started(app, kept) or app.after(1500, lambda: newversion.started(app)))      # nie zwei Fenster beim selben Start
         app.mainloop()
         restart = app.restart
     except Exception as exc:  # noqa: BLE001 – ohne Konsole verschwände das Werkzeug sonst ohne ein Wort

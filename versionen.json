@@ -1,5 +1,21 @@
 [
  {
+  "version": "2.9.0",
+  "datum": "01.01.2027",
+  "de": [
+   "Beim ersten Start nach dem Update zeigt ein Fenster, wo das Frühere jetzt ist. Ein Klick führt hin. Später findest du es über die Suche als „Was ist jetzt wo?“.",
+   "Vorher sichert das Werkzeug einmal deine Fälle, Testpläne und Einstellungen."
+  ],
+  "en": [
+   "At the first start after the update, a window shows where everything is now. One click takes you there. Later you find it with the search as “What is where now?”.",
+   "Before that, the tool makes one backup of your cases, test plans and settings."
+  ],
+  "fi": [
+   "Ensimmäisellä käynnistyksellä päivityksen jälkeen ikkuna näyttää, missä kaikki nyt on. Napsautus vie perille. Myöhemmin löydät sen haulla ”Mikä on nyt missä?”.",
+   "Sitä ennen työkalu varmuuskopioi kerran tapauksesi, testisuunnitelmasi ja asetuksesi."
+  ]
+ },
+ {
   "version": "2.8.0",
   "datum": "01.01.2027",
   "de": [

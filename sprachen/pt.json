@@ -4640,5 +4640,15 @@
  "Alle offenen Berichte sind übernommen.": "Todos os relatórios abertos foram assumidos.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Alguém foi mais rápido: o relatório nº {} está agora em “{}”. Nada foi enviado.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} foi mais rápido: o relatório nº {} está agora em “{}”. Nada foi enviado.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nova versão beta {} (antes {}). O que espera por você está em “Início”."
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nova versão beta {} (antes {}). O que espera por você está em “Início”.",
+ "Was ist jetzt wo?": "O que está onde agora?",
+ "🧭 Was ist jetzt wo?": "🧭 O que está onde agora?",
+ "Was früher dort war, ist jetzt hier": "O que antes estava lá agora está aqui",
+ "Aus neun Reitern sind sechs Bereiche geworden. Es fehlt nichts. Ein Klick führt hin, und die Suche oben im Fenster findet alles auch unter dem alten Namen.": "Nove abas viraram seis áreas. Não falta nada. Um clique leva até lá, e a busca no alto da janela também encontra tudo pelo nome antigo.",
+ "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Seus casos, planos de teste e configurações não mudaram.",
+ " Eine Sicherung liegt in „{}“.": " Há uma cópia de segurança em “{}”.",
+ "Früher": "Antes",
+ "Auch als Karte auf „Start“.": "Também como cartão em “Início”.",
+ "Das Modell wählst du bei „Analysieren“.": "O modelo se escolhe ao lado de “Analisar”.",
+ "früher umzug reiter alt neu": "antes mudou aba antigo novo"
 }

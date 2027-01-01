@@ -4640,5 +4640,15 @@
  "Alle offenen Berichte sind übernommen.": "Tous les rapports ouverts sont pris en charge.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Quelqu’un a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nouvelle version bêta {} (auparavant {}). Ce qui t’attend se trouve sur « Début »."
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nouvelle version bêta {} (auparavant {}). Ce qui t’attend se trouve sur « Début ».",
+ "Was ist jetzt wo?": "Qu’est-ce qui est où maintenant ?",
+ "🧭 Was ist jetzt wo?": "🧭 Qu’est-ce qui est où maintenant ?",
+ "Was früher dort war, ist jetzt hier": "Ce qui était là-bas est maintenant ici",
+ "Aus neun Reitern sind sechs Bereiche geworden. Es fehlt nichts. Ein Klick führt hin, und die Suche oben im Fenster findet alles auch unter dem alten Namen.": "Neuf onglets sont devenus six espaces. Rien ne manque. Un clic t’y mène, et la recherche en haut de la fenêtre trouve aussi tout sous l’ancien nom.",
+ "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Tes cas, plans de test et réglages sont inchangés.",
+ " Eine Sicherung liegt in „{}“.": " Une sauvegarde se trouve dans « {} ».",
+ "Früher": "Avant",
+ "Auch als Karte auf „Start“.": "Aussi sous forme de carte sur « Début ».",
+ "Das Modell wählst du bei „Analysieren“.": "Le modèle se choisit à côté de « Analyser ».",
+ "früher umzug reiter alt neu": "avant déplacé onglet ancien nouveau"
 }

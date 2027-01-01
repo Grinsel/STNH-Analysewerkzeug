@@ -18566,5 +18566,45 @@
  "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": {
   "en": "New beta version {} (previously {}). What is waiting for you is on “Start”.",
   "fi": "Uusi beetaversio {} (aiemmin {}). Sinua odottavat asiat näkyvät kohdassa ”Alku”."
+ },
+ "Was ist jetzt wo?": {
+  "en": "What is where now?",
+  "fi": "Mikä on nyt missä?"
+ },
+ "🧭 Was ist jetzt wo?": {
+  "en": "🧭 What is where now?",
+  "fi": "🧭 Mikä on nyt missä?"
+ },
+ "Was früher dort war, ist jetzt hier": {
+  "en": "What used to be there is now here",
+  "fi": "Mikä oli ennen siellä, on nyt täällä"
+ },
+ "Aus neun Reitern sind sechs Bereiche geworden. Es fehlt nichts. Ein Klick führt hin, und die Suche oben im Fenster findet alles auch unter dem alten Namen.": {
+  "en": "Nine tabs have become six areas. Nothing is missing. One click takes you there, and the search at the top of the window also finds everything under its old name.",
+  "fi": "Yhdeksästä välilehdestä on tullut kuusi aluetta. Mitään ei puutu. Napsautus vie perille, ja ikkunan yläosan haku löytää kaiken myös vanhalla nimellä."
+ },
+ "Deine Fälle, Testpläne und Einstellungen sind unverändert.": {
+  "en": "Your cases, test plans and settings are unchanged.",
+  "fi": "Tapauksesi, testisuunnitelmasi ja asetuksesi ovat ennallaan."
+ },
+ " Eine Sicherung liegt in „{}“.": {
+  "en": " A backup is in “{}”.",
+  "fi": " Varmuuskopio on kansiossa ”{}”."
+ },
+ "Früher": {
+  "en": "Before",
+  "fi": "Ennen"
+ },
+ "Auch als Karte auf „Start“.": {
+  "en": "Also as a card on “Start”.",
+  "fi": "Myös korttina kohdassa ”Alku”."
+ },
+ "Das Modell wählst du bei „Analysieren“.": {
+  "en": "You choose the model next to “Analyse”.",
+  "fi": "Mallin valitset ”Analysoi”-painikkeen vierestä."
+ },
+ "früher umzug reiter alt neu": {
+  "en": "before move moved tab old new",
+  "fi": "ennen muutto välilehti vanha uusi"
  }
 }

@@ -4640,5 +4640,15 @@
  "Alle offenen Berichte sind übernommen.": "Все открытые отчёты уже взяты.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Кто-то успел раньше: отчёт № {} теперь «{}». Ничего не отправлено.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – раньше тебя: отчёт № {} теперь «{}». Ничего не отправлено.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Новая версия беты {} (раньше {}). Всё, что ждёт тебя, – на странице «Начало»."
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Новая версия беты {} (раньше {}). Всё, что ждёт тебя, – на странице «Начало».",
+ "Was ist jetzt wo?": "Что теперь где?",
+ "🧭 Was ist jetzt wo?": "🧭 Что теперь где?",
+ "Was früher dort war, ist jetzt hier": "Что раньше было там, теперь здесь",
+ "Aus neun Reitern sind sechs Bereiche geworden. Es fehlt nichts. Ein Klick führt hin, und die Suche oben im Fenster findet alles auch unter dem alten Namen.": "Из девяти вкладок получилось шесть разделов. Ничего не пропало. Щелчок ведёт на место, а поиск вверху окна находит всё и под старым названием.",
+ "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Твои случаи, планы тестов и настройки не изменились.",
+ " Eine Sicherung liegt in „{}“.": " Резервная копия лежит в «{}».",
+ "Früher": "Раньше",
+ "Auch als Karte auf „Start“.": "Также карточкой на странице «Начало».",
+ "Das Modell wählst du bei „Analysieren“.": "Модель выбирается рядом с «Анализировать».",
+ "früher umzug reiter alt neu": "раньше переезд вкладка старое новое"
 }

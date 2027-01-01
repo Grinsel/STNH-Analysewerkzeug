@@ -4640,5 +4640,15 @@
  "Alle offenen Berichte sind übernommen.": "Todos los informes abiertos están asumidos.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Alguien fue más rápido: el informe n.º {} está ahora en «{}». No se envió nada.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} fue más rápido: el informe n.º {} está ahora en «{}». No se envió nada.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nueva versión beta {} (antes {}). Lo que te espera está en «Inicio»."
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Nueva versión beta {} (antes {}). Lo que te espera está en «Inicio».",
+ "Was ist jetzt wo?": "¿Dónde está cada cosa ahora?",
+ "🧭 Was ist jetzt wo?": "🧭 ¿Dónde está cada cosa ahora?",
+ "Was früher dort war, ist jetzt hier": "Lo que antes estaba allí, ahora está aquí",
+ "Aus neun Reitern sind sechs Bereiche geworden. Es fehlt nichts. Ein Klick führt hin, und die Suche oben im Fenster findet alles auch unter dem alten Namen.": "De nueve pestañas han salido seis áreas. No falta nada. Un clic te lleva allí, y la búsqueda de la parte superior también lo encuentra todo por su nombre antiguo.",
+ "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Tus casos, planes de prueba y ajustes no han cambiado.",
+ " Eine Sicherung liegt in „{}“.": " Hay una copia de seguridad en «{}».",
+ "Früher": "Antes",
+ "Auch als Karte auf „Start“.": "También como tarjeta en «Inicio».",
+ "Das Modell wählst du bei „Analysieren“.": "El modelo se elige junto a «Analizar».",
+ "früher umzug reiter alt neu": "antes cambio pestaña antiguo nuevo"
 }

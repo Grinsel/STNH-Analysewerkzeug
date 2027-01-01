@@ -62,6 +62,7 @@ def spots(app) -> list[Spot]:
             Spot("sync", "🔄 Abgleichen", cases, lambda: (app.go_to("cases"), app.cases_page.btn_sync.invoke()), "berichte repo github neu"),
             Spot("bench", "📊 Benchmarks", "Einstellungen", app.show_bench, "lokale ki vergleichen modell", True),
             Spot("guide", "❓ Anleitung", "", app.show_guide, "hilfe"),
+            Spot("moved", "🧭 Was ist jetzt wo?", "", app.show_moved, "früher umzug reiter alt neu"),
             Spot("log_", "Protokoll", "", app.show_log, "meldungen verlauf"),
             Spot("trace", "Debug-Verlauf", "", lambda: logwin.trace(app), "fehler hintergrund ablauf"),
             Spot("trouble", "🛠 Problem melden", "", app.show_trouble, "fehler im werkzeug absturz")]

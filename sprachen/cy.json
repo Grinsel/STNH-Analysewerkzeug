@@ -4640,5 +4640,15 @@
  "Alle offenen Berichte sind übernommen.": "Mae pob adroddiad agored wedi'i gymryd.",
  "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd rhywun yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim.",
  "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd {} yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim.",
- "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Fersiwn beta newydd {} (cynt {}). Mae'r hyn sy'n aros amdanat ar “Dechrau”."
+ "Neue Beta-Version {} (vorher {}). Was dazu auf dich wartet, steht auf „Start“.": "Fersiwn beta newydd {} (cynt {}). Mae'r hyn sy'n aros amdanat ar “Dechrau”.",
+ "Was ist jetzt wo?": "Beth sydd ble nawr?",
+ "🧭 Was ist jetzt wo?": "🧭 Beth sydd ble nawr?",
+ "Was früher dort war, ist jetzt hier": "Mae'r hyn a oedd yno gynt yma nawr",
+ "Aus neun Reitern sind sechs Bereiche geworden. Es fehlt nichts. Ein Klick führt hin, und die Suche oben im Fenster findet alles auch unter dem alten Namen.": "Mae naw tab wedi troi'n chwe maes. Does dim ar goll. Mae un clic yn mynd â thi yno, ac mae'r chwiliad ar frig y ffenestr yn dod o hyd i bopeth dan ei hen enw hefyd.",
+ "Deine Fälle, Testpläne und Einstellungen sind unverändert.": "Mae dy achosion, dy gynlluniau prawf a'th osodiadau heb newid.",
+ " Eine Sicherung liegt in „{}“.": " Mae copi wrth gefn yn “{}”.",
+ "Früher": "Cyn",
+ "Auch als Karte auf „Start“.": "Hefyd fel cerdyn ar “Dechrau”.",
+ "Das Modell wählst du bei „Analysieren“.": "Rwyt ti'n dewis y model wrth ymyl “Dadansoddi”.",
+ "früher umzug reiter alt neu": "cynt symud tab hen newydd"
 }
