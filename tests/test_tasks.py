@@ -179,10 +179,10 @@ class InTheTool(AppCase):
         page = self.open()
         self.assertEqual(page.tree.get_children(), ("3", "5", "2", "4", "1"))
         table = page.tree.table
-        for down, want in ((False, ("3", "5", "2")), (True, ("2", "5", "3"))):               # leer steht in beiden Richtungen unten
-            table.show(("severity", down))
+        for want in (("3", "5", "2"), ("2", "5", "3")):                                     # leer steht in beiden Richtungen unten
+            table.click("severity")                                                         # einmal: das Schlimmste oben, noch einmal: unten
             self.wait(lambda: page.tree.get_children()[:3] == want)
-        table.show(None)
+        table.keys = []
         table.pick("severity", {"▲ Hoch"})
         self.wait(lambda: page.tree.get_children() == ("3",))
 
