@@ -133,16 +133,20 @@ class InTheTool(AppCase):
 
     def test_every_page_is_reached_and_the_place_is_kept(self):
         app = self.app
+        app.set_role("dev")                                                      # nur dann gibt es alle Seiten
         strip = self.open()
         for key, page in app.areas.pages.items():
             app.main.select(page)                                                # wie überall im Werkzeug
             self.settle()
             self.assertEqual(strip.book.select(), areas.of(key).key)
-            self.assertIn(key, app.strip.shown())
-            self.assertEqual("selected" in app.strip.labels[key].state(), True)
+            self.assertEqual((app.strip.winfo_ismapped(), app.case_bar.winfo_ismapped()), (areas.of(key).key in ("cases", "check", "test", "versions"), areas.of(key).key == "case"))
+            if app.strip.winfo_ismapped():
+                self.assertEqual("selected" in app.strip.labels[key].state(), True)
         app.main.select(app.page_rep)
         self.settle()
         strip.book.select("cases")
+        self.settle()
+        app.set_role("tester")
         self.settle()
         self.assertFalse(app.strip.winfo_ismapped())                             # nur eine Seite: keine zweite Zeile
         strip.book.select("case")

@@ -19,7 +19,7 @@ class InTheTool(AppCase):
         for root, name in ((app.var_mod.get(), "mod.txt"), (app.var_game.get(), "spiel.txt")):
             (Path(root) / "common").mkdir(parents=True, exist_ok=True)
             (Path(root) / "common" / name).write_text(SCRIPT, encoding="utf-8")
-        app.main.select(app.page_bug)
+        app.show_step(2)
         app.deiconify()
         app.bug_hits = [bugsearch.Hit("Skript", "falle", "", "common/mod.txt", 41, 1), bugsearch.Hit("Skript", "falle", "", "common/spiel.txt", 41, 1), bugsearch.Hit("Text", "falle", "", "common/mod.txt", 41, 1)]
         for n, h in enumerate(app.bug_hits):

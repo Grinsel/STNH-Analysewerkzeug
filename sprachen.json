@@ -423,10 +423,6 @@
   "en": "📋 Copy",
   "fi": "📋 Kopioi"
  },
- "Gespeicherte Fälle:": {
-  "en": "Saved cases:",
-  "fi": "Tallennetut tapaukset:"
- },
  "＋ Neuer Fall": {
   "en": "＋ New case",
   "fi": "＋ Uusi tapaus"
@@ -3931,26 +3927,6 @@
   "en": "Nothing new since the previous mod version. “New only” is hiding {} entries.",
   "fi": "Ei mitään uutta edelliseen modiversioon verrattuna. ”Vain uudet” piilottaa {} kohtaa."
  },
- "1. Beschreiben": {
-  "en": "1. Describe",
-  "fi": "1. Kuvaile"
- },
- "2. Bilder und Spielstände (optional)": {
-  "en": "2. Images and saves (optional)",
-  "fi": "2. Kuvat ja tallennukset (valinnainen)"
- },
- "3. Im Mod suchen": {
-  "en": "3. Search the mod",
-  "fi": "3. Hae modista"
- },
- "4. Analysieren (optional)": {
-  "en": "4. Analyse (optional)",
-  "fi": "4. Analysoi (valinnainen)"
- },
- "5. Bugreport (Reiter oben)": {
-  "en": "5. Bug report (tab above)",
-  "fi": "5. Vikaraportti (välilehti ylhäällä)"
- },
  "← als Nächstes": {
   "en": "← next",
   "fi": "← seuraavaksi"
@@ -4978,10 +4954,6 @@
  "Debug-Verlauf": {
   "en": "Debug log",
   "fi": "Virheenjäljitysloki"
- },
- "⚠ Debug-Verlauf": {
-  "en": "⚠ Debug log",
-  "fi": "⚠ Virheenjäljitysloki"
  },
  "Zeigen:": {
   "en": "Show:",
@@ -10179,10 +10151,6 @@
   "en": "1. In the troubleshooting tab open “📋 Copy prompt” and choose “for the browser”.\n2. Paste it into ChatGPT in the browser and drag images of the bug into the input field.\n3. Copy the whole answer and bring it into the case with “📥 Paste AI answer …”.",
   "fi": "1. Avaa vianetsinnässä kehotteen kopiointi ja valitse selain.\n2. Liitä se ChatGPT:hen selaimessa ja vedä virheen kuvat syöttökenttään.\n3. Kopioi koko vastaus ja tuo se tapaukseen toiminnolla ”📥 Liitä tekoälyn vastaus …”."
  },
- "6. Antwort der Entwickler": {
-  "en": "6. Answer from the developers",
-  "fi": "6. Kehittäjien vastaus"
- },
  "nach dem Melden": {
   "en": "after reporting",
   "fi": "ilmoittamisen jälkeen"
@@ -10622,10 +10590,6 @@
  "Das Werkzeug wurde beim letzten Mal nicht normal beendet.\n\nBericht ansehen und weitergeben? Von selbst wird nichts verschickt.": {
   "en": "The tool did not close normally last time.\n\nLook at the report and pass it on? Nothing is sent by itself.",
   "fi": "Työkalu ei sulkeutunut viimeksi normaalisti.\n\nKatsotaanko raportti ja annetaanko se eteenpäin? Mitään ei lähetetä itsestään."
- },
- "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden.": {
-  "en": "The tool did not respond for {} seconds. You can report this at the bottom right in the debug log.",
-  "fi": "Työkalu ei vastannut {} sekuntiin. Voit ilmoittaa siitä oikeassa alakulmassa debug-lokissa."
  },
  "Das Werkzeug musste beendet werden: {}\n\nEin Bericht zum Weitergeben liegt hier, ohne deinen Namen:\n{}": {
   "en": "The tool had to be closed: {}\n\nA report to pass on is here, without your name:\n{}",
@@ -12578,14 +12542,6 @@
  "Bitte auf Englisch schreiben oder selbst übersetzen, das Forum ist englisch. Texte aus dem Spiel in Anführungszeichen dürfen bleiben.": {
   "en": "Please write in English or translate it yourself, the forum is in English. Texts from the game in quotation marks may stay.",
   "fi": "Kirjoita englanniksi tai käännä itse, foorumi on englanninkielinen. Pelin tekstit lainausmerkeissä saavat jäädä."
- },
- "4. Bugreport (Reiter oben)": {
-  "en": "4. Bug report (tab above)",
-  "fi": "4. Vikaraportti (välilehti ylhäällä)"
- },
- "5. Antwort der Entwickler": {
-  "en": "5. Answer from the developers",
-  "fi": "5. Kehittäjien vastaus"
  },
  "„Fortgeschritten“ ist jetzt einfacher und kommt ganz ohne KI aus. Nach „Experte“ umgezogen sind die Analyse mit lokaler KI, Claude und Gemini, das Übersetzen, die Reiter Lokalisierung, Events & Flags, Texte & Vorschau, MIDAS und die Benchmarks.\n\nDeine Fälle und Analysen sind alle noch da.\n\nZu „Experte“ wechseln?": {
   "en": "“Advanced” is now simpler and works entirely without AI. Moved to “Expert”: the analysis with local AI, Claude and Gemini, translating, the tabs Localisation, Events & Flags, Texts & Preview, MIDAS and the benchmarks.\n\nAll your cases and analyses are still there.\n\nSwitch to “Expert”?",
@@ -15507,10 +15463,6 @@
   "en": "Show or hide the hints.",
   "fi": "Näytä tai piilota vihjeet."
  },
- "Offenen Fall verwerfen (Papierkorb).": {
-  "en": "Discard the open case (recycle bin).",
-  "fi": "Hylkää avoin tapaus (roskakori)."
- },
  "Nächstes Bild.": {
   "en": "Next image.",
   "fi": "Seuraava kuva."
@@ -15522,10 +15474,6 @@
  "Über Codex, mit deinem ChatGPT-Konto. Sieht selbst in Mod und Grundspiel nach, liest nur.": {
   "en": "Via Codex, with your ChatGPT account. Looks into mod and base game itself, only reads.",
   "fi": "Codexin kautta ChatGPT-tililläsi. Katsoo itse modia ja peruspeliä, vain lukee."
- },
- "Fälle ins Archiv verschieben.": {
-  "en": "Move cases to the archive.",
-  "fi": "Siirrä tapauksia arkistoon."
  },
  "Lokale KI und Claude neu suchen.": {
   "en": "Look for the local AI and Claude again.",
@@ -15558,10 +15506,6 @@
  "Diesen Text im eigenen Fenster zeigen, z. B. auf dem zweiten Monitor.": {
   "en": "Show this text in its own window, for example on the second monitor.",
   "fi": "Näytä tämä teksti omassa ikkunassa, esimerkiksi toisella näytöllä."
- },
- "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.": {
-  "en": "What is happening in the background, and the way to report a problem with the tool.",
-  "fi": "Mitä taustalla tapahtuu, ja tapa ilmoittaa työkalun ongelmasta."
  },
  "Bild davor.": {
   "en": "Previous image.",
@@ -16578,10 +16522,6 @@
  "Claude Code und Codex dürfen hier nachsehen (Versuch)": {
   "en": "Claude Code and Codex may look things up here (trial)",
   "fi": "Claude Code ja Codex saavat katsoa tietoja täältä (kokeilu)"
- },
- "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": {
-  "en": "Five queries, read-only. Only applies at the level “Expert”.",
-  "fi": "Viisi kyselyä, vain luku. Koskee vain tasoa ”Asiantuntija”."
  },
  "📋 Eintrag zeigen …": {
   "en": "📋 Show entry …",
@@ -18230,5 +18170,337 @@
  "Anpassen …": {
   "en": "Adjust …",
   "fi": "Muokkaa …"
+ },
+ "Das Werkzeug hat {} Sekunden nicht reagiert. Unten rechts kannst du das melden.": {
+  "en": "The tool did not respond for {} seconds. You can report this at the bottom right.",
+  "fi": "Työkalu ei vastannut {} sekuntiin. Voit ilmoittaa siitä oikeassa alakulmassa."
+ },
+ "⚠ Problem melden": {
+  "en": "⚠ Report a problem",
+  "fi": "⚠ Ilmoita ongelmasta"
+ },
+ "fehler hintergrund ablauf": {
+  "en": "error background trace",
+  "fi": "virhe tausta kulku"
+ },
+ "Beschreiben": {
+  "en": "Describe",
+  "fi": "Kuvaile"
+ },
+ "Bilder und Spielstände (optional)": {
+  "en": "Images and saves (optional)",
+  "fi": "Kuvat ja tallennukset (valinnainen)"
+ },
+ "Im Mod suchen": {
+  "en": "Search the mod",
+  "fi": "Hae modista"
+ },
+ "Analysieren (optional)": {
+  "en": "Analyse (optional)",
+  "fi": "Analysoi (valinnainen)"
+ },
+ "Suchen": {
+  "en": "Search",
+  "fi": "Hae"
+ },
+ "Angaben": {
+  "en": "Details",
+  "fi": "Tiedot"
+ },
+ "Mehr": {
+  "en": "More",
+  "fi": "Lisää"
+ },
+ "Zur Analyse": {
+  "en": "To the analysis",
+  "fi": "Analyysiin"
+ },
+ "Fundstellen ansehen": {
+  "en": "View the matches",
+  "fi": "Katso löydöt"
+ },
+ "Weiter zum Bericht": {
+  "en": "Continue to the report",
+  "fi": "Jatka raporttiin"
+ },
+ "es fehlt noch etwas": {
+  "en": "something is still missing",
+  "fi": "jotain puuttuu vielä"
+ },
+ "besser wäre mehr": {
+  "en": "more would be better",
+  "fi": "enemmän olisi parempi"
+ },
+ "vollständig": {
+  "en": "complete",
+  "fi": "täydellinen"
+ },
+ "ohne Gegenprüfung": {
+  "en": "without a cross-check",
+  "fi": "ilman ristiintarkistusta"
+ },
+ "Was stimmt nicht? Dazu Bilder und Spielstände.": {
+  "en": "What is wrong? With pictures and savegames.",
+  "fi": "Mikä on vialla? Lisäksi kuvat ja tallennukset."
+ },
+ "Die Stelle in der Mod finden und bei Bedarf analysieren.": {
+  "en": "Find the place in the mod and analyse it if needed.",
+  "fi": "Etsi kohta modista ja analysoi tarvittaessa."
+ },
+ "Angaben ergänzen, ansehen und melden.": {
+  "en": "Add the details, check it and report.",
+  "fi": "Täydennä tiedot, tarkista ja ilmoita."
+ },
+ "Als Nächstes: Beschreibe, was nicht stimmt.": {
+  "en": "Next: Describe what is wrong.",
+  "fi": "Seuraavaksi: Kuvaile, mikä on vialla."
+ },
+ "Als Nächstes: Im Mod nach der Stelle suchen.": {
+  "en": "Next: Search the mod for the place.",
+  "fi": "Seuraavaksi: Etsi kohta modista."
+ },
+ "Als Nächstes: Das Thema gleich analysieren.": {
+  "en": "Next: Analyse the topic right away.",
+  "fi": "Seuraavaksi: Analysoi aihe heti."
+ },
+ "Als Nächstes: Die Fundstellen ansehen.": {
+  "en": "Next: View the matches.",
+  "fi": "Seuraavaksi: Katso löydöt."
+ },
+ "Als Nächstes: Fundstellen ansehen, wenn nötig analysieren. Danach kommt der Bericht.": {
+  "en": "Next: View the matches, analyse if needed. Then comes the report.",
+  "fi": "Seuraavaksi: Katso löydöt, analysoi tarvittaessa. Sitten tulee raportti."
+ },
+ "Als Nächstes: Den Bericht ausfüllen und melden.": {
+  "en": "Next: Fill in the report and send it.",
+  "fi": "Seuraavaksi: Täytä raportti ja ilmoita."
+ },
+ "Als Nächstes: Angaben ergänzen. Rechts steht, was fehlt.": {
+  "en": "Next: Add the details. What is missing is on the right.",
+  "fi": "Seuraavaksi: Täydennä tiedot. Oikealla näkyy, mitä puuttuu."
+ },
+ "Als Nächstes: Den Bericht noch einmal ansehen und melden.": {
+  "en": "Next: Look over the report once more and send it.",
+  "fi": "Seuraavaksi: Katso raportti vielä kerran läpi ja ilmoita."
+ },
+ "Einen Vorschlag daraus machen, Hinweistexte, Debug-Ordner, Archiv und Verwerfen.": {
+  "en": "Turn it into a suggestion, hint texts, debug folder, archive and discard.",
+  "fi": "Tee siitä ehdotus, vihjetekstit, debug-kansio, arkisto ja hylkääminen."
+ },
+ "Den gewählten Fall öffnen.": {
+  "en": "Open the selected case.",
+  "fi": "Avaa valittu tapaus."
+ },
+ "Welcher gespeicherte Fall soll geöffnet werden?": {
+  "en": "Which saved case should be opened?",
+  "fi": "Mikä tallennettu tapaus avataan?"
+ },
+ "Modell, Benchmarks und Gegenprüfung zeigen oder ausblenden.": {
+  "en": "Show or hide the model, benchmarks and cross-check.",
+  "fi": "Näytä tai piilota malli, vertailutestit ja ristiintarkistus."
+ },
+ "ⓘ Hinweistexte zeigen oder ausblenden": {
+  "en": "ⓘ Show or hide hint texts",
+  "fi": "ⓘ Näytä tai piilota vihjetekstit"
+ },
+ "🗄 Ins Archiv verschieben …": {
+  "en": "🗄 Move to the archive …",
+  "fi": "🗄 Siirrä arkistoon …"
+ },
+ "Offene Berichte der Reihe nach: Stelle im Code, Nachstellen, Spielstand, und mit einem Klick übernehmen.": {
+  "en": "Open reports one by one: place in the code, how to reproduce, savegame, and take one with a click.",
+  "fi": "Avoimet raportit yksi kerrallaan: kohta koodissa, toistaminen, tallennus, ja napsautuksella itselle."
+ },
+ "offen übernehmen lösen zuständig": {
+  "en": "open take solve responsible",
+  "fi": "avoin ottaa ratkaista vastuu"
+ },
+ "🙋 Meine Aufgaben": {
+  "en": "🙋 My tasks",
+  "fi": "🙋 Omat tehtäväni"
+ },
+ "Was du übernommen hast": {
+  "en": "What you have taken on",
+  "fi": "Mitä olet ottanut hoitaaksesi"
+ },
+ "Bericht Nr. {} steht jetzt im Berichte-Repo auf „{}“.": {
+  "en": "Report no. {} is now “{}” in the reports repo.",
+  "fi": "Raportti nro {} on nyt raporttivarastossa tilassa ”{}”."
+ },
+ "Stelle im Code": {
+  "en": "Place in the code",
+  "fi": "Kohta koodissa"
+ },
+ "Nachstellen": {
+  "en": "How to reproduce",
+  "fi": "Toistaminen"
+ },
+ "Holt die offenen Berichte aus dem Berichte-Repo. Nur lesend.": {
+  "en": "Fetches the open reports from the reports repo. Read only.",
+  "fi": "Hakee avoimet raportit raporttivarastosta. Vain luku."
+ },
+ "Schreibt öffentlich, dass du daran arbeitest, und stellt den Bericht auf „To be Fixed“.": {
+  "en": "Publicly says that you are working on it and sets the report to “To be Fixed”.",
+  "fi": "Kertoo julkisesti, että työskentelet asian parissa, ja asettaa raportin tilaan ”To be Fixed”."
+ },
+ "Stellt öffentlich eine Frage unter dem Bericht.": {
+  "en": "Asks a public question below the report.",
+  "fi": "Esittää julkisen kysymyksen raportin alla."
+ },
+ "Stellt den Bericht öffentlich auf „Fixed in Dev“.": {
+  "en": "Publicly sets the report to “Fixed in Dev”.",
+  "fi": "Asettaa raportin julkisesti tilaan ”Fixed in Dev”."
+ },
+ "Kein Fehler: schließt den Bericht öffentlich ab, nach einer Rückfrage.": {
+  "en": "Not a bug: publicly closes the report, after asking you.",
+  "fi": "Ei virhe: sulkee raportin julkisesti kysyttyään sinulta."
+ },
+ "Der nächste Bericht in dieser Liste.": {
+  "en": "The next report in this list.",
+  "fi": "Seuraava raportti tässä luettelossa."
+ },
+ "Schreibt öffentlich, dass du nicht mehr daran arbeitest, und stellt den Bericht auf „Confirmed“.": {
+  "en": "Publicly says that you are no longer working on it and sets the report to “Confirmed”.",
+  "fi": "Kertoo julkisesti, ettet enää työskentele asian parissa, ja asettaa raportin tilaan ”Confirmed”."
+ },
+ "Weitere Anhänge": {
+  "en": "Further attachments",
+  "fi": "Muut liitteet"
+ },
+ "Kommentare": {
+  "en": "Comments",
+  "fi": "Kommentit"
+ },
+ "Stellt den Bericht im Berichte-Repo wieder auf „{}“. Auch das ist dort zu sehen.": {
+  "en": "Sets the report in the reports repo back to “{}”. This can be seen there as well.",
+  "fi": "Palauttaa raportin raporttivarastossa tilaan ”{}”. Tämäkin näkyy siellä."
+ },
+ "Der Bericht nennt keine.": {
+  "en": "The report names none.",
+  "fi": "Raportti ei mainitse mitään."
+ },
+ "Keine Angaben.": {
+  "en": "No details.",
+  "fi": "Ei tietoja."
+ },
+ "Keiner angehängt.": {
+  "en": "None attached.",
+  "fi": "Ei liitettynä."
+ },
+ "Schwere": {
+  "en": "Severity",
+  "fi": "Vakavuus"
+ },
+ "Wer": {
+  "en": "Who",
+  "fi": "Kuka"
+ },
+ "Wer:": {
+  "en": "Who:",
+  "fi": "Kuka:"
+ },
+ "Gemeldet": {
+  "en": "Reported",
+  "fi": "Ilmoitettu"
+ },
+ "meine": {
+  "en": "mine",
+  "fi": "omat"
+ },
+ "🙋 Übernehme ich": {
+  "en": "🙋 I'll take it",
+  "fi": "🙋 Otan tämän"
+ },
+ "❓ Rückfrage …": {
+  "en": "❓ Question …",
+  "fi": "❓ Kysymys …"
+ },
+ "✔ In Entwicklung behoben": {
+  "en": "✔ Fixed in dev",
+  "fi": "✔ Korjattu kehitysversiossa"
+ },
+ "Nächster ▶": {
+  "en": "Next ▶",
+  "fi": "Seuraava ▶"
+ },
+ "Noch nichts geladen.": {
+  "en": "Nothing loaded yet.",
+  "fi": "Mitään ei ole vielä ladattu."
+ },
+ "↩ Wieder freigeben": {
+  "en": "↩ Release again",
+  "fi": "↩ Vapauta taas"
+ },
+ "{} arbeitet schon daran.\n\nTrotzdem übernehmen?": {
+  "en": "{} is already working on it.\n\nTake it anyway?",
+  "fi": "{} työskentelee jo asian parissa.\n\nOtetaanko silti?"
+ },
+ "auch erledigte": {
+  "en": "also done ones",
+  "fi": "myös valmiit"
+ },
+ "↔ Stelle vergleichen": {
+  "en": "↔ Compare this place",
+  "fi": "↔ Vertaa kohtaa"
+ },
+ "Zeigt diese Stellen in zwei Fassungen der Mod nebeneinander. Hier darfst du auch den Entwicklungsstand wählen, er wird nur verglichen.": {
+  "en": "Shows these places in two editions of the mod side by side. You may choose the development version here, it is only compared.",
+  "fi": "Näyttää nämä kohdat modin kahdessa versiossa vierekkäin. Voit valita myös kehitysversion, sitä vain verrataan."
+ },
+ "📋 Stellen kopieren": {
+  "en": "📋 Copy places",
+  "fi": "📋 Kopioi kohdat"
+ },
+ "Kopiert Dateien und Zeilen, zum Beispiel für deinen Editor.": {
+  "en": "Copies files and lines, for example for your editor.",
+  "fi": "Kopioi tiedostot ja rivit, esimerkiksi editoriasi varten."
+ },
+ "🌐 Als Fall holen …": {
+  "en": "🌐 Fetch as a case …",
+  "fi": "🌐 Hae tapaukseksi …"
+ },
+ "Holt den Bericht als eigenen Fall, zum Suchen und Analysieren.": {
+  "en": "Fetches the report as your own case, for searching and analysing.",
+  "fi": "Hakee raportin omaksi tapaukseksi hakua ja analyysia varten."
+ },
+ "Öffnet den Bericht im Browser.": {
+  "en": "Opens the report in the browser.",
+  "fi": "Avaa raportin selaimessa."
+ },
+ "1 offener Bericht ist noch frei.": {
+  "en": "1 open report is still free.",
+  "fi": "1 avoin raportti on vielä vapaana."
+ },
+ "{} offene Berichte sind noch frei.": {
+  "en": "{} open reports are still free.",
+  "fi": "{} avointa raporttia on vielä vapaana."
+ },
+ "Kein Bericht gewählt": {
+  "en": "No report selected",
+  "fi": "Raporttia ei ole valittu"
+ },
+ "auch betroffen": {
+  "en": "also affected",
+  "fi": "myös kohdannut"
+ },
+ "Versuch: Entwickler als eigene Stufe": {
+  "en": "Trial: Developer as its own level",
+  "fi": "Kokeilu: Kehittäjä omana tasona"
+ },
+ "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.": {
+  "en": "“Developer” is then listed with the levels in the menu at the top. It is the same view as the role, just another way to it.",
+  "fi": "”Kehittäjä” on silloin yläreunan valikossa tasojen joukossa. Näkymä on sama kuin roolissa, vain reitti on toinen."
+ },
+ "Zeigt auch Berichte, an denen im Code nichts mehr zu tun ist.": {
+  "en": "Also shows reports that need no more work in the code.",
+  "fi": "Näyttää myös raportit, joissa koodissa ei ole enää tehtävää."
+ },
+ "Zum Übernehmen, Fragen und Abschließen bitte bei GitHub anmelden.": {
+  "en": "To take, ask and close reports, please sign in to GitHub.",
+  "fi": "Kirjaudu GitHubiin, jotta voit ottaa raportteja, kysyä ja sulkea niitä."
+ },
+ "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.": {
+  "en": "Seven queries, read-only. Only applies at the level “Expert”.",
+  "fi": "Seitsemän kyselyä, vain luku. Koskee vain tasoa ”Asiantuntija”."
  }
 }

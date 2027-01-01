@@ -22,7 +22,7 @@ from tips import tip
 def search_places(app, refs: list[tuple[str, int]], facts: list[str], head: str, label: str = "im error.log genannt"):
     """Codestellen zu einem neuen Fall holen und wie ein Suchergebnis anzeigen."""
     mod, game = app._paths()
-    app.main.select(app.page_bug)
+    app.show_step(2)
     app._set_busy(True, "Suche die Skriptstellen …")
     case = app.case_id()
 

@@ -131,8 +131,8 @@ Välilehti **📝 Vikaraportti**. Vasemmalla kentät ovat neljässä ryhmässä:
 4. **Tunnisteet** ovat foorumin tagit. Työkalu ehdottaa sopivia vian lajin, tapahtuman, kentän ”Mitä / missä”, syyn ja löydettyjen tiedostojen perusteella. Jos se ei tunnista aihetta, siellä lukee vain ”Bug”. Painikkeella **🏷 Muuta …** valitset itse, ja valintasi säilyy. **Valmis** ottaa käyttöön sen, mikä on rastitettu, myös muuttamattoman ehdotuksen. Esc vain sulkee. Discord sallii viisi tagia viestiä kohti, ja ”Open” lasketaan mukaan.
 5. Liitä mukaan se, mistä on apua: tallennukset, kuvakaappaukset, `error.log` ja **game.log-ote** (rivit, joilla on tapahtumatunnus, automaattisesti). Vianetsinnän kuvat tulevat mukaan itsestään, kun avaat välilehden, myös myöhemmin liitetyt. Jos muutat luetteloa täällä itse, se pysyy sellaisena, ja lisää kuvia haet sitten painikkeella **Vianetsinnästä**. ✕ poistaa kuvan vain raportista, vianetsinnässä se säilyy.
 6. Katso liikennevaloa oikealla viestin yläpuolella. Se ei estä mitään.
-   - Punainen: jotain tarpeellista puuttuu (otsikko, ongelma, modin versio, ”Crash”-tagilla kaatumisraportti), tai mukana on vielä saksankielistä tekstiä.
-   - Keltainen: tallennus, kuvakaappaus, toistamisohjeet tai tiivistelmä puuttuu, tai asiasta on jo tapaus.
+   - Oranssi: jotain tarpeellista puuttuu (otsikko, ongelma, modin versio, ”Crash”-tagilla kaatumisraportti), tai mukana on vielä saksankielistä tekstiä.
+   - Harmaa: tallennus, kuvakaappaus, toistamisohjeet tai tiivistelmä puuttuu, tai asiasta on jo tapaus.
    - Vihreä: valmis.
 
 ### Kaatuminen
@@ -216,7 +216,7 @@ Jos usealla luonnoksella on sama syy, valitse ne ja napsauta **⧉ Yhdistä …*
 ### Arkisto ja poistaminen
 
 - Napsautus hiiren oikealla Ilmoitukset-välilehdellä: siirrä tapauksia arkistoon tai poista ne, myös useita kerralla. Poistetut tapaukset menevät tapauskansioineen Windowsin roskakoriin. Ensin kysytään vahvistus, jossa näkyvät kaikki otsikot, ja ilmoitettujen kohdalla varoitus. Debug-loki ja vikaraporttikansiot säilyvät.
-- **🗄** vianetsinnässä siirtää tapauksia arkistoon (`faelle\_archiv`): Kyllä = valittu tapaus, Ei = kaikki paitsi nykyinen.
+- **Lisää**, **🗄 Siirrä arkistoon …** vianetsinnässä siirtää tapauksia arkistoon (`faelle\_archiv`): Kyllä = valittu tapaus, Ei = kaikki paitsi nykyinen.
 - **🗑** vianetsinnässä hylkää avoimen tapauksen: vahvistuksen jälkeen roskakoriin, ilmoitetuissa tapauksissa varoituksen kanssa. Jos sitä ei ole koskaan tallennettu, vain kentät tyhjennetään.
 
 ### Missä tapaukset ovat
@@ -406,6 +406,16 @@ Sen alla näkyy, montako sekuntia pelivuosi kesti ja mistä alkaen se kestää k
 - Taulukot: otsikon napsautus lajittelee, ja siinä oleva pieni **▾** suodattaa. Otsikon napsautus hiiren oikealla antaa sarakkeet ja leveydet, rivin napsautus oikealla kopioinnin. Kaikki muu kerrotaan kohdassa [Taulukot yksityiskohtaisesti](experte.md#taulukot-yksityiskohtaisesti).
 - Haku teksteistä: Ctrl + F missä tahansa tekstikentässä, esim. löydöissä. Enter hyppää eteenpäin, Shift + Enter taaksepäin, Esc sulkee. Valittu sana otetaan suoraan hakuun.
 - Toinen näyttö: kaikki ikkunat avautuvat sinne, missä ne olivat viimeksi. **⧉** (välilehtien ”Löydöt” … oikealla puolella ja vikaraportin esikatselun yläpuolella) näyttää tekstin omassa ikkunassa. Teksti päivittyy siinä mukana, ja ikkuna pysyy näkyvissä, kun työkalu pienennetään. Tekstiä ei voi muuttaa siellä.
+
+### Mitä värit tarkoittavat
+
+Sama sääntö kaikkialla. Mukana on aina sana tai merkki.
+
+- Punainen: rikki, tai sitä ei voi enää perua. Peruutus-, hylkäys- ja poistopainikkeet ovat viininpunaisia.
+- Oranssi: tässä sinun täytyy tehdä jotain. Myös tärkein painike on oranssi.
+- Vihreä: valmis.
+- Sininen: napsautettavissa tai valittu.
+- Harmaa: vain tiedoksi.
 
 ## 16. Loki ja työkalun ongelmat
 

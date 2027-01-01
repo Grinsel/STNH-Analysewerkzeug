@@ -55,7 +55,7 @@ The tool looks for the event, the newest save, the versions and `error.log`, Ste
 
 ### Step 3: Check the report
 
-Add empire, year and map if they are missing. The post is shown at the bottom, with a traffic light above it. Red: something necessary is missing, or the post still contains German text. Yellow: something useful is missing. Green: done. If the mod version is missing, a field appears for it. It is shown in the game's main menu. Use **◀ Back** to make changes. The tool doesn't check what can be seen in your picture.
+Add empire, year and map if they are missing. The post is shown at the bottom, with a traffic light above it. Orange: something necessary is missing, or the post still contains German text. Grey: something useful is missing. Green: done. If the mod version is missing, a field appears for it. It is shown in the game's main menu. Use **◀ Back** to make changes. The tool doesn't check what can be seen in your picture.
 
 ![Step 3 with a green light: empire, year and map are filled in, below them the finished English post](bilder/anfaenger_4.png)
 

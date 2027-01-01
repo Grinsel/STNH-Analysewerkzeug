@@ -29,6 +29,7 @@ class InTheTool(AppCase):
 
     def test_every_place_is_found_by_its_name(self):
         app = self.app
+        app.set_role("dev")                                  # „Aufgaben“ gibt es nur dort
         app.set_mode("experte")
         for s in app.spots:
             self.assertIn(s.key, self.names(s.name.lstrip("⚙＋💡🔄📊❓🛠🔬✅🎮🪐 ").split(" (")[0]) + [s.key] * (len(finder.find(app, s.name)) >= finder.MOST), s.name)

@@ -125,6 +125,7 @@ class ReportPage(stepkeys.StepKeys):
         self._store: tuple[str, str] | None = None      # (Spielordner, Laden)
         self.edition = ""                               # Fassung der Mod, gehört zum Fall
         self.tags: list[str] | None = None              # Tags fürs Forum, None = noch nicht entschieden, dann gilt der Vorschlag
+        self.light = ""                                 # rot, gelb, grün: Fehlt noch etwas? Siehe preview
         self._mode_boxes: list[ttk.Combobox] = []       # Auswahl Einzelspieler/Mehrspieler, hier und im Anfänger-Modus
         self._auto_mode = False                         # aus dem Spielstand vorbelegt, nicht selbst gewählt
         self.auto: dict[str, str] = {}                  # von selbst eingetragen: Feld -> Wert, siehe typed()
@@ -204,7 +205,9 @@ class ReportPage(stepkeys.StepKeys):
         att = ttk.Frame(left)
         att.pack(fill="x", pady=(8, 0))
         sv = ttk.Frame(att)
-        sv.pack(side="left", fill="both", expand=True, padx=(0, 6))
+        sv.grid(row=0, column=0, sticky="nsew", padx=(0, 6))
+        for i in (0, 1):                                 # beide gleich breit, sonst verdrängt im schmalen Fenster die eine Hälfte die andere
+            att.columnconfigure(i, weight=1, uniform="half")
         ttk.Label(sv, text="Spielstände", style="Head.TLabel").pack(anchor="w")
         self.lst_saves = tk.Listbox(sv, height=3, relief="flat", highlightthickness=0)
         self.lst_saves.pack(fill="x")
@@ -214,7 +217,7 @@ class ReportPage(stepkeys.StepKeys):
         ttk.Button(b, text="Wählen …", command=self.pick_saves).pack(side="left", padx=4)
         tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_saves, self.saves)), "Markierte Spielstände entfernen.").pack(side="left")
         sh = ttk.Frame(att)
-        sh.pack(side="left", fill="both", expand=True)
+        sh.grid(row=0, column=1, sticky="nsew")
         ttk.Label(sh, text="Screenshots", style="Head.TLabel").pack(anchor="w")
         self.lst_shots = tk.Listbox(sh, height=3, relief="flat", highlightthickness=0)
         self.lst_shots.pack(fill="x")
@@ -324,7 +327,6 @@ class ReportPage(stepkeys.StepKeys):
         ttk.Entry(sr, textvariable=self.var_search, state="readonly").pack(side="left", fill="x", expand=True)
         tip(ttk.Button(sr, text="📋", width=3, command=lambda: app.copy_str(self.var_search.get())), "Suchwörter kopieren.").pack(side="left", padx=4)
         hr = ttk.Frame(post)
-        hr.loose = True                                      # der Knopf „↗ Forum“ kommt und geht
         hr.pack(fill="x", pady=(8, 2))
         ttk.Label(hr, text="Beitrag (Discord-Markdown)", style="Head.TLabel").pack(side="left")
         self.lbl_parts = ttk.Label(hr, text="", style="Muted.TLabel")
@@ -340,6 +342,7 @@ class ReportPage(stepkeys.StepKeys):
         self._step, self._packing = 0, False
         self.btn_step = ttk.Button(st, text="", style="Accent.TButton", command=self.next_step)
         self.btn_step.pack(side="left", fill="x", expand=True)
+        st.bind("<Configure>", lambda e: e.widget is st and self._write_step_label(), add="+")
         ttk.Button(st, text="↺ von vorn", command=self.reset_steps).pack(side="left", padx=4)
         self.btn_forum = ttk.Button(hr, text="↗ Forum", command=self.open_forum)
         self.btn_forum.pack(side="right")
@@ -1265,8 +1268,9 @@ class ReportPage(stepkeys.StepKeys):
                                    self.crash_need() == "must" and not gamecrash.attached(self.files) and not self.var_no_crash.get(), self.app.expert)
         if there:
             notes, light = [*notes, f"Das Berichte-Repo kennt dazu schon Nr. {there['no']}: {there['title'][:80]} ({pullcase.REPO}/issues/{there['no']})"], "gelb" if light == "grün" else light
-        head, colour = {"rot": ("● Noch nicht melden", "bad"), "gelb": ("● Kann raus, besser wäre mehr", "warn"),
+        head, colour = {"rot": ("● Noch nicht melden", "warn"), "gelb": ("● Kann raus, besser wäre mehr", "muted"),
                         "grün": ("● Vollständig, kann gemeldet werden", "ok")}[light]
+        self.light = light                              # für die Leiste links
         self.lbl_light.configure(text=head, foreground=p[colour])
         self.lbl_check.configure(text="\n".join(notes))
         self.row_nature.show(self.status in cs.UNSENT and nature.wanted(self.app), after=self.lbl_check)
@@ -1396,7 +1400,7 @@ class ReportPage(stepkeys.StepKeys):
 
     def _to_claude(self):
         app = self.app
-        app.main.select(app.page_bug)
+        app.show_step(2)
         app.var_review.set(True)
         far = ais.strong(app)
         if not far or ais.get(far).name not in app.REVIEWERS:
@@ -1534,6 +1538,12 @@ class ReportPage(stepkeys.StepKeys):
         txt = f"▶ Schritt {self._step + 1}/{len(steps)} – {verb}{label}"
         self.btn_step.configure(text=(f"⏳ {wait} s Sperre im Forum – dann " + txt[2:]) if wait else txt,
                                 state="disabled" if wait else "normal")
+        if 1 < self.btn_step.master.winfo_width() < self.btn_step.winfo_reqwidth():      # im schmalen Fenster ohne den Zusatz in Klammern
+            text = re.sub(r"\s*\([^()]*\)", "", str(self.btn_step.cget("text")))
+            self.btn_step.configure(text=text)
+            while len(text) > 12 and self.btn_step.winfo_reqwidth() > self.btn_step.master.winfo_width():
+                text = text[:-2].rstrip()
+                self.btn_step.configure(text=text + " …")
 
     def reset_steps(self):
         self._step = 0

@@ -8,6 +8,7 @@ from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
+import caseview  # noqa: E402
 import cases  # noqa: E402
 import devtalk as dt  # noqa: E402
 import gui  # noqa: E402
@@ -385,7 +386,7 @@ class InTheTool(AppCase):
     def test_same_name_in_three_places_with_the_number(self):
         app, page = self.app, self.app.cases_page
         self.assertEqual({b.cget("text") for b in app.btns_talk}, {"💬 Entwickler …"})
-        self.assertEqual(len(app.btns_talk), 2)
+        self.assertEqual(len(app.btns_talk), 1)
         w = app.dev_talk()
         app._set_text(w.boxes["q"], "Why?")
         w.close()
@@ -502,11 +503,11 @@ class WrongPlace(AppCase):
         app.new_case()
         app.txt_desc.insert("1.0", "Etwas fehlt")
         app._show_step()
-        self.assertEqual((app.btns_talk[0].winfo_manager(), app.lbl_talk.cget("text")), ("", "nach dem Melden"))
+        self.assertNotIn("talk", [r.key for r in caseview.rows(app)])
         self.assertNotEqual(app.steps.now, 6)
         app.report_page.set_status("gemeldet")
         app._show_step()
-        self.assertEqual((app.btns_talk[0].winfo_manager(), app.steps.now), ("pack", 6))
+        self.assertEqual((app.steps.now, caseview.advice(app, 6)[1], "talk" in [r.key for r in caseview.rows(app)]), (6, "💬 Entwickler …", True))
 
     def test_the_button_stands_out_until_the_first_message(self):
         app = self.app

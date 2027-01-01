@@ -358,7 +358,7 @@ class Settings(tk.Toplevel):
         self.var_more = self._switch(page, "Mehr für die KI nachschlagen und nachprüfen", "Reich aus dem Spielstand, ausgezählte Tabellen, Vergleich mit dem Grundspiel, lange Dateien. Ohne KI-Anfrage.", "look_more")
         self.var_costs = self._switch(page, "Vor jeder Anfrage an Claude fragen", "Jede Anfrage kostet Kontingent.", "ask_costs")
         self.var_costs_gpt = self._switch(page, "Vor jeder Anfrage an ChatGPT fragen", "Gilt für den Weg über Codex. Jede Anfrage zählt auf das Kontingent deines ChatGPT-Kontos.", costs.OPTIONS[ais.CHATGPT])
-        self.var_mcp = self._switch(page, "Claude Code und Codex dürfen hier nachsehen (Versuch)", "Fünf Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.", mcpserver.ON, False)
+        self.var_mcp = self._switch(page, "Claude Code und Codex dürfen hier nachsehen (Versuch)", "Sieben Abfragen, nur lesend. Gilt nur in der Stufe „Experte“.", mcpserver.ON, False)
         self.btn_mcp = tip(ttk.Button(page, text="📋 Eintrag zeigen …", style="Small.TButton", command=lambda: mcpwin.Window(self.app, self)), "Zeigt, was du bei Claude Code oder Codex eintragen musst. Das Werkzeug ändert dort nichts selbst.")
         self.btn_mcp.pack(anchor="e", pady=(0, 8))
         ttk.Label(page, text="Weitere KI", style="Head.TLabel").pack(anchor="w", pady=(0, 4))
@@ -574,6 +574,8 @@ class Settings(tk.Toplevel):
         self.var_discord = self._switch(page, "Discord benutzen", "Aus: Gemeldet wird nur noch im Berichte-Repo, und niemand fragt nach einem Link. Vorhandene Links bleiben in deinen Fällen.", outlets.KEY, command=lambda: app.use_discord(bool(self.var_discord.get())))
         self.var_discord.set(outlets.discord())              # ohne eigene Wahl gilt der gemeinsame Schalter
         if role.of(app.cfg) == role.DEV:
+            self.var_dev = self._switch(page, "Versuch: Entwickler als eigene Stufe", "Oben im Menü steht dann „Entwickler“ mit bei den Stufen. Es ist dieselbe Ansicht wie die Rolle, nur ein anderer Weg dorthin.", role.LEVEL, False,
+                                        lambda: (app.set_option(role.LEVEL, bool(self.var_dev.get())), app.role_changed()))
             self.var_seen = self._switch(page, "Zeigen, dass du einen Bericht angesehen hast", "Öffnest du einen offenen Bericht, steht er im Berichte-Repo auf „Angesehen“, für alle zu sehen. Dafür musst du angemeldet sein und dort Rechte haben.", seenmark.KEY, default=False)
         self.cmb_place = self._box(self.item(page, "Beiträge öffnen in", "Ein Rechtsklick auf den Knopf lässt dir jedes Mal die Wahl."), 18, lambda i: app.set_option(outlets.PLACE, (outlets.APP, outlets.BROWSER)[i]))
         self.cmb_place.log_name = "Beiträge öffnen in"
@@ -773,7 +775,7 @@ class Settings(tk.Toplevel):
                 mark.configure(text="–", foreground="")
                 continue
             fine = fine and ok
-            mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "bad"])
+            mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "warn"])
         at = self.keys.index(self.now)
         self.nav.delete(0, "end")
         for key, name in ((k, PAGES[k]) for k in self.keys):

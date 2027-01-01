@@ -131,8 +131,8 @@ Karta **📝 Zgłoszenie błędu**. Po lewej są pola w czterech blokach: „Spr
 4. **Tagi** to słowa kluczowe na forum. Narzędzie proponuje pasujące na podstawie rodzaju błędu, wydarzenia, „Co / gdzie”, przyczyny i znalezionych plików. Jeśli nie rozpozna tematu, jest tylko „Bug”. Przyciskiem **🏷 Zmień …** wybierasz ręcznie i twój wybór zostaje. **Gotowe** przyjmuje to, co zaznaczone, także niezmienioną propozycję. Esc tylko zamyka. Discord pozwala na pięć tagów na post, „Open” też się liczy.
 5. Dołącz to, co pomaga: zapisy, zrzuty ekranu, `error.log` i **wycinek game.log** (wiersze z ID wydarzenia, automatycznie). Obrazy z szukania błędów dochodzą same przy otwarciu karty, także te dodane później. Jeśli zmienisz tu listę ręcznie, zostaje tak, a kolejne pobierzesz przez **Z szukania błędów**. ✕ usuwa obraz tylko ze zgłoszenia, w szukaniu błędów zostaje.
 6. Spójrz na sygnalizator po prawej nad postem. Niczego nie blokuje.
-   - Czerwony: brakuje czegoś koniecznego (tytuł, problem, wersja moda, przy „Crash” raport o awarii) albo został jeszcze tekst po niemiecku.
-   - Żółty: brakuje zapisu, zrzutu ekranu, kroków do odtworzenia lub streszczenia albo istnieje już sprawa na ten temat.
+   - Pomarańczowy: brakuje czegoś koniecznego (tytuł, problem, wersja moda, przy „Crash” raport o awarii) albo został jeszcze tekst po niemiecku.
+   - Szary: brakuje zapisu, zrzutu ekranu, kroków do odtworzenia lub streszczenia albo istnieje już sprawa na ten temat.
    - Zielony: gotowe.
 
 ### Awaria
@@ -216,7 +216,7 @@ Jeśli kilka szkiców ma tę samą przyczynę, zaznacz je i kliknij **⧉ Scal �
 ### Archiwum i usuwanie
 
 - Kliknięcie prawym przyciskiem w „Zgłoszenia”: przenieś sprawy do archiwum lub usuń je, także kilka naraz. Usunięte sprawy trafiają razem z folderem sprawy do Kosza Windows. Przedtem pojawia się pytanie z wszystkimi tytułami, przy zgłoszonych sprawach z ostrzeżeniem. Dziennik debugowania i foldery zgłoszeń błędów zostają.
-- **🗄** w szukaniu błędów przenosi sprawy do archiwum (`faelle\_archiv`): Tak = wybrana sprawa, Nie = wszystkie oprócz bieżącej.
+- **Więcej**, **🗄 Przenieś do archiwum …** w szukaniu błędów przenosi sprawy do archiwum (`faelle\_archiv`): Tak = wybrana sprawa, Nie = wszystkie oprócz bieżącej.
 - **🗑** w szukaniu błędów odrzuca otwartą sprawę: po pytaniu trafia do Kosza, przy zgłoszonych sprawach z ostrzeżeniem. Jeśli nigdy jej nie zapisano, czyszczone są tylko pola.
 
 ### Gdzie leżą sprawy
@@ -406,6 +406,16 @@ Niżej widać, ile sekund zajął rok w grze i od kiedy trwa dłużej. To wskaz�
 - Tabele: kliknięcie nagłówka sortuje, mały **▾** przy nim filtruje. Kliknięcie nagłówka prawym przyciskiem pokazuje kolumny i szerokości, kliknięcie wiersza prawym przyciskiem kopiowanie. Reszta w rozdziale [tabele w szczegółach](experte.md#tabele-w-szczegółach).
 - Szukanie w tekstach: Ctrl + F w każdym polu tekstowym, np. w dopasowaniach. Enter skacze dalej, Shift + Enter wstecz, Esc zamyka. Zaznaczone słowo przejmowane jest od razu.
 - Drugi monitor: wszystkie okna otwierają się znów tam, gdzie były ostatnio. **⧉** (po prawej obok kart „Dopasowania” … i nad podglądem zgłoszenia błędu) pokazuje tekst w osobnym oknie. Tekst aktualizuje się na bieżąco, a okno zostaje, gdy narzędzie jest zminimalizowane. Edytować go tam nie można.
+
+### Co oznaczają kolory
+
+Wszędzie ta sama zasada. Zawsze jest też słowo albo znak.
+
+- Czerwony: zepsute albo nie da się tego cofnąć. Przyciski anulowania, odrzucania i usuwania są bordowe.
+- Pomarańczowy: tu trzeba coś zrobić. Najważniejszy przycisk też jest pomarańczowy.
+- Zielony: gotowe.
+- Niebieski: można kliknąć albo wybrane.
+- Szary: tylko informacja.
 
 ## 16. Dziennik i problemy z narzędziem
 

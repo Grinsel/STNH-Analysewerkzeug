@@ -3,6 +3,7 @@ import ast
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -77,11 +78,56 @@ class Server(unittest.TestCase):
 
     def test_search_reports(self):
         text, _ = self.ask("search_reports", query="sth_a.1")
-        self.assertIn("#7 [bestätigt] Trade is stuck", text)
+        self.assertIn("#7 [bestätigt · Confirmed] Trade is stuck", text)
         self.assertIn("own case 2026-12-01_100001", text)
         self.assertNotIn("#8", text)
         self.assertIn("#8", self.ask("search_reports", status="gemeldet")[0])
         self.assertIn("No report", self.ask("search_reports", query="xyz")[0])
+
+    def reports(self, *rows):
+        (self.home / "staende" / "repo.json").write_text(json.dumps({"links": {str(n): {"no": n, "title": f"Report {n}", "names": [], "status": status, "tags": tags} for n, status, tags in rows}}), encoding="utf-8")
+
+    def test_english_and_german_status(self):
+        for word in ("bestätigt", "confirmed", "Confirmed", "bestätigt · Confirmed"):
+            text, bad = self.ask("search_reports", status=word)
+            self.assertEqual(("#7" in text, "#8" in text, bad), (True, False, False), word)
+        text, bad = self.ask("search_reports", status="broken")
+        self.assertTrue(bad and "To be Fixed" in text)
+
+    def test_which_open_reports_are_there_about_events(self):
+        self.reports((1, "gemeldet", ["Bug", "Event"]), (2, "behoben", ["Bug", "Event"]), (3, "angenommen", ["Event", "Crash"]), (4, "gemeldet", ["Economy"]), (5, "gemeldet", ["Bug"]), (6, "in Entwicklung behoben", ["Event"]))
+        found = lambda **k: [int(x) for x in re.findall(r"(?m)^#(\d+)", self.ask("search_reports", **k)[0])]
+        self.assertEqual(found(status="unsolved", area="events"), [3, 1])                         # auch der Absturz ist ein Event
+        self.assertEqual((found(area="Event"), found(area="crash"), found(area="economy"), found(area="to be categorized")), ([6, 3, 2, 1], [3], [4], [5]))
+        self.assertTrue(self.ask("search_reports", area="kitchen")[1])
+        (self.home / "staende" / "repo.json").write_text(json.dumps({"links": {"a": {"no": 7, "title": "x", "status": "gemeldet"}}}), encoding="utf-8")      # vor 1.323 geladen
+        text, bad = self.ask("search_reports", area="Event")
+        self.assertTrue(bad and "compare with the repo" in text)
+
+    def test_what_waits_for_the_user(self):
+        self.case("2026-12-04_100001", title="Bitte prüfen", status="bitte nachtesten")
+        self.case("2026-12-05_100001", title="Wer fragt", status="Rückfrage")
+        self.case("2026-12-06_100001", title="Halb fertig", status="Entwurf")
+        text, bad = self.ask("whats_waiting")
+        ask, again, drafts = text.split("## ")[1:]
+        self.assertEqual(["Wer fragt" in ask, "Bitte prüfen" in again, "Halb fertig" in drafts, "Handel klemmt" in text, bad], [True, True, True, False, False])
+
+    def test_findings_of_midas(self):
+        self.assertIn("has not checked", self.ask("midas_findings")[0])
+        folder = self.home / "grosspruefung"
+        folder.mkdir()
+        finding = lambda key, level: {"level": level, "kind": "Text", "key": key, "cause": f"c {key}", "note": "Notiz", "english": f"The text of {key} is missing", "place": "common/traits/a.txt:5", "name": key}
+        body = lambda *rows: json.dumps({"version": "bbbb2222", "total": 2, "sure": list(rows), "items": {}})
+        (folder / f"{locate.BETA}_traits.json").write_text(body(finding("trait_maybe", "Verdacht"), finding("trait_sure", "sicher")), encoding="utf-8")
+        (folder / "dev_traits.json").write_text(body(finding("trait_secret", "sicher")), encoding="utf-8")
+        text, bad = self.ask("midas_findings")
+        self.assertFalse(bad)
+        self.assertLess(text.index("trait_sure"), text.index("trait_maybe"))
+        self.assertIn("[certain] traits", text)
+        self.assertIn("common/traits/a.txt:5", text)
+        self.assertNotIn("trait_secret", text)                                                  # nur Beta und Veröffentlichtes
+        self.assertIn("nothing like that", self.ask("midas_findings", query="xyz")[0])
+        self.assertTrue(self.ask("midas_findings", area="../x")[1])
 
     def test_find_a_key(self):
         text, _ = self.ask("find_key", name="STH_a.1")
@@ -139,7 +185,7 @@ class Server(unittest.TestCase):
 
     def test_nothing_is_written_or_started(self):
         before = {f: f.read_bytes() for f in self.home.rglob("*") if f.is_file()}
-        for name, args in (("read_case", {"which": "#7"}), ("search_reports", {"query": "a"}), ("find_key", {"name": "STH_a.1"}), ("compare_versions", {"name": "STH_a.1"}), ("last_log", {})):
+        for name, args in (("read_case", {"which": "#7"}), ("search_reports", {"query": "a"}), ("find_key", {"name": "STH_a.1"}), ("compare_versions", {"name": "STH_a.1"}), ("last_log", {}), ("whats_waiting", {}), ("midas_findings", {})):
             self.ask(name, **args)
         self.assertEqual({f: f.read_bytes() for f in self.home.rglob("*") if f.is_file()}, before)
         import test_guard
@@ -158,7 +204,7 @@ class Server(unittest.TestCase):
             sys.stdout = kept
         got = [json.loads(x) for x in out.getvalue().splitlines()]
         self.assertEqual([x["id"] for x in got], [0, 1, 2, 3, None, None])                       # auf die Mitteilung keine Antwort
-        self.assertEqual((got[0]["result"]["protocolVersion"], len(got[1]["result"]["tools"])), ("2025-03-26", 5))
+        self.assertEqual((got[0]["result"]["protocolVersion"], len(got[1]["result"]["tools"])), ("2025-03-26", 7))
         self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in got[1]["result"]["tools"]))
         self.assertEqual((got[2]["error"]["code"], got[3]["result"]["isError"], got[4]["error"]["code"]), (-32601, True, -32700))
 

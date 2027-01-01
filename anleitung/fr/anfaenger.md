@@ -55,7 +55,7 @@ L’outil cherche l’événement, la sauvegarde la plus récente, les versions 
 
 ### Étape 3 : vérifier le rapport
 
-Ajoute l’empire, l’année et la carte s’ils manquent. En bas se trouve le post, au-dessus un feu tricolore. Rouge : il manque quelque chose d’indispensable, ou il reste du texte en allemand. Jaune : il manque quelque chose d’utile. Vert : terminé. Si la version du mod manque, un champ apparaît pour elle. Elle est affichée dans le menu principal du jeu. Avec **◀ Retour**, tu modifies. L’outil ne vérifie pas ce que montre ton image.
+Ajoute l’empire, l’année et la carte s’ils manquent. En bas se trouve le post, au-dessus un feu tricolore. Orange : il manque quelque chose d’indispensable, ou il reste du texte en allemand. Gris : il manque quelque chose d’utile. Vert : terminé. Si la version du mod manque, un champ apparaît pour elle. Elle est affichée dans le menu principal du jeu. Avec **◀ Retour**, tu modifies. L’outil ne vérifie pas ce que montre ton image.
 
 ![Étape 3 avec le feu vert : empire, année et carte sont remplis, avec en dessous le post terminé en anglais](../en/bilder/anfaenger_4.png)
 

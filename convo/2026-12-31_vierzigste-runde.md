@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Teil A und Teil B, Schritt 1 übernommen (1.319.0). G334 fertig (1.319.1), **Schritt 2 in Arbeit**
+Status: Schritt 2 (G334, G335, G327, G328) sowie G331 und G333 fertig, bis 1.323.0. Bilder sind da. **Es fehlt nur noch G332, das wartet auf Spocks Blick auf Schritt 2.**
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -341,4 +341,68 @@ Spock: „Das Sternennacht-Design ist irgendwie zerschossen, ist nur blau.“
 
 Drei Tests halten das fest: Sterne und Verlauf breit und schmal, der Link nur auf dem Text, „Abbrechen“ an seinem Platz.
 
-Nächste freie Nummer: G335.
+### G335: „Debug-Verlauf“ steht in „Problem melden“ (1.319.2)
+
+Unten ist ein Knopf weniger. Nach einem Fehler im Werkzeug fällt jetzt „⚠ Problem melden“ auf. Die Suche oben findet den Debug-Verlauf auch.
+
+### G328: Der Fall als ein Weg mit drei Schritten (1.320.0)
+
+Beschreiben, Suchen, Bericht. Jeder Schritt zeigt nur, was er braucht.
+
+- **Links** steht immer, was der Fall schon hat: Beschreibung, Bilder, Spielstände, Fundstellen, Analyse, Angaben, Status. Ein Klick führt hin, auch mit Tab und Enter.
+- **Oben** steht in einem Satz, was als Nächstes kommt, mit einem Hauptknopf. Steht der Knopf schon auf der offenen Seite, bleibt es beim Satz.
+- Unter **„Mehr“** stecken Vorschlag, Hinweistexte, Debug, Archiv und Verwerfen. Modell, Benchmarks und Gegenprüfung sind zugeklappt, auf dem Knopf steht, was eingestellt ist.
+- Die Reiter „Fehlersuche“ und „Bugreport“ fallen weg, dafür ist die Leiste da. Anfänger behalten ihren geführten Bericht.
+- Im Bericht gibt es noch zwei orange Knöpfe, solange Discord benutzt wird: „Schritt 1/4“ und „Paket-Ordner“. Das habe ich so gelassen, weil beide Wege nebeneinander gelten.
+
+Eine Antwort von Grinsel auf die Frage nach den drei Dingen gab es nicht. Maßstab war das eigene Durchspielen.
+
+Bilder: `bilder/runde40_fall_anfaenger.png`, `…_fall_fortgeschritten_2.png`, `…_fall_experte_1.png` bis `…_3.png`
+
+### G327: „Aufgaben“ für Entwickler (1.321.0)
+
+- Alle offenen Berichte aus dem Berichte-Repo, nicht nur die eigenen Fälle. Abstürze zuerst, danach der Reihe nach.
+- Ein Bericht beginnt mit Stelle im Code, Nachstellen und Spielstand. Fehlt etwas davon, steht das da.
+- „Übernehme ich“, „Rückfrage“, „In Entwicklung behoben“ und „So gewollt“ gehen als Kommentar „Status: …“ hinaus, wie überall und nach denselben Regeln. „So gewollt“ fragt vorher nach, das meiste lässt sich gleich rückgängig machen.
+- „Nächster“ steht immer an derselben Stelle. Ansehen in dieser Liste ändert im Berichte-Repo nichts, auch nicht auf „Angesehen“.
+- „Stelle vergleichen“ öffnet das Fenster zum Vergleichen. Der Entwicklungsstand wird hier nie gelesen.
+- Der Versuch mit der eigenen Stufe steht unter ⚙ Einstellungen, „Meldungen“, und nur bei der Rolle „Entwickler“. Vorgabe ist aus.
+
+**Zwei Lücken im Berichte-Repo:**
+
+1. **Zuständig:** Die Liste nennt niemanden. „Übernommen“ hat einen Bericht darum, wer ihn als Letzter aus dem Team per Kommentar auf „To be Fixed“ gestellt hat. Setzt jemand das Label von Hand, bleibt „Wer“ leer.
+2. **Schwere:** Dafür gibt es kein Feld, und ich erfinde keine. In der Spalte steht „Absturz“ (Tag „Crash“) und wie viele ihn auch haben. Möchtet ihr mehr, wären Labels wie `severity: high` der einfachste Weg. Das Werkzeug kann sie dann zeigen.
+
+Bilder: `bilder/runde40_aufgaben.png`, `…_aufgaben_uebernommen.png`. Alles darauf ist erfunden.
+
+### Nicht echt geprüft
+
+Kein Status ging wirklich ins Berichte-Repo, die Tests benutzen ein nachgestelltes GitHub. Kein Mensch hat mit den neuen Seiten gearbeitet.
+
+### Fragen an Spock
+
+1. Findest du dich im Fall mit der Leiste links zurecht? Fehlt dort etwas?
+2. Soll es Labels für die Schwere geben?
+
+3. Sollen „Abbrechen“ und „Anhalten“ weinrot bleiben? Siehe G331.
+
+### G331: Eine Farbregel für alles (1.322.0)
+
+- Die Regel steht in `look.py`, in der Anleitung (Abschnitt 15, in allen Sprachen) und als Test: `tests/test_colour_rule.py` kennt jede rote Stelle mit ihrem Grund. Eine neue lässt ihn rot werden.
+- **Überschriften** sind nicht mehr blau, denn man kann sie nicht anklicken. Das ist die auffälligste Änderung.
+- **Trefferliste:** „Text“ war blau und „Event“ orange, ohne dass es etwas bedeutete. Die Art steht als Wort daneben. Rot bleiben nur Zeilen aus dem `error.log`.
+- **Ampel im Bericht:** „Noch nicht melden“ ist orange statt rot, denn da ist etwas zu tun und nichts kaputt. „Kann raus, besser wäre mehr“ ist grau.
+- „nicht verbunden“ bei einer KI und fehlende Ordner in den Einstellungen sind orange statt rot.
+- **Nicht geändert:** „Abbrechen“, „Anhalten“, „Verwerfen“ und „Löschen“ sind weiter weinrot, so hat Spock es in Runde 33 entschieden. Streng nach der neuen Regel wäre „Abbrechen“ in einem Fenster, in dem nichts verloren geht, neutral. Bitte sag, was gelten soll.
+
+### G333: MCP-Zugang erweitert (1.323.0)
+
+- `search_reports` versteht englische und deutsche Status, dazu `unsolved` für alles, woran noch gearbeitet werden muss. Neu ist `area`, zum Beispiel `Event`.
+- `whats_waiting`: Rückfragen, Nachtests und Entwürfe, dieselbe Quelle wie auf der Startseite.
+- `midas_findings`: Regel, Schlüssel und Stelle, sichere zuerst. Verdachte sind als solche gekennzeichnet, Widerlegtes fehlt. Nur Beta und öffentliche Fassung.
+- Weiter nur lesen, `PUBLIC` ist unverändert. Die Bereiche kennt der Zugang erst, nachdem einmal mit dieser Version abgeglichen wurde, bis dahin sagt er das.
+- Geprüft mit nachgestellten Daten, noch nicht mit einem echten Claude Code. „Welche offenen Berichte gibt es zu Events?“ ist ein Test.
+
+G332 beginnt, sobald du Schritt 2 gesehen hast.
+
+Nächste freie Nummer: G336.

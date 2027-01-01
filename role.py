@@ -19,6 +19,7 @@ PLAYER, TESTER, DEV = "player", "tester", "dev"
 ROLES = {PLAYER: "Spieler", TESTER: "Beta-Tester", DEV: "Entwickler"}
 WHAT = {PLAYER: "Du spielst und meldest, was dir auffällt.", TESTER: "Du prüfst die Beta, bevor sie erscheint.", DEV: "Du arbeitest an der Mod und vergleichst ihre Fassungen."}
 FOLDERS = (("Entwicklungsstand (Repo oder Fork)", "dev_root", "common"), ("Ordner, aus dem ihr veröffentlicht", "release_root", "common"))
+LEVEL, BEFORE = "dev_level", "role_before"          # Einstellungen: „Entwickler“ als eigene Stufe (Versuch), und welche Rolle davor galt
 KEYS = tuple(k for _, k, _ in FOLDERS)
 SECRET = "Im Text steht der Name oder die Adresse des Entwicklungsstands. Er ist nicht öffentlich, darum geht das nicht hinaus. Bitte nimm die Stelle heraus."
 COMMON = {"stnh", "star-trek-new-horizons", "new-horizons", "newhorizons", "development", "workshop", "stellaris", "release", "github", "gitlab"}      # sagt nichts über das Repo und steht in vielen Berichten

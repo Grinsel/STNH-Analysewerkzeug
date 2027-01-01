@@ -131,8 +131,8 @@ Onglet **📝 Rapport de bug**. À gauche, les champs sont en quatre blocs : « 
 4. Les **Tags** sont les mots-clés du forum. L’outil en propose d’après le genre de bug, l’événement, « Quoi / où », la cause et les fichiers trouvés. S’il ne reconnaît aucun sujet, il n’y a que « Bug ». Avec **🏷 Modifier …**, tu choisis toi-même, ton choix reste. **Terminé** applique ce qui est coché, même la proposition inchangée. Échap ferme seulement. Discord en autorise cinq par post, « Open » compte.
 5. Joins ce qui aide : des sauvegardes, des captures d’écran, `error.log` et l’**Extrait de game.log** (les lignes avec l’ID d’événement, automatiquement). Les images de la chasse aux bugs s’ajoutent d’elles-mêmes à l’ouverture de l’onglet, même celles jointes plus tard. Si tu modifies la liste ici toi-même, elle reste telle quelle, et tu en ajoutes d’autres avec **De la chasse aux bugs**. ✕ retire une image du rapport seulement, elle reste dans la chasse aux bugs.
 6. Regarde le feu tricolore à droite au-dessus du post. Il ne bloque rien.
-   - Rouge : il manque quelque chose d’indispensable (titre, problème, version du mod, pour « Crash » le rapport de plantage), ou il reste du texte en allemand.
-   - Jaune : il manque la sauvegarde, la capture d’écran, les étapes pour reproduire ou le résumé, ou il existe déjà un cas à ce sujet.
+   - Orange : il manque quelque chose d’indispensable (titre, problème, version du mod, pour « Crash » le rapport de plantage), ou il reste du texte en allemand.
+   - Gris : il manque la sauvegarde, la capture d’écran, les étapes pour reproduire ou le résumé, ou il existe déjà un cas à ce sujet.
    - Vert : terminé.
 
 ### Plantage
@@ -216,7 +216,7 @@ Si plusieurs brouillons ont la même cause, sélectionne-les et clique sur **⧉
 ### Archives et suppression
 
 - Clic droit dans « Rapports » : déplacer des cas vers les archives ou les supprimer, aussi plusieurs à la fois. Les cas supprimés vont avec leur dossier dans la corbeille de Windows. Une confirmation avec tous les titres précède, avec un avertissement pour les cas signalés. Le journal de débogage et le dossier du rapport de bug restent.
-- **🗄** dans la chasse aux bugs déplace des cas vers les archives (`faelle\_archiv`) : Oui = le cas choisi, Non = tous sauf l’actuel.
+- **Plus**, **🗄 Déplacer vers les archives …** dans la chasse aux bugs déplace des cas vers les archives (`faelle\_archiv`) : Oui = le cas choisi, Non = tous sauf l’actuel.
 - **🗑** dans la chasse aux bugs abandonne le cas ouvert : après confirmation, à la corbeille, avec un avertissement pour les cas signalés. S’il n’a jamais été enregistré, seuls les champs sont vidés.
 
 ### Où sont les cas
@@ -406,6 +406,16 @@ En dessous, tu vois combien de secondes une année de jeu a pris et à partir de
 - Tableaux : un clic sur un en-tête trie, le petit **▾** dessus filtre. Le clic droit sur un en-tête donne les colonnes et les largeurs, le clic droit sur une ligne la copie. Tout le reste est sous [les tableaux en détail](experte.md#les-tableaux-en-détail).
 - Recherche dans les textes : Ctrl + F dans chaque champ de texte, p. ex. dans les occurrences. Entrée saute plus loin, Shift + Entrée en arrière, Échap ferme. Un mot sélectionné est repris aussitôt.
 - Deuxième écran : toutes les fenêtres se rouvrent là où tu les avais en dernier. **⧉** (à droite des onglets « Occurrences » … et au-dessus de l’aperçu du rapport de bug) montre le texte dans une fenêtre à part. Il y suit les changements, et la fenêtre reste quand l’outil est réduit. On ne peut pas y modifier le texte.
+
+### Ce que signifient les couleurs
+
+La même règle partout. Il y a toujours un mot ou un signe.
+
+- Rouge : cassé, ou impossible à annuler. Les boutons pour annuler, abandonner ou supprimer sont bordeaux.
+- Orange : ici, tu dois faire quelque chose. Le bouton le plus important est aussi orange.
+- Vert : terminé.
+- Bleu : cliquable ou sélectionné.
+- Gris : pour information seulement.
 
 ## 16. Journal et problèmes avec l’outil
 

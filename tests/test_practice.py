@@ -69,6 +69,10 @@ class Practice(AppCase):
         for page in app.areas.pages.values():
             app.main.select(page)
             app.update()
+            if app.case_bar.winfo_ismapped():                                    # im Fall führt die Leiste links
+                self.assertTrue(all(h._tip.text.endswith((".", "?")) for side in app.case_sides for h in side.heads.values()))
+                seen |= {"Fehlersuche", "Bugreport"}
+                continue
             for key in app.strip.shown():
                 self.assertRegex(app.strip.labels[key]._tip.text.strip(), r"[.?]$", key)
                 seen.add(app.strip._german(key))

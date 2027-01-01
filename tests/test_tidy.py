@@ -32,7 +32,6 @@ BEFORE = [
     "DE fehlt",
     "Datei-Fehler",
     "Dateien …",
-    "Debug-Verlauf",
     "Doppelt",
     "Fall öffnen",
     "Fehlt EN + DE",
@@ -142,7 +141,6 @@ BEFORE = [
     "🖥 Lokal übersetzen",
     "🖼 Bilder prüfen",
     "🖼 Datei …",
-    "🗄",
     "🗑 Verwerfen"
 ]
 
@@ -348,6 +346,7 @@ class InTheTool(AppCase):
     def test_every_button_is_still_there(self):
         names = self.names()
         names |= {i.name for a in areas.AREAS for i in a.items}                  # Testplan und Partien stehen seit 1.316 als Eintrag bei den Bereichen
+        names |= {p[0]() if callable(p[0]) else p[0] for p in self.app.case_bar.parts if p}      # seit 1.320 unter „Mehr“
         self.assertEqual([x for x in BEFORE if x not in names], [])
         self.assertEqual([x for x in STARTS if not any(n.startswith(x) for n in names)], [])
 

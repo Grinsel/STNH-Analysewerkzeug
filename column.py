@@ -1,5 +1,5 @@
 """
-Linke Spalte der Fehlersuche: Beschreibung, Auftrag und Treffer untereinander, mit Trennlinien zum Ziehen.
+Linke Spalte der Fehlersuche: Beschreibung und Bilder, oder Suche und Treffer, mit einer Trennlinie zum Ziehen. show() wählt, welche Teile zu sehen sind.
 
 Jeder Teil hat eine Mindesthöhe, abgeschnitten wird nichts. Reicht der Platz nicht, werden erst die Hinweistexte und dann die
 Bildvorschau eingeklappt. Reicht es immer noch nicht, bekommt die Spalte einen Rollbalken.
@@ -13,13 +13,13 @@ import tkinter as tk
 from tkinter import ttk
 
 
-def share(space: int, least: list[int], wish: list[int]) -> list[int]:
-    """Jeder Teil bekommt sein Mindestes, dann der Reihe nach, was er sich wünscht. Der Rest geht an den letzten."""
+def share(space: int, least: list[int], wish: list[int], to: int = -1) -> list[int]:
+    """Jeder Teil bekommt sein Mindestes, dann der Reihe nach, was er sich wünscht. Der Rest geht an den letzten, oder an den Teil to."""
     out, rest = list(least), space - sum(least)
     for i, w in enumerate(wish):
         more = min(max(0, w - out[i]), max(0, rest))
         out[i], rest = out[i] + more, rest - more
-    out[-1] += max(0, rest)
+    out[to] += max(0, rest)
     return out
 
 
@@ -32,14 +32,15 @@ def lines(t: tk.Text) -> int:
 
 
 class Column(ttk.Frame):
-    PARTS = 3
+    PARTS = 4
 
     def __init__(self, parent, scale: float, stored: list | None, changed=lambda heights: None):
-        """stored: von Hand gezogene Höhen der oberen beiden Teile, 0 = von selbst. changed meldet neue."""
+        """stored: von Hand gezogene Höhe je Teil, 0 = von selbst. changed meldet neue."""
         super().__init__(parent)
         self.grip, self.changed = max(5, int(6 * scale)), changed
-        ok = isinstance(stored, list) and len(stored) == 2 and all(isinstance(x, int) and 0 <= x < 5000 for x in stored)
-        self.drawn = list(stored) if ok else [0, 0]
+        ok = isinstance(stored, list) and len(stored) == self.PARTS and all(isinstance(x, int) and 0 <= x < 5000 for x in stored)
+        self.drawn = list(stored) if ok else [0] * self.PARTS
+        self.shown, self.greedy = tuple(range(self.PARTS)), ()      # greedy: Teile, die den übrigen Platz bekommen, sonst der letzte
         self.canvas = tk.Canvas(self, highlightthickness=0, borderwidth=0, yscrollincrement=int(20 * scale))
         self.bar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=self.bar.set)
@@ -66,6 +67,16 @@ class Column(ttk.Frame):
         top = self.winfo_toplevel()
         for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
             top.bind(seq, self._wheel, add="+")
+
+    def show(self, parts: tuple[int, ...]):
+        """Nur diese Teile, sie liegen direkt untereinander."""
+        self.shown, self._last = parts, None
+        for i in range(self.PARTS):
+            self.canvas.itemconfigure(self._items[i], state="normal" if i in parts else "hidden")
+            if i < len(self.grips):
+                self.canvas.itemconfigure(self._items[self.PARTS + i], state="normal" if i in parts and i + 1 in parts else "hidden")
+        self.canvas.yview_moveto(0)
+        self.later()
 
     # ---------- Anordnen ----------
     def later(self):
@@ -103,25 +114,28 @@ class Column(ttk.Frame):
         for _ in range(4):                                   # Einklappen ändert die Höhen, danach noch einmal hinsehen
             w, h = self.canvas.winfo_width(), self.canvas.winfo_height()
             least = [p.winfo_reqheight() for p in self.parts]
-            state = (w, h, tuple(least), tuple(self.drawn))
+            state = (w, h, tuple(least), tuple(self.drawn), self.shown)
             if state == self._last:
                 break
             self._last = state
-            need = sum(least) + self.grip * len(self.grips)
+            need = sum(least[i] for i in self.shown) + self.grip * (len(self.shown) - 1)
             self.spare(lambda more: need + more <= h)
             self._place(w, h, least)
             self.parts[0].update_idletasks()
 
     def _place(self, w: int, h: int, least: list[int]):
-        inner = h - self.grip * len(self.grips)
-        wish = [self.drawn[i] or x if i < 2 else x for i, x in enumerate(self.wish(least))]
-        self.heights = share(inner, least, wish)
+        seen, wish = self.shown, self.wish(least)
+        inner = h - self.grip * (len(seen) - 1)
+        to = next((k for k, i in enumerate(seen) if i in self.greedy and not self.drawn[i]), -1)
+        got = share(inner, [least[i] for i in seen], [self.drawn[i] or wish[i] if i != seen[-1] else wish[i] for i in seen], to)
+        self.heights = [0] * self.PARTS
         y = 0
-        for i, part in enumerate(self.heights):
+        for i, part in zip(seen, got):
+            self.heights[i] = part
             self.canvas.coords(self._items[i], 0, y)
             self.canvas.itemconfigure(self._items[i], width=w, height=part)
             y += part
-            if i < len(self.grips):
+            if i != seen[-1]:
                 self.canvas.coords(self._items[self.PARTS + i], 0, y)
                 self.canvas.itemconfigure(self._items[self.PARTS + i], width=w, height=self.grip)
                 y += self.grip
@@ -142,8 +156,6 @@ class Column(ttk.Frame):
             if abs(e.y_root - start) > 2 or self._pull[3]:
                 self._pull = (i, start, height, True)
                 self.drawn[i] = max(self.parts[i].winfo_reqheight(), height + e.y_root - start)
-                if i == 1 and not self.drawn[0]:             # sonst rutschte die obere Linie mit
-                    self.drawn[0] = self.heights[0]
                 self.follow()
 
     def _drop(self, e):
@@ -156,9 +168,9 @@ class Column(ttk.Frame):
     def _reset(self, i: int):
         """Doppelklick: wieder von selbst."""
         self._pull = None
-        self.drawn = [0, 0]
+        self.drawn = [0] * self.PARTS
         self.follow()
-        self.changed([0, 0])
+        self.changed(list(self.drawn))
 
     # ---------- Rollen ----------
     def scrolls(self) -> bool:
@@ -193,6 +205,6 @@ class Column(ttk.Frame):
         if isinstance(w, ttk.Treeview) and low > 0 and top < high:
             return                                           # beim Doppelklick darf die Zeile nicht wegrutschen
         if top < 0 or low > high:
-            total = max(1, self.heights[0] + self.heights[1] + self.heights[2] + self.grip * 2)
+            total = max(1, sum(self.heights) + self.grip * (len(self.shown) - 1))
             now = self.canvas.canvasy(0)
             self.canvas.yview_moveto((now + (top if top < 0 or low - top > high else low - high)) / total)

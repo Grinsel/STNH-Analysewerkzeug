@@ -115,7 +115,7 @@ class AppCase(unittest.TestCase):
                                     (gui.App, "SUGGESTIONS", base / "vorschlaege"), (gui.App, "refresh_engines", lambda s: None), (codexcli, "state", lambda exe=None: codexcli.MISSING),
                                     (hardware, "cards", lambda: ["Karte A, 12 GB, driver 1"]), (hardware, "memory", lambda: "64 GB"),
                                     (gui.App, "state", lambda s, *a: "normal"), (gui.locate, "settings", lambda c: {}),
-                                    (gui.locate, "editions", lambda d: {}), (gui.brand, "relink", lambda which: False)):
+                                    (gui.locate, "editions", lambda d: {}), (gui.brand, "relink", lambda which: False), (gui.tasks, "fetch", lambda: ([], ""))):
             p = mock.patch.object(target, name, value)
             p.start()
             self.addCleanup(p.stop)

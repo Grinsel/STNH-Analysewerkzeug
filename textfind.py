@@ -116,7 +116,7 @@ class Bar(ttk.Frame):
             hidden = box and box[1] < self.winfo_reqheight() + 8 and box[0] + box[2] > self.t.winfo_width() - self.winfo_reqwidth() - 12
             self.place(rely=1 if hidden else 0, y=-4 if hidden else 4, anchor="se" if hidden else "ne")      # nie über dem Treffer
         self.lbl.configure(text=f"{self.pos + 1} von {len(self.hits)}" if self.hits else "kein Treffer" if self.var.get() else "",
-                           foreground=self.app.pal["bad" if self.var.get() and not self.hits else "muted"])
+                           foreground=self.app.pal["warn" if self.var.get() and not self.hits else "muted"])
 
     def close(self):
         t = self.t

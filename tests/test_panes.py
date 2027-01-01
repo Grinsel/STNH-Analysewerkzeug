@@ -63,6 +63,7 @@ class InTheTool(AppCase):
         app = self.app
         app.geometry("980x700")         # passt auf den kleinen Bildschirm bei GitHub, sonst ändert sich die Breite mittendrin
         app.deiconify()
+        app.show_step(2)
         app.update()
         found, todo = [], [app]
         while todo:

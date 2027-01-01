@@ -23,7 +23,7 @@ def _look(app) -> SimpleNamespace:
     focus = app.focus_get_safe()
     return SimpleNamespace(
         case=app.case_id(create=False), data=app.case_data(), link=r.var_link.get(), terms=app._auto_terms, states=app._save_states,
-        tab=app.bug_nb.index("current"), hits=app.bug_tree.selection(), read_at=app._read_at, chosen=app.cmb_cases.get(), events=app.beginner._events,
+        tab=app.bug_nb.index("current"), step=app.bug_step, hits=app.bug_tree.selection(), read_at=app._read_at, chosen=app.cmb_cases.get(), events=app.beginner._events,
         report={k: getattr(r, k) for k in REPORT_STATE if hasattr(r, k)},
         texts=[(t, t.index("insert"), t.yview()[0], [str(x) for x in t.tag_ranges("sel")]) for t in texts],
         entry=(focus, focus.index("insert")) if isinstance(focus, (tk.Entry, ttk.Entry)) else None, base=app.autosave.base)
@@ -45,6 +45,7 @@ def _back(app, k: SimpleNamespace) -> None:
         app.show_bug_hit()
         app._read_at = k.read_at or app._read_at
     app.bug_nb.select(k.tab)
+    app.see_step(k.step)
     app.refresh_cases()
     for t, mark, top, sel in k.texts:
         t.mark_set("insert", mark)

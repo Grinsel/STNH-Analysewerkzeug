@@ -55,7 +55,7 @@ Mae'r offeryn yn chwilio am y digwyddiad (event), y ffeil gadw ddiweddaraf, y fe
 
 ### Cam 3: Gwirio'r adroddiad
 
-Ychwanega'r ymerodraeth, y flwyddyn a'r map os ydyn nhw ar goll. Ar y gwaelod mae'r postiad, ac uwch ei ben mae golau traffig. Coch: mae rhywbeth angenrheidiol ar goll, neu mae testun Almaeneg yno o hyd. Melyn: mae rhywbeth defnyddiol ar goll. Gwyrdd: yn barod. Os yw fersiwn y mod ar goll, mae maes yn ymddangos ar ei chyfer. Mae i'w gweld ym mhrif ddewislen y gêm. Gyda **◀ Yn ôl** gelli newid pethau. Nid yw'r offeryn yn gwirio beth sydd i'w weld yn dy ddelwedd.
+Ychwanega'r ymerodraeth, y flwyddyn a'r map os ydyn nhw ar goll. Ar y gwaelod mae'r postiad, ac uwch ei ben mae golau traffig. Oren: mae rhywbeth angenrheidiol ar goll, neu mae testun Almaeneg yno o hyd. Llwyd: mae rhywbeth defnyddiol ar goll. Gwyrdd: yn barod. Os yw fersiwn y mod ar goll, mae maes yn ymddangos ar ei chyfer. Mae i'w gweld ym mhrif ddewislen y gêm. Gyda **◀ Yn ôl** gelli newid pethau. Nid yw'r offeryn yn gwirio beth sydd i'w weld yn dy ddelwedd.
 
 ![Cam 3 gyda golau gwyrdd: yr ymerodraeth, y flwyddyn a'r map wedi'u llenwi, ac oddi tanynt y postiad gorffenedig yn Saesneg](../en/bilder/anfaenger_4.png)
 

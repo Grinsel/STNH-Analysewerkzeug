@@ -225,7 +225,7 @@ class Drop(ttk.Frame):
         at = t.yview()[0]
         t.delete(*t.get_children())
         self.rows.clear()
-        t.tag_configure("head", font=("Segoe UI", 10, "bold"), foreground=self.app.pal["accent"])
+        t.tag_configure("head", font=("Segoe UI", 10, "bold"), foreground=self.app.pal["fg"])
         t.tag_configure("more", foreground=self.app.pal["muted"])
 
         def add(what, source=None, stand=None, values=(), tags=()):

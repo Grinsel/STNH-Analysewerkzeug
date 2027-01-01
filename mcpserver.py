@@ -1,7 +1,7 @@
 """
 Kleiner Zugang für Claude Code und Codex (MCP), als Versuch. Das Programm der KI startet diese Datei selbst und spricht über Ein- und Ausgabe mit ihr, es gibt keinen offenen Port.
 
-Fünf Abfragen, alle nur lesend: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen, das letzte Protokoll.
+Sieben Abfragen, alle nur lesend: einen Fall, Berichte, einen Schlüssel oder ein Event, den Unterschied zweier Fassungen, das letzte Protokoll, was auf den Nutzer wartet, und die Funde aus MIDAS.
   - Es antwortet nur, wenn man es in der Stufe „Experte“ eingeschaltet hat (Einstellung ON). Geprüft wird bei jeder Abfrage
   - Nichts wird geschrieben, gesendet oder gestartet. Einen Weg zu beliebigen Dateien gibt es nicht, kein Feld nimmt einen Pfad
   - Der Entwicklungsstand und Ordner ohne Angabe sind gesperrt, auch beim Vergleichen
@@ -23,6 +23,7 @@ import modlist
 import modnews
 import role
 import sides
+import tasklist
 import whichmod
 
 HERE = Path(__file__).resolve().parent
@@ -142,14 +143,29 @@ class Tool:
             parts.append(f"## Report in the repo\n#{no}" + (f" [{text(r.get('status'))}]\n{FOREIGN}\n{text(r.get('title'))}" if r else ", not in the list of the last comparison"))
         return "\n\n".join(parts)
 
-    def search_reports(self, query: str = "", status: str = "") -> str:
+    @staticmethod
+    def _states(word: str) -> set[str]:
+        """„behoben“, „fixed“ und „behoben · Fixed“ sind dasselbe. „unsolved“: alles, woran noch gearbeitet werden muss."""
+        w = " ".join(word.lower().split())
+        if w in ("unsolved", "offen", "open for work"):
+            return {k for k, v in cs.REPO.items() if v.lower() in tasklist.OPEN}
+        return {k for k, v in cs.REPO.items() if w in (k.lower(), v.lower(), f"{k} · {v}".lower())}
+
+    def search_reports(self, query: str = "", status: str = "", area: str = "") -> str:
         """2. Berichte suchen"""
+        states, kind, known = self._states(text(status)), tasklist.asked(text(area)), self.reports()
+        if text(status).strip() and not states:
+            raise No("Unknown status. Possible: unsolved, " + ", ".join(cs.REPO.values()) + ".")
+        if text(area).strip() and not kind:
+            raise No("Unknown area. Possible: " + ", ".join((*tasklist.KINDS, tasklist.OTHER)) + ".")
+        if kind and known and not any("tags" in r for r in known):
+            raise No("The areas are not known yet. The user has to compare with the repo once in A.R.G.U.S. (Meldungen, Abgleichen).")
         words, own = text(query).lower().split(), {self._number(d): i for i, d in self.cases().items() if self._number(d)}
-        rows = [r for r in self.reports() if (not status or text(r.get("status")).lower() == text(status).lower())
+        rows = [r for r in known if (not states or text(r.get("status")) in states) and (not kind or kind in (r.get("tags") or ()) or kind == tasklist.OTHER == tasklist.area(r))
                 and all(w in f"#{r['no']} {text(r.get('title'))} {' '.join(n for n in r.get('names') or [] if isinstance(n, str))}".lower() for w in words)]
         if not rows:
             return "No report found. Searched are number, title, event ids and keys from the last comparison with the repo."
-        return f"{len(rows)} reports, newest first.\n{FOREIGN}\n" + "\n".join(f"#{r['no']} [{text(r.get('status'))}] {text(r.get('title'))[:120]}" + (f"  names: {', '.join(n for n in r['names'][:5])}" if r.get("names") else "") + (f"  (own case {own[r['no']]})" if r["no"] in own else "") for r in rows[:HITS]) + (f"\n… and {len(rows) - HITS} more" if len(rows) > HITS else "")
+        return f"{len(rows)} reports, newest first.\n{FOREIGN}\n" + "\n".join(f"#{r['no']} [{cs.with_forum(text(r.get('status')))}] {text(r.get('title'))[:120]}" + (f"  area: {tasklist.area(r)}" if "tags" in r else "") + (f"  names: {', '.join(n for n in r['names'][:5])}" if r.get("names") else "") + (f"  (own case {own[r['no']]})" if r["no"] in own else "") for r in rows[:HITS]) + (f"\n… and {len(rows) - HITS} more" if len(rows) > HITS else "")
 
     def _root(self) -> Path:
         root = Path(text(self.cfg.get("mod_root")) or "?")
@@ -221,12 +237,48 @@ class Tool:
         return f"Log {files[-1].stem}, {len(rows)} lines.\n\n## Warnings and errors\n" + ("\n".join(r[:LINE * 2] for r in bad[-30:]) or "none") + "\n\n## Last lines\n" + "\n".join(r[:LINE] for r in rows[-12:]) + ("\n\n## Last program error\n" + "\n".join(r[:LINE * 2] for r in last) if last else "")
 
 
+    def waiting(self) -> str:
+        """6. Was wartet auf den Nutzer? Dasselbe wie auf der Startseite"""
+        index = cs.CaseIndex(self.home / "faelle")
+        known = [c for f in sorted((self.home / "faelle").glob("*.json"), reverse=True) if (c := index.read(f))]
+        asked, again = cs.waiting(known)
+        drafts = [c for c in known if not c.kind and c.status in cs.UNSENT and not c.auto]
+        part = lambda head, rows: f"## {head} ({len(rows)})\n" + ("\n".join(f"{c.id}  [{cs.with_forum(c.status or 'Entwurf')}]  {c.title[:100]}" for c in rows[:15]) + (f"\n… and {len(rows) - 15} more" if len(rows) > 15 else "") if rows else "nothing")
+        return "\n\n".join((FOREIGN, part("Questions from the developers", asked), part("To retest in the game", again), part("Drafts, not reported yet", drafts)))
+
+    def midas(self, query: str = "", area: str = "") -> str:
+        """7. Funde der Großprüfung"""
+        import sweep                                         # erst hier: Das ist viel, und die meisten fragen nie danach
+        folder, words, want = self.home / "grosspruefung", text(query).lower().split(), text(area).strip().lower()
+        if want and want not in sweep.AREAS:
+            raise No("Unknown area. Possible: " + ", ".join(sweep.AREAS) + ".")
+        rows, seen = [], False
+        for edition in (locate.BETA, locate.PUBLIC):         # andere Fassungen prüft MIDAS nicht
+            for name, a in sweep.AREAS.items():
+                if want and name != want or not (f := folder / f"{edition}_{name}.json").is_file():
+                    continue
+                seen = True
+                for g in sweep.groups(a, sweep.State(f)):
+                    if g.refuted:
+                        continue
+                    for r in g.rows[:5]:
+                        line = f"[{'certain' if g.ready else 'suspicion'}] {name}, {edition}: {text(g.kind)}: {text(r.get('key'))} ({text(r.get('place'))}) {' '.join((text(r.get('english')) or text(r.get('note'))).split())[:LINE]}"
+                        if all(w in line.lower() for w in words):
+                            rows.append((not g.ready, line))
+        if not seen:
+            return "MIDAS has not checked anything here yet. The user starts it in A.R.G.U.S.: Mod prüfen, MIDAS."
+        rows.sort(key=lambda x: x[0])
+        return (f"{len(rows)} findings, certain ones first. A suspicion is not a bug until somebody has checked it.\n" + "\n".join(x for _, x in rows[:HITS]) + (f"\n… and {len(rows) - HITS} more" if len(rows) > HITS else "")) if rows else "MIDAS found nothing like that."
+
+
 STRING = {"type": "string"}
 TOOLS = {
     "read_case": (Tool.case, "Read one of the user's cases in A.R.G.U.S.: description, status, conversation, places found, names of attachments and the matching report. Without an argument: the newest cases.", {"which": STRING | {"description": "Case id, number of the report (#45) or part of the title"}}),
-    "search_reports": (Tool.search_reports, "Search the public bug reports known from the last comparison by event id, key, word or status. Says which ones are the user's own cases.", {"query": STRING | {"description": "Words, event id or key"}, "status": STRING | {"description": "German status, for example gemeldet, bestätigt, behoben"}}),
+    "search_reports": (Tool.search_reports, "Search the public bug reports known from the last comparison by event id, key, word, status or area, for example all unsolved reports about events. Says which ones are the user's own cases.", {"query": STRING | {"description": "Words, event id or key"}, "status": STRING | {"description": "unsolved, or one status in English or German, for example Open, Confirmed, To be Fixed, Fixed, behoben"}, "area": STRING | {"description": "Crash, Event, Economy, UI, Localization, Generation, 3D or 2D"}}),
     "find_key": (Tool.where, "Where in the mod STNH is this event id or key defined, and what uses it? Only the version in use.", {"name": STRING | {"description": "One event id or key"}}),
     "compare_versions": (Tool.compare, "What changed at this event id or key between two versions of the mod? Only beta and published versions. Without a name: which versions there are.", {"name": STRING | {"description": "One event id or key"}, "a": STRING | {"description": "Older version: name, number or date"}, "b": STRING | {"description": "Newer version"}}),
+    "whats_waiting": (Tool.waiting, "What is waiting for the user: questions from developers, fixes to retest in the game, and drafts that are not reported yet.", {}),
+    "midas_findings": (Tool.midas, "Findings of MIDAS, the big check of the whole mod by fixed rules: rule, key and place in the code. Certain ones first, the others are only suspicions.", {"query": STRING | {"description": "Words, key or file"}, "area": STRING | {"description": "Area of MIDAS, for example traits, civics, buildings, texts"}}),
     "last_log": (Tool.log, "The last log of A.R.G.U.S. itself, cut down to warnings and errors. Useful when the tool hangs or fails.", {}),
 }
 

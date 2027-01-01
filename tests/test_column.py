@@ -76,13 +76,15 @@ class Layout(AppCase):
         app = self.app
         self.picture()
         for w, h in ((1536, 820), (1920, 1032), (3840, 2001)):
+            app.show_step(1)
             self.size(w, h)
-            self.assertEqual([self.whole(x) for x in (app.txt_desc, app.txt_task, app.bug_tree)], [True] * 3, (w, h))
+            self.assertEqual([self.whole(x) for x in (app.txt_desc, app.btn_clip, app.btn_saves)], [True] * 3, (w, h))
             self.assertFalse(app.column.scrolls())
-        self.assertTrue(app._hints_shown() and app._thumb_shown)
-        self.size(1536, 820)                                                                  # zurück auf den kleinen
-        self.assertFalse(app._hints_shown() or app._thumb_shown)
-        self.assertTrue(self.whole(app.bug_tree))
+            self.assertTrue(app._hints_shown() and app._thumb_shown)                          # hier ist jetzt Platz für beides
+            app.show_step(2)
+            self.wait()
+            self.assertEqual([self.whole(x) for x in (app.txt_task, app.bug_tree)], [True] * 2, (w, h))
+            self.assertFalse(app.column.scrolls())
 
     def test_layout_never_ends_up_in_the_case(self):
         """Der gespeicherte Fall ist derselbe, ob die Spalte schon angeordnet wurde oder nicht."""
@@ -96,11 +98,17 @@ class Layout(AppCase):
 
     def test_far_too_small_scrolls(self):
         app = self.app
+        app.show_step(2)
         self.size(1100, 420)
         self.assertTrue(app.column.scrolls())
         app.column.canvas.yview_moveto(1)
         self.wait(0.1)
         self.assertTrue(self.whole(app.bug_tree))
+        app.show_step(1)
+        self.picture()
+        self.size(1100, 330)
+        app.column.canvas.yview_moveto(1)
+        self.wait(0.1)
         app.column._wheel(SimpleNamespace(widget=app.btn_clip, num="??", delta=120))
         self.assertLess(app.column.canvas.yview()[1], 1)
         app.txt_desc.insert("1.0", "Zeile\n" * 40)
@@ -111,6 +119,7 @@ class Layout(AppCase):
 
     def test_task_grows_and_shrinks(self):
         app = self.app
+        app.show_step(2)
         self.size(1920, 1032)
         rows = lambda: int(app.txt_task.cget("height"))
         self.assertEqual(rows(), 3)
@@ -130,27 +139,29 @@ class Layout(AppCase):
         c._reset(0)                                                                            # derselbe Weg wie am Ende: Je nach Breite ist ein Hinweis eine Zeile länger
         was = self.settled()
         c._grab(SimpleNamespace(y_root=100), 0)
-        c._drag(SimpleNamespace(y_root=160))
+        c._drag(SimpleNamespace(y_root=40))
         c._drop(None)
-        self.assertEqual((c.heights[0], app.cfg["bug_column"]), (was + 60, [was + 60, 0]))
+        self.assertEqual((c.heights[0], app.cfg["bug_column"]), (was - 60, [was - 60, 0, 0, 0]))
         c._grab(SimpleNamespace(y_root=1000), 0)
         c._drag(SimpleNamespace(y_root=0))                                                    # nie kleiner als nötig
         c._drop(None)
         self.assertEqual(c.heights[0], c.parts[0].winfo_reqheight())
         c._reset(0)
-        self.assertEqual((self.settled(), app.cfg["bug_column"]), (was, [0, 0]))
+        self.assertEqual((self.settled(), app.cfg["bug_column"]), (was, [0, 0, 0, 0]))
 
     def test_folding_by_hand_wins(self):
         app = self.app
-        self.size(1536, 820)
-        self.assertFalse(app._hints_shown())
-        app._fold("hints")
-        self.assertTrue(app._hints_shown())
-        self.assertEqual(app.cfg["bug_fold"], {"hints": True})
-        self.wait(0.2)
-        self.assertTrue(app._hints_shown())                                                   # bleibt offen, dafür wird gerollt
-        app._fold("hints")
-        self.assertEqual((app._hints_shown(), app.cfg["bug_fold"]), (False, {}))
+        for step in (1, 2):
+            app.show_step(step)
+            self.size(1536, 820)
+            self.wait(1)
+            was = app._hints_shown()                                                          # was von selbst gilt
+            app._fold("hints")
+            self.assertEqual((app._hints_shown(), app.cfg["bug_fold"]), (not was, {"hints": not was}))
+            self.wait(0.2)
+            self.assertEqual(app._hints_shown(), not was)
+            app._fold("hints")
+            self.assertEqual((app._hints_shown(), app.cfg["bug_fold"]), (was, {}))
 
     def test_big_window_for_the_task(self):
         app = self.app
@@ -173,8 +184,8 @@ class Layout(AppCase):
         self.assertNotIn(t, app.texts)
 
     def test_broken_settings_do_no_harm(self):
-        for bad in (None, "x", [1], [1, "a"], [-5, 0], [True, 3.5]):
-            self.assertEqual(column.Column(self.app, 1.0, bad).drawn, [0, 0])
+        for bad in (None, "x", [1], [90, 90], [1, "a", 0, 0], [-5, 0, 0, 0], [True, 3.5, 0, 0]):      # zwei Zahlen: aus der Zeit, als alles auf einer Seite stand
+            self.assertEqual(column.Column(self.app, 1.0, bad).drawn, [0] * 4)
 
 
 if __name__ == "__main__":

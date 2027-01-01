@@ -50,6 +50,7 @@ import checkup
 import caseflow
 import cases
 import casespage
+import caseview
 import chain
 import cleaner
 import cloud
@@ -123,6 +124,7 @@ import start
 import sweep
 import tabkey
 import tables
+import tasks
 import tabstrip
 import testplan
 import textfind
@@ -144,7 +146,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.319.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.323.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -633,7 +635,6 @@ class App(tk.Tk):
         self.var_new_game = tk.BooleanVar(self, value=False)                 # Haken „Braucht ein neues Spiel“ (newgame.py)
         self._to_suggestion = ""                                             # Vorschlag, der aus diesem Fall entstanden ist
         self._retested = ""                                                  # Mod-Version des letzten Nachtests
-        self._made_shown = ""
         self.key_owner = None                                                # Beitrag, zu dem die Taste F8 gerade gehört
         self._log_ids: dict[str, str] = {}                                   # Fall aus dem error.log: Kennung -> Meldung
         self._scan_old: dict[str, str] | None = None                         # Scan-Befunde der vorigen Mod-Version
@@ -819,7 +820,7 @@ class App(tk.Tk):
         first = mode == level.EXPERT != self.mode and not self.cfg.get("setup_seen")
         self.mode = self.cfg["mode"] = mode
         save_config(self.cfg)
-        full = (self.top_row, self.log_row, self.area_bar, self.strip, self.hold)
+        full = (self.top_row, self.log_row, self.area_bar, self.strip, self.case_bar, self.hold)
         for w in (*full, self.beginner):
             w.pack_forget()
         if self.cfg.get("choose_level"):
@@ -842,12 +843,12 @@ class App(tk.Tk):
         self.hold.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         for page in (self.page_loc, self.page_audit, self.page_text, self.page_test):
             self.main.tab(page, state="normal" if self.expert else "hidden")
+        self._show_tasks_tab()
         self.area_bar.later()
         self.show_inside()
         self.shelf.show(self.expert)
-        self.steps.relabel({} if self.expert else steps.PLAIN)
         self._hints[1][0].configure(text=self.HINT_PICTURE if self.expert else self.HINT_PLAIN)
-        if self._hints_shown():                              # der Hinweis zum Auftrag gehört zu einem Feld, das es nur in „Experte“ gibt
+        if self._hints[2][0].winfo_manager():                # der Hinweis zum Auftrag gehört zu einem Feld, das es nur in „Experte“ gibt
             self._hints[-1][0].pack(**self._hints[-1][1]) if self.expert else self._hints[-1][0].pack_forget()
         self._ai_tabs()
         self.report_page.show_level()
@@ -902,7 +903,7 @@ class App(tk.Tk):
         for engine in self.badges:                           # Schlüssel eingetragen oder gelöscht
             if ais.online(engine) and self.engines_known:
                 on = ais.there(self, engine)
-                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden", self.pal["ok" if on else "bad"])
+                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden", self.pal["ok" if on else "warn"])
         self.shelf.show(self.expert)
         for engine, b in self.btn_cloud.items():
             shown = any(b in g for g in self.ai_row.groups)
@@ -944,6 +945,8 @@ class App(tk.Tk):
         lang.switch(code)
         self.area_bar.later()
         self.strip.later()
+        for side in self.case_sides:
+            side.relabel()
         self.cfg["lang"] = lang.current
         save_config(self.cfg)
         self._mark_language()
@@ -969,6 +972,8 @@ class App(tk.Tk):
         self.audit_page.fill()
         self.cases_page.relabel()
         self.cases_page.fill()
+        self.tasks_page.relabel()
+        self.tasks_page.fill()
         self.btn_role.configure(text=self._role_text())
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.fill()
@@ -1011,7 +1016,7 @@ class App(tk.Tk):
         t = tk.Text(win, wrap="word", font=("Segoe UI", 10), relief="flat", padx=16, pady=12, borderwidth=0,
                     bg=p["field"], fg=p["fg"], highlightthickness=0)
         bars.upright(t)
-        t.tag_configure("head", font=("Segoe UI", 12, "bold"), foreground=p["accent"], spacing1=12, spacing3=4)
+        t.tag_configure("head", font=("Segoe UI", 12, "bold"), foreground=p["fg"], spacing1=12, spacing3=4)
         t.tag_configure("item", lmargin1=int(8 * self.scale), lmargin2=int(24 * self.scale), spacing3=3)
         for v in data:
             here = "   ◀ " + tr("installiert") if v["version"] == VERSION else ""
@@ -1044,27 +1049,25 @@ class App(tk.Tk):
             t.configure(bg=p["field"], fg=p["fg"], insertbackground=p["fg"], selectbackground=p["sel"],
                         selectforeground=p["selfg"], highlightthickness=0)
             t.tag_configure("hit", background=p["hit"])
-            t.tag_configure("head", foreground=p["accent"])
+            t.tag_configure("head", foreground=p["fg"])
         trees = [self.tree, self.bug_tree, self.deps_page.tree] + ([self.testmod_page.tree] if hasattr(self, "testmod_page") else []) + \
             ([self.news_page.tree] if hasattr(self, "news_page") else []) + \
             ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else []) + \
-            ([self.cases_page.tree] if hasattr(self, "cases_page") else []) + \
+            ([self.cases_page.tree] if hasattr(self, "cases_page") else []) + ([self.tasks_page.tree] if hasattr(self, "tasks_page") else []) + \
             ([self.audit_page.tree] if hasattr(self, "audit_page") else [])
         if self._devtalk and self._devtalk.winfo_exists():
             self._devtalk.fill()                             # die Nachrichten tragen ihre Farben selbst
         if self._testplan and self._testplan.winfo_exists():
             self._testplan.panel.paint()
             t = self._testplan.tree
-            for tag, colour in (("head", "accent"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
+            for tag, colour in (("head", "fg"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
                 t.tag_configure(tag, foreground=p[colour])
         tables.paint()
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
-            tree.tag_configure("Text", foreground=p["accent"])
-            tree.tag_configure("Skript", foreground=p["fg"])
-            tree.tag_configure("Event", foreground=p["warn"])
-            tree.tag_configure("Objekt", foreground=p["warn"])
+            for kind in ("Text", "Skript", "Event", "Objekt"):      # welche Art es ist, steht in der Spalte
+                tree.tag_configure(kind, foreground=p["fg"])
             tree.tag_configure("Log", foreground=p["bad"])
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
@@ -1089,8 +1092,15 @@ class App(tk.Tk):
         self.header.show(self._header_line())
         self._show_mod()
         self.btn_role.configure(text=self._role_text())
+        self._show_tasks_tab()
         self.start_page.fill()
-        self.area_bar.later()                                # Entwickler haben eine andere Reihenfolge
+        self.show_inside()                                   # Entwickler haben eine andere Reihenfolge und „Aufgaben“
+
+    def _show_tasks_tab(self):
+        on = role.of(self.cfg) == role.DEV
+        if not on and self.main.select() == str(self.page_tasks):
+            self.main.select(self.page_cases)
+        self.main.tab(self.page_tasks, state="normal" if on else "hidden")
 
     @classmethod
     def _widgets(cls, w):
@@ -1158,6 +1168,8 @@ class App(tk.Tk):
         self.area_bar.later()
         self.strip.later()
         self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
+        for side in self.case_sides:
+            side.relabel()
         self.show_earlier()
         if self.mode == "anfaenger":
             self.beginner.relabel()
@@ -1207,18 +1219,16 @@ class App(tk.Tk):
         self._proc = None        # laufender Claude- oder Codex-Prozess
         self._pictures: list = []                             # Bilder, die Codex mit der nächsten Anfrage bekommt
 
-        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
+        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Der Debug-Verlauf öffnet sich aus „Problem melden“ oder über die Suche oben.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         logf.pack(side="bottom", fill="x")
         self.log_windows: dict[str, logwin.Window] = {}
         self.tool_failed = False                             # Programmfehler in diesem Lauf: der Knopf fällt auf
-        self.btn_trace = tip(ttk.Button(logf, text="Debug-Verlauf", style="Small.TButton", command=lambda: logwin.trace(self)),
-                             "Was gerade im Hintergrund passiert, und der Weg, ein Problem mit dem Werkzeug zu melden.")
-        self.btn_trace.pack(side="right")
         self.btn_version = tip(ttk.Button(logf, text=VERSION, style="Small.TButton", command=lambda: newversion.show(self) if self.newer else self.show_versions()), "Was ist neu?")
         self.btn_version.pack(side="right", padx=(6, 0))
-        tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
-            "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.").pack(side="right", padx=(6, 0))
+        self.btn_trouble = tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
+                               "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.")
+        self.btn_trouble.pack(side="right", padx=(6, 0))
         tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=self.show_log),
             "Alle Meldungen seit dem Start.").pack(side="right", padx=6)
         self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
@@ -1260,15 +1270,19 @@ class App(tk.Tk):
         self.main.add(self.page_rep, text="  📝 Bugreport  ")
         self.page_cases = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_cases, text="  📋 Meldungen  ")
+        self.page_tasks = ttk.Frame(self.main, padding=(0, 6, 0, 0))
+        self.main.add(self.page_tasks, text="  ✅ Aufgaben  ")      # nur für Entwickler
         self.page_news = ttk.Frame(self.main, padding=(0, 6, 0, 0))
         self.main.add(self.page_news, text="  🔄 Mod-Versionen  ")
         self.page_start = ttk.Frame(self.main)
         self.main.add(self.page_start, text="  🏠 Start  ")      # hinten im Buch, vorn in der Leiste. main() öffnet sie
-        self._build_bug_page(page_bug)
+        self.case_sides = [caseview.Side(self, p) for p in (page_bug, self.page_rep)]      # links auf beiden Seiten des Falls, was er schon hat
+        self._build_bug_page(self.case_sides[0].body)
         self._build_loc_page(page_loc)
         self.app_dir = APP_DIR
-        self.report_page = pages.ReportPage(self, self.page_rep)
+        self.report_page = pages.ReportPage(self, self.case_sides[1].body)
         self.cases_page = casespage.CasesPage(self, self.page_cases)
+        self.tasks_page = tasks.Page(self, self.page_tasks)
         self.audit_page = auditpage.AuditPage(self, page_audit)
         self.page_log, self.log_page = page_log, logpage.LogPage(self, page_log)
         self.testmod_page = pages.TestmodPage(self, page_test)
@@ -1284,7 +1298,7 @@ class App(tk.Tk):
             self.spell.entry(e)
         flow.everywhere(self.main, self.scale)
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
-        self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases, "start": self.page_start,
+        self.areas = areas.Areas(self, {k: str(p) for k, p in {"bug": page_bug, "loc": page_loc, "log": page_log, "audit": page_audit, "text": self.page_text, "test": page_test, "rep": self.page_rep, "cases": self.page_cases, "tasks": self.page_tasks, "start": self.page_start,
                                                                "news": self.page_news}.items()})
         self.area_bar = tabstrip.Strip(self, self.areas, style="Area.TLabel")
         self.strip = tabstrip.Strip(self, areas.Inside(self.areas))      # was im offenen Bereich liegt
@@ -1362,6 +1376,12 @@ class App(tk.Tk):
         item = self.strip.book.items[key]
         return self.open_item(key) if item.window else self.main.select(self.areas.pages[key])
 
+    def show_tasks(self, who: str = tasks.ALL, status: str = ""):
+        """„Aufgaben“, gleich gefiltert. status: wie im Berichte-Repo"""
+        self.go_to("tasks")
+        if self.main.select() == str(self.page_tasks):
+            self.tasks_page.only(who, status)
+
     def show_cases(self, col: str, values: tuple[str, ...]):
         """„Meldungen“, gleich gefiltert. Über der Liste steht, was gefiltert ist."""
         self.go_to("cases")
@@ -1371,14 +1391,33 @@ class App(tk.Tk):
             t.pick(col, set(values))
 
     def _role_text(self) -> str:
+        if self.dev_level:
+            return f"👤 {tr(role.ROLES[role.DEV])}"
         return f"👤 {tr(role.ROLES[role.of(self.cfg)])} · {tr(MODES[self.mode])}"
+
+    @property
+    def dev_level(self) -> bool:
+        """Versuch: „Entwickler“ als eigene Stufe. Es ist dieselbe Ansicht wie Rolle Entwickler in „Experte“, nur ein anderer Weg dorthin."""
+        return self.cfg.get(role.LEVEL) is True and role.of(self.cfg) == role.DEV and self.expert
+
+    def choose_level(self, key: str):
+        """Aus dem Menü oben. role.DEV gibt es dort nur mit dem Versuch."""
+        if key == role.DEV:
+            if role.of(self.cfg) != role.DEV:
+                self.cfg[role.BEFORE] = role.of(self.cfg)
+            self.set_role(role.DEV)
+            self.set_mode("experte")
+            return
+        if self.dev_level:                                   # wieder hinaus: Es gilt die Rolle von vorher
+            self.set_role(self.cfg.get(role.BEFORE) if self.cfg.get(role.BEFORE) in role.ROLES else role.TESTER)
+        self.set_mode(key)
 
     def _fill_role(self):
         m = self.btn_role.menu
         m.delete(0, "end")
-        m.now = tk.StringVar(m, self.mode), tk.StringVar(m, role.of(self.cfg))
-        for key, name in MODES.items():
-            m.add_radiobutton(label=tr(name), value=key, variable=m.now[0], command=lambda key=key: self.set_mode(key))
+        m.now = tk.StringVar(m, role.DEV if self.dev_level else self.mode), tk.StringVar(m, role.of(self.cfg))
+        for key, name in (MODES | ({role.DEV: role.ROLES[role.DEV]} if self.cfg.get(role.LEVEL) is True else {})).items():
+            m.add_radiobutton(label=tr(name), value=key, variable=m.now[0], command=lambda key=key: self.choose_level(key))
         m.add_separator()
         for key, name in role.ROLES.items():
             m.add_radiobutton(label=tr(name), value=key, variable=m.now[1], command=lambda key=key: self.set_role(key))
@@ -1390,9 +1429,15 @@ class App(tk.Tk):
 
     def show_inside(self):
         """Die zweite Zeile steht nur da, wenn es im Bereich mehr als eines gibt."""
+        near = (int(4 * self.scale) if self.look.modern else 0, 0)
+        case = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.areas.now().key == "case"
+        if case and not self.case_bar.winfo_manager():       # im Fall steht hier der nächste Schritt
+            self.case_bar.pack(fill="x", padx=10, pady=near, after=self.area_bar)
+        elif not case:
+            self.case_bar.pack_forget()
         on = self.mode != "anfaenger" and bool(self.area_bar.winfo_manager()) and self.strip.book.needed()
         if on and not self.strip.winfo_manager():
-            self.strip.pack(fill="x", padx=10, pady=(int(4 * self.scale) if self.look.modern else 0, 0), after=self.area_bar)
+            self.strip.pack(fill="x", padx=10, pady=near, after=self.area_bar)
         elif not on:
             self.strip.pack_forget()
         self.area_bar.later()
@@ -1547,17 +1592,11 @@ class App(tk.Tk):
         pan.add(right, weight=1)
 
         self.column = column.Column(left, self.scale, self.cfg.get("bug_column"), self._column_drawn)
-        first, second, third = self.column.parts             # Beschreibung | Auftrag | Treffer
-        cr = ttk.Frame(left)
-        cr.pack(fill="x", pady=(0, 6))
-        ttk.Label(cr, text="Gespeicherte Fälle:").pack(side="left")
-        tip(ttk.Button(cr, text="🗑 Verwerfen", style="Stop.TButton", command=self.discard_case), "Offenen Fall verwerfen (Papierkorb).").pack(side="right", padx=(4, 0))
-        tip(ttk.Button(cr, text="🗄", width=3, command=self.archive_case), "Fälle ins Archiv verschieben.").pack(side="right", padx=(4, 0))
-        ttk.Button(cr, text="📂 Debug", command=self.open_debug).pack(side="right")
-        ttk.Button(cr, text="＋ Neuer Fall", command=self.new_case).pack(side="right", padx=4)
-        ttk.Button(cr, text="Laden", command=self.load_case).pack(side="right")
-        self.cmb_cases = ttk.Combobox(cr, state="readonly", width=30)
-        self.cmb_cases.pack(side="left", padx=4, fill="x", expand=True)
+        first, extras, second, third = self.column.parts     # Beschreibung | Bilder und Spielstände | Suche und Auftrag | Treffer
+        self.case_bar = caseview.Bar(self, ((lambda: "↗ Vorschlag dazu öffnen" if suggest.find(self.SUGGESTIONS, self._to_suggestion) else "💡 Aus diesem Fall …", lambda: digest.to_suggestion(self)), ("💡 Kein Fehler? Neuer Vorschlag", self.new_suggestion), None,
+                                            ("ⓘ Hinweistexte zeigen oder ausblenden", lambda: self._fold("hints")), ("📂 Debug", self.open_debug), None,
+                                            ("🗄 Ins Archiv verschieben …", self.archive_case), ("🗑 Verwerfen", self.discard_case)))
+        self.cmb_cases = self.case_bar.cmb
         self.cmb_cases.log_value = lambda: self._case_files[i].stem if 0 <= (i := self.cmb_cases.current()) < len(self._case_files) else "keiner"
         self.known = cases.CaseIndex(self.CASES)
         self.repo = reposync.Store(APP_DIR / "staende" / "repo.json")
@@ -1565,15 +1604,12 @@ class App(tk.Tk):
         self.refresh_cases()
         self.var_earlier = tk.StringVar()
         self.lbl_earlier = ttk.Label(left, textvariable=self.var_earlier, wraplength=int(600 * self.scale), justify="left")
-        self._cases_row = cr
         self.column.pack(fill="both", expand=True)
+        self.column.greedy = (0,)
         left = first
-        self.steps = steps.Heads()                           # 1 bis 6, der nächste ist hervorgehoben
+        self.steps = steps.Heads()
         head = self.steps.add(left, 1)
         head.pack(fill="x")
-        ttk.Button(head, text="💡 Kein Fehler? Neuer Vorschlag", command=self.new_suggestion).pack(side="right")
-        self.btn_to_suggestion = ttk.Button(head, text="💡 Aus diesem Fall …", command=lambda: digest.to_suggestion(self))
-        self.btn_to_suggestion.pack(side="right", padx=6)
         self.btn_hints = tip(ttk.Button(head, text="ⓘ", width=3, command=lambda: self._fold("hints")), "Hinweistexte zeigen oder ausblenden.")
         self.btn_hints.pack(side="right")
         self._hints: list[tuple[ttk.Label, dict]] = []       # Hinweistext und wo er hinkommt
@@ -1594,7 +1630,7 @@ class App(tk.Tk):
         self.txt_desc = self._textbox(left, height=4, mono=False)
         self.txt_desc.master.pack(fill="both", expand=True, pady=(0, 4))
 
-        left = second
+        left = extras
         self.steps.add(left, 2).pack(fill="x", pady=(4, 0))
         img_row = ttk.Frame(left)
         img_row.pack(fill="x", pady=(2, 0))
@@ -1625,7 +1661,8 @@ class App(tk.Tk):
         self.var_saves = tk.StringVar(value=self.SAVES_HINT)
         self._wrapped(ttk.Label(sv, textvariable=self.var_saves, style="Muted.TLabel")).pack(side="left", fill="x", expand=True, padx=8)
 
-        self.steps.add(left, 3).pack(fill="x", pady=(8, 0))
+        left = second
+        self.steps.add(left, 3).pack(fill="x")
         row = ttk.Frame(left)
         row.pack(fill="x", pady=(2, 8))
         ttk.Label(row, text="Suchbegriffe:").pack(side="left")
@@ -1662,7 +1699,11 @@ class App(tk.Tk):
         self.shelf.add(hard, trow)
 
         left = third
-        ttk.Label(left, text="Treffer", style="Head.TLabel").pack(anchor="w", pady=(4, 2))
+        head = ttk.Frame(left)
+        head.pack(fill="x", pady=(4, 2))
+        ttk.Label(head, text="Treffer", style="Head.TLabel").pack(side="left")
+        self.btn_similar = ttk.Button(head, text="🔁 Ähnliche Fehler suchen", style="Small.TButton", command=self.find_similar)
+        self.btn_similar.pack(side="right")
         self.bug_tree = self._tree(left, [("art", "Art", 70, False), ("key", "Schlüssel", 260, True),
                                           ("text", "Text / Codezeile", 330, True), ("ort", "Datei : Zeile", 300, True)], name="hits", picks=("art",))
         self.bug_tree.bind("<<TreeviewSelect>>", lambda e: self.show_bug_hit())
@@ -1670,7 +1711,7 @@ class App(tk.Tk):
         self.bug_tree.table.extra = lambda m, row: m.add_command(label=tr(self.COMPARE), command=lambda h=self.bug_hits[int(row)]: self.compare_at(h.key, (h.key,), (h.file,)))
         self.bug_tree.configure(height=4)                    # so viele Zeilen sind immer zu sehen, meist sind es mehr
         line = lambda t: tkfont.Font(font=t.cget("font")).metrics("linespace")
-        self.column.wish = lambda least: [least[0] + 3 * line(self.txt_desc), least[1], least[2]]
+        self.column.wish = lambda least: [least[0] + 3 * line(self.txt_desc), *least[1:]]
         self.column.spare = self._spare
 
         four = self.steps.add(right, 4)
@@ -1679,8 +1720,12 @@ class App(tk.Tk):
             right, self.analyse_bug,
             {"für Claude Code": lambda: self.analyse_bug("copy"), "für den Browser (ChatGPT, Gemini und andere)": lambda: self.analyse_bug("browser")}, self._more_ai)
         self.btn_bug_local.why = lambda: self.ONLY_CLAUDE if self.var_complex.get() and ais.local(self.btn_bug_local.needs) else ""
-        self._model_row(right)
-        rev = ttk.Frame(right)
+        self.btn_ai_set = tip(ttk.Button(right, style="Small.TButton", command=self._fold_ai), "Modell, Benchmarks und Gegenprüfung zeigen oder ausblenden.")
+        self.btn_ai_set.pack(anchor="w", pady=(0, 4))
+        box = self.box_ai_set = ttk.Frame(right)             # was man einmal einstellt, steht zugeklappt
+        box.pack(fill="x")
+        self._model_row(box)
+        rev = ttk.Frame(box)
         rev.pack(fill="x", pady=(0, 6))
         self.var_review = tk.BooleanVar(value=bool(self.cfg.get("review", True)))
         ttk.Checkbutton(rev, text="Gegenprüfung durch zweiten Durchgang", variable=self.var_review,
@@ -1696,19 +1741,11 @@ class App(tk.Tk):
         self.var_ai = tk.StringVar()                         # was beim nächsten Klick an die KI geht
         said = self._wrapped(ttk.Label(right, textvariable=self.var_ai, style="Muted.TLabel"))
         said.pack(fill="x", pady=(0, 6))
-        for w in (rev, said):
+        for w in (rev, said, self.btn_ai_set):
             w.gate = lambda: bool(ais.order(self))
-        self.shelf.add(four, self.ai_row.master, rev, said)
-        last = self.steps.add(right, 5)
-        last.pack(side="bottom", fill="x", pady=(6, 0))
-        self.btn_similar = ttk.Button(last, text="🔁 Ähnliche Fehler suchen", command=self.find_similar)
-        self.btn_similar.pack(side="right")
-        six = self.steps.add(right, 6)                       # eigene Zeile ganz unten, neben Schritt 5 passt sie im kleinsten Fenster nicht
-        six.pack(side="bottom", fill="x", pady=(2, 0), before=last)
-        six.loose = True                                     # Knopf und „als Nächstes“ kommen und gehen
-        self.lbl_talk = self._wrapped(ttk.Label(six, style="Muted.TLabel"))
-        self.btns_talk = [tip(ttk.Button(six, text=devtalk.button(0), command=self.dev_talk), "Verlauf mit dem Entwickler: festhalten, prüfen und beantworten.")]      # der zweite steht im Bugreport
-        self.lbl_talk.pack(side="right", padx=(6, 0), fill="x", expand=True)
+        box.gate = lambda: self.cfg.get("ai_set_open") is True and bool(ais.order(self))
+        self.shelf.add(four, self.ai_row.master, self.btn_ai_set, box, rev, said)
+        self.btns_talk = []                                  # der im Bugreport kommt dazu, siehe pages.py
         # Rückfrage an Claude (unter den Ergebnissen)
         ask = ttk.Frame(right)
         ask.pack(side="bottom", fill="x", pady=(6, 0))
@@ -1755,21 +1792,76 @@ class App(tk.Tk):
         page_deps = ttk.Frame(self.bug_nb, padding=(6, 0))
         self.bug_nb.add(page_deps, text="Abhängigkeiten")       # hinten anhängen: 0 und 1 werden über die Nummer gewählt
         self.deps_page = depspage.DepsPage(self, page_deps)
+        self._pan, self._right, self._split = pan, right, .5
+        kept = pan.panes_kept
+        kept.want, kept.moved, kept.usual = lambda room: [int(room * self._split)] if len(pan.panes()) > 1 else [], self._split_moved, lambda: setattr(self, "_split", .5)
+        right.bind("<Configure>", lambda e: e.widget is right and kept.soon(), add="+")      # ttk verteilt nach dem Einhängen noch einmal selbst
+        self.bug_step = 0
+        self.see_step(caseview.WRITE)
+
+    # ---------- Der Weg durch den Fall, siehe caseview.py ----------
+    def _split_moved(self):
+        self._split = min(.9, max(.1, self._pan.sashpos(0) / max(1, self._pan.winfo_width())))
+
+    def see_step(self, n: int):
+        """Welche Hälfte der Fehlersuche zu sehen ist: Beschreiben oder Suchen. Die Seite wechselt dabei nicht."""
+        if n == self.bug_step:
+            return
+        self.bug_step, there = n, str(self._right) in [str(p) for p in self._pan.panes()]
+        if n == caseview.WRITE and there:
+            self._pan.forget(self._right)
+        elif n == caseview.SEARCH and not there:
+            self._pan.add(self._right, weight=1)
+            self._pan.panes_kept.soon()
+            self.after(20, self._pan.panes_kept.soon)
+        self.column.show((0, 1) if n == caseview.WRITE else (2, 3))
+
+    def show_step(self, n: int):
+        """1 Beschreiben, 2 Suchen, 3 Bericht"""
+        if n == caseview.REPORT:
+            self.main.select(self.page_rep)
+            return
+        self.see_step(n)
+        self.main.select(self.page_bug)
+
+    def case_step(self) -> int:
+        """Welcher Schritt ist offen?"""
+        return caseview.REPORT if self.main.select() == str(self.page_rep) else self.bug_step
+
+    def search_now(self):
+        """Vom Hauptknopf oben."""
+        self.show_step(caseview.SEARCH)
+        self.btn_bugsearch.invoke()
+
+    def _fold_ai(self):
+        self.set_option("ai_set_open", self.cfg.get("ai_set_open") is not True)
+        self.shelf.look(self.box_ai_set)
+
+    def _tell_ai(self):
+        """Auf dem zugeklappten Knopf steht, womit analysiert wird."""
+        model = self.cmb_model.get() if ais.used(self, ais.LOCAL) else ""
+        text = f"{'▾' if self.cfg.get('ai_set_open') is True else '▸'} {tr('Einstellungen')}: " + " · ".join(x for x in (model, f"{tr('Prüfer:')} {tr(self.reviewer())}" if self.var_review.get() else tr("ohne Gegenprüfung")) if x)
+        if text != self.btn_ai_set.cget("text"):
+            self.btn_ai_set.configure(text=text)
 
     # ---------- Linke Spalte: was bei wenig Platz eingeklappt wird ----------
     def _column_drawn(self, heights: list[int]):
         self.cfg["bug_column"] = heights
         self.save_cfg()
 
+    def _hints_here(self) -> list:
+        """Hinweise des offenen Schritts."""
+        return self._hints[:2] if self.bug_step == caseview.WRITE else self._hints[2:]
+
     def _hints_shown(self) -> bool:
-        return bool(self._hints[0][0].winfo_manager())
+        return bool(self._hints_here()[0][0].winfo_manager())
 
     def _spare(self, room):
         """Erst die Hinweise weg, dann die Bildvorschau. Was von Hand gewählt ist (cfg["bug_fold"]), bleibt so."""
         fold = self.cfg.get("bug_fold")
         fold = fold if isinstance(fold, dict) else {}
-        hints = sum(lb.winfo_reqheight() for lb, _ in self._hints) + int(10 * self.scale)
-        picture = self.box_thumb.winfo_reqheight() if self.images else 0
+        hints = sum(lb.winfo_reqheight() for lb, _ in self._hints_here()) + int(10 * self.scale)
+        picture = self.box_thumb.winfo_reqheight() if self.images and self.bug_step == caseview.WRITE else 0      # Bilder gehören zum ersten Schritt
         base = (hints if self._hints_shown() else 0) + (picture if self.box_thumb.winfo_manager() else 0)      # steckt schon in der Höhe
         self._folded = {"thumb": room(picture - base), "hints": room(picture + hints - base)}
         thumb, show = (fold.get(k, self._folded[k]) for k in ("thumb", "hints"))
@@ -1781,7 +1873,7 @@ class App(tk.Tk):
                 self.box_thumb.pack_forget()
         self.btn_thumb.configure(text="▾ Vorschau" if thumb else "▸ Vorschau")
         if bool(show) != self._hints_shown():
-            for label, where in self._hints:
+            for label, where in self._hints_here():
                 if show and (self.expert or label is not self._hints[-1][0]):
                     label.pack(**where)
                 else:
@@ -2149,8 +2241,10 @@ class App(tk.Tk):
             self.after(100, self._poll)
 
     def _show_step(self):
-        """Nächsten Schritt der Fehlersuche hervorheben. Während gearbeitet wird, bleibt die Markierung stehen."""
+        """Was von selbst nachzieht: Spalte, Knöpfe, Leiste und der nächste Schritt. Während gearbeitet wird, bleibt der nächste Schritt stehen."""
         self.column.follow()
+        if self.bug_step == caseview.SEARCH and self._pan.winfo_ismapped() and self._right.winfo_width() < 100 * self.scale:      # ttk verteilt erst nach dem Einhängen, auf einem langsamen Rechner noch später
+            self._pan.panes_kept.soon()
         self._ai_tabs()
         want = self.expert and lang.ANSWER_IN[lang.current] != lang.ANSWER_IN["en"] and bool(precheck.said(self._bug_ctx_text))      # die Kommentare sind englisch, übersetzt werden sie mit KI
         if want != bool(self.btn_comment.winfo_manager()):
@@ -2169,17 +2263,30 @@ class App(tk.Tk):
         if self.lbl_title.cget("text") != (guess := self.guessed_title()):
             self.lbl_title.configure(text=guess)
         if not self.locked:
-            self.steps.show(steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
-                                            bool(self._last_bug_analysis), self.var_complex.get(), self.reported, self.expert))
-        self._show_talk()
+            self.steps.now = steps.next_step(bool(self.txt_desc.get("1.0", "end").strip() or self.images), bool(self._bug_ctx_text),
+                                             bool(self._last_bug_analysis), self.var_complex.get(), self.reported, self.expert)
+        if self.case_bar.winfo_ismapped():
+            self.show_way()
         self.report_page.show_after()
+
+    def show_way(self):
+        """Leiste und Zeile über dem Fall. Geändert wird nur, was anders ist."""
+        at, got = self.case_step(), caseview.rows(self)
+        for side in self.case_sides:
+            if side.winfo_ismapped():
+                side.show(got, at)
+        self.case_bar.show(self.steps.now or 1)
+        self._tell_ai()
+        want = "Accent.TButton" if self.steps.now == 3 else "TButton"      # je Schritt ein Hauptknopf
+        if str(self.btn_bugsearch.cget("style")) != want:
+            self.btn_bugsearch.configure(style=want)
 
     # ---------- Absturzbericht ----------
     def watch(self, run: crash.Run, ended_badly: int):
         """Lebenszeichen geben, damit Hänger auffallen, und nach einem Absturz den Bericht anbieten."""
         def slow(secs: float):
             self.q.put(("callback", self.show_failure))
-            self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Unten rechts im Debug-Verlauf kannst du das melden."))
+            self.q.put(("info", f"Das Werkzeug hat {secs:.0f} Sekunden nicht reagiert. Unten rechts kannst du das melden."))
         run.on_hang, run.note = slow, self.activity.note
         run.asking = lambda: activity.asking
         run.recent = lambda: trouble.steps(self.activity.since(0)[0], 5)      # ohne Titel und Texte
@@ -2263,7 +2370,7 @@ class App(tk.Tk):
         if b.talk:
             self.dev_talk()
         else:
-            self.main.select(self.page_bug)
+            self.show_step(caseview.SEARCH)
             self.bug_nb.select(1)
 
     def side_tell(self, text: str):
@@ -3110,6 +3217,7 @@ class App(tk.Tk):
             self._auto_terms = ", ".join(terms + asked)
             self.var_terms.set(self._auto_terms)
         self.check_mod_version()
+        self.see_step(caseview.SEARCH)
         mod, game = self._paths()
         self._set_busy(True, "Suche im Mod …")
         case = self.case_id()                                 # dorthin kommt das Ergebnis, auch wenn dann ein anderer Fall offen ist
@@ -3334,14 +3442,14 @@ class App(tk.Tk):
 
     def show_place(self, file: str, line: int, name: str = ""):
         """Eine Stelle im Skript der Mod in der Fehlersuche zeigen, nur zum Lesen. Der offene Fall ändert sich nicht."""
-        self.main.select(self.page_bug)
+        self.show_step(caseview.SEARCH)
         self._show_hit(bugsearch.Hit("Skript", name or file.split("/")[-1], "", file, line, 0))
 
     def add_term(self, name: str):
         """Zu den Suchbegriffen der Fehlersuche dazunehmen, ohne gleich zu suchen."""
         terms = [x.strip() for x in self.var_terms.get().split(",") if x.strip()]
         self.var_terms.set(", ".join(terms + [name] * (name not in terms)))
-        self.main.select(self.page_bug)
+        self.show_step(caseview.SEARCH)
         self.var_info.set(f"In den Suchbegriffen: {name}")
 
     def _snippet(self, h, radius: int) -> tuple[str, int]:
@@ -4036,6 +4144,7 @@ class App(tk.Tk):
         self.jlog("Spielstände ausgewertet", "\n".join(f"- GESICHERTER BEFUND: {f}" for f in facts),
                   meta={"Vorher": str(a.path), "Nachher": str(b.path)} if a is not b else {"Spielstand": str(a.path)},
                   files={"spielstand_auswertung.txt": text})
+        self.see_step(caseview.SEARCH)
         self.bug_nb.select(self.txt_saves.master)
         if a is b:
             self._set_busy(False, f"Spielstand ausgewertet: {a.path.name} ({a.date}). Geht bei der nächsten Analyse mit an die KI.")
@@ -4147,10 +4256,6 @@ class App(tk.Tk):
 
     def _show_ai_line(self):
         if self.expert:
-            made = "↗ Vorschlag dazu öffnen" if suggest.find(self.SUGGESTIONS, self._to_suggestion) else "💡 Aus diesem Fall …"
-            if self._made_shown != made:
-                self._made_shown = made
-                self.btn_to_suggestion.configure(text=made)
             line = self.ai_line()
             if line != self.var_ai.get():
                 self.var_ai.set(line)
@@ -4468,15 +4573,6 @@ class App(tk.Tk):
         self.refresh_cases()
         self.cases_page.fill()
 
-    def _show_talk(self):
-        """Schritt 6: Vor dem Melden nur ein grauer Hinweis, danach der Knopf und wie es steht."""
-        b, there = self.btns_talk[0], self.reported or bool(self._dialog)
-        if there != bool(b.winfo_manager()):
-            b.pack(side="right", padx=(6, 0), before=self.lbl_talk) if there else b.pack_forget()
-        text = tr(devtalk.standing(self._dialog, self.report_page.status, self.reported))
-        if text != self.lbl_talk.cget("text"):
-            self.lbl_talk.configure(text=text)
-
     @property
     def reported(self) -> bool:
         """Steht der offene Fall schon im Forum oder im Berichte-Repo?"""
@@ -4710,7 +4806,7 @@ class App(tk.Tk):
         self.var_earlier.set(text)
         self.lbl_earlier.configure(foreground=self.pal["warn"])
         if text:
-            self.lbl_earlier.pack(after=self._cases_row, anchor="w", pady=(0, 4))
+            self.lbl_earlier.pack(before=self.column, anchor="w", pady=(0, 4))
         else:
             self.lbl_earlier.pack_forget()
         return text
@@ -4744,7 +4840,7 @@ class App(tk.Tk):
     def show_failure(self):
         """Nach einem Fehler im Werkzeug fällt der Knopf unten rechts auf, dort lässt sich das Problem melden."""
         self.tool_failed = True
-        self.btn_trace.configure(text="⚠ Debug-Verlauf", style="SmallBad.TButton")
+        self.btn_trouble.configure(text="⚠ Problem melden", style="SmallBad.TButton")
 
     def report_callback_exception(self, exc, val, tb):
         self.activity.note("FEHLER", f"{exc.__name__}: {val}  (Einzelheiten in debug/fehler.log)")
@@ -4844,6 +4940,7 @@ class App(tk.Tk):
         d = json.loads(f.read_text(encoding="utf-8"))
         self.show_case(d, f.stem)
         self.show_earlier()
+        self.see_step(caseview.SEARCH if self._bug_ctx_text else caseview.WRITE)
         self.var_info.set(f"Fall geladen: {d.get('title', f.stem)} (ohne neue KI-Anfrage)")
         self.jlog("Fall geladen")
         self.refresh_cases()
@@ -5030,6 +5127,7 @@ class App(tk.Tk):
             self._empty_case()
         finally:
             self._loading = False
+        self.see_step(caseview.WRITE)
         for t in self.case_texts():
             t.edit_reset()
         self.autosave.mark()
@@ -5145,7 +5243,7 @@ class App(tk.Tk):
         for engine in self.badges:
             if not ais.local(engine):
                 on = has_claude if engine == ais.CLAUDE else ais.there(self, engine)
-                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", p["ok"] if on else p["bad"] if known else p["muted"])
+                self.say_badge(engine, f"● {ais.get(engine).name}: bereit" if on else f"○ {ais.get(engine).name}: nicht verbunden" if known else f"{ais.get(engine).name}: wird geprüft …", p["ok"] if on else p["warn"] if known else p["muted"])
         for b in (*self.ai_parts, *self.ai_menus):
             b.show()
         if self._codex_shown != self.codex_state:            # nur dann: Das hier läuft auch bei jedem neuen Fenster, und cloud_changed setzt den Prüfer neu
@@ -5203,9 +5301,9 @@ class App(tk.Tk):
         elif engine == "paste":
             badge.configure(text=f"📥 {self._pasted_by}", foreground=p["muted"])
         elif ais.online(engine):
-            badge.configure(text=f"☁ {self.engine_name(engine)} · {cloud.model(cloud.PROVIDERS[engine], self.cfg).id}", foreground=p["warn"])
+            badge.configure(text=f"☁ {self.engine_name(engine)} · {cloud.model(cloud.PROVIDERS[engine], self.cfg).id}", foreground=p["muted"])
         else:
-            badge.configure(text="☁ Claude Code", foreground=p["warn"])
+            badge.configure(text="☁ Claude Code", foreground=p["muted"])
         self.ai_target, self.ai_done = target, done
         of_case = target is self.txt_bug_ai             # sonst eine Frage ohne Fall, z. B. aus dem Reiter „Lokalisierung“
         self._apart, self._reads = apart, reads
@@ -5768,6 +5866,8 @@ class App(tk.Tk):
             self.cases_page.fill()
             if getattr(self, "clock", None):
                 self.clock.visit()
+        if hasattr(self, "tasks_page") and sel == str(self.page_tasks):
+            self.tasks_page.visit()
         if hasattr(self, "log_page") and sel == str(self.page_log):
             self.log_page.refresh()
         if sel == str(self.page_rep):

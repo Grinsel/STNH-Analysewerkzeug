@@ -24,6 +24,7 @@ class Item:
     hint: str = ""
     expert: bool = False                         # gibt es nur in „Experte“
     window: bool = False
+    dev: bool = False                            # gibt es nur in der Rolle „Entwickler“
 
 
 @dataclass(frozen=True)
@@ -38,7 +39,7 @@ MORE = "more"
 AREAS = (
     Area("start", "🏠 Start", "Was möchtest du tun? Und was wartet auf dich?", (Item("start"),)),
     Area("case", "🐞 Fall", "Ein Fehler von der Beschreibung bis zum fertigen Bericht.", (Item("bug"), Item("rep"))),
-    Area("cases", "📋 Meldungen", "Alle deine Fälle mit Status, und der Abgleich mit dem Berichte-Repo.", (Item("cases"),)),
+    Area("cases", "📋 Meldungen", "Alle deine Fälle mit Status, und der Abgleich mit dem Berichte-Repo.", (Item("tasks", "✅ Aufgaben", "Offene Berichte der Reihe nach: Stelle im Code, Nachstellen, Spielstand, und mit einem Klick übernehmen.", dev=True), Item("cases"))),
     Area("check", "🔬 Mod prüfen", "Sucht Fehler in der ganzen Mod: im Log, in den Texten, in den Events.",
          (Item("log"), Item("loc", expert=True), Item("audit", expert=True), Item("midas", "🔬 MIDAS", "Die Großprüfung: Python und Claude gehen die ganze Mod nach festen Regeln durch.", expert=True, window=True))),
     Area("test", "🧪 Testen", "Was du im Spiel prüfen willst, und womit.",
@@ -80,13 +81,14 @@ class Areas:
         return area
 
     def open(self, i: Item) -> bool:
-        return not i.expert or self.app.expert
+        return (not i.expert or self.app.expert) and (not i.dev or role.of(self.app.cfg) == role.DEV)
 
     def inside(self, a: Area) -> list[Item]:
         return [i for i in a.items if self.open(i)]
 
     def lacks(self, a: Area) -> list[Item]:
-        return [i for i in a.items if not self.open(i)]
+        """Was es in „Experte“ zusätzlich gäbe. Von der Ansicht einer anderen Rolle ist hier keine Rede."""
+        return [i for i in a.items if not self.open(i) and not i.dev]
 
     # ---------- wie ein Notebook ----------
     def tabs(self) -> list[str]:
@@ -138,7 +140,7 @@ class Inside:
 
     def needed(self) -> bool:
         a = self.areas.now()
-        return len(a.items) > 1
+        return len(self.areas.inside(a)) + len(self.areas.lacks(a)) > 1 and a.key != "case"           # im Fall führt die Leiste links, siehe caseview.py
 
     def tabs(self) -> list[str]:
         return [*self.items, MORE]

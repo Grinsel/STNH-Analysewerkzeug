@@ -55,7 +55,7 @@ Narzędzie szuka wydarzenia (event), najnowszego zapisu, wersji i pliku `error.l
 
 ### Krok 3: Sprawdź zgłoszenie
 
-Uzupełnij imperium, rok i mapę, jeśli ich brakuje. Na dole jest post, a nad nim sygnalizator. Czerwony: brakuje czegoś koniecznego albo został jeszcze tekst po niemiecku. Żółty: brakuje czegoś przydatnego. Zielony: gotowe. Jeśli brakuje wersji moda, pojawi się na nią pole. Wersja jest widoczna w menu głównym gry. Przyciskiem **◀ Wstecz** możesz wprowadzić zmiany. Narzędzie nie sprawdza, co widać na twoim obrazie.
+Uzupełnij imperium, rok i mapę, jeśli ich brakuje. Na dole jest post, a nad nim sygnalizator. Pomarańczowy: brakuje czegoś koniecznego albo został jeszcze tekst po niemiecku. Szary: brakuje czegoś przydatnego. Zielony: gotowe. Jeśli brakuje wersji moda, pojawi się na nią pole. Wersja jest widoczna w menu głównym gry. Przyciskiem **◀ Wstecz** możesz wprowadzić zmiany. Narzędzie nie sprawdza, co widać na twoim obrazie.
 
 ![Krok 3 z zielonym sygnalizatorem: imperium, rok i mapa są wypełnione, pod nimi gotowy post po angielsku](../en/bilder/anfaenger_4.png)
 

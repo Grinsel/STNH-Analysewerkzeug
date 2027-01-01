@@ -3,9 +3,7 @@ from __future__ import annotations
 
 from tkinter import ttk
 
-HEADS = {1: "1. Beschreiben", 2: "2. Bilder und Spielstände (optional)", 3: "3. Im Mod suchen", 4: "4. Analysieren (optional)",
-         5: "5. Bugreport (Reiter oben)", 6: "6. Antwort der Entwickler"}
-PLAIN = {5: "4. Bugreport (Reiter oben)", 6: "5. Antwort der Entwickler"}      # ohne KI fällt Schritt 4 weg
+HEADS = {1: "Beschreiben", 2: "Bilder und Spielstände (optional)", 3: "Im Mod suchen", 4: "Analysieren (optional)"}      # 5 ist der Bericht, 6 die Antwort der Entwickler. Was als Nächstes kommt, sagt caseview.Bar
 MARK = "← als Nächstes"
 
 
@@ -37,11 +35,6 @@ class Heads:
         mark = ttk.Label(row, text=MARK, style="Muted.TLabel")
         self.labels[step] = (head, mark)
         return row
-
-    def relabel(self, other: dict[int, str]):
-        for n, (head, _) in self.labels.items():
-            if head.cget("text") != (name := other.get(n, self.heads[n])):
-                head.configure(text=name)
 
     def show(self, step: int):
         if step == self.now:

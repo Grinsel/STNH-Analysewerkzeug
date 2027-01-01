@@ -59,11 +59,11 @@ class InTheTool(AppCase):
         app.cases_page.cmb.current(1)
         app.cases_page.cmb.event_generate("<<ComboboxSelected>>")
         app.new_case()
-        self.button(app.page_bug, "＋ Neuer Fall", exact=True).invoke()
+        self.button(app.case_bar, "＋ Neuer Fall", exact=True).invoke()
         got = self.lines()
         self.assertRegex(got, r"Haken +game.log-Auszug = aus  \[.*Bugreport")
         self.assertRegex(got, r"Auswahl +Status = Entwurf  \[.*Meldungen")
-        self.assertRegex(got, r"Knopf +＋ Neuer Fall  \[.*Fehlersuche")
+        self.assertRegex(got, r"Knopf +＋ Neuer Fall")
 
     def test_new_button_is_there_by_itself(self):
         pressed = []

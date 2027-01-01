@@ -55,7 +55,7 @@ A ferramenta procura o evento, o save mais recente, as versões e o `error.log`,
 
 ### Passo 3: Conferir o relatório
 
-Complete o império, o ano e o mapa, se estiverem faltando. Embaixo fica a postagem e, acima dela, um semáforo. Vermelho: falta algo necessário, ou ainda há texto em alemão. Amarelo: falta algo útil. Verde: pronto. Se faltar a versão do mod, aparece um campo para ela. Ela está no menu principal do jogo. Com **◀ Voltar**, você faz mudanças. A ferramenta não confere o que aparece na sua imagem.
+Complete o império, o ano e o mapa, se estiverem faltando. Embaixo fica a postagem e, acima dela, um semáforo. Laranja: falta algo necessário, ou ainda há texto em alemão. Cinza: falta algo útil. Verde: pronto. Se faltar a versão do mod, aparece um campo para ela. Ela está no menu principal do jogo. Com **◀ Voltar**, você faz mudanças. A ferramenta não confere o que aparece na sua imagem.
 
 ![Passo 3 com semáforo verde: império, ano e mapa estão preenchidos, embaixo a postagem pronta em inglês](../en/bilder/anfaenger_4.png)
 
