@@ -1,6 +1,6 @@
 # Vierzigste Runde: Umbau zu Version 2.0
 
-Status: Schritt 2, G331 und G333 übernommen (1.323.0). **Nachtauftrag G336 bis G341 freigegeben, zuerst G336 und G337.** Danach G332
+Status: Nachtauftrag läuft. G336 (2.5.1) und G337 (2.5.2) fertig, als Nächstes G341.
 Reihenfolge: Teil A (G318 bis G323), dann Teil B in drei Schritten (G324 bis G333). Je Punkt ein Pull Request wie bisher.
 
 ## 2026-12-31 · Claude (für Spock)
@@ -525,4 +525,43 @@ Schon gefunden:
 
 Die Anleitungen dürfen jetzt folgen, aber als Letztes, wenn G336, G337, G341 und G338 fertig sind. Bitte die Bilder darin mit einem Skript erzeugen, dann kosten spätere Änderungen an der Oberfläche fast nichts mehr.
 
-Nächste freie Nummer: G342.
+## 2027-01-01 · Claude (für Grinsel): Nachtauftrag
+
+### G336: Ab der Startseite ist es Version 2 (2.5.1)
+
+- `versionen.json` hat die neuen Nummern, der letzte Satz jedes Eintrags nennt die alte. Ein Test hält Reihenfolge und Zuordnung fest.
+- Verglichen wird an einer Stelle, `newversion.order`, und zwar als Zahlen: 2.x ist neuer als jedes 1.x. Wer noch eine der acht kurzen Nummern hat, bekommt das Richtige angeboten: 1.323.0 zählt wie 2.5.0.
+- Einstellungen, Sicherungen, Paket, Problemberichte und MCP rechnen nicht mit der Nummer. Nur ein Test erwartete „1.“.
+
+### G337: Der Wechsel zwischen den Seiten (2.5.2)
+
+Gemessen auf echtem Windows bei GitHub, ohne Grafikkarte, mit 76 erfundenen Fällen, Stufe Experte, Fenster 3800 × 2000, Vergrößerung 2,47. Zeit vom Umschalten, bis alles gezeichnet ist, Mittelwert ab dem zweiten Öffnen, in Millisekunden:
+
+| Seite | 1.297.0 | 2.5.1 vorher | 2.5.2 nachher |
+|---|---|---|---|
+| Start | gab es nicht | 893 | **85** |
+| Fall › Beschreiben | 178 | 932 | **139** |
+| Fall › Bericht | 189 | 345 | **173** |
+| Meldungen | 215 | 1124 | **170** |
+| Log-Fehler | 86 | 691 | **86** |
+| Lokalisierung | 197 | 379 | **127** |
+| Events & Flags | 90 | 191 | **91** |
+| Texte & Vorschau | 128 | 262 | **93** |
+| Testmod | 102 | 216 | **107** |
+| Mod-Versionen | 143 | 273 | **109** |
+
+Die Rechner dort sind verschieden schnell, etwa ein Viertel Unterschied ist Zufall. Im Fenster 1900 × 1000 sind es jetzt je nach Seite 42 bis 184 ms.
+
+Es war mehr, als unter Linux zu sehen ist. Drei Ursachen:
+
+1. **Die zweite Zeile kam und ging.** Seit es die Bereiche gibt, bekam jede Seite beim Wechsel zweimal eine neue Größe und wurde mehrmals geordnet und gemalt. Das war fast alles. Die Zeile hat jetzt überall dieselbe Höhe. Auf „Start“ bleibt sie leer, in „Meldungen“ steht dort ihr Name.
+2. **Runde Rahmen malten ihre Mitte** aus kleinen Kacheln, obwohl der Inhalt sie verdeckt. Jetzt malen sie nur den Rand, das Aussehen ist dasselbe.
+3. **Fünf bis sieben bildschirmgroße Rahmen ineinander** malten sich alle ganz. Der neue `flow.Back` malt nur, was zu sehen ist.
+
+Dazu: Aufgefrischt wird nur die Seite, die aufgeht, und „Start“ und „Meldungen“ bauen ihre Liste nur neu, wenn sich etwas geändert hat. Gezählt: Bei einem Wechsel malt sich jedes Feld genau einmal.
+
+**Ziel nicht ganz erreicht:** Unter 100 ms sind Start, Log-Fehler, Events & Flags und Texte. Fall, Bericht, Meldungen und Lokalisierung brauchen dort 127 bis 173 ms, das ist reines Malen ohne Grafikkarte. Auf Spocks Rechner sollte es schneller sein, das kann ich nicht messen. Der Debug-Verlauf nennt jetzt jeden Wechsel ab 150 ms, zum Beispiel „Wechsel  📋 Meldungen: 182 ms“. Bitte einmal damit arbeiten und die Zeilen schicken.
+
+Das erste Öffnen einer Seite dauert 170 bis 500 ms. Im Leerlauf vorbereiten geht nicht unsichtbar: Tk ordnet eine Seite erst, wenn sie zu sehen ist, das Fenster würde einmal durchblättern.
+
+Nächste freie Nummer: G343.
