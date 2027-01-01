@@ -4636,5 +4636,9 @@
  "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Quelle est la gravité du bug ? La définit publiquement, modifiable à tout moment. Le statut reste.",
  "Schreibe die Schwere in den Bericht Nr. {} …": "Écriture de la gravité dans le rapport n° {} …",
  "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Rapport n° {} : gravité « {} » enregistrée.",
- "Betroffen": "Touchés"
+ "Betroffen": "Touchés",
+ "„Meine Meldungen“ zeigt den Stand": "« Mes rapports » montre l’état",
+ "Alle offenen Berichte sind übernommen.": "Tous les rapports ouverts sont pris en charge.",
+ "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Quelqu’un a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé.",
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} a été plus rapide : le rapport n° {} est maintenant sur « {} ». Rien n’a été envoyé."
 }

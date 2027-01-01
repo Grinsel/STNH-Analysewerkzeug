@@ -24,6 +24,7 @@ import flow
 import glance
 import lang
 import places
+import reposync
 import role
 import tasks
 from lang import tr
@@ -84,13 +85,17 @@ def many(n: int, one: str, more: str) -> str:
 
 def waiting(app) -> list[tuple[str, str, Callable]]:
     """(Überschrift, Satz, wohin)"""
-    out, (asked, again) = [], cs.waiting(app.known_cases)
+    out, (asked, again) = [], cs.waiting(app.known_cases, reposync.asked(app))
+    easy = app.mode == "anfaenger"
     if asked:
-        out.append((many(len(asked), "1 Rückfrage", "{} Rückfragen"), asked[0].title, lambda: app.open_case_file(asked[0].file) if len(asked) == 1 else app.show_cases("title", (devtalk.ASKED,)) if any(c.asked for c in asked) else app.show_cases("status", (cs.ASKS,))))
+        out.append((many(len(asked), "1 Rückfrage", "{} Rückfragen"), asked[0].title, lambda: app.answer_team(asked[0]) if len(asked) == 1 else app.go_to("cases") if easy else app.show_cases("title", (devtalk.ASKED,)) if any(c.asked for c in asked) else app.show_cases("status", (cs.ASKS,))))
     if again:
         out.append((many(len(again), "1 Bericht nachtesten", "{} Berichte nachtesten"), "Laut Team behoben, bitte im Spiel prüfen", lambda: app.show_cases("status", (cs.RETEST, "in Entwicklung behoben"))))
     if n := app.cases_page.news:
-        out.append((many(n, "1 Neuigkeit im Berichte-Repo", "{} Neuigkeiten im Berichte-Repo"), "„Abgleichen“ zeigt sie", lambda: (app.go_to("cases"), app.cases_page.btn_sync.invoke())))
+        if not easy:
+            out.append((many(n, "1 Neuigkeit im Berichte-Repo", "{} Neuigkeiten im Berichte-Repo"), "„Abgleichen“ zeigt sie", lambda: (app.go_to("cases"), app.cases_page.btn_sync.invoke())))
+        elif not asked:                                      # das Fenster zum Abgleichen ist nichts für Anfänger, der Stand steht in ihrer Liste
+            out.append((many(n, "1 Neuigkeit im Berichte-Repo", "{} Neuigkeiten im Berichte-Repo"), "„Meine Meldungen“ zeigt den Stand", lambda: app.go_to("cases")))
     if app.cfg.get(app.OFFER) and app.mode != "anfaenger":
         out.append(("Neue Fassung der Mod", "Offene Berichte damit prüfen", lambda: app.go_to("news")))
     return out[:LINES]

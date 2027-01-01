@@ -4636,5 +4636,9 @@
  "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Jak poważny jest błąd? Ustawia wagę publicznie, można ją zmienić w każdej chwili. Status zostaje.",
  "Schreibe die Schwere in den Bericht Nr. {} …": "Zapisuję wagę w zgłoszeniu nr {} …",
  "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Zgłoszenie nr {}: ustawiono wagę „{}”.",
- "Betroffen": "Dotyczy"
+ "Betroffen": "Dotyczy",
+ "„Meine Meldungen“ zeigt den Stand": "„Moje zgłoszenia” pokazuje stan",
+ "Alle offenen Berichte sind übernommen.": "Wszystkie otwarte zgłoszenia są przejęte.",
+ "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Ktoś był szybszy: zgłoszenie nr {} ma teraz status „{}”. Nic nie wysłano.",
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – szybciej: zgłoszenie nr {} ma teraz status „{}”. Nic nie wysłano."
 }

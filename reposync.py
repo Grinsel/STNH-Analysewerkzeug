@@ -356,6 +356,22 @@ def editions_known(app, get=online.versions, switch=online.discord_wanted) -> No
     threading.Thread(target=work, daemon=True).start()
 
 
+def asked(app) -> set[str]:
+    """Eigene Fälle, bei denen der Bericht im Repo auf „Rückfrage“ steht. So merkt es auch, wer nie abgleicht. Antwortet der Melder dort, stellt das Repo ihn selbst wieder um."""
+    return {c.id for c in app.known_cases if not c.kind and not c.archived and (c.sent or c.belongs or not c.report) and (r := app.repo.of(c)) and r.get("kind") == "bug" and r.get("raw") == "question"}
+
+
+def collect(app, case: str) -> int:
+    """Was das Team zu diesem Fall geschrieben hat, in seinen Verlauf. Dasselbe wie „In den Verlauf“ im Abgleich, nur für einen Fall und ohne das Fenster."""
+    got = [a for a in answers(app.repo.rows, app.known_cases, app.repo.heard, app.repo.me) if a.case.id == case and not a.case.kind]
+    ok = [a.id for a in reversed(got) if app.talk_from(case, a.who, a.text, a.day, show=False)]
+    if ok:
+        app.repo.heard |= set(ok)
+        app.repo.save()
+        app.refresh_cases()
+    return len(ok)
+
+
 def own_ideas(app) -> list[cs.Case]:
     import suggest
     return suggest.listed(app.SUGGESTIONS)

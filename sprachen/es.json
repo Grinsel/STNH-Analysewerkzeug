@@ -4636,5 +4636,9 @@
  "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "¿Qué tan grave es el error? Pone la gravedad públicamente y se puede cambiar en cualquier momento. El estado no cambia.",
  "Schreibe die Schwere in den Bericht Nr. {} …": "Escribiendo la gravedad en el informe n.º {} …",
  "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Informe n.º {}: gravedad «{}» registrada.",
- "Betroffen": "Afectados"
+ "Betroffen": "Afectados",
+ "„Meine Meldungen“ zeigt den Stand": "«Mis informes» muestra el estado",
+ "Alle offenen Berichte sind übernommen.": "Todos los informes abiertos están asumidos.",
+ "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Alguien fue más rápido: el informe n.º {} está ahora en «{}». No se envió nada.",
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} fue más rápido: el informe n.º {} está ahora en «{}». No se envió nada."
 }

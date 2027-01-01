@@ -148,7 +148,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "2.7.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "2.8.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -831,6 +831,7 @@ class App(tk.Tk):
         if self.cfg.get("choose_level"):
             self.cards = setupwin.Cards(self, self._first_choice)
             self.cards.pack(fill="both", expand=True)
+            self.btn_role.configure(text=self._role_text())
             return
         if mode == "anfaenger":                              # ohne KI: Ollama wird weder gesucht noch gestartet
             self.show_offer()
@@ -1399,8 +1400,8 @@ class App(tk.Tk):
             t.pick(col, set(values))
 
     def _role_text(self) -> str:
-        if self.dev_level:
-            return f"👤 {tr(role.ROLES[role.DEV])}"
+        if self.dev_level or self.cfg.get("choose_level"):      # beim ersten Start ist noch keine Stufe gewählt
+            return f"👤 {tr(role.ROLES[role.of(self.cfg)])}"
         return f"👤 {tr(role.ROLES[role.of(self.cfg)])} · {tr(MODES[self.mode])}"
 
     @property
@@ -4684,6 +4685,18 @@ class App(tk.Tk):
     def polish_ai(self):
         """Sternchen und Akzente der KI als Schrift zeigen. Der gespeicherte Text behält sie."""
         devtalk.polish(self.txt_bug_ai)
+
+    def answer_team(self, c: cases.Case):
+        """Das Team hat etwas gefragt: den Fall öffnen, die Frage in seinen Verlauf holen und ihn zeigen. Dort steht, wie man antwortet."""
+        if self.locked:
+            self.hindered()
+            return
+        if c.id != self.case_id(create=False):
+            self.open_case_file(c.file)
+        reposync.collect(self, c.id)
+        if self.mode == "anfaenger":
+            self.show_easy("cases")
+        self.dev_talk()
 
     def dev_talk(self):
         """Rückfragen der Entwickler zum offenen Fall."""

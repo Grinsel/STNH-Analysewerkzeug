@@ -143,6 +143,24 @@ def send(account, no: int, status: str, always: bool = False, more: str = "") ->
     return True
 
 
+class Changed(online.NotThere):
+    """Jemand war schneller. raw: der Status, der jetzt dort steht, notes: die Kommentare von jetzt"""
+
+    def __init__(self, said: str, raw: str, notes: list[dict]):
+        super().__init__(said)
+        self.raw, self.notes = raw, notes
+
+
+def still(account, no: int, raw: str) -> None:
+    """Steht er noch so da wie in der Liste? Sonst Changed: Zwei Leute übernähmen denselben Bericht, ohne es zu merken."""
+    now = [n[8:].lower() for n in seenmark.names(account.ask(f"{signin.API}/issues/{int(no)}")) if n.lower().startswith("status: ")]
+    if len(now) != 1 or now[0] == raw:
+        return
+    team = ("OWNER", "MEMBER", "COLLABORATOR")
+    notes = [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in team, "date": str(c.get("created_at") or "")[:10], "text": c.get("body") or ""} for c in account.comments(no)]
+    raise Changed("", now[0], notes)
+
+
 def rate(account, no: int, word: str) -> None:
     """Die Schwere setzen, mit denselben Regeln wie ein Status. word: wie in labels.json, „None“ nimmt sie weg."""
     if not account.trusted():

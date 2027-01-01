@@ -4636,5 +4636,9 @@
  "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Насколько серьёзна ошибка? Публично ставит тяжесть, её можно изменить в любой момент. Статус остаётся.",
  "Schreibe die Schwere in den Bericht Nr. {} …": "Записываю тяжесть в отчёт № {} …",
  "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Отчёт № {}: тяжесть «{}» записана.",
- "Betroffen": "Затронуто"
+ "Betroffen": "Затронуто",
+ "„Meine Meldungen“ zeigt den Stand": "«Мои отчёты» показывают состояние",
+ "Alle offenen Berichte sind übernommen.": "Все открытые отчёты уже взяты.",
+ "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Кто-то успел раньше: отчёт № {} теперь «{}». Ничего не отправлено.",
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "{} – раньше тебя: отчёт № {} теперь «{}». Ничего не отправлено."
 }

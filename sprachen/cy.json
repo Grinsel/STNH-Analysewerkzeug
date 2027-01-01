@@ -4636,5 +4636,9 @@
  "Wie schlimm ist der Fehler? Setzt die Schwere öffentlich, sie lässt sich jederzeit ändern. Der Status bleibt.": "Pa mor ddrwg yw'r gwall? Yn gosod y difrifoldeb yn gyhoeddus, gellir ei newid unrhyw bryd. Mae'r statws yn aros.",
  "Schreibe die Schwere in den Bericht Nr. {} …": "Yn ysgrifennu'r difrifoldeb i adroddiad rhif {} …",
  "Bericht Nr. {}: Schwere „{}“ ist eingetragen.": "Adroddiad rhif {}: mae'r difrifoldeb “{}” wedi'i osod.",
- "Betroffen": "Wedi'i effeithio"
+ "Betroffen": "Wedi'i effeithio",
+ "„Meine Meldungen“ zeigt den Stand": "Mae “Fy adroddiadau” yn dangos y statws",
+ "Alle offenen Berichte sind übernommen.": "Mae pob adroddiad agored wedi'i gymryd.",
+ "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd rhywun yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim.",
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": "Roedd {} yn gynt: mae adroddiad rhif {} bellach yn “{}”. Ni anfonwyd dim."
 }

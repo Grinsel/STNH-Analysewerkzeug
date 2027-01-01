@@ -225,6 +225,31 @@ class InTheTool(AppCase):
         self.assertEqual((asked.call_count, self.github.sent), (1, []))
         self.assertIn("Kira", asked.call_args[0][1])
 
+    def test_two_take_the_same_one(self):
+        """Die Liste ist ein paar Minuten alt, inzwischen hat Kira ihn."""
+        page = self.open()
+        self.github.label = "status: to be fixed"
+        page.btn_take.invoke()
+        self.wait(lambda: not page.busy)
+        self.assertEqual(self.github.sent, [])
+        self.assertIn("Kira war schneller", page.lbl.cget("text"))
+        self.assertEqual((page.row["status"], tasks.taker(page.row)), ("to be fixed", "Kira"))
+        with mock.patch("tkinter.messagebox.askyesno", return_value=True) as asked:            # wer es trotzdem will, wird gefragt
+            page.btn_take.invoke()
+        self.wait(lambda: not page.busy)
+        self.assertEqual((asked.call_count, len(self.github.sent)), (1, 1))
+
+    def test_a_double_click_sends_once(self):
+        page = self.open()
+        real = self.github.comment
+        with mock.patch.object(self.github, "comment", lambda no, text: (time.sleep(.3), real(no, text))):
+            page.btn_take.invoke()
+            page.btn_take.invoke()
+            page.btn_done.invoke()
+            page.rate("high")
+            self.wait(lambda: not page.busy)
+        self.assertEqual(len(self.github.sent), 1)
+
     def test_closing_and_asking_need_a_word(self):
         page = self.open()
         with mock.patch("tkinter.messagebox.askyesno", return_value=False) as asked:

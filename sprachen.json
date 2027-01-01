@@ -18550,5 +18550,21 @@
  "Betroffen": {
   "en": "Affected",
   "fi": "Koskee"
+ },
+ "„Meine Meldungen“ zeigt den Stand": {
+  "en": "“My reports” shows the status",
+  "fi": "”Omat ilmoitukset” näyttää tilan"
+ },
+ "Alle offenen Berichte sind übernommen.": {
+  "en": "All open reports have been taken.",
+  "fi": "Kaikki avoimet raportit on otettu."
+ },
+ "Jemand war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": {
+  "en": "Somebody was faster: report no. {} is now “{}”. Nothing was sent.",
+  "fi": "Joku ehti ensin: raportti nro {} on nyt tilassa ”{}”. Mitään ei lähetetty."
+ },
+ "{} war schneller: Bericht Nr. {} steht inzwischen auf „{}“. Geschickt wurde nichts.": {
+  "en": "{} was faster: report no. {} is now “{}”. Nothing was sent.",
+  "fi": "{} ehti ensin: raportti nro {} on nyt tilassa ”{}”. Mitään ei lähetetty."
  }
 }

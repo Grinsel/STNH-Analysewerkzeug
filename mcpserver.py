@@ -241,7 +241,8 @@ class Tool:
         """6. Was wartet auf den Nutzer? Dasselbe wie auf der Startseite"""
         index = cs.CaseIndex(self.home / "faelle")
         known = [c for f in sorted((self.home / "faelle").glob("*.json"), reverse=True) if (c := index.read(f))]
-        asked, again = cs.waiting(known)
+        nos = {r["no"] for r in self.reports() if r.get("raw") == "question"}
+        asked, again = cs.waiting(known, {c.id for c in known if (c.sent or c.belongs or not c.report) and self._number({"report": c.report, "link": c.link}) in nos})
         drafts = [c for c in known if not c.kind and c.status in cs.UNSENT and not c.auto]
         part = lambda head, rows: f"## {head} ({len(rows)})\n" + ("\n".join(f"{c.id}  [{cs.with_forum(c.status or 'Entwurf')}]  {c.title[:100]}" for c in rows[:15]) + (f"\n… and {len(rows) - 15} more" if len(rows) > 15 else "") if rows else "nothing")
         return "\n\n".join((FOREIGN, part("Questions from the developers", asked), part("To retest in the game", again), part("Drafts, not reported yet", drafts)))

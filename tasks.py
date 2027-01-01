@@ -297,7 +297,7 @@ class Page(signwin.Signing, flow.Back):
             self.lbl.configure(text="Noch nichts geladen.")
         else:
             free = sum(r.get("status") not in TAKEN for r in tasks(self.app.repo.rows))
-            self.lbl.configure(text="1 offener Bericht ist noch frei." if free == 1 else f"{free} offene Berichte sind noch frei.")
+            self.lbl.configure(text="1 offener Bericht ist noch frei." if free == 1 else f"{free} offene Berichte sind noch frei." if free else "Alle offenen Berichte sind übernommen.")
         if not self.tree.exists(str(self.now)):
             self.now = rows[0]["number"] if rows else 0
         if self.now:
@@ -412,10 +412,26 @@ class Page(signwin.Signing, flow.Back):
             return
         was, again = reposync.status(r), time.time() - self.sent.get(no, (0,))[0] < CALM
         self.lbl.configure(text=f"Schreibe den Status in den Bericht Nr. {no} …")
-        self._work(lambda: statusnow.send(self.account, no, status, again, more), lambda got, exc: self._put(no, status, more, was if undo else "", exc))
+        raw = str(r.get("status") or "")
+
+        def job():
+            if not again:                                    # eben selbst Geschicktes gilt dort erst nach einem Augenblick
+                statusnow.still(self.account, no, raw)
+            return statusnow.send(self.account, no, status, again, more)
+        self._work(job, lambda got, exc: self._put(no, status, more, was if undo else "", exc))
 
     def _put(self, no: int, status: str, more: str, was: str, exc):
         app = self.app
+        if isinstance(exc, statusnow.Changed):
+            app.activity.note("Berichte-Repo", f"#{no}: inzwischen geändert, nichts geschickt")
+            for r in app.repo.rows:
+                if r["number"] == no:
+                    r["status"], r["notes"] = exc.raw, exc.notes
+            seenmark.show(app, no, exc.raw)
+            self.fill()
+            by, now = taker(self.row), tr(pullcase.STATUS.get(exc.raw, "gemeldet"))
+            self.lbl.configure(text=f"{by} war schneller: Bericht Nr. {no} steht inzwischen auf „{now}“. Geschickt wurde nichts." if by else f"Jemand war schneller: Bericht Nr. {no} steht inzwischen auf „{now}“. Geschickt wurde nichts.")
+            return
         if exc:
             app.activity.note("Berichte-Repo", f"#{no}: Status nicht geschickt")
             self.lbl.configure(text=str(exc))
